@@ -17,6 +17,7 @@
     "clean": "turbo run clean",
     "dev:strapi": "turbo run develop --filter=@moto125/strapi",
     "dev:ui": "turbo run dev --filter=@moto125/moto125-ui",
+    "dev:storybook": "pnpm --filter @moto125/ui storybook",
     "start:ui": "pnpm --filter @moto125/moto125-ui start",
     "typecheck:ui": "turbo run typecheck --filter=@moto125/moto125-ui"
   },

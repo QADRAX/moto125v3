@@ -1,0 +1,32 @@
+{
+  "name": "@moto125/domain-types",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tipos de dominio moto125 (entidades + Strapi shapes) sin SDK",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "types": "./dist/esm/index.d.ts",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/esm/index.js"
+    }
+  },
+  "files": [
+    "dist/esm",
+    "dist/cjs"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && node ./scripts/postbuild.mjs",
+    "clean": "rimraf dist",
+    "dev": "tsc -w",
+    "lint": "echo \"(lint domain-types)\""
+  },
+  "devDependencies": {
+    "rimraf": "^6.0.1",
+    "typescript": "^5.9.2"
+  }
+}

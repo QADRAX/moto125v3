@@ -1,4 +1,4 @@
-import type { MotoFichaTecnica } from "./entities";
+import type { MotoFichaTecnica } from "@moto125/domain-types";
 
 export type ConnectList =
   | { connect: string[]; disconnect?: string[] }
