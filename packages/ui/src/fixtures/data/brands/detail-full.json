@@ -1,0 +1,33 @@
+{
+  "id": 250,
+  "documentId": "ldxap950pe2qqpayfh8wetla",
+  "name": "SYM",
+  "phone": "935881133",
+  "url": "www.sym.com.es",
+  "active": true,
+  "createdAt": "2025-07-08T16:21:23.626Z",
+  "updatedAt": "2025-09-22T22:03:19.506Z",
+  "publishedAt": "2025-09-22T22:03:19.523Z",
+  "description": "Marca taiwanesa de scooters y motos ligeras.",
+  "image": {
+    "alternativeText": null,
+    "caption": null,
+    "formats": null,
+    "previewUrl": null,
+    "provider": "strapi-provider-upload-azure-storage",
+    "provider_metadata": null,
+    "id": 88729,
+    "documentId": "vi5k0rezir1wgzv2hkfiap4v",
+    "name": "share.jpg",
+    "width": 200,
+    "height": 200,
+    "hash": "share_4939a57122",
+    "ext": ".jpg",
+    "mime": "image/jpeg",
+    "size": 4.01,
+    "url": "https://moto125storage.blob.core.windows.net/strapi/assets/share_4939a57122.jpg",
+    "createdAt": "2025-09-22T22:02:37.872Z",
+    "updatedAt": "2025-09-22T22:02:37.872Z",
+    "publishedAt": "2025-09-22T22:02:37.873Z"
+  }
+}
