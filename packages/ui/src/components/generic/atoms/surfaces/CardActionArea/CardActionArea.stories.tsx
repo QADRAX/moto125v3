@@ -12,7 +12,7 @@ type Story = StoryObj<typeof CardActionArea>;
 
 export const Default: Story = {
   render: () => (
-    <CardActionArea href="#" className="block border border-[var(--color-border)] p-4">
+    <CardActionArea href="#" sx={{ display: "block", border: "default", p: "md" }}>
       <Text>Clickable card region</Text>
     </CardActionArea>
   ),

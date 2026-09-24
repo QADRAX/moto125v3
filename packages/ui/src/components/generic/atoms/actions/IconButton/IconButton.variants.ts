@@ -5,10 +5,11 @@ export const iconButtonVariants = cva("transition-colors", {
   variants: {
     variant: {
       standard:
-        "bg-transparent text-[var(--color-heading)] hover:bg-black/5",
-      ghost: "bg-transparent border-0 text-inherit hover:bg-black/5",
+        "bg-transparent text-[var(--color-heading)] hover:bg-[var(--color-surface-2)]",
+      ghost:
+        "bg-transparent border-0 text-inherit hover:bg-[var(--color-surface-2)]",
       overlay:
-        "rounded-full bg-white/95 text-black shadow-md hover:bg-white font-body normal-case",
+        "rounded-full bg-[var(--color-surface)]/95 text-[var(--color-heading)] shadow-[var(--shadow-md)] hover:bg-[var(--color-surface)] font-body normal-case",
     },
     size: {
       small: "h-8 w-8 !p-0",

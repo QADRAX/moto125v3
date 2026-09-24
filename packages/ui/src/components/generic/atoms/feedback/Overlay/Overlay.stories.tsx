@@ -5,15 +5,23 @@ import { Box } from "../../layout/Box/Box";
 const meta: Meta<typeof Overlay> = {
   title: "Generic/Atoms/Feedback/Overlay",
   component: Overlay,
+  args: {
+    open: true,
+    variant: "scrim",
+  },
+  argTypes: {
+    variant: { control: "select", options: ["scrim", "backdrop"] },
+    open: { control: "boolean" },
+  },
 };
 export default meta;
 
 type Story = StoryObj<typeof Overlay>;
 
 export const Scrim: Story = {
-  render: () => (
-    <Box className="relative h-48 border border-[var(--color-border)]">
-      <Overlay open variant="scrim" />
+  render: (args) => (
+    <Box sx={{ position: "relative", aspectRatio: "video", width: "full", border: "default" }}>
+      <Overlay {...args} />
     </Box>
   ),
 };

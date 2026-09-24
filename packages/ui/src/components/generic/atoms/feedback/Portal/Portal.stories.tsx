@@ -13,7 +13,16 @@ type Story = StoryObj<typeof Portal>;
 export const Default: Story = {
   render: () => (
     <Portal>
-      <Box className="fixed bottom-4 right-4 rounded bg-[var(--color-primary)] px-4 py-2 text-white shadow-md">
+      <Box
+        sx={{
+          bg: "primary",
+          color: "white",
+          px: "md",
+          py: "sm",
+          rounded: "md",
+          shadow: "md",
+        }}
+      >
         Rendered via portal on document.body
       </Box>
     </Portal>

@@ -4,6 +4,7 @@ import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
 import type { FigureProps } from "./Figure.type.js";
 
+/** Semantic figure wrapper with optional figcaption. */
 export const Figure = React.forwardRef(function Figure(
   props: FigureProps,
   ref: React.Ref<Element>,

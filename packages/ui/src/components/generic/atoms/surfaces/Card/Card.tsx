@@ -4,6 +4,7 @@ import { sxToClassName } from "../../../../../utils/sx.js";
 import { cardVariants } from "./Card.variants.js";
 import type { CardProps } from "./Card.type.js";
 
+/** Surface container for card media, actions, and body content. */
 export const Card = React.forwardRef(function Card(
   props: CardProps,
   ref: React.Ref<Element>,

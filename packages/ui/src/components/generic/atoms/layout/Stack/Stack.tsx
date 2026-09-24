@@ -23,6 +23,7 @@ const alignClass = {
   stretch: "items-stretch",
 } as const;
 
+/** Flex stack for row/column layouts with gap and alignment tokens. */
 export const Stack = React.forwardRef(function Stack(
   props: StackProps,
   ref: React.Ref<Element>,

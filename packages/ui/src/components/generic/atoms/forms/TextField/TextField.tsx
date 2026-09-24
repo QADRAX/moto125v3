@@ -5,6 +5,7 @@ import { sxToClassName } from "../../../../../utils/sx.js";
 import { textFieldVariants } from "./TextField.variants.js";
 import type { TextFieldProps } from "./TextField.type.js";
 
+/** Single-line text input with optional trailing adornment slot. */
 export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
   function TextField(
     {

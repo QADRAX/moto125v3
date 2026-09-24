@@ -6,6 +6,7 @@ import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { cn } from "../../../../../utils/cn.js";
 import type { MenuItemProps } from "./MenuItem.type.js";
 
+/** Navigable menu row rendered with the app link component. */
 export function MenuItem({
   href,
   children,

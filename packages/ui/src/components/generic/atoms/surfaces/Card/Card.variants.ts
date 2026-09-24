@@ -5,7 +5,7 @@ export const cardVariants = cva("relative overflow-hidden", {
     variant: {
       elevation: "shadow-[var(--shadow-sm)] bg-[var(--color-surface)]",
       outlined: "border border-[var(--color-border)] bg-[var(--color-surface)]",
-      flat: "",
+      flat: "bg-transparent shadow-none",
     },
   },
   defaultVariants: {

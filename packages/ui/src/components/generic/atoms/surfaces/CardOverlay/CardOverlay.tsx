@@ -2,6 +2,7 @@ import * as React from "react";
 import { Box } from "../../layout/Box/Box.js";
 import type { CardOverlayProps } from "./CardOverlay.type.js";
 
+/** Gradient scrim layer over card media for legible titles. */
 export function CardOverlay({
   gradient,
   hover = false,

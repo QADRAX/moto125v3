@@ -18,7 +18,7 @@ type Story = StoryObj<typeof Menu>;
 function DropdownExample() {
   const [open, setOpen] = React.useState(false);
   return (
-    <Menu className="p-6">
+    <Menu sx={{ p: "lg" }}>
       <MenuButton type="button" onClick={() => setOpen((v) => !v)}>
         Marcas {open ? "▴" : "▾"}
       </MenuButton>
@@ -39,7 +39,7 @@ export const Dropdown: Story = {
 
 export const Default: Story = {
   render: () => (
-    <Menu className="inline-block p-6 border border-dashed border-[var(--color-border)]">
+    <Menu sx={{ display: "inlineBlock", p: "lg", border: "default" }}>
       Menu anchor wrapper
     </Menu>
   ),

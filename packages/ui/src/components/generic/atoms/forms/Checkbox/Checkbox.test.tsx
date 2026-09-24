@@ -3,8 +3,9 @@ import { renderWithUi, screen, userEvent } from "../../../../../test/renderWithU
 import { Checkbox } from "./Checkbox.js";
 
 describe("Checkbox", () => {
-  it("renders without crash", () => {
+  it("renders checkbox with accessible name", () => {
     renderWithUi(<Checkbox aria-label="Accept" />);
+    expect(screen.getByRole("checkbox", { name: "Accept" })).toBeInTheDocument();
   });
 
   it("fires onChange when clicked", async () => {
@@ -13,5 +14,10 @@ describe("Checkbox", () => {
     renderWithUi(<Checkbox aria-label="Accept" onChange={onChange} />);
     await user.click(screen.getByRole("checkbox", { name: "Accept" }));
     expect(onChange).toHaveBeenCalledWith(true);
+  });
+
+  it("reflects checked state", () => {
+    renderWithUi(<Checkbox checked aria-label="Accept" readOnly />);
+    expect(screen.getByRole("checkbox")).toBeChecked();
   });
 });

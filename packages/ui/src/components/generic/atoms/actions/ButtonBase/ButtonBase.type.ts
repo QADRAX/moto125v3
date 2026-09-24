@@ -4,7 +4,9 @@ import type { Sx } from "../../../../../utils/sx.js";
 import type { ButtonBaseVariantProps } from "./ButtonBase.variants.js";
 
 /** Props for the unstyled interactive root used by buttons and menu triggers. */
-export type ButtonBaseOwnProps = ButtonBaseVariantProps & {
+export type ButtonBaseOwnProps = {
+  /** Focus ring color preset for keyboard users. */
+  focusRing?: ButtonBaseVariantProps["focusRing"];
   /** Additional CSS class names on the root element. */
   className?: string;
   /** Slot class names keyed by part. */

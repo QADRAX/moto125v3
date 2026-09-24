@@ -10,14 +10,19 @@ export default meta;
 
 type Story = StoryObj<typeof Figure>;
 
+const sampleSrc =
+  "https://moto125storage.blob.core.windows.net/strapi/assets/f024_65a1d1c947.jpg";
+
 export const WithCaption: Story = {
   render: () => (
-    <Figure caption="Zontes 125V en prueba de carretera" className="max-w-md">
+    <Figure caption="Zontes 125V en prueba de carretera" sx={{ maxWidth: "md" }}>
       <Image
-        src="https://moto125storage.blob.core.windows.net/strapi/assets/f024_65a1d1c947.jpg"
+        src={sampleSrc}
         alt="Moto en carretera"
         fullWidth
-        className="rounded"
+        fit="cover"
+        aspectRatio="video"
+        sx={{ rounded: "md" }}
       />
     </Figure>
   ),
@@ -25,13 +30,8 @@ export const WithCaption: Story = {
 
 export const Default: Story = {
   render: () => (
-    <Figure>
-      <Image
-        src="https://moto125storage.blob.core.windows.net/strapi/assets/f024_65a1d1c947.jpg"
-        alt="Sin pie"
-        fullWidth
-        className="max-w-xs"
-      />
+    <Figure sx={{ maxWidth: "card" }}>
+      <Image src={sampleSrc} alt="Sin pie" fullWidth aspectRatio="photo" />
     </Figure>
   ),
 };

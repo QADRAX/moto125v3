@@ -5,6 +5,7 @@ import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
 import type { MenuListProps } from "./MenuList.type.js";
 
+/** Vertical list container for menu items inside a panel. */
 export function MenuList({
   component: Component = "ul",
   className,

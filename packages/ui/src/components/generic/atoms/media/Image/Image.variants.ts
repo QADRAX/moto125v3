@@ -12,17 +12,13 @@ export const imageVariants = cva("max-w-full", {
       video: "aspect-video",
       photo: "aspect-[3/2]",
       square: "aspect-square",
+      /** No aspect-ratio utility — intrinsic sizing only. */
       auto: "",
-    },
-    fullWidth: {
-      true: "w-full",
-      false: "",
     },
   },
   defaultVariants: {
     fit: "none",
     aspectRatio: "auto",
-    fullWidth: false,
   },
 });
 

@@ -3,6 +3,7 @@ import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
 import type { VisuallyHiddenProps } from "./VisuallyHidden.type.js";
 
+/** Text visible to assistive tech but clipped from the visual layout. */
 export const VisuallyHidden = React.forwardRef(function VisuallyHidden(
   props: VisuallyHiddenProps,
   ref: React.Ref<Element>,

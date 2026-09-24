@@ -3,6 +3,7 @@ import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
 import type { BoxProps } from "./Box.type.js";
 
+/** Polymorphic layout box styled via `sx` design tokens. */
 export const Box = React.forwardRef(function Box(
   props: BoxProps,
   ref: React.Ref<Element>,

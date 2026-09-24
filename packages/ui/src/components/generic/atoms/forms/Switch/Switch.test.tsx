@@ -3,10 +3,32 @@ import { renderWithUi, screen, userEvent } from "../../../../../test/renderWithU
 import { Switch } from "./Switch.js";
 
 describe("Switch", () => {
-  it("renders without crash", () => {
+  it("renders switch with accessible name", () => {
     renderWithUi(
       <Switch checked={false} onChange={vi.fn()} aria-label="Toggle" />,
     );
+    expect(screen.getByRole("switch", { name: "Toggle" })).toBeInTheDocument();
+  });
+
+  it("reflects checked state in aria-checked", () => {
+    renderWithUi(
+      <Switch checked onChange={vi.fn()} aria-label="Toggle" />,
+    );
+    expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true");
+  });
+
+  it("applies checked track color", () => {
+    renderWithUi(
+      <Switch checked onChange={vi.fn()} aria-label="Toggle" />,
+    );
+    expect(screen.getByRole("switch").className).toContain("var(--color-primary)");
+  });
+
+  it("applies unchecked track color", () => {
+    renderWithUi(
+      <Switch checked={false} onChange={vi.fn()} aria-label="Toggle" />,
+    );
+    expect(screen.getByRole("switch").className).toContain("var(--color-surface-2)");
   });
 
   it("toggles via click", async () => {

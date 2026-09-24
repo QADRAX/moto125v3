@@ -3,6 +3,7 @@ import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
 import type { CardMediaProps } from "./CardMedia.type.js";
 
+/** Top media slot wrapper for images or video in a card. */
 export function CardMedia({
   component: Component = "div",
   className,

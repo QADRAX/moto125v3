@@ -7,11 +7,16 @@ import type { ButtonVariantProps } from "./Button.variants.js";
  * Props for primary themed actions (contained, outlined, text).
  * Extends {@link ButtonBaseOwnProps}; defaults `focusRing` to `"primary"`.
  */
-export type ButtonOwnProps = ButtonBaseOwnProps &
-  ButtonVariantProps & {
-    /** @default "primary" */
-    focusRing?: ButtonBaseOwnProps["focusRing"];
-  };
+export type ButtonOwnProps = ButtonBaseOwnProps & {
+  /** Filled, outlined, or text-only chrome. */
+  variant?: ButtonVariantProps["variant"];
+  /** Padding and typography scale. */
+  size?: ButtonVariantProps["size"];
+  /** Accent palette: brand primary, neutral heading, or inherit from context. */
+  color?: ButtonVariantProps["color"];
+  /** @default "primary" */
+  focusRing?: ButtonBaseOwnProps["focusRing"];
+};
 
 export type ButtonProps<C extends React.ElementType = "button"> =
   PolymorphicProps<C, ButtonOwnProps>;

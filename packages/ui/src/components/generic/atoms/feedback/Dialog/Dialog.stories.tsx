@@ -8,6 +8,17 @@ import { Button } from "../../actions/Button/Button";
 const meta: Meta<typeof Dialog> = {
   title: "Generic/Atoms/Feedback/Dialog",
   component: Dialog,
+  args: {
+    open: true,
+    placement: "topCenter",
+  },
+  argTypes: {
+    placement: {
+      control: "select",
+      options: ["topCenter", "center"],
+    },
+    open: { control: "boolean" },
+  },
 };
 export default meta;
 
@@ -17,7 +28,7 @@ export const WithOverlay: Story = {
   render: () => (
     <>
       <Overlay open />
-      <Dialog open placement="topCenter" className="p-6 max-w-sm">
+      <Dialog open placement="topCenter" sx={{ p: "lg", maxWidth: "card" }}>
         <Stack gap="md">
           <Text>Dialog surface paired with Overlay backdrop.</Text>
           <Button variant="contained">Aceptar</Button>
@@ -31,6 +42,12 @@ export const Default: Story = {
   args: {
     open: true,
     children: "Simple dialog content",
-    className: "p-4 border border-[var(--color-border)] bg-white shadow-md",
+    sx: {
+      p: "md",
+      border: "default",
+      bg: "white",
+      shadow: "md",
+      maxWidth: "card",
+    },
   },
 };

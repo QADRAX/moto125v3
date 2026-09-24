@@ -6,6 +6,7 @@ import { sxToClassName } from "../../../../../utils/sx.js";
 import { menuPanelVariants } from "./MenuPanel.variants.js";
 import type { MenuPanelProps } from "./MenuPanel.type.js";
 
+/** Dropdown panel positioned under a menu trigger. */
 export function MenuPanel({
   component: Component = "div",
   className,

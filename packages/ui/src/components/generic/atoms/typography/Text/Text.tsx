@@ -4,6 +4,7 @@ import { sxToClassName } from "../../../../../utils/sx.js";
 import { textVariants } from "./Text.variants.js";
 import type { TextProps } from "./Text.type.js";
 
+/** Body, muted, and caption text using theme font and color tokens. */
 export const Text = React.forwardRef(function Text(
   props: TextProps,
   ref: React.Ref<Element>,

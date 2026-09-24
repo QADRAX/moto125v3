@@ -12,12 +12,13 @@ type Story = StoryObj<typeof CardMedia>;
 
 export const Default: Story = {
   render: () => (
-    <CardMedia className="max-w-md">
+    <CardMedia sx={{ maxWidth: "md" }}>
       <Image
         src="https://moto125storage.blob.core.windows.net/strapi/assets/f024_65a1d1c947.jpg"
         alt="Preview"
         fullWidth
-        className="h-40 object-cover"
+        fit="cover"
+        aspectRatio="video"
       />
     </CardMedia>
   ),

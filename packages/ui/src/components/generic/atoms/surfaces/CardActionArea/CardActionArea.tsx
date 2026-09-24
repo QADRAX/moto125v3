@@ -2,6 +2,7 @@ import * as React from "react";
 import { Anchor } from "../../actions/Anchor/Anchor.js";
 import type { CardActionAreaProps } from "./CardActionArea.type.js";
 
+/** Full-bleed interactive overlay link for an entire card. */
 export function CardActionArea({
   children,
   className,

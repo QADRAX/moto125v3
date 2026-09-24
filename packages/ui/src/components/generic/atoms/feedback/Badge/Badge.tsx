@@ -4,6 +4,7 @@ import { sxToClassName } from "../../../../../utils/sx.js";
 import { badgeVariants } from "./Badge.variants.js";
 import type { BadgeProps } from "./Badge.type.js";
 
+/** Compact label chip for status, tags, and metadata. */
 export const Badge = React.forwardRef(function Badge(
   props: BadgeProps,
   ref: React.Ref<Element>,

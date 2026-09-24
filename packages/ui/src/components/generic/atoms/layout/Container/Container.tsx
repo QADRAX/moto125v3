@@ -4,6 +4,7 @@ import { sxToClassName } from "../../../../../utils/sx.js";
 import { containerVariants } from "./Container.variants.js";
 import type { ContainerProps } from "./Container.type.js";
 
+/** Centered page column with max-width and padding presets. */
 export const Container = React.forwardRef(function Container(
   props: ContainerProps,
   ref: React.Ref<Element>,

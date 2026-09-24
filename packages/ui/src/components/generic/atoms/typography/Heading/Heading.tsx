@@ -4,6 +4,7 @@ import { sxToClassName } from "../../../../../utils/sx.js";
 import { headingVariants, levelToTag } from "./Heading.variants.js";
 import type { HeadingProps } from "./Heading.type.js";
 
+/** Semantic page heading mapped from `level` to `h1`–`h6` typography. */
 export const Heading = React.forwardRef(function Heading(
   props: HeadingProps,
   ref: React.Ref<Element>,

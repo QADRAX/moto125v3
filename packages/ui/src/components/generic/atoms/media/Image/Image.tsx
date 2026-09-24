@@ -4,6 +4,7 @@ import { sxToClassName } from "../../../../../utils/sx.js";
 import { imageVariants } from "./Image.variants.js";
 import type { ImageProps } from "./Image.type.js";
 
+/** Responsive image with object-fit and aspect-ratio helpers. */
 export const Image = React.forwardRef(function Image(
   props: ImageProps,
   ref: React.Ref<Element>,
@@ -25,7 +26,8 @@ export const Image = React.forwardRef(function Image(
       ref={ref as never}
       alt={alt}
       className={cn(
-        imageVariants({ fit, aspectRatio, fullWidth }),
+        imageVariants({ fit, aspectRatio }),
+        fullWidth && "w-full",
         sxToClassName(sx),
         classes?.root,
         className,

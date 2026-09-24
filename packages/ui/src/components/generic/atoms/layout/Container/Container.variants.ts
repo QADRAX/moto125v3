@@ -7,7 +7,7 @@ export const containerVariants = cva("mx-auto w-full", {
       page: "max-w-page px-4 sm:px-6",
       wide: "max-w-screen-xl px-4",
       section: "mt-10",
-      flush: "",
+      flush: "max-w-none px-0 py-0",
     },
   },
   defaultVariants: {

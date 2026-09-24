@@ -15,16 +15,16 @@ export const TokensAndAtoms: StoryObj = {
   render: () => (
     <Stack gap="lg">
       <Heading level={1}>Design tokens</Heading>
-      <Box className="flex gap-3">
-        <Box className="w-16 h-16 bg-[var(--color-primary)]" title="primary" />
-        <Box className="w-16 h-16 bg-[var(--color-primary-dark)]" title="primary-dark" />
-        <Box className="w-16 h-16 bg-[var(--color-surface)] border border-[var(--color-border)]" />
-        <Box className="w-16 h-16 bg-[var(--color-heading)]" />
+      <Box sx={{ display: "flex", gap: "sm" }}>
+        <Box sx={{ bg: "primary", p: "sm", width: "fit" }} title="primary" />
+        <Box sx={{ bg: "success", p: "sm", width: "fit" }} title="success" />
+        <Box sx={{ bg: "surface", border: "default", p: "sm", width: "fit" }} />
+        <Box sx={{ bg: "code", p: "sm", width: "fit" }} />
       </Box>
       <Heading level={2}>Heading / Text / Button / Badge</Heading>
       <Text>Body text using theme tokens.</Text>
       <Text variant="muted">Muted text.</Text>
-      <Box className="flex gap-2 flex-wrap">
+      <Box sx={{ display: "flex", gap: "sm", flexWrap: "wrap" }}>
         <Button variant="contained">Contained</Button>
         <Button variant="outlined">Outlined</Button>
         <Button variant="text">Text</Button>

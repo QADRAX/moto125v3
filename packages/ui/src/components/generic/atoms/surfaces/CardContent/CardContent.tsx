@@ -3,6 +3,7 @@ import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
 import type { CardContentProps } from "./CardContent.type.js";
 
+/** Padded text block inside a card, optionally overlaid on media. */
 export function CardContent({
   component: Component = "div",
   className,

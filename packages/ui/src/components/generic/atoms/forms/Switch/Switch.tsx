@@ -39,7 +39,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
         disabled={disabled}
         focusRing="primary"
         className={cn(
-          switchVariants({ size, checked }),
+          switchVariants({ checked }),
           classes?.root,
           className,
         )}

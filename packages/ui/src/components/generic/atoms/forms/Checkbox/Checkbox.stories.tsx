@@ -16,7 +16,16 @@ export const Default: Story = {
   render: function Render() {
     const [on, setOn] = useState(false);
     return (
-      <Box component="label" sx={{ display: "inlineFlex", alignItems: "center", gap: "sm" }} className="p-6">
+      <Box
+        component="label"
+        sx={{
+          display: "inlineFlex",
+          alignItems: "center",
+          gap: "sm",
+          p: "lg",
+          cursor: "pointer",
+        }}
+      >
         <Checkbox checked={on} onChange={setOn} />
         <Text variant="caption">Acepto</Text>
       </Box>

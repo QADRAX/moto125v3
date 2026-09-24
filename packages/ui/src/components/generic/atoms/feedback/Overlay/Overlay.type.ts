@@ -4,14 +4,20 @@ import type { Sx } from "../../../../../utils/sx.js";
 import type { OverlayVariantProps } from "./Overlay.variants.js";
 
 /** Props for a full-viewport backdrop rendered through {@link Portal}. */
-export type OverlayOwnProps = OverlayVariantProps & {
+export type OverlayOwnProps = {
+  /** Dark scrim with centered content vs lighter dismissible backdrop. */
+  variant?: OverlayVariantProps["variant"];
+  /** Additional CSS class names on the overlay root. */
   className?: string;
+  /** Slot class names keyed by part. */
   classes?: { root?: string };
+  /** Theme-aware layout and color overrides. */
   sx?: Sx;
   /** When false, nothing is rendered. */
   open?: boolean;
   /** Called when the backdrop receives a click (dismiss). */
   onClose?: () => void;
+  /** Content rendered inside the overlay (e.g. dialog). */
   children?: React.ReactNode;
 };
 

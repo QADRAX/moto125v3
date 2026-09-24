@@ -1,13 +1,19 @@
 import type * as React from "react";
-import type { VariantProps } from "class-variance-authority";
 import type { PolymorphicProps } from "../../../../../types/polymorphic.js";
 import type { Sx } from "../../../../../utils/sx.js";
-import type { badgeVariants } from "./Badge.variants.js";
+import type { BadgeVariantProps } from "./Badge.variants.js";
 
 /** Props for small status or category labels. */
-export type BadgeOwnProps = VariantProps<typeof badgeVariants> & {
+export type BadgeOwnProps = {
+  /** Solid fill or bordered chip. */
+  variant?: BadgeVariantProps["variant"];
+  /** Semantic color: primary, neutral, success, or danger. */
+  color?: BadgeVariantProps["color"];
+  /** Additional CSS class names on the root element. */
   className?: string;
+  /** Slot class names keyed by part. */
   classes?: { root?: string };
+  /** Theme-aware layout and color overrides. */
   sx?: Sx;
 };
 

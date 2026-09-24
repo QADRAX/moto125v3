@@ -7,6 +7,7 @@ import { sxToClassName } from "../../../../../utils/sx.js";
 import { overlayVariants } from "./Overlay.variants.js";
 import type { OverlayProps } from "./Overlay.type.js";
 
+/** Full-viewport scrim or backdrop portaled above page content. */
 export function Overlay({
   component: Component = "div",
   className,

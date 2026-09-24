@@ -12,7 +12,7 @@ type Story = StoryObj<typeof CardOverlay>;
 
 export const Default: Story = {
   render: () => (
-    <Box className="relative h-40 w-full max-w-md bg-[var(--color-subtle)]">
+    <Box sx={{ position: "relative", aspectRatio: "video", width: "full", maxWidth: "md", bg: "placeholder" }}>
       <CardOverlay gradient="linear-gradient(transparent, rgba(0,0,0,.5))" />
     </Box>
   ),

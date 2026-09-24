@@ -4,6 +4,7 @@ import { sxToClassName } from "../../../../../utils/sx.js";
 import { anchorVariants } from "./Anchor.variants.js";
 import type { AnchorProps } from "./Anchor.type.js";
 
+/** Themed text link with underline and hover/focus presets. */
 export const Anchor = React.forwardRef(function Anchor(
   props: AnchorProps,
   ref: React.Ref<Element>,

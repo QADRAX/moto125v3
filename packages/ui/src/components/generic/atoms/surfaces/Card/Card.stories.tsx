@@ -11,6 +11,12 @@ import { Text } from "../../typography/Text/Text";
 const meta: Meta<typeof Card> = {
   title: "Generic/Atoms/Surfaces/Card",
   component: Card,
+  args: {
+    variant: "flat",
+  },
+  argTypes: {
+    variant: { control: "select", options: ["flat", "elevation", "outlined"] },
+  },
 };
 export default meta;
 
@@ -21,16 +27,16 @@ const sampleSrc =
 
 export const FeaturedMedia: Story = {
   render: () => (
-    <Card variant="elevated" className="max-w-sm overflow-hidden">
+    <Card variant="elevation" sx={{ maxWidth: "card", overflow: "hidden" }}>
       <CardActionArea href="/moto/ejemplo">
         <CardMedia>
-          <Image src={sampleSrc} alt="Moto de ejemplo" fullWidth aspectRatio="16/9" fit="cover" />
+          <Image src={sampleSrc} alt="Moto de ejemplo" fullWidth aspectRatio="video" fit="cover" />
           <CardOverlay gradient="linear-gradient(transparent, rgba(0,0,0,.6))" />
           <CardContent overlay>
-            <Heading level={3} className="text-white">
+            <Heading level={3} sx={{ color: "white" }}>
               Zontes 125V
             </Heading>
-            <Text variant="caption" className="text-white/90">
+            <Text variant="caption" sx={{ color: "whiteMuted" }}>
               Ficha y precio
             </Text>
           </CardContent>
@@ -42,8 +48,8 @@ export const FeaturedMedia: Story = {
 
 export const Default: Story = {
   render: () => (
-    <Card className="max-w-sm p-4 border border-[var(--color-border)]">
-      <Text>Flat card with padding via children.</Text>
+    <Card variant="outlined" sx={{ maxWidth: "card", p: "md" }}>
+      <Text>Flat card with padding via sx.</Text>
     </Card>
   ),
 };
