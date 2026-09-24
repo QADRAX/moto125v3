@@ -2,7 +2,7 @@ import type { Preview } from "@storybook/react";
 import React from "react";
 import "../src/styles/theme.css";
 import { UiProvider } from "../src/contexts/UiProvider/UiProvider";
-import { NoopLink } from "../src/stories/_helpers/NoopLink";
+import { NoopLink } from "../src/__stories__/NoopLink";
 
 const preview: Preview = {
   parameters: {

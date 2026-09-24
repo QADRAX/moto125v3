@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderWithUi, screen, waitFor } from "../../../../../test/renderWithUi.js";
+import { renderWithUi, screen, waitFor } from '@/__test__/renderWithUi.js';
 import { MenuButton } from "./MenuButton.js";
 
 describe("MenuButton", () => {

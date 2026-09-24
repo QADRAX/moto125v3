@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { RelatedArticlesCarousel } from "./RelatedArticlesCarousel";
-import { articlesCardGrid } from "../../../../fixtures/loaders";
+import { articlesCardGrid } from '@moto125/ui-fixtures/loaders';
 
 const meta: Meta<typeof RelatedArticlesCarousel> = {
   title: "Moto125/Organisms/Article/RelatedArticlesCarousel",

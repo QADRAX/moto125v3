@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { renderWithUi, screen } from "../../../../../test/renderWithUi.js";
+import { renderWithUi, screen } from '@/__test__/renderWithUi.js';
 import { HeaderBar } from "./HeaderBar.js";
 
 describe("HeaderBar", () => {

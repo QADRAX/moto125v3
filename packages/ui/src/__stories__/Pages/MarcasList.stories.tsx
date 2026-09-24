@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { PageShell } from "../_helpers/PageShell";
+import { PageShell } from '../PageShell';
 import { Container } from "../../components/generic/atoms/layout/Container/Container";
 import { Heading } from "../../components/generic/atoms/typography/Heading/Heading";
 import { Breadcrumbs } from "../../components/generic/molecules/navigation/Breadcrumbs/Breadcrumbs";
 import { EntityGrid } from "../../components/generic/molecules/layout/EntityGrid/EntityGrid";
 import { CompanyMediaCard } from "../../components/moto125/molecules/media/CompanyMediaCard/CompanyMediaCard";
 import { ActiveFilterToggle } from "../../components/generic/molecules/forms/ActiveFilterToggle/ActiveFilterToggle";
-import { brandsGridSample } from "../../fixtures/loaders";
+import { brandsGridSample } from '@moto125/ui-fixtures/loaders';
 import { useState } from "react";
 
 const meta: Meta = {

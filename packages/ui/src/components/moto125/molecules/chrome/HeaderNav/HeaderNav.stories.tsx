@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { HeaderNav } from "./HeaderNav";
-import { SITE } from "../../../../stories/_helpers/site";
+import { SITE } from '@/__stories__/site';
 
 const meta: Meta<typeof HeaderNav> = {
   title: "Moto125/Molecules/Chrome/HeaderNav",

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { SiteLayout } from "./SiteLayout";
-import { SITE } from "../../../../stories/_helpers/site";
+import { SITE } from '@/__stories__/site';
 import { Container } from "../../../../generic/atoms/layout/Container/Container";
 import { Heading } from "../../../../generic/atoms/typography/Heading/Heading";
 import { Text } from "../../../../generic/atoms/typography/Text/Text";

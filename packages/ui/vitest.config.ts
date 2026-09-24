@@ -6,13 +6,14 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: "jsdom",
-    setupFiles: ["./src/test/setup.ts"],
+    setupFiles: ["./src/__test__/setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
     css: false,
   },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      "@moto125/ui-fixtures": path.resolve(__dirname, "./fixtures"),
     },
   },
 });

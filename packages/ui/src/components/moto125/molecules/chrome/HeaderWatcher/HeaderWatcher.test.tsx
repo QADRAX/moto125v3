@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
-import { renderWithUi } from "../../../../../test/renderWithUi.js";
+import { renderWithUi } from '@/__test__/renderWithUi.js';
 import { HeaderWatcher } from "./HeaderWatcher.js";
 
 describe("HeaderWatcher", () => {

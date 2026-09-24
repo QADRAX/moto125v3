@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { SiteFooter } from "./SiteFooter";
-import { SITE } from "../../../../stories/_helpers/site";
+import { SITE } from '@/__stories__/site';
 
 const meta: Meta<typeof SiteFooter> = {
   title: "Moto125/Organisms/Chrome/SiteFooter",

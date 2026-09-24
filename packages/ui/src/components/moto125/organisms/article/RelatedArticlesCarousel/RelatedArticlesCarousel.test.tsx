@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { renderWithUi, screen } from "../../../../../test/renderWithUi.js";
+import { renderWithUi, screen } from '@/__test__/renderWithUi.js';
 import { RelatedArticlesCarousel } from "./RelatedArticlesCarousel.js";
-import { articlesCardGrid } from "../../../../../fixtures/loaders.js";
+import { articlesCardGrid } from '@moto125/ui-fixtures/loaders.js';
 
 describe("RelatedArticlesCarousel", () => {
   it("renders related section when articles exist", () => {

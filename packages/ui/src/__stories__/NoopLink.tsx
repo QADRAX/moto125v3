@@ -1,5 +1,5 @@
 import * as React from "react";
-import type { UiLinkProps } from "../../contexts/UiProvider/UiProvider.type";
+import type { UiLinkProps } from "../contexts/UiProvider/UiProvider.type";
 
 /**
  * Storybook link: keeps href for a11y/inspect but never navigates.

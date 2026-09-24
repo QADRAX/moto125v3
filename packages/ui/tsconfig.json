@@ -25,8 +25,8 @@
     "src/**/*.stories.tsx",
     "src/**/*.test.ts",
     "src/**/*.test.tsx",
-    "src/fixtures/**",
-    "src/stories/**"
+    "src/__test__/**",
+    "src/__stories__/**"
   ]
 }
 

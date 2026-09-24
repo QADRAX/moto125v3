@@ -1,4 +1,4 @@
-import type { NavMenuItem } from "../../moto125/nav/navModel";
+import type { NavMenuItem } from "../moto125/nav/navModel";
 
 export const SITE = {
   name: "Moto125.cc",

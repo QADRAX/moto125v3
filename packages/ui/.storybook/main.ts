@@ -22,6 +22,8 @@ const config: StorybookConfig = {
       resolve: {
         alias: {
           "@moto125/ui": path.resolve(dirname, "../src"),
+          "@": path.resolve(dirname, "../src"),
+          "@moto125/ui-fixtures": path.resolve(dirname, "../fixtures"),
         },
       },
       // Avoid serving stale built storybook alongside the dev server

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { ArticleFooter } from "./ArticleFooter";
-import { articleDetailFullData } from "../../../../../fixtures/loaders";
+import { articleDetailFullData } from '@moto125/ui-fixtures/loaders';
 
 const meta: Meta<typeof ArticleFooter> = {
   title: "Moto125/Molecules/Article/ArticleFooter",

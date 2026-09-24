@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { HeaderBrand } from "./HeaderBrand";
-import { SITE } from "../../../../stories/_helpers/site";
+import { SITE } from '@/__stories__/site';
 
 const meta: Meta<typeof HeaderBrand> = {
   title: "Moto125/Molecules/Chrome/HeaderBrand",

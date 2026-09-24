@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { SiteLayout } from "../../components/moto125/organisms/chrome/SiteLayout/SiteLayout";
+import { SiteLayout } from "../components/moto125/organisms/chrome/SiteLayout/SiteLayout";
 import { SITE } from "./site";
 
 /** Storybook helper — all page stories should wrap content with this. */

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { MotoMediaCard } from "./MotoMediaCard";
-import { motoDetailFull } from "../../../../fixtures/loaders";
+import { motoDetailFull } from '@moto125/ui-fixtures/loaders';
 
 const meta: Meta<typeof MotoMediaCard> = {
   title: "Moto125/Molecules/Media/MotoMediaCard",

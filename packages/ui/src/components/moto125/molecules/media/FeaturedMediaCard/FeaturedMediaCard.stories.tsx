@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { FeaturedMediaCard } from "./FeaturedMediaCard";
 import { mapArticleToFeaturedItem } from "../../../../../moto125/mappers/mediaCardMappers.js";
-import { articleFeaturedHero, articlesCardGrid } from "../../../../fixtures/loaders";
+import { articleFeaturedHero, articlesCardGrid } from '@moto125/ui-fixtures/loaders';
 
 const meta: Meta<typeof FeaturedMediaCard> = {
   title: "Moto125/Molecules/Media/FeaturedMediaCard",

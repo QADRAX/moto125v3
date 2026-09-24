@@ -1,6 +1,9 @@
 # Fixtures
 
-JSON curados (one-shot desde MCP / API real). No dump completo; no fetch en Storybook.
+JSON curados (one-shot desde MCP / API real). Fuera de `src` (no van al build del design system).
+No dump completo; no fetch en Storybook.
+
+Importar tipado vía `loaders.ts` (`@moto125/ui-fixtures/loaders` en Vitest / Storybook).
 
 | Archivo | Origen |
 |---------|--------|
@@ -11,4 +14,4 @@ JSON curados (one-shot desde MCP / API real). No dump completo; no fetch en Stor
 | `brands/detail-full.json` | SYM |
 | `brands/grid-sample.json` | 4 marcas |
 
-Regenerar (manual): ajustar `scripts/write-fixtures.mjs` o re-pull MCP y volver a escribir.
+Regenerar (manual): `node scripts/write-fixtures.mjs` o re-pull MCP y volver a escribir.

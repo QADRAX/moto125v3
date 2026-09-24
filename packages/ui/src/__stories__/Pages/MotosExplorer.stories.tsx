@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { PageShell } from "../_helpers/PageShell";
+import { PageShell } from '../PageShell';
 import { Container } from "../../components/generic/atoms/layout/Container/Container";
 import { Heading } from "../../components/generic/atoms/typography/Heading/Heading";
 import { Breadcrumbs } from "../../components/generic/molecules/navigation/Breadcrumbs/Breadcrumbs";
@@ -7,7 +7,7 @@ import { EntityGrid } from "../../components/generic/molecules/layout/EntityGrid
 import { Anchor } from "../../components/generic/atoms/actions/Anchor/Anchor";
 import { Text } from "../../components/generic/atoms/typography/Text/Text";
 import { MotoMediaCard } from "../../components/moto125/molecules/media/MotoMediaCard/MotoMediaCard";
-import { motosGridSample } from "../../fixtures/loaders";
+import { motosGridSample } from '@moto125/ui-fixtures/loaders';
 
 const meta: Meta = {
   title: "Pages/Motos",

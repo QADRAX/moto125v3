@@ -1,4 +1,4 @@
-import { writeFileSync, mkdirSync, cpSync } from "node:fs";
+import { writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -589,8 +589,4 @@ writeFileSync(
   JSON.stringify(brands, null, 2),
 );
 
-const dataDir = resolve(root, "src/fixtures/data");
-mkdirSync(dataDir, { recursive: true });
-cpSync(fixtures, dataDir, { recursive: true });
-
-console.log("fixtures written + synced to src/fixtures/data");
+console.log("fixtures written to fixtures/");

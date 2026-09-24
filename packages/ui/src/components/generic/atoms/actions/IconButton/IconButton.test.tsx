@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { renderWithUi, screen, userEvent } from "../../../../../test/renderWithUi.js";
+import { renderWithUi, screen, userEvent } from '@/__test__/renderWithUi.js';
 import { IconButton } from "./IconButton.js";
 
 describe("IconButton", () => {

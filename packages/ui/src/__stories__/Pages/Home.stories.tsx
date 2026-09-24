@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { PageShell } from "../_helpers/PageShell";
+import { PageShell } from '../PageShell';
 import { Container } from "../../components/generic/atoms/layout/Container/Container";
 import { SectionHeader } from "../../components/generic/molecules/content/SectionHeader/SectionHeader";
 import { EntityGrid } from "../../components/generic/molecules/layout/EntityGrid/EntityGrid";
@@ -7,7 +7,7 @@ import { HomeFeaturedGrid } from "../../components/moto125/molecules/media/HomeF
 import { ArticleMediaCard } from "../../components/moto125/molecules/media/ArticleMediaCard/ArticleMediaCard";
 import { Anchor } from "../../components/generic/atoms/actions/Anchor/Anchor";
 import { mapArticleToFeaturedItem } from "../../moto125/mappers/mediaCardMappers.js";
-import { articlesCardGrid } from "../../fixtures/loaders";
+import { articlesCardGrid } from '@moto125/ui-fixtures/loaders';
 
 const meta: Meta = {
   title: "Pages/Home",

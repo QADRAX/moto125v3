@@ -3,7 +3,7 @@ import { ArticleView } from "./ArticleView";
 import {
   articleDetailFullData,
   articlesCardGrid,
-} from "../../../../../fixtures/loaders";
+} from '@moto125/ui-fixtures/loaders';
 
 const meta: Meta<typeof ArticleView> = {
   title: "Moto125/Organisms/Article/ArticleView",

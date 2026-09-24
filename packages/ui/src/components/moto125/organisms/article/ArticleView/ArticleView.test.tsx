@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { renderWithUi, screen } from "../../../../../test/renderWithUi.js";
+import { renderWithUi, screen } from '@/__test__/renderWithUi.js';
 import { ArticleView } from "./ArticleView.js";
-import { articleDetailFullData } from "../../../../../fixtures/loaders.js";
+import { articleDetailFullData } from '@moto125/ui-fixtures/loaders.js';
 
 describe("ArticleView", () => {
   it("renders article hero and body", () => {
