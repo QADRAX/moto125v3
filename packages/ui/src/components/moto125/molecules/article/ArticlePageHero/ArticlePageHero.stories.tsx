@@ -1,18 +1,25 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { ArticlePageHero } from "./ArticlePageHero";
-import { articleFeaturedHero } from '@moto125/ui-fixtures/loaders';
+import { requireArticleBySlug } from "@moto125/ui-fixtures/loaders";
+import {
+  articleSlugControl,
+  fixtureDefaults,
+} from "../../../../../__stories__/fixtureControls";
 
-const meta: Meta<typeof ArticlePageHero> = {
+type StoryArgs = { articleSlug: string };
+
+const meta: Meta<StoryArgs> = {
   title: "Moto125/Molecules/Article/ArticlePageHero",
-  component: ArticlePageHero,
   parameters: { layout: "fullscreen" },
+  args: { articleSlug: fixtureDefaults.articleSlug },
+  argTypes: { articleSlug: articleSlugControl({ withCover: true }) },
 };
 export default meta;
 
-type Story = StoryObj<typeof ArticlePageHero>;
+type Story = StoryObj<StoryArgs>;
 
-export const Default: Story = {
-  args: {
-    article: articleFeaturedHero,
-  },
+export const FromMirror: Story = {
+  render: ({ articleSlug }) => (
+    <ArticlePageHero article={requireArticleBySlug(articleSlug)} />
+  ),
 };

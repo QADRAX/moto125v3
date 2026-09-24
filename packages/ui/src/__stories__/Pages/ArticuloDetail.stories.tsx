@@ -1,31 +1,51 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { PageShell } from '../PageShell';
+import { PageShell } from "../PageShell";
 import { ArticleView } from "../../components/moto125/organisms/article/ArticleView/ArticleView";
 import { selectRelatedArticles } from "../../moto125/utils/selectRelatedArticles.js";
 import {
-  articleDetailFullData,
-  articlesCardGrid,
-} from '@moto125/ui-fixtures/loaders';
+  listArticles,
+  requireArticleBySlug,
+} from "@moto125/ui-fixtures/loaders";
+import {
+  articleSlugControl,
+  fixtureDefaults,
+  fixtureLimitControl,
+  fixtureMirrorStats,
+} from "../fixtureControls";
 
-const meta: Meta = {
+type StoryArgs = {
+  articleSlug: string;
+  relatedLimit: number;
+};
+
+const meta: Meta<StoryArgs> = {
   title: "Pages/Articulo",
   parameters: { layout: "fullscreen" },
+  args: {
+    articleSlug: fixtureDefaults.articleDetailSlug,
+    relatedLimit: Math.min(8, fixtureMirrorStats.articles),
+  },
+  argTypes: {
+    articleSlug: articleSlugControl({ withContent: true }),
+    relatedLimit: fixtureLimitControl(fixtureMirrorStats.articles),
+  },
 };
 export default meta;
 
-const article = articleDetailFullData;
-const related = selectRelatedArticles(
-  articlesCardGrid,
-  article,
-  8,
-  16,
-);
-
-export const ArticuloDetail: StoryObj = {
+export const ArticuloDetail: StoryObj<StoryArgs> = {
   name: "Artículo completo (/[slug])",
-  render: () => (
-    <PageShell>
-      <ArticleView article={article} relatedArticles={related} />
-    </PageShell>
-  ),
+  render: ({ articleSlug, relatedLimit }) => {
+    const article = requireArticleBySlug(articleSlug);
+    const related = selectRelatedArticles(
+      listArticles({ withCover: true }),
+      article,
+      relatedLimit,
+      relatedLimit * 2,
+    );
+    return (
+      <PageShell>
+        <ArticleView article={article} relatedArticles={related} />
+      </PageShell>
+    );
+  },
 };

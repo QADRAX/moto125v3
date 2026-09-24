@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { PageShell } from '../PageShell';
+import { PageShell } from "../PageShell";
 import { Container } from "../../components/generic/atoms/layout/Container/Container";
 import { Heading } from "../../components/generic/atoms/typography/Heading/Heading";
 import { Text } from "../../components/generic/atoms/typography/Text/Text";
@@ -9,18 +9,40 @@ import { Image } from "../../components/generic/atoms/media/Image/Image";
 import { SectionHeader } from "../../components/generic/molecules/content/SectionHeader/SectionHeader";
 import { EntityGrid } from "../../components/generic/molecules/layout/EntityGrid/EntityGrid";
 import { ArticleMediaCard } from "../../components/moto125/molecules/media/ArticleMediaCard/ArticleMediaCard";
-import { articlesCardGrid, motoDetailFull } from '@moto125/ui-fixtures/loaders';
+import {
+  listArticles,
+  requireMotoByFixtureKey,
+} from "@moto125/ui-fixtures/loaders";
+import {
+  fixtureDefaults,
+  fixtureLimitControl,
+  fixtureMirrorStats,
+  motoKeyControl,
+} from "../fixtureControls";
 
-const meta: Meta = {
+type StoryArgs = {
+  motoKey: string;
+  articleLimit: number;
+};
+
+const meta: Meta<StoryArgs> = {
   title: "Pages/Motos",
   parameters: { layout: "fullscreen" },
+  args: {
+    motoKey: fixtureDefaults.motoKey,
+    articleLimit: 3,
+  },
+  argTypes: {
+    motoKey: motoKeyControl(),
+    articleLimit: fixtureLimitControl(fixtureMirrorStats.articles),
+  },
 };
 export default meta;
 
-export const MotoDetail: StoryObj = {
+export const MotoDetail: StoryObj<StoryArgs> = {
   name: "Ficha (/moto/[id])",
-  render: () => {
-    const moto = motoDetailFull;
+  render: ({ motoKey, articleLimit }) => {
+    const moto = requireMotoByFixtureKey(motoKey);
     const img = moto.images?.[0]?.url;
 
     return (
@@ -47,7 +69,10 @@ export const MotoDetail: StoryObj = {
               <Text variant="caption" className="m-0 uppercase tracking-wide">
                 {moto.company?.name}
               </Text>
-              <Heading level={1} className="mt-1 mb-3 text-3xl font-heading font-bold uppercase">
+              <Heading
+                level={1}
+                className="mt-1 mb-3 text-3xl font-heading font-bold uppercase"
+              >
                 {moto.fullName ?? moto.modelName}
               </Heading>
               <div className="flex flex-wrap gap-2 mb-4">
@@ -69,9 +94,14 @@ export const MotoDetail: StoryObj = {
 
           <SectionHeader>Artículos relacionados</SectionHeader>
           <EntityGrid columns={3}>
-            {articlesCardGrid.slice(0, 3).map((article) => (
-              <ArticleMediaCard key={article.documentId} article={article} />
-            ))}
+            {listArticles({ withCover: true, limit: articleLimit }).map(
+              (article) => (
+                <ArticleMediaCard
+                  key={article.documentId}
+                  article={article}
+                />
+              ),
+            )}
           </EntityGrid>
         </Container>
       </PageShell>

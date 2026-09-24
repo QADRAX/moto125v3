@@ -1,27 +1,53 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { PageShell } from '../PageShell';
+import { PageShell } from "../PageShell";
 import { Container } from "../../components/generic/atoms/layout/Container/Container";
 import { Heading } from "../../components/generic/atoms/typography/Heading/Heading";
 import { EntityGrid } from "../../components/generic/molecules/layout/EntityGrid/EntityGrid";
 import { ArticleMediaCard } from "../../components/moto125/molecules/media/ArticleMediaCard/ArticleMediaCard";
-import { articlesCardGrid } from '@moto125/ui-fixtures/loaders';
+import { listArticles } from "@moto125/ui-fixtures/loaders";
+import {
+  articleTypeControl,
+  fixtureDefaults,
+  fixtureLimitControl,
+  fixtureMirrorStats,
+} from "../fixtureControls";
 
-const meta: Meta = {
+type StoryArgs = {
+  limit: number;
+  articleType: string;
+};
+
+const meta: Meta<StoryArgs> = {
   title: "Pages/Articulos",
   parameters: { layout: "fullscreen" },
+  args: {
+    limit: fixtureDefaults.limit,
+    articleType: "",
+  },
+  argTypes: {
+    limit: fixtureLimitControl(fixtureMirrorStats.articles),
+    articleType: articleTypeControl(),
+  },
 };
 export default meta;
 
-export const ArticulosList: StoryObj = {
+export const ArticulosList: StoryObj<StoryArgs> = {
   name: "Listado (/articulos)",
-  render: () => (
+  render: ({ limit, articleType }) => (
     <PageShell>
       <Container>
-        <Heading level={1} className="mb-4 text-2xl font-heading font-bold uppercase">
+        <Heading
+          level={1}
+          className="mb-4 text-2xl font-heading font-bold uppercase"
+        >
           Artículos
         </Heading>
         <EntityGrid columns={3}>
-          {articlesCardGrid.map((article) => (
+          {listArticles({
+            withCover: true,
+            type: articleType || undefined,
+            limit,
+          }).map((article) => (
             <ArticleMediaCard key={article.documentId} article={article} />
           ))}
         </EntityGrid>

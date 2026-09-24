@@ -1,27 +1,40 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { PageShell } from '../PageShell';
+import { useState } from "react";
+import { PageShell } from "../PageShell";
 import { Container } from "../../components/generic/atoms/layout/Container/Container";
 import { Heading } from "../../components/generic/atoms/typography/Heading/Heading";
 import { Breadcrumbs } from "../../components/generic/molecules/navigation/Breadcrumbs/Breadcrumbs";
 import { EntityGrid } from "../../components/generic/molecules/layout/EntityGrid/EntityGrid";
 import { CompanyMediaCard } from "../../components/moto125/molecules/media/CompanyMediaCard/CompanyMediaCard";
 import { ActiveFilterToggle } from "../../components/generic/molecules/forms/ActiveFilterToggle/ActiveFilterToggle";
-import { brandsGridSample } from '@moto125/ui-fixtures/loaders';
-import { useState } from "react";
+import { listCompanies } from "@moto125/ui-fixtures/loaders";
+import {
+  fixtureDefaults,
+  fixtureLimitControl,
+  fixtureMirrorStats,
+} from "../fixtureControls";
 
-const meta: Meta = {
+type StoryArgs = { limit: number };
+
+const meta: Meta<StoryArgs> = {
   title: "Pages/Marcas",
   parameters: { layout: "fullscreen" },
+  args: { limit: fixtureDefaults.limit },
+  argTypes: {
+    limit: fixtureLimitControl(fixtureMirrorStats.companies),
+  },
 };
 export default meta;
 
-export const MarcasList: StoryObj = {
+export const MarcasList: StoryObj<StoryArgs> = {
   name: "Listado (/marcas)",
-  render: () => {
+  render: ({ limit }) => {
     const [onlyActive, setOnlyActive] = useState(true);
-    const brands = onlyActive
-      ? brandsGridSample.filter((b) => b.active !== false)
-      : brandsGridSample;
+    const brands = listCompanies({
+      activeOnly: onlyActive,
+      withImage: true,
+      limit,
+    });
 
     return (
       <PageShell>

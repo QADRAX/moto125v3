@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { PageShell } from '../PageShell';
+import { PageShell } from "../PageShell";
 import { Container } from "../../components/generic/atoms/layout/Container/Container";
 import { Heading } from "../../components/generic/atoms/typography/Heading/Heading";
 import { Text } from "../../components/generic/atoms/typography/Text/Text";
@@ -10,22 +10,52 @@ import { Image } from "../../components/generic/atoms/media/Image/Image";
 import { MotoMediaCard } from "../../components/moto125/molecules/media/MotoMediaCard/MotoMediaCard";
 import { ArticleMediaCard } from "../../components/moto125/molecules/media/ArticleMediaCard/ArticleMediaCard";
 import {
-  articlesCardGrid,
-  brandDetailFull,
-  motosGridSample,
-} from '@moto125/ui-fixtures/loaders';
+  listArticles,
+  listMotos,
+  requireCompanyByName,
+} from "@moto125/ui-fixtures/loaders";
+import {
+  companyNameControl,
+  fixtureDefaults,
+  fixtureLimitControl,
+  fixtureMirrorStats,
+} from "../fixtureControls";
 
-const meta: Meta = {
+type StoryArgs = {
+  companyName: string;
+  motoLimit: number;
+  articleLimit: number;
+};
+
+const meta: Meta<StoryArgs> = {
   title: "Pages/Marcas",
   parameters: { layout: "fullscreen" },
+  args: {
+    companyName: fixtureDefaults.companyName,
+    motoLimit: 4,
+    articleLimit: 3,
+  },
+  argTypes: {
+    companyName: companyNameControl(),
+    motoLimit: fixtureLimitControl(fixtureMirrorStats.motos),
+    articleLimit: fixtureLimitControl(fixtureMirrorStats.articles),
+  },
 };
 export default meta;
 
-export const MarcaDetail: StoryObj = {
+export const MarcaDetail: StoryObj<StoryArgs> = {
   name: "Detalle (/marcas/[brand])",
-  render: () => {
-    const company = brandDetailFull;
+  render: ({ companyName, motoLimit, articleLimit }) => {
+    const company = requireCompanyByName(companyName);
     const logo = company.image?.url;
+    const brandMotos = listMotos({
+      companyName: company.name,
+      limit: motoLimit,
+    });
+    const fallbackMotos =
+      brandMotos.length > 0
+        ? brandMotos
+        : listMotos({ limit: motoLimit });
 
     return (
       <PageShell>
@@ -51,7 +81,9 @@ export const MarcaDetail: StoryObj = {
                 {company.name}
               </Heading>
               {company.description ? (
-                <Text className="mt-2 m-0 max-w-2xl">{company.description}</Text>
+                <Text className="mt-2 m-0 max-w-2xl">
+                  {company.description}
+                </Text>
               ) : null}
               {company.url ? (
                 <Text variant="caption" className="mt-2 m-0">
@@ -63,21 +95,22 @@ export const MarcaDetail: StoryObj = {
 
           <SectionHeader>Modelos 125 de {company.name}</SectionHeader>
           <EntityGrid columns={3}>
-            {motosGridSample
-              .filter((m) => m.company?.name === company.name)
-              .concat(motosGridSample.slice(0, 3))
-              .slice(0, 4)
-              .map((moto) => (
-                <MotoMediaCard key={moto.documentId} moto={moto} />
-              ))}
+            {fallbackMotos.map((moto) => (
+              <MotoMediaCard key={moto.documentId} moto={moto} />
+            ))}
           </EntityGrid>
 
           <div className="mt-10">
             <SectionHeader>Artículos relacionados</SectionHeader>
             <EntityGrid columns={3}>
-              {articlesCardGrid.slice(0, 3).map((article) => (
-                <ArticleMediaCard key={article.documentId} article={article} />
-              ))}
+              {listArticles({ withCover: true, limit: articleLimit }).map(
+                (article) => (
+                  <ArticleMediaCard
+                    key={article.documentId}
+                    article={article}
+                  />
+                ),
+              )}
             </EntityGrid>
           </div>
         </Container>

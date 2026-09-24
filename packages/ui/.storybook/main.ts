@@ -2,8 +2,10 @@ import type { StorybookConfig } from "@storybook/react-vite";
 import { mergeConfig } from "vite";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveFixturesMirror } from "../fixtures/resolveMirror.mjs";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
+const packageRoot = path.resolve(dirname, "..");
 
 const config: StorybookConfig = {
   stories: [
@@ -21,12 +23,12 @@ const config: StorybookConfig = {
     return mergeConfig(config, {
       resolve: {
         alias: {
-          "@moto125/ui": path.resolve(dirname, "../src"),
-          "@": path.resolve(dirname, "../src"),
-          "@moto125/ui-fixtures": path.resolve(dirname, "../fixtures"),
+          "@moto125/ui": path.resolve(packageRoot, "src"),
+          "@": path.resolve(packageRoot, "src"),
+          "@moto125/ui-fixtures": path.resolve(packageRoot, "fixtures"),
+          "@moto125/ui-fixtures-mirror": resolveFixturesMirror(packageRoot),
         },
       },
-      // Avoid serving stale built storybook alongside the dev server
       server: {
         watch: {
           ignored: ["**/storybook-static/**"],

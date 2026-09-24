@@ -1,6 +1,7 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import path from "node:path";
+import { resolveFixturesMirror } from "./fixtures/resolveMirror.mjs";
 
 export default defineConfig({
   plugins: [react()],
@@ -14,6 +15,7 @@ export default defineConfig({
     alias: {
       "@": path.resolve(__dirname, "./src"),
       "@moto125/ui-fixtures": path.resolve(__dirname, "./fixtures"),
+      "@moto125/ui-fixtures-mirror": resolveFixturesMirror(),
     },
   },
 });

@@ -1,33 +1,49 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { ArticleContent } from "./ArticleContent";
-import { articleDetailFullData } from '@moto125/ui-fixtures/loaders';
+import { requireArticleBySlug } from "@moto125/ui-fixtures/loaders";
+import {
+  articleSlugControl,
+  fixtureDefaults,
+} from "../../../../../__stories__/fixtureControls";
 
-const meta: Meta<typeof ArticleContent> = {
+type StoryArgs = { articleSlug: string };
+
+const meta: Meta<StoryArgs> = {
   title: "Moto125/Organisms/Article/ArticleContent",
-  component: ArticleContent,
+  args: { articleSlug: fixtureDefaults.articleDetailSlug },
+  argTypes: {
+    articleSlug: articleSlugControl({ withContent: true }),
+  },
 };
 export default meta;
 
-type Story = StoryObj<typeof ArticleContent>;
+type Story = StoryObj<StoryArgs>;
 
-export const Default: Story = {
-  args: {
-    blocks: articleDetailFullData.content,
-    youtubeLink: articleDetailFullData.youtubeLink,
-    youtubeTitle: articleDetailFullData.title,
-    motos: articleDetailFullData.relatedMotos,
-    companies: articleDetailFullData.relatedCompanies,
+export const FromMirror: Story = {
+  render: ({ articleSlug }) => {
+    const article = requireArticleBySlug(articleSlug);
+    return (
+      <ArticleContent
+        blocks={article.content}
+        youtubeLink={article.youtubeLink}
+        youtubeTitle={article.title}
+        motos={article.relatedMotos}
+        companies={article.relatedCompanies}
+      />
+    );
   },
 };
 
 export const MarkdownOnly: Story = {
-  args: {
-    blocks: [
-      {
-        id: 1,
-        __component: "article-content.text-content",
-        Text: "## Demo\n\nBloque de texto mínimo para Storybook.",
-      },
-    ],
-  },
+  render: () => (
+    <ArticleContent
+      blocks={[
+        {
+          id: 1,
+          __component: "article-content.text-content",
+          Text: "## Demo\n\nBloque de texto mínimo para Storybook.",
+        },
+      ]}
+    />
+  ),
 };

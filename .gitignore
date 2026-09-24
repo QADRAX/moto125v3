@@ -153,3 +153,8 @@ build
 /packages/migration/.snapshots/
 .next
 /apps/moto125-ui/.cache
+
+############################
+# @moto125/ui local full mirror (optional)
+############################
+/packages/ui/fixtures/mirror.json

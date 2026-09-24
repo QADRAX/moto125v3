@@ -1,23 +1,35 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { ArticleFooter } from "./ArticleFooter";
-import { articleDetailFullData } from '@moto125/ui-fixtures/loaders';
+import { requireArticleBySlug } from "@moto125/ui-fixtures/loaders";
+import {
+  articleSlugControl,
+  fixtureDefaults,
+} from "../../../../../__stories__/fixtureControls";
 
-const meta: Meta<typeof ArticleFooter> = {
+type StoryArgs = { articleSlug: string; clearTags?: boolean };
+
+const meta: Meta<StoryArgs> = {
   title: "Moto125/Molecules/Article/ArticleFooter",
-  component: ArticleFooter,
+  args: {
+    articleSlug: fixtureDefaults.articleDetailSlug,
+    clearTags: false,
+  },
+  argTypes: {
+    articleSlug: articleSlugControl(),
+    clearTags: { control: "boolean", description: "Forzar article.tags = []" },
+  },
 };
 export default meta;
 
-type Story = StoryObj<typeof ArticleFooter>;
+type Story = StoryObj<StoryArgs>;
 
-export const WithTags: Story = {
-  args: {
-    article: articleDetailFullData,
-  },
-};
-
-export const NoTags: Story = {
-  args: {
-    article: { ...articleDetailFullData, tags: [] },
+export const FromMirror: Story = {
+  render: ({ articleSlug, clearTags }) => {
+    const article = requireArticleBySlug(articleSlug);
+    return (
+      <ArticleFooter
+        article={clearTags ? { ...article, tags: [] } : article}
+      />
+    );
   },
 };

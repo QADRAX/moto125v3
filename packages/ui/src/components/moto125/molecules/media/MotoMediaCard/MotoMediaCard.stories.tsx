@@ -1,22 +1,26 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { MotoMediaCard } from "./MotoMediaCard";
-import { motoDetailFull } from '@moto125/ui-fixtures/loaders';
+import { requireMotoByFixtureKey } from "@moto125/ui-fixtures/loaders";
+import {
+  fixtureDefaults,
+  motoKeyControl,
+} from "../../../../../__stories__/fixtureControls";
 
-const meta: Meta<typeof MotoMediaCard> = {
+type StoryArgs = { motoKey: string };
+
+const meta: Meta<StoryArgs> = {
   title: "Moto125/Molecules/Media/MotoMediaCard",
-  component: MotoMediaCard,
+  args: { motoKey: fixtureDefaults.motoKey },
+  argTypes: { motoKey: motoKeyControl() },
 };
 export default meta;
 
-type Story = StoryObj<typeof MotoMediaCard>;
+type Story = StoryObj<StoryArgs>;
 
-export const Default: Story = {
-  args: { moto: motoDetailFull },
-  decorators: [
-    (Story) => (
-      <div className="max-w-xs p-6">
-        <Story />
-      </div>
-    ),
-  ],
+export const FromMirror: Story = {
+  render: ({ motoKey }) => (
+    <div className="max-w-xs p-6">
+      <MotoMediaCard moto={requireMotoByFixtureKey(motoKey)} />
+    </div>
+  ),
 };

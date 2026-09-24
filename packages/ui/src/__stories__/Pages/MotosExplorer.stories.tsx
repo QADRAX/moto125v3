@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { PageShell } from '../PageShell';
+import { PageShell } from "../PageShell";
 import { Container } from "../../components/generic/atoms/layout/Container/Container";
 import { Heading } from "../../components/generic/atoms/typography/Heading/Heading";
 import { Breadcrumbs } from "../../components/generic/molecules/navigation/Breadcrumbs/Breadcrumbs";
@@ -7,7 +7,18 @@ import { EntityGrid } from "../../components/generic/molecules/layout/EntityGrid
 import { Anchor } from "../../components/generic/atoms/actions/Anchor/Anchor";
 import { Text } from "../../components/generic/atoms/typography/Text/Text";
 import { MotoMediaCard } from "../../components/moto125/molecules/media/MotoMediaCard/MotoMediaCard";
-import { motosGridSample } from '@moto125/ui-fixtures/loaders';
+import { listMotos } from "@moto125/ui-fixtures/loaders";
+import {
+  companyNameControl,
+  fixtureDefaults,
+  fixtureLimitControl,
+  fixtureMirrorStats,
+} from "../fixtureControls";
+
+type ExplorerArgs = {
+  limit: number;
+  companyName: string;
+};
 
 const meta: Meta = {
   title: "Pages/Motos",
@@ -52,22 +63,37 @@ export const MotosClasses: StoryObj = {
   ),
 };
 
-export const MotosExplorer: StoryObj = {
+export const MotosExplorer: StoryObj<ExplorerArgs> = {
   name: "Explorador (grid de motos)",
-  render: () => (
+  args: {
+    limit: fixtureDefaults.limit,
+    companyName: "",
+  },
+  argTypes: {
+    limit: fixtureLimitControl(fixtureMirrorStats.motos),
+    companyName: {
+      ...companyNameControl(),
+      options: ["", ...((companyNameControl().options as string[]) ?? [])],
+      description: "Filtrar por marca (vacío = todas)",
+    },
+  },
+  render: ({ limit, companyName }) => (
     <PageShell>
       <Container>
         <Breadcrumbs
           items={[
             { label: "Motos", href: "/motos" },
-            { label: "Scooter" },
+            { label: companyName || "Todas" },
           ]}
         />
         <Heading level={1} className="mb-6 text-3xl font-semibold">
-          Scooter 125
+          {companyName ? `${companyName} 125` : "Motos 125"}
         </Heading>
         <EntityGrid columns={3}>
-          {motosGridSample.map((moto) => (
+          {listMotos({
+            companyName: companyName || undefined,
+            limit,
+          }).map((moto) => (
             <MotoMediaCard key={moto.documentId} moto={moto} />
           ))}
         </EntityGrid>

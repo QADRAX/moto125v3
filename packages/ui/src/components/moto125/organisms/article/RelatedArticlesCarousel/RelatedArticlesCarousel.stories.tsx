@@ -1,19 +1,46 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { RelatedArticlesCarousel } from "./RelatedArticlesCarousel";
-import { articlesCardGrid } from '@moto125/ui-fixtures/loaders';
+import { listArticles } from "@moto125/ui-fixtures/loaders";
+import {
+  articleTypeControl,
+  fixtureDefaults,
+  fixtureLimitControl,
+  fixtureMirrorStats,
+} from "../../../../../__stories__/fixtureControls";
 
-const meta: Meta<typeof RelatedArticlesCarousel> = {
+type StoryArgs = {
+  limit: number;
+  articleType: string;
+  intervalMs: number;
+};
+
+const meta: Meta<StoryArgs> = {
   title: "Moto125/Organisms/Article/RelatedArticlesCarousel",
-  component: RelatedArticlesCarousel,
   parameters: { layout: "fullscreen" },
+  args: {
+    limit: fixtureDefaults.limit,
+    articleType: "",
+    intervalMs: 5000,
+  },
+  argTypes: {
+    limit: fixtureLimitControl(fixtureMirrorStats.articles),
+    articleType: articleTypeControl(),
+    intervalMs: { control: { type: "number", min: 1000, step: 500 } },
+  },
 };
 export default meta;
 
-type Story = StoryObj<typeof RelatedArticlesCarousel>;
+type Story = StoryObj<StoryArgs>;
 
-export const Default: Story = {
-  args: {
-    articles: articlesCardGrid.slice(0, 12),
-    intervalMs: 5000,
-  },
+export const FromMirror: Story = {
+  render: ({ limit, articleType, intervalMs }) => (
+    <RelatedArticlesCarousel
+      articles={listArticles({
+        withCover: true,
+        type: articleType || undefined,
+        limit,
+      })}
+      intervalMs={intervalMs}
+    />
+  ),
 };

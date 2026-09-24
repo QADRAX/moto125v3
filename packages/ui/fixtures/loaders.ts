@@ -1,16 +1,214 @@
 import type { Article, Company, Moto } from "@moto125/domain-types";
-import featuredHero from "./articles/featured-hero.json";
-import articleCardGrid from "./articles/card-grid.json";
-import articleDetailFull from "./articles/detail-full.json";
-import motoDetail from "./motos/detail-full.json";
-import motoGrid from "./motos/grid-sample.json";
-import brandDetail from "./brands/detail-full.json";
-import brandGrid from "./brands/grid-sample.json";
+import mirrorJson from "@moto125/ui-fixtures-mirror";
 
-export const articleFeaturedHero = featuredHero as Article;
-export const articlesCardGrid = articleCardGrid as Article[];
-export const articleDetailFullData = articleDetailFull as Article;
-export const motoDetailFull = motoDetail as Moto;
-export const motosGridSample = motoGrid as Moto[];
-export const brandDetailFull = brandDetail as Company;
-export const brandsGridSample = brandGrid as Company[];
+/**
+ * Content-cache snapshot shape (same as `apps/moto125-ui/.cache/mirror.json`).
+ * Resolved via Vite alias `@moto125/ui-fixtures-mirror`
+ * (`fixtures/mirror.json` if present, else `mirror.min.json`).
+ */
+export type FixturesMirror = {
+  version?: string;
+  generatedAt: string;
+  data: {
+    articles: Article[];
+    motos: Moto[];
+    companies: Company[];
+    taxonomies?: {
+      articleTypes?: unknown[];
+      motoTypes?: unknown[];
+      motoClasses?: unknown[];
+    };
+    pages?: Record<string, unknown>;
+    config?: unknown;
+  };
+};
+
+export type ListArticlesOpts = {
+  /** Only articles with at least one content block. */
+  withContent?: boolean;
+  /** Only articles with a cover image. */
+  withCover?: boolean;
+  /** Match `articleType.name` (e.g. `PRUEBAS`). */
+  type?: string;
+  limit?: number;
+};
+
+export type ListMotosOpts = {
+  activeOnly?: boolean;
+  companyName?: string;
+  limit?: number;
+};
+
+export type ListCompaniesOpts = {
+  activeOnly?: boolean;
+  withImage?: boolean;
+  limit?: number;
+};
+
+export const mirror = mirrorJson as FixturesMirror;
+
+export const mirrorArticles = mirror.data.articles;
+export const mirrorMotos = mirror.data.motos;
+export const mirrorCompanies = mirror.data.companies;
+
+function requireEntity<T>(
+  hit: T | undefined,
+  label: string,
+): T {
+  if (!hit) {
+    throw new Error(`[@moto125/ui-fixtures] ${label}`);
+  }
+  return hit;
+}
+
+export function getArticleBySlug(slug: string): Article | undefined {
+  return mirrorArticles.find((a) => a.slug === slug);
+}
+
+export function requireArticleBySlug(slug: string): Article {
+  return requireEntity(
+    getArticleBySlug(slug),
+    `article slug not found: ${slug}`,
+  );
+}
+
+export function getMotoByMoto125Id(moto125Id: string): Moto | undefined {
+  return mirrorMotos.find((m) => String(m.moto125Id) === String(moto125Id));
+}
+
+export function getMotoById(id: number): Moto | undefined {
+  return mirrorMotos.find((m) => m.id === id);
+}
+
+export function requireMotoByMoto125Id(moto125Id: string): Moto {
+  return requireEntity(
+    getMotoByMoto125Id(moto125Id),
+    `moto moto125Id not found: ${moto125Id}`,
+  );
+}
+
+export function getCompanyByName(name: string): Company | undefined {
+  return mirrorCompanies.find((c) => c.name === name);
+}
+
+export function getCompanyById(id: number): Company | undefined {
+  return mirrorCompanies.find((c) => c.id === id);
+}
+
+export function requireCompanyByName(name: string): Company {
+  return requireEntity(
+    getCompanyByName(name),
+    `company name not found: ${name}`,
+  );
+}
+
+/** Stable key for Storybook moto selects (`moto125Id` when present). */
+export function motoFixtureKey(moto: Moto): string {
+  return moto.moto125Id != null && String(moto.moto125Id) !== ""
+    ? String(moto.moto125Id)
+    : `id:${moto.id}`;
+}
+
+export function getMotoByFixtureKey(key: string): Moto | undefined {
+  if (key.startsWith("id:")) {
+    return getMotoById(Number(key.slice(3)));
+  }
+  return getMotoByMoto125Id(key);
+}
+
+export function requireMotoByFixtureKey(key: string): Moto {
+  return requireEntity(
+    getMotoByFixtureKey(key),
+    `moto key not found: ${key}`,
+  );
+}
+
+export function listArticles(opts: ListArticlesOpts = {}): Article[] {
+  let list = mirrorArticles;
+  if (opts.withCover) list = list.filter((a) => Boolean(a.coverImage));
+  if (opts.withContent) list = list.filter((a) => (a.content?.length ?? 0) > 0);
+  if (opts.type) {
+    list = list.filter((a) => a.articleType?.name === opts.type);
+  }
+  if (opts.limit != null) list = list.slice(0, opts.limit);
+  return list;
+}
+
+export function listMotos(opts: ListMotosOpts = {}): Moto[] {
+  let list = mirrorMotos;
+  if (opts.activeOnly !== false) {
+    list = list.filter((m) => m.active !== false);
+  }
+  if (opts.companyName) {
+    list = list.filter((m) => m.company?.name === opts.companyName);
+  }
+  if (opts.limit != null) list = list.slice(0, opts.limit);
+  return list;
+}
+
+export function listCompanies(opts: ListCompaniesOpts = {}): Company[] {
+  let list = mirrorCompanies;
+  if (opts.activeOnly !== false) {
+    list = list.filter((c) => c.active !== false);
+  }
+  if (opts.withImage) list = list.filter((c) => Boolean(c.image));
+  if (opts.limit != null) list = list.slice(0, opts.limit);
+  return list;
+}
+
+function firstArticle(...candidates: Array<Article | undefined>): Article {
+  return requireEntity(
+    candidates.find(Boolean),
+    "no articles in mirror — add fixtures/mirror.min.json or fixtures/mirror.json",
+  );
+}
+
+function firstMoto(...candidates: Array<Moto | undefined>): Moto {
+  return requireEntity(candidates.find(Boolean), "no motos in mirror");
+}
+
+function firstCompany(...candidates: Array<Company | undefined>): Company {
+  return requireEntity(candidates.find(Boolean), "no companies in mirror");
+}
+
+/** Default hero sample (tests / initial story args). */
+export const articleFeaturedHero = firstArticle(
+  getArticleBySlug("prueba-scooter-polivalente-compacto-zontes-125x"),
+  mirrorArticles.find((a) => Boolean(a.coverImage)),
+  mirrorArticles[0],
+);
+
+/** Default detail sample with body blocks when available. */
+export const articleDetailFullData = firstArticle(
+  getArticleBySlug("728-comparativa-3-scooters-kymco"),
+  mirrorArticles.find((a) => (a.content?.length ?? 0) > 0),
+  articleFeaturedHero,
+);
+
+/** @deprecated Prefer `listArticles({ limit })` in stories. */
+export const articlesCardGrid: Article[] = listArticles({
+  withCover: true,
+  limit: 12,
+});
+
+export const motoDetailFull = firstMoto(
+  getMotoByMoto125Id("1160"),
+  mirrorMotos.find((m) => m.active !== false),
+  mirrorMotos[0],
+);
+
+/** @deprecated Prefer `listMotos({ limit })` in stories. */
+export const motosGridSample: Moto[] = listMotos({ limit: 12 });
+
+export const brandDetailFull = firstCompany(
+  getCompanyById(motoDetailFull.company?.id ?? -1),
+  getCompanyByName(motoDetailFull.company?.name ?? ""),
+  mirrorCompanies.find((c) => c.active !== false && Boolean(c.image)),
+  mirrorCompanies[0],
+);
+
+/** @deprecated Prefer `listCompanies({ limit })` in stories. */
+export const brandsGridSample: Company[] = listCompanies({
+  withImage: true,
+  limit: 12,
+});
