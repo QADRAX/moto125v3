@@ -5,18 +5,6 @@ import type { Heading } from "../../../../generic/atoms/typography/Heading/Headi
 import type { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import type { Image } from "../../../../generic/atoms/media/Image/Image.js";
 import type { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-
-type MotoPageHeaderSlotMap = {
-  root: typeof Box;
-  title: typeof Heading;
-  companyRow: typeof Box;
-  companyLogoLink: typeof Anchor;
-  companyLogo: typeof Image;
-  companyLink: typeof Anchor;
-  heroImage: typeof Image;
-  description: typeof Text;
-};
 
 export type MotoPageHeaderOwnProps = {
   moto: Moto;
@@ -24,5 +12,4 @@ export type MotoPageHeaderOwnProps = {
   sx?: Sx;
 };
 
-export type MotoPageHeaderProps = MotoPageHeaderOwnProps &
-  SlotableComponentProps<MotoPageHeaderSlotMap>;
+export type MotoPageHeaderProps = MotoPageHeaderOwnProps;

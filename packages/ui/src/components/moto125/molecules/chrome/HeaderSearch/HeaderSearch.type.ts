@@ -4,17 +4,6 @@ import type { Overlay } from "../../../../generic/atoms/feedback/Overlay/Overlay
 import type { Dialog } from "../../../../generic/atoms/feedback/Dialog/Dialog.js";
 import type { TextField } from "../../../../generic/atoms/forms/TextField/TextField.js";
 import type { Button } from "../../../../generic/atoms/actions/Button/Button.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-
-type HeaderSearchSlotMap = {
-  root: typeof Box;
-  trigger: typeof IconButton;
-  backdrop: typeof Overlay;
-  dialog: typeof Dialog;
-  field: typeof TextField;
-  submit: typeof Button;
-  cancel: typeof Button;
-};
 
 /**
  * Props for {@link HeaderSearch}: header search icon that opens a dialog field.
@@ -25,5 +14,4 @@ export type HeaderSearchOwnProps = {
   className?: string;
 };
 
-export type HeaderSearchProps = HeaderSearchOwnProps &
-  SlotableComponentProps<HeaderSearchSlotMap>;
+export type HeaderSearchProps = HeaderSearchOwnProps;

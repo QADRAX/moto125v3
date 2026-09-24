@@ -1,8 +1,10 @@
 "use client";
 
-import { useSlots } from "../../../../../types/useSlots.js";
+import * as React from "react";
+import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { HeaderBar } from "../HeaderBar/HeaderBar.js";
+import { cn } from "../../../../../utils/cn.js";
 import type { MainHeaderProps } from "./MainHeader.type.js";
-import { mainHeaderStyles } from "./MainHeader.styles.js";
 
 /**
  * Main site header bar (logo + desktop nav / mobile bar).
@@ -21,17 +23,13 @@ export function MainHeader({
   sticky = true,
   className,
   id = "main-header",
-  slots,
-  slotProps,
 }: MainHeaderProps) {
-  const slot = useSlots(mainHeaderStyles, {
-    slots,
-    slotProps,
-    className,
-    extras: {
-      root: {
-        id,
-        sx: sticky
+  const bar = (
+    <Box
+      component="header"
+      id={id}
+      sx={
+        sticky
           ? {
               position: "fixed",
               inset: "x0",
@@ -44,25 +42,21 @@ export function MainHeader({
               zIndex: "header",
               bg: "white",
               border: "primaryThick",
-            },
-      },
-      bar: {
-        siteName,
-        logoUrl,
-        logoAlt,
-        navItems,
-        menuOpen,
-        onOpenMenu,
-        onSearch,
-        showSearch,
-      },
-    },
-  });
-
-  const bar = (
-    <slot.root.Component {...slot.root.props}>
-      <slot.bar.Component {...slot.bar.props} />
-    </slot.root.Component>
+            }
+      }
+      className={cn(className)}
+    >
+      <HeaderBar
+        siteName={siteName}
+        logoUrl={logoUrl}
+        logoAlt={logoAlt}
+        navItems={navItems}
+        menuOpen={menuOpen}
+        onOpenMenu={onOpenMenu}
+        onSearch={onSearch}
+        showSearch={showSearch}
+      />
+    </Box>
   );
 
   if (!sticky) return bar;
@@ -70,7 +64,7 @@ export function MainHeader({
   return (
     <>
       {bar}
-      <slot.spacer.Component {...slot.spacer.props} />
+      <Box aria-hidden sx={{ height: "lg" }} />
     </>
   );
 }

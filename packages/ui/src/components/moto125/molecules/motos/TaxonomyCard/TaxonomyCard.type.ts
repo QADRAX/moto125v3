@@ -1,6 +1,4 @@
 import type { Sx } from "../../../../../utils/sx.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-import type { TaxonomyCardSlotMap } from "./TaxonomyCard.styles.js";
 
 /** Props for {@link TaxonomyCard}: class or type explorer tile. */
 export type TaxonomyCardOwnProps = {
@@ -14,5 +12,4 @@ export type TaxonomyCardOwnProps = {
   sx?: Sx;
 };
 
-export type TaxonomyCardProps = TaxonomyCardOwnProps &
-  SlotableComponentProps<TaxonomyCardSlotMap>;
+export type TaxonomyCardProps = TaxonomyCardOwnProps;

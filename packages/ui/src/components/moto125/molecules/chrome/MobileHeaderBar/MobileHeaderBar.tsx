@@ -1,10 +1,13 @@
 "use client";
-
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { useSlots } from "../../../../../types/useSlots.js";
+
+import * as React from "react";
+import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
+import { HeaderBrand } from "../HeaderBrand/HeaderBrand.js";
 import { MenuIcon } from "../../../../generic/atoms/icons/MenuIcon.js";
+import { cn } from "../../../../../utils/cn.js";
 import type { MobileHeaderBarProps } from "./MobileHeaderBar.type.js";
-import { mobileHeaderBarStyles } from "./MobileHeaderBar.styles.js";
 
 export function MobileHeaderBar({
   siteName,
@@ -13,31 +16,44 @@ export function MobileHeaderBar({
   menuOpen,
   onOpenMenu,
   className,
-  slots,
-  slotProps,
 }: MobileHeaderBarProps) {
   const m = useUiMessages();
-
-  const slot = useSlots(mobileHeaderBarStyles, {
-    slots,
-    slotProps,
-    className,
-    extras: {
-      brand: { siteName, logoUrl, logoAlt, size: "bar" as const },
-      menuButton: {
-        "aria-label": m.chrome.openMenu,
-        "aria-expanded": menuOpen,
-        onClick: onOpenMenu,
-      },
-    },
-  });
-
   return (
-    <slot.root.Component {...slot.root.props}>
-      <slot.brand.Component {...slot.brand.props} />
-      <slot.menuButton.Component {...slot.menuButton.props}>
+    <Stack
+      direction="row"
+      align="center"
+      justify="between"
+      gap="none"
+      sx={{
+        height: "lg",
+        px: "md",
+        bg: "white",
+      }}
+      className={cn(className)}
+    >
+      <HeaderBrand
+        siteName={siteName}
+        logoUrl={logoUrl}
+        logoAlt={logoAlt}
+        size="bar"
+      />
+      <Button
+        type="button"
+        variant="text"
+        size="icon"
+        sx={{
+          bg: "white",
+          hoverBg: "subtle",
+          border: "none",
+          cursor: "pointer",
+        }}
+        aria-label="Abrir menú"
+        aria-controls="mobile-drawer"
+        aria-expanded={menuOpen}
+        onClick={onOpenMenu}
+      >
         <MenuIcon />
-      </slot.menuButton.Component>
-    </slot.root.Component>
+      </Button>
+    </Stack>
   );
 }

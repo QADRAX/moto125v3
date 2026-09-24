@@ -1,6 +1,4 @@
 import type { Article } from "@moto125/domain-types";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-import type { ArticleViewSlotMap } from "./ArticleView.styles.js";
 
 /**
  * Props for {@link ArticleView}: full article page (hero, blocks, footer, related carousel).
@@ -12,5 +10,4 @@ export type ArticleViewOwnProps = {
   className?: string;
 };
 
-export type ArticleViewProps = ArticleViewOwnProps &
-  SlotableComponentProps<ArticleViewSlotMap>;
+export type ArticleViewProps = ArticleViewOwnProps;

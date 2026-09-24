@@ -12,16 +12,12 @@ export function ArticleMarkdown({
   source,
   className,
   sx,
-  slots,
-  slotProps,
 }: ArticleMarkdownProps) {
   return (
     <Markdown
       source={source}
       className={className}
       sx={sx}
-      slots={slots}
-      slotProps={slotProps}
       components={articleMarkdownComponents}
     />
   );

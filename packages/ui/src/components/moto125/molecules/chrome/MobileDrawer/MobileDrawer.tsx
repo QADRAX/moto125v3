@@ -2,15 +2,20 @@
 
 import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { useUi, useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
+import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
+import { Overlay } from "../../../../generic/atoms/feedback/Overlay/Overlay.js";
+import {
+  useUi,
+  useUiMessages,
+} from "../../../../../contexts/UiProvider/UiProvider.js";
 import { Portal } from "../../../../generic/atoms/feedback/Portal/Portal.js";
+import { HeaderBrand } from "../HeaderBrand/HeaderBrand.js";
 import { CloseIcon } from "../../../../generic/atoms/icons/CloseIcon.js";
 import { SearchIcon } from "../../../../generic/atoms/icons/SearchIcon.js";
-import { mergeSlotProps } from "../../../../../types/slots.js";
-import { useSlots } from "../../../../../types/useSlots.js";
-import type { AnchorProps } from "../../../../generic/atoms/actions/Anchor/Anchor.type.js";
+import { cn } from "../../../../../utils/cn.js";
 import type { MobileDrawerProps } from "./MobileDrawer.type.js";
-import { mobileDrawerStyles } from "./MobileDrawer.styles.js";
 
 export function MobileDrawer({
   open,
@@ -21,11 +26,9 @@ export function MobileDrawer({
   items,
   searchHref = "/buscar",
   className,
-  slots,
-  slotProps,
 }: MobileDrawerProps) {
-  const { Link } = useUi();
   const m = useUiMessages();
+  const { Link } = useUi();
 
   React.useEffect(() => {
     if (!open) return;
@@ -45,65 +48,82 @@ export function MobileDrawer({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  const slot = useSlots(mobileDrawerStyles, {
-    slots,
-    slotProps,
-    className,
-    extras: {
-      root: {
-        sx: open
-          ? {}
-          : { translate: "nFullX" as const, pointerEvents: "none" as const },
-        "aria-label": m.chrome.mainMenu,
-        "aria-hidden": !open,
-      },
-      backdrop: open ? { open: true, onClose } : undefined,
-      brand: {
-        siteName,
-        logoUrl,
-        logoAlt,
-        size: "bar" as const,
-        onNavigate: onClose,
-      },
-      closeButton: {
-        "aria-label": m.chrome.closeMenu,
-        onClick: onClose,
-      },
-      navLink: {
-        component: Link,
-        onClick: onClose,
-      },
-    },
-  });
-
-  const searchLinkProps = mergeSlotProps(
-    mergeSlotProps(
-      { href: searchHref, component: Link, onClick: onClose } as unknown as AnchorProps,
-      slot.navLink.props as AnchorProps,
-    ),
-    slotProps?.searchLink as Partial<AnchorProps>,
-  );
-
   return (
     <Portal>
       {open ? (
-        <slot.backdrop.Component
-          {...slot.backdrop.props}
+        <Overlay
+          variant="backdrop"
           open
           onClose={onClose}
           aria-hidden="true"
+          sx={{ zIndex: "drawer", visibleUntil: "md" }}
         />
       ) : null}
 
-      <slot.root.Component {...slot.root.props}>
-        <slot.toolbar.Component {...slot.toolbar.props}>
-          <slot.brand.Component {...slot.brand.props} />
-          <slot.closeButton.Component {...slot.closeButton.props}>
+      <Stack
+        component="aside"
+        id="mobile-drawer"
+        direction="column"
+        gap="none"
+        sx={{
+          visibleUntil: "md",
+          position: "fixed",
+          zIndex: "overlay",
+          inset: "y0",
+          left: "0",
+          width: "md",
+          bg: "white",
+          shadow: "md",
+          border: "rDefault",
+          transition: "transform",
+          ...(open
+            ? {}
+            : { translate: "nFullX" as const, pointerEvents: "none" as const }),
+        }}
+        className={cn(className)}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menú principal"
+        aria-hidden={!open}
+      >
+        <Stack
+          direction="row"
+          align="center"
+          justify="between"
+          gap="none"
+          sx={{
+            height: "lg",
+            px: "md",
+            border: "bDefault",
+          }}
+        >
+          <HeaderBrand
+            siteName={siteName}
+            logoUrl={logoUrl}
+            logoAlt={logoAlt}
+            size="bar"
+            onNavigate={onClose}
+          />
+          <Button
+            type="button"
+            variant="outlined"
+            size="icon"
+            aria-label="Cerrar menú"
+            onClick={onClose}
+          >
             <CloseIcon />
-          </slot.closeButton.Component>
-        </slot.toolbar.Component>
+          </Button>
+        </Stack>
 
-        <slot.nav.Component {...slot.nav.props}>
+        <Box
+          component="nav"
+          sx={{
+            p: "sm",
+            overflow: "yAuto",
+            font: "heading",
+            textTransform: "uppercase",
+          }}
+        >
           <Box
             component="ul"
             sx={{
@@ -114,10 +134,25 @@ export function MobileDrawer({
             }}
           >
             <Box component="li">
-              <slot.searchLink.Component {...searchLinkProps}>
-                <SearchIcon />
-                {m.chrome.search}
-              </slot.searchLink.Component>
+              <Anchor
+                component={Link}
+                href={searchHref}
+                variant="inherit"
+                sx={{
+                  px: "md",
+                  py: "sm",
+                  hoverBg: "subtle",
+                  transition: "colors",
+                  noUnderline: true,
+                  color: "inherit",
+                }}
+                onClick={onClose}
+              >
+                <Stack direction="row" align="center" gap="sm">
+                  <SearchIcon />
+                  Buscar
+                </Stack>
+              </Anchor>
             </Box>
             {items.map((item) =>
               item.children?.length ? (
@@ -141,24 +176,54 @@ export function MobileDrawer({
                   >
                     {item.children.map((c) => (
                       <Box component="li" key={c.key}>
-                        <slot.navLink.Component href={c.href} {...slot.navLink.props}>
-                          {c.label}
-                        </slot.navLink.Component>
+                        <Anchor
+                          component={Link}
+                          href={c.href}
+                          variant="inherit"
+                          sx={{
+                            px: "md",
+                            py: "sm",
+                            hoverBg: "subtle",
+                            transition: "colors",
+                            noUnderline: true,
+                            color: "inherit",
+                          }}
+                          onClick={onClose}
+                        >
+                          <Stack direction="row" align="center" gap="sm">
+                            {c.label}
+                          </Stack>
+                        </Anchor>
                       </Box>
                     ))}
                   </Box>
                 </Box>
               ) : (
                 <Box component="li" key={item.key}>
-                  <slot.navLink.Component href={item.href!} {...slot.navLink.props}>
-                    {item.label}
-                  </slot.navLink.Component>
+                  <Anchor
+                    component={Link}
+                    href={item.href!}
+                    variant="inherit"
+                    sx={{
+                      px: "md",
+                      py: "sm",
+                      hoverBg: "subtle",
+                      transition: "colors",
+                      noUnderline: true,
+                      color: "inherit",
+                    }}
+                    onClick={onClose}
+                  >
+                    <Stack direction="row" align="center" gap="sm">
+                      {item.label}
+                    </Stack>
+                  </Anchor>
                 </Box>
               ),
             )}
           </Box>
-        </slot.nav.Component>
-      </slot.root.Component>
+        </Box>
+      </Stack>
     </Portal>
   );
 }

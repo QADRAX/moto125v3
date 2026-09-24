@@ -5,16 +5,6 @@ import type { Image } from "../../../../generic/atoms/media/Image/Image.js";
 import type { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import type { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import type { Markdown } from "../../../../generic/organisms/content/Markdown/Markdown.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-
-type BrandHeaderSlotMap = {
-  root: typeof Box;
-  logo: typeof Image;
-  content: typeof Box;
-  title: typeof Heading;
-  link: typeof Anchor;
-  description: typeof Markdown;
-};
 
 export type BrandHeaderOwnProps = {
   company: Company;
@@ -22,5 +12,4 @@ export type BrandHeaderOwnProps = {
   sx?: Sx;
 };
 
-export type BrandHeaderProps = BrandHeaderOwnProps &
-  SlotableComponentProps<BrandHeaderSlotMap>;
+export type BrandHeaderProps = BrandHeaderOwnProps;

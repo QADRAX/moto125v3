@@ -1,9 +1,10 @@
 "use client";
 
+import * as React from "react";
+import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { HeaderBar } from "../HeaderBar/HeaderBar.js";
 import { cn } from "../../../../../utils/cn.js";
-import { useSlots } from "../../../../../types/useSlots.js";
 import type { CompactHeaderProps } from "./CompactHeader.type.js";
-import { compactHeaderStyles } from "./CompactHeader.styles.js";
 
 /**
  * Fixed compact header shown after scrolling past the main header.
@@ -19,30 +20,27 @@ export function CompactHeader({
   onSearch,
   showSearch = true,
   className,
-  slots,
-  slotProps,
 }: CompactHeaderProps) {
-  const slot = useSlots(compactHeaderStyles, {
-    slots,
-    slotProps,
-    extras: {
-      root: { className: cn("compact-header", className) },
-      bar: {
-        siteName,
-        logoUrl,
-        logoAlt,
-        navItems,
-        menuOpen,
-        onOpenMenu,
-        onSearch,
-        showSearch,
-      },
-    },
-  });
-
   return (
-    <slot.root.Component {...slot.root.props}>
-      <slot.bar.Component {...slot.bar.props} />
-    </slot.root.Component>
+    <Box
+      sx={{
+        zIndex: "header",
+        bg: "white",
+        border: "primaryThick",
+      }}
+      className={cn("compact-header", className)}
+      aria-hidden="true"
+    >
+      <HeaderBar
+        siteName={siteName}
+        logoUrl={logoUrl}
+        logoAlt={logoAlt}
+        navItems={navItems}
+        menuOpen={menuOpen}
+        onOpenMenu={onOpenMenu}
+        onSearch={onSearch}
+        showSearch={showSearch}
+      />
+    </Box>
   );
 }

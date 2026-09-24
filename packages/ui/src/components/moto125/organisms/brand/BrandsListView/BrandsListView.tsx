@@ -1,10 +1,14 @@
 "use client";
 
 import * as React from "react";
+import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
+import { Breadcrumbs } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
+import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
+import { TextField } from "../../../../generic/atoms/forms/TextField/TextField.js";
+import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
+import { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { useSlots } from "../../../../../types/useSlots.js";
 import type { BrandsListViewProps } from "./BrandsListView.type.js";
-import { brandsListViewStyles } from "./BrandsListView.styles.js";
 
 /** Brands index with optional name search (BrandGridClient parity). */
 export function BrandsListView({
@@ -14,8 +18,6 @@ export function BrandsListView({
   onSearchQueryChange,
   className,
   sx,
-  slots,
-  slotProps,
 }: BrandsListViewProps) {
   const m = useUiMessages();
   const [internalQuery, setInternalQuery] = React.useState("");
@@ -33,39 +35,25 @@ export function BrandsListView({
     return companies.filter((c) => c.name.toLowerCase().includes(q));
   }, [companies, query]);
 
-  const slot = useSlots(brandsListViewStyles, {
-    slots,
-    slotProps,
-    className,
-    sx,
-    extras: {
-      title: { children: m.brands.title },
-      searchField: {
-        value: query,
-        onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
-          setQuery(e.target.value),
-        placeholder: m.search.brandPlaceholder,
-        "aria-label": m.search.brandAria,
-      },
-    },
-  });
-
   return (
-    <slot.root.Component {...slot.root.props}>
-      {breadcrumbs?.length ? (
-        <slot.breadcrumbs.Component {...slot.breadcrumbs.props} items={breadcrumbs} />
-      ) : null}
-      <slot.title.Component {...slot.title.props} />
-      <slot.searchField.Component {...slot.searchField.props} />
-      <slot.grid.Component {...slot.grid.props}>
+    <Container variant="page" className={className} sx={sx}>
+      {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
+      <Heading level={1} sx={{ mb: "md" }}>
+        {m.brands.title}
+      </Heading>
+      <TextField
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder={m.search.brandPlaceholder}
+        aria-label={m.search.brandAria}
+        sx={{ mb: "lg", width: "full", maxWidth: "md" }}
+      />
+      <EntityGrid columns={2} columnsMd={3} columnsLg={4} gap="lg">
         {filtered.map((company) => (
-          <slot.card.Component
-            key={company.documentId}
-            {...slot.card.props}
-            company={company}
-          />
+          <CompanyMediaCard key={company.documentId} company={company} />
         ))}
-      </slot.grid.Component>
-    </slot.root.Component>
+      </EntityGrid>
+    </Container>
   );
 }

@@ -6,4 +6,4 @@ export type MotoMediaCardOwnProps = {
   moto: Moto;
 };
 
-export type MotoMediaCardProps = MotoMediaCardOwnProps & Omit<MediaCardProps, "item">;
+export type MotoMediaCardProps = MotoMediaCardOwnProps & Omit<MediaCardProps, "item" | "slots" | "slotProps">;

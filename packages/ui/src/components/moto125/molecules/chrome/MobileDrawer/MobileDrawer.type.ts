@@ -4,18 +4,6 @@ import type { Overlay } from "../../../../generic/atoms/feedback/Overlay/Overlay
 import type { Button } from "../../../../generic/atoms/actions/Button/Button.js";
 import type { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import type { HeaderBrand } from "../HeaderBrand/HeaderBrand.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-
-type MobileDrawerSlotMap = {
-  root: typeof Box;
-  backdrop: typeof Overlay;
-  toolbar: typeof Box;
-  brand: typeof HeaderBrand;
-  closeButton: typeof Button;
-  nav: typeof Box;
-  searchLink: typeof Anchor;
-  navLink: typeof Anchor;
-};
 
 /** Props for {@link MobileDrawer}: full-screen mobile navigation drawer. */
 export type MobileDrawerOwnProps = {
@@ -29,5 +17,4 @@ export type MobileDrawerOwnProps = {
   className?: string;
 };
 
-export type MobileDrawerProps = MobileDrawerOwnProps &
-  SlotableComponentProps<MobileDrawerSlotMap>;
+export type MobileDrawerProps = MobileDrawerOwnProps;

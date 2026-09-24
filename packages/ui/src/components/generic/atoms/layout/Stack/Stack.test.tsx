@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderWithUi, screen } from '@/__test__/renderWithUi.js';
+import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
 import { Stack } from "./Stack.js";
 
 describe("Stack", () => {
@@ -30,5 +30,27 @@ describe("Stack", () => {
       </Stack>,
     );
     expect(container.firstChild).toHaveClass("flex-wrap");
+  });
+
+  it("applies xs gap and align", () => {
+    const { container } = renderWithUi(
+      <Stack gap="xs" align="center" justify="between">
+        <span>A</span>
+      </Stack>,
+    );
+    expect(container.firstChild).toHaveClass("gap-1");
+    expect(container.firstChild).toHaveClass("items-center");
+    expect(container.firstChild).toHaveClass("justify-between");
+  });
+
+  it("applies sx escape without dropping flex", () => {
+    const { container } = renderWithUi(
+      <Stack sx={{ mb: "md", shrink: 0 }}>
+        <span>A</span>
+      </Stack>,
+    );
+    expect(container.firstChild).toHaveClass("flex");
+    expect(container.firstChild).toHaveClass("mb-4");
+    expect(container.firstChild).toHaveClass("shrink-0");
   });
 });

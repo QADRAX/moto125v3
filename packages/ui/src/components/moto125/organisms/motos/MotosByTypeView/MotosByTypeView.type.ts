@@ -7,16 +7,6 @@ import type { Heading } from "../../../../generic/atoms/typography/Heading/Headi
 import type { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
 import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import type { MotoMediaCard } from "../../../molecules/media/MotoMediaCard/MotoMediaCard.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-
-type MotosByTypeViewSlotMap = {
-  root: typeof Container;
-  breadcrumbs: typeof Breadcrumbs;
-  title: typeof Heading;
-  grid: typeof EntityGrid;
-  cardWrap: typeof Box;
-  card: typeof MotoMediaCard;
-};
 
 export type MotosByTypeViewOwnProps = {
   title: string;
@@ -26,5 +16,4 @@ export type MotosByTypeViewOwnProps = {
   sx?: Sx;
 };
 
-export type MotosByTypeViewProps = MotosByTypeViewOwnProps &
-  SlotableComponentProps<MotosByTypeViewSlotMap>;
+export type MotosByTypeViewProps = MotosByTypeViewOwnProps;

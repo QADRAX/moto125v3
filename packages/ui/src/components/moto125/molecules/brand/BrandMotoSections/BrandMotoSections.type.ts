@@ -5,17 +5,6 @@ import type { SectionHeader } from "../../../../generic/molecules/content/Sectio
 import type { ActiveFilterToggle } from "../../../../generic/molecules/forms/ActiveFilterToggle/ActiveFilterToggle.js";
 import type { SectionTypeHeader } from "../SectionTypeHeader/SectionTypeHeader.js";
 import type { MotoMediaCard } from "../../media/MotoMediaCard/MotoMediaCard.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-
-type BrandMotoSectionsSlotMap = {
-  root: typeof Box;
-  header: typeof SectionHeader;
-  filter: typeof ActiveFilterToggle;
-  sections: typeof Box;
-  section: typeof Box;
-  sectionHeader: typeof SectionTypeHeader;
-  card: typeof MotoMediaCard;
-};
 
 export type BrandMotoSectionsOwnProps = {
   motos?: Moto[] | null;
@@ -26,5 +15,4 @@ export type BrandMotoSectionsOwnProps = {
   sx?: Sx;
 };
 
-export type BrandMotoSectionsProps = BrandMotoSectionsOwnProps &
-  SlotableComponentProps<BrandMotoSectionsSlotMap>;
+export type BrandMotoSectionsProps = BrandMotoSectionsOwnProps;

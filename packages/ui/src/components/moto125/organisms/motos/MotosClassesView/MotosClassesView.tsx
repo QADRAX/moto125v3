@@ -1,45 +1,35 @@
 "use client";
 
+import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
+import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
+import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
+import { Breadcrumbs } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
+import { TaxonomyCard } from "../../../molecules/motos/TaxonomyCard/TaxonomyCard.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
 import { slugify } from "../../../../../utils/slugify.js";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { useSlots } from "../../../../../types/useSlots.js";
 import type { MotosClassesViewProps } from "./MotosClassesView.type.js";
-import { motosClassesViewStyles } from "./MotosClassesView.styles.js";
 
 /** `/motos` class picker view. */
 export function MotosClassesView({
   motoClasses,
   counts,
   breadcrumbs,
-  title,
+  title = "Motos",
   className,
   sx,
-  slots,
-  slotProps,
 }: MotosClassesViewProps) {
-  const m = useUiMessages();
-  const resolvedTitle = title ?? m.motos.title;
-
-  const slot = useSlots(motosClassesViewStyles, {
-    slots,
-    slotProps,
-    className,
-    sx,
-    extras: { title: { children: resolvedTitle } },
-  });
-
+  useUiMessages();
   return (
-    <slot.root.Component {...slot.root.props}>
-      {breadcrumbs?.length ? (
-        <slot.breadcrumbs.Component {...slot.breadcrumbs.props} items={breadcrumbs} />
-      ) : null}
-      <slot.title.Component {...slot.title.props} />
-      <slot.grid.Component columns={2} columnsMd={3} {...slot.grid.props}>
+    <Container variant="page" className={className} sx={sx}>
+      {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
+      <Heading level={1} sx={{ mb: "md", fontSize: "2xl", fontWeight: "bold" }}>
+        {title}
+      </Heading>
+      <EntityGrid columns={1} columnsSm={2} columnsMd={3} gap="lg">
         {motoClasses.map((clazz) => (
-          <slot.card.Component
+          <TaxonomyCard
             key={clazz.documentId}
-            {...slot.card.props}
             variant="class"
             name={clazz.name}
             href={`/motos/${slugify(clazz.name)}`}
@@ -47,7 +37,7 @@ export function MotosClassesView({
             count={counts?.[clazz.documentId]}
           />
         ))}
-      </slot.grid.Component>
-    </slot.root.Component>
+      </EntityGrid>
+    </Container>
   );
 }

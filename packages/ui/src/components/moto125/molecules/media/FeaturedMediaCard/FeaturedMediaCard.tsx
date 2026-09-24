@@ -1,8 +1,13 @@
+import * as React from "react";
+import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
+import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
+import { Card } from "../../../../generic/atoms/surfaces/Card/Card.js";
+import { CardActionArea } from "../../../../generic/atoms/surfaces/CardActionArea/CardActionArea.js";
 import { CardContent } from "../../../../generic/atoms/surfaces/CardContent/CardContent.js";
 import { CardOverlay } from "../../../../generic/atoms/surfaces/CardOverlay/CardOverlay.js";
-import { useSlots } from "../../../../../types/useSlots.js";
 import type { FeaturedMediaCardProps } from "./FeaturedMediaCard.type.js";
-import { featuredMediaCardStyles } from "./FeaturedMediaCard.styles.js";
 
 const sizeStyles = {
   hero: {
@@ -25,24 +30,18 @@ const darkenHoverGradient =
 export function FeaturedMediaCard({
   item,
   size = "hero",
-  slots,
-  slotProps,
   className,
   sx,
 }: FeaturedMediaCardProps) {
   const styles = sizeStyles[size];
   const isHero = size === "hero";
 
-  const slot = useSlots(featuredMediaCardStyles, {
-    slots,
-    slotProps,
-    className,
-    sx,
-    extras: {
-      link: {
-        href: item.href,
-        "aria-label": item.title,
-        style: {
+  return (
+    <Card variant="outlined" className={className} sx={sx}>
+      <CardActionArea
+        href={item.href}
+        aria-label={item.title}
+        style={{
           height: styles.height,
           maxHeight: styles.maxHeight,
           backgroundImage: item.imageUrl ? `url(${item.imageUrl})` : undefined,
@@ -50,68 +49,57 @@ export function FeaturedMediaCard({
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
           backgroundColor: item.imageUrl ? undefined : "#eee",
-        },
-      },
-      title: {
-        level: isHero ? 2 : 3,
-        children: item.title,
-        sx: {
-          m: "none",
-          fontWeight: "bold",
-          color: "white",
-          fontSize: isHero ? "3xl" : "xl",
-          leading: "tight",
-          textTransform: "uppercase",
-          dropShadow: isHero,
-        },
-      },
-      meta:
-        item.meta || item.badgeLabel
-          ? {
-              component: "p" as const,
-              variant: "caption" as const,
-              sx: {
-                mt: "xs",
-                mb: "none",
-                display: "flex",
-                alignItems: "center",
-                color: "whiteFaint",
-                fontSize: isHero ? "sm" : "xs",
-              },
-              children: item.meta,
-            }
-          : undefined,
-      badge: item.badgeLabel
-        ? {
-            children: item.badgeLabel,
-            sx: {
-              fontWeight: isHero ? "bold" : "semibold",
-              ...(isHero ? { mb: "sm" } : {}),
-            },
-            style: { marginLeft: 8 },
-          }
-        : undefined,
-    },
-  });
-
-  return (
-    <slot.root.Component {...slot.root.props}>
-      <slot.link.Component {...slot.link.props}>
+        }}
+      >
         <CardOverlay gradient={styles.gradient} />
         <CardOverlay gradient={darkenHoverGradient} hover />
 
         <CardContent overlay sx={{ p: isHero ? "md" : "sm" }}>
-          <slot.title.Component {...slot.title.props} />
+          <Heading
+            level={isHero ? 2 : 3}
+            sx={{
+              m: "none",
+              fontWeight: "bold",
+              color: "white",
+              fontSize: isHero ? "3xl" : "xl",
+              leading: "tight",
+              textTransform: "uppercase",
+              dropShadow: isHero,
+            }}
+          >
+            {item.title}
+          </Heading>
           {(item.meta || item.badgeLabel) && (
-            <slot.meta.Component {...slot.meta.props}>
-              {item.meta}
-              {item.badgeLabel ? (
-                <slot.badge.Component {...slot.badge.props} />
+            <Stack
+              direction="row"
+              align="center"
+              gap="xs"
+              sx={{
+                mt: "xs",
+                color: "whiteFaint",
+                fontSize: isHero ? "sm" : "xs",
+              }}
+            >
+              {item.meta ? (
+                <Text component="p" variant="caption" sx={{ m: "none" }}>
+                  {item.meta}
+                </Text>
               ) : null}
-            </slot.meta.Component>
+              {item.badgeLabel ? (
+                <Badge
+                  sx={{
+                    fontWeight: isHero ? "bold" : "semibold",
+                    ...(isHero ? { mb: "sm" } : {}),
+                  }}
+                  style={{ marginLeft: item.meta ? 8 : 0 }}
+                >
+                  {item.badgeLabel}
+                </Badge>
+              ) : null}
+            </Stack>
           )}
         </CardContent>
-      </slot.link.Component>
-    </slot.root.Component>
+      </CardActionArea>
+    </Card>
   );
 }

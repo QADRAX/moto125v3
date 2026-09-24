@@ -7,16 +7,6 @@ import type { Heading } from "../../../../generic/atoms/typography/Heading/Headi
 import type { TextField } from "../../../../generic/atoms/forms/TextField/TextField.js";
 import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import type { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-
-type BrandsListViewSlotMap = {
-  root: typeof Container;
-  breadcrumbs: typeof Breadcrumbs;
-  title: typeof Heading;
-  searchField: typeof TextField;
-  grid: typeof Box;
-  card: typeof CompanyMediaCard;
-};
 
 /** Props for {@link BrandsListView}. */
 export type BrandsListViewOwnProps = {
@@ -28,5 +18,4 @@ export type BrandsListViewOwnProps = {
   sx?: Sx;
 };
 
-export type BrandsListViewProps = BrandsListViewOwnProps &
-  SlotableComponentProps<BrandsListViewSlotMap>;
+export type BrandsListViewProps = BrandsListViewOwnProps;

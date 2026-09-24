@@ -1,10 +1,8 @@
 import type { ArticleContentBlock, Company, Moto } from "@moto125/domain-types";
 
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 import type { Sx } from "../../../../../utils/sx.js";
 
-import type { ArticleContentSlotMap } from "./ArticleContent.styles.js";
 
 
 
@@ -34,7 +32,5 @@ export type ArticleContentOwnProps = {
 
 
 
-export type ArticleContentProps = ArticleContentOwnProps &
-
-  SlotableComponentProps<ArticleContentSlotMap>;
+export type ArticleContentProps = ArticleContentOwnProps;
 

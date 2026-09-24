@@ -8,23 +8,10 @@ import type { Button } from "../../../../generic/atoms/actions/Button/Button.js"
 import type { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import type { SearchResultRow } from "../../../molecules/search/SearchResultRow/SearchResultRow.js";
 import type { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 export type SearchResultItem = {
   article: Article;
   snippetHtml?: string;
-};
-
-type SearchViewSlotMap = {
-  root: typeof Container;
-  title: typeof Heading;
-  form: typeof Box;
-  searchField: typeof TextField;
-  submit: typeof Button;
-  summary: typeof Text;
-  resultsList: typeof Box;
-  resultRow: typeof SearchResultRow;
-  pagination: typeof Pagination;
 };
 
 export type SearchViewOwnProps = {
@@ -42,5 +29,4 @@ export type SearchViewOwnProps = {
   sx?: Sx;
 };
 
-export type SearchViewProps = SearchViewOwnProps &
-  SlotableComponentProps<SearchViewSlotMap>;
+export type SearchViewProps = SearchViewOwnProps;

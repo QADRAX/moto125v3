@@ -1,8 +1,6 @@
 import type * as React from "react";
 import type { NavMenuItem } from "../../../../../moto125/nav/navModel.js";
 import type { SiteFooterProps } from "../SiteFooter/SiteFooter.type.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-import type { SiteLayoutSlotMap } from "./SiteLayout.styles.js";
 
 /**
  * Props for {@link SiteLayout}: full page shell (header, main, footer) wrapping page content.
@@ -24,5 +22,4 @@ export type SiteLayoutOwnProps = {
   mainClassName?: string;
 };
 
-export type SiteLayoutProps = SiteLayoutOwnProps &
-  SlotableComponentProps<SiteLayoutSlotMap>;
+export type SiteLayoutProps = SiteLayoutOwnProps;

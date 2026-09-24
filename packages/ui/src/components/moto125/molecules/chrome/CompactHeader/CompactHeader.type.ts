@@ -1,12 +1,6 @@
 import type { NavMenuItem } from "../../../../../moto125/nav/navModel.js";
 import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import type { HeaderBar } from "../HeaderBar/HeaderBar.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-
-type CompactHeaderSlotMap = {
-  root: typeof Box;
-  bar: typeof HeaderBar;
-};
 
 /**
  * Props for {@link CompactHeader}: fixed bar toggled via `body.show-compact-header`.
@@ -23,5 +17,4 @@ export type CompactHeaderOwnProps = {
   className?: string;
 };
 
-export type CompactHeaderProps = CompactHeaderOwnProps &
-  SlotableComponentProps<CompactHeaderSlotMap>;
+export type CompactHeaderProps = CompactHeaderOwnProps;

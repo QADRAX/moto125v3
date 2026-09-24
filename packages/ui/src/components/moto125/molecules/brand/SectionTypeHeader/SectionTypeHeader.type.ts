@@ -1,6 +1,4 @@
 import type { Sx } from "../../../../../utils/sx.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-import type { SectionTypeHeaderSlotMap } from "./SectionTypeHeader.styles.js";
 
 export type SectionTypeHeaderOwnProps = {
   icon?: string;
@@ -11,5 +9,4 @@ export type SectionTypeHeaderOwnProps = {
   sx?: Sx;
 };
 
-export type SectionTypeHeaderProps = SectionTypeHeaderOwnProps &
-  SlotableComponentProps<SectionTypeHeaderSlotMap>;
+export type SectionTypeHeaderProps = SectionTypeHeaderOwnProps;

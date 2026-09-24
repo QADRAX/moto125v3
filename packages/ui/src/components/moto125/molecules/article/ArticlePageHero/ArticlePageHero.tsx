@@ -1,12 +1,13 @@
 "use client";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
 import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { useSlots } from "../../../../../types/useSlots.js";
+import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
+import { YouTubeLink } from "../../../../generic/molecules/media/YouTubeLink/YouTubeLink.js";
 import type { ArticlePageHeroProps } from "./ArticlePageHero.type.js";
-import { articlePageHeroStyles } from "./ArticlePageHero.styles.js";
 
 function formatDate(iso?: string | null) {
   if (!iso) return null;
@@ -17,47 +18,12 @@ function formatDate(iso?: string | null) {
   });
 }
 
-export function ArticlePageHero({
-  article,
-  className,
-  slots,
-  slotProps,
-}: ArticlePageHeroProps) {
+export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
   const m = useUiMessages();
   const title = article.title ?? article.slug;
   const imageUrl = article.coverImage?.url;
   const date = formatDate(article.publicationDate ?? article.publishedAt);
   const typeName = article.articleType?.name;
-
-  const slot = useSlots(articlePageHeroStyles, {
-    slots,
-    slotProps,
-    className,
-    extras: {
-      media: {
-        "aria-label": title,
-        style: {
-          height: "clamp(260px, 45vw, 700px)",
-          maxHeight: "90vh",
-          backgroundImage: imageUrl ? `url(${imageUrl})` : undefined,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-          backgroundColor: imageUrl ? undefined : "#222",
-        },
-      },
-      overlay: {
-        style: {
-          background:
-            "linear-gradient(180deg, rgba(0,0,0,0.00) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.75) 100%)",
-        },
-      },
-      title: { children: title },
-      youtubeLink: article.youtubeLink
-        ? { href: article.youtubeLink }
-        : undefined,
-    },
-  });
 
   const metaParts: Array<{ key: string; node: React.ReactNode }> = [];
   if (date) {
@@ -76,7 +42,7 @@ export function ArticlePageHero({
       node: (
         <Text component="span" variant="caption" sx={{ color: "whiteMuted", fontSize: "sm" }}>
           <Text component="strong" variant="caption" sx={{ color: "whiteMuted", fontWeight: "semibold" }}>
-            {m.article.authorLabel}
+            Autor del texto:
           </Text>{" "}
           {article.authorText}
         </Text>
@@ -89,7 +55,7 @@ export function ArticlePageHero({
       node: (
         <Text component="span" variant="caption" sx={{ color: "whiteMuted", fontSize: "sm" }}>
           <Text component="strong" variant="caption" sx={{ color: "whiteMuted", fontWeight: "semibold" }}>
-            {m.article.photosLabel}
+            Fotos:
           </Text>{" "}
           {article.authorPhotos}
         </Text>
@@ -102,7 +68,7 @@ export function ArticlePageHero({
       node: (
         <Text component="span" variant="caption" sx={{ color: "whiteMuted", fontSize: "sm" }}>
           <Text component="strong" variant="caption" sx={{ color: "whiteMuted", fontWeight: "semibold" }}>
-            {m.article.actionLabel}
+            Acción:
           </Text>{" "}
           {article.authorAction}
         </Text>
@@ -112,26 +78,81 @@ export function ArticlePageHero({
   if (article.youtubeLink) {
     metaParts.push({
       key: "yt",
-      node: <slot.youtubeLink.Component {...slot.youtubeLink.props} />,
+      node: <YouTubeLink href={article.youtubeLink} />,
     });
   }
   if (typeName) {
     metaParts.push({
       key: "type",
-      node: (
-        <slot.badge.Component {...slot.badge.props}>{typeName}</slot.badge.Component>
-      ),
+      node: <Badge color="primary">{typeName}</Badge>,
     });
   }
 
   return (
-    <slot.root.Component {...slot.root.props}>
-      <slot.media.Component {...slot.media.props}>
-        <slot.overlay.Component {...slot.overlay.props} />
-        <slot.content.Component {...slot.content.props}>
-          <slot.title.Component {...slot.title.props} />
+    <Box
+      component="header"
+      sx={{ mx: "auto", maxWidth: "full" }}
+      className={className}
+    >
+      <Box
+        sx={{ position: "relative", display: "block" }}
+        aria-label={title}
+        style={{
+          height: "clamp(260px, 45vw, 700px)",
+          maxHeight: "90vh",
+          backgroundImage: imageUrl ? `url(${imageUrl})` : undefined,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          backgroundColor: imageUrl ? undefined : "#222",
+        }}
+      >
+        <Box
+          aria-hidden
+          sx={{ absoluteFill: true, pointerEvents: "none", opacity: "soft" }}
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(0,0,0,0.00) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.75) 100%)",
+          }}
+        />
+        <Box
+          sx={{
+            position: "absolute",
+            inset: "x0",
+            bottom: "0",
+            p: "md",
+          }}
+        >
+          <Text
+            component="h1"
+            variant="body"
+            sx={{
+              m: "none",
+              font: "heading",
+              fontWeight: "bold",
+              color: "white",
+              fontSize: "3xl",
+              leading: "tight",
+              textTransform: "uppercase",
+              dropShadow: true,
+            }}
+          >
+            {title}
+          </Text>
           {metaParts.length > 0 ? (
-            <slot.meta.Component {...slot.meta.props}>
+            <Stack
+              component="p"
+              direction="row"
+              align="center"
+              gap="sm"
+              wrap
+              sx={{
+                mt: "sm",
+                mb: "none",
+                color: "whiteMuted",
+                fontSize: "sm",
+              }}
+            >
               {metaParts.map((part, i) => (
                 <React.Fragment key={part.key}>
                   {i > 0 ? (
@@ -145,10 +166,10 @@ export function ArticlePageHero({
                   {part.node}
                 </React.Fragment>
               ))}
-            </slot.meta.Component>
+            </Stack>
           ) : null}
-        </slot.content.Component>
-      </slot.media.Component>
-    </slot.root.Component>
+        </Box>
+      </Box>
+    </Box>
   );
 }

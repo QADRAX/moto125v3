@@ -1,5 +1,3 @@
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-import type { ArticleVideoSectionSlotMap } from "./ArticleVideoSection.styles.js";
 
 /**
  * Props for {@link ArticleVideoSection}.
@@ -11,5 +9,4 @@ export type ArticleVideoSectionOwnProps = {
   className?: string;
 };
 
-export type ArticleVideoSectionProps = ArticleVideoSectionOwnProps &
-  SlotableComponentProps<ArticleVideoSectionSlotMap>;
+export type ArticleVideoSectionProps = ArticleVideoSectionOwnProps;

@@ -8,4 +8,4 @@ export type ArticleMediaCardOwnProps = {
 };
 
 export type ArticleMediaCardProps = ArticleMediaCardOwnProps &
-  Omit<MediaCardProps, "item">;
+  Omit<MediaCardProps, "item" | "slots" | "slotProps">;

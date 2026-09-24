@@ -1,10 +1,17 @@
 "use client";
-
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { formatMessage } from "../../../../../messages/merge.js";
-import { useSlots } from "../../../../../types/useSlots.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+
+import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
+import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
+import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { TextField } from "../../../../generic/atoms/forms/TextField/TextField.js";
+import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
+import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
+import { SearchResultRow } from "../../../molecules/search/SearchResultRow/SearchResultRow.js";
 import type { SearchViewProps } from "./SearchView.type.js";
-import { searchViewStyles } from "./SearchView.styles.js";
 
 /** Search page UI: form + results + pagination (search logic outside). */
 export function SearchView({
@@ -16,70 +23,84 @@ export function SearchView({
   pagination,
   className,
   sx,
-  slots,
-  slotProps,
 }: SearchViewProps) {
   const m = useUiMessages();
   const rangeEnd = rangeStart + results.length - 1;
 
-  const slot = useSlots(searchViewStyles, {
-    slots,
-    slotProps,
-    className,
-    sx,
-    extras: {
-      title: { children: m.search.title },
-      form: { action: formAction },
-      searchField: {
-        defaultValue: query,
-        placeholder: m.search.placeholder,
-        "aria-label": m.search.submit,
-      },
-      submit: { children: m.search.submit },
-    },
-  });
-
   return (
-    <slot.root.Component {...slot.root.props}>
-      <slot.title.Component {...slot.title.props} />
+    <Container className={className} sx={sx}>
+      <Heading
+        level={1}
+        sx={{
+          mb: "md",
+          fontSize: "2xl",
+          font: "heading",
+          fontWeight: "bold",
+          textTransform: "uppercase",
+        }}
+      >
+        Buscar
+      </Heading>
 
-      <slot.form.Component {...slot.form.props}>
-        <slot.searchField.Component {...slot.searchField.props} />
-        <slot.submit.Component {...slot.submit.props} />
-      </slot.form.Component>
+      <Stack
+        component="form"
+        direction="row"
+        gap="sm"
+        action={formAction}
+        method="get"
+        role="search"
+        sx={{ mb: "lg" }}
+      >
+        <TextField
+          type="search"
+          name="q"
+          defaultValue={query}
+          placeholder="Buscar artículos…"
+          aria-label="Buscar"
+          sx={{ width: "full", rounded: "md", border: "default", px: "sm", py: "sm" }}
+        />
+        <Button type="submit" variant="outlined">
+          Buscar
+        </Button>
+      </Stack>
 
       {!query ? null : total === 0 ? (
-        <slot.summary.Component component="p" sx={{ opacity: "muted" }} {...slot.summary.props}>
-          {formatMessage(m.search.empty, { query })}
-        </slot.summary.Component>
+        <Text component="p" sx={{ opacity: "muted" }}>
+          No hay resultados para “{query}”.
+        </Text>
       ) : (
         <>
-          <slot.summary.Component
-            component="p"
-            sx={{ mb: "sm", fontSize: "sm", opacity: "muted" }}
-            {...slot.summary.props}
-          >
-            {formatMessage(m.search.showing, {
-              from: String(rangeStart),
-              to: String(rangeEnd),
-              total: String(total),
-            })}
-          </slot.summary.Component>
+          <Text component="p" sx={{ mb: "sm", fontSize: "sm", opacity: "muted" }}>
+            Mostrando{" "}
+            <Text component="strong" sx={{ fontWeight: "bold" }}>
+              {rangeStart}
+            </Text>
+            –
+            <Text component="strong" sx={{ fontWeight: "bold" }}>
+              {rangeEnd}
+            </Text>{" "}
+            de{" "}
+            <Text component="strong" sx={{ fontWeight: "bold" }}>
+              {total}
+            </Text>{" "}
+            resultados
+          </Text>
 
-          <slot.resultsList.Component {...slot.resultsList.props}>
+          <Box
+            component="ul"
+            sx={{ spaceY: "md", listStyle: "none", m: "none", p: "none" }}
+          >
             {results.map(({ article, snippetHtml }) => (
-              <slot.resultRow.Component
+              <SearchResultRow
                 key={article.documentId}
-                {...slot.resultRow.props}
                 article={article}
                 snippetHtml={snippetHtml}
               />
             ))}
-          </slot.resultsList.Component>
+          </Box>
 
           {pagination ? (
-            <slot.pagination.Component
-              {...slot.pagination.props}
+            <Pagination
               page={pagination.page}
               totalPages={pagination.totalPages}
               hrefForPage={pagination.hrefForPage}
@@ -87,6 +108,6 @@ export function SearchView({
           ) : null}
         </>
       )}
-    </slot.root.Component>
+    </Container>
   );
 }

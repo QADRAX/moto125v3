@@ -3,14 +3,6 @@ import type { Sx } from "../../../../../utils/sx.js";
 import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import type { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
 import type { ZoomableImage } from "../../../../generic/molecules/media/ZoomableImage/ZoomableImage.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-
-type MotoImageGallerySlotMap = {
-  root: typeof Box;
-  header: typeof SectionHeader;
-  list: typeof Box;
-  image: typeof ZoomableImage;
-};
 
 export type MotoImageGalleryOwnProps = {
   moto: Moto;
@@ -18,5 +10,4 @@ export type MotoImageGalleryOwnProps = {
   sx?: Sx;
 };
 
-export type MotoImageGalleryProps = MotoImageGalleryOwnProps &
-  SlotableComponentProps<MotoImageGallerySlotMap>;
+export type MotoImageGalleryProps = MotoImageGalleryOwnProps;

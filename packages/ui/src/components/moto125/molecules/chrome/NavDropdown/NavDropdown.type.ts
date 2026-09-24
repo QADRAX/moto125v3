@@ -6,17 +6,6 @@ import type { MenuPanel } from "../../../../generic/atoms/navigation/MenuPanel/M
 import type { MenuList } from "../../../../generic/atoms/navigation/MenuList/MenuList.js";
 import type { MenuItem } from "../../../../generic/atoms/navigation/MenuItem/MenuItem.js";
 import type { MenuItemText } from "../../../../generic/atoms/navigation/MenuItemText/MenuItemText.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-
-type NavDropdownSlotMap = {
-  root: typeof Box;
-  menu: typeof Menu;
-  button: typeof MenuButton;
-  panel: typeof MenuPanel;
-  list: typeof MenuList;
-  item: typeof MenuItem;
-  emptyText: typeof MenuItemText;
-};
 
 /**
  * Props for {@link NavDropdown}: desktop nav flyout built from generic Menu atoms.
@@ -28,5 +17,4 @@ export type NavDropdownOwnProps = {
   className?: string;
 };
 
-export type NavDropdownProps = NavDropdownOwnProps &
-  SlotableComponentProps<NavDropdownSlotMap>;
+export type NavDropdownProps = NavDropdownOwnProps;

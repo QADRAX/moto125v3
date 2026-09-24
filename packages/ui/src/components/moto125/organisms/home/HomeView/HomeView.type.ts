@@ -1,8 +1,6 @@
 import type { Article } from "@moto125/domain-types";
 import type { FeaturedMediaItem } from "../../../molecules/media/FeaturedMediaCard/FeaturedMediaCard.type.js";
 import type { Sx } from "../../../../../utils/sx.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-import type { HomeViewSlotMap } from "./HomeView.styles.js";
 
 export type HomeCategoryBlock = {
   title: string;
@@ -21,5 +19,4 @@ export type HomeViewOwnProps = {
   sx?: Sx;
 };
 
-export type HomeViewProps = HomeViewOwnProps &
-  SlotableComponentProps<HomeViewSlotMap>;
+export type HomeViewProps = HomeViewOwnProps;

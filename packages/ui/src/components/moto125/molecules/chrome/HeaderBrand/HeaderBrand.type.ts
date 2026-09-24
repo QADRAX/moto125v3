@@ -1,5 +1,3 @@
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-import type { HeaderBrandSlotMap } from "./HeaderBrand.styles.js";
 
 /**
  * Props for {@link HeaderBrand}: site logo + name link used in headers.
@@ -17,5 +15,4 @@ export type HeaderBrandOwnProps = {
   onNavigate?: () => void;
 };
 
-export type HeaderBrandProps = HeaderBrandOwnProps &
-  SlotableComponentProps<HeaderBrandSlotMap>;
+export type HeaderBrandProps = HeaderBrandOwnProps;

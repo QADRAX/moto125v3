@@ -6,17 +6,6 @@ import type { Image } from "../../../../generic/atoms/media/Image/Image.js";
 import type { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import type { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import type { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-
-type RelatedArticleRowSlotMap = {
-  root: typeof Anchor;
-  mediaWrap: typeof Box;
-  media: typeof Image;
-  content: typeof Box;
-  title: typeof Heading;
-  badge: typeof Badge;
-  date: typeof Text;
-};
 
 export type RelatedArticleRowOwnProps = {
   article: Article;
@@ -24,5 +13,4 @@ export type RelatedArticleRowOwnProps = {
   sx?: Sx;
 };
 
-export type RelatedArticleRowProps = RelatedArticleRowOwnProps &
-  SlotableComponentProps<RelatedArticleRowSlotMap>;
+export type RelatedArticleRowProps = RelatedArticleRowOwnProps;

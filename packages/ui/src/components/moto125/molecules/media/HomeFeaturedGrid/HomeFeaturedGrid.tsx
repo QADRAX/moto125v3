@@ -1,40 +1,26 @@
 "use client";
 
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { useSlots } from "../../../../../types/useSlots.js";
+import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
+import { FeaturedMediaCard } from "../FeaturedMediaCard/FeaturedMediaCard.js";
 import type { HomeFeaturedGridProps } from "./HomeFeaturedGrid.type.js";
-import { homeFeaturedGridStyles } from "./HomeFeaturedGrid.styles.js";
 
-export function HomeFeaturedGrid({
-  hero,
-  items,
-  className,
-  slots,
-  slotProps,
-}: HomeFeaturedGridProps) {
-  const m = useUiMessages();
-  const slot = useSlots(homeFeaturedGridStyles, {
-    slots,
-    slotProps,
-    className,
-    extras: { root: { "aria-label": m.home.featuredAria } },
-  });
-
+export function HomeFeaturedGrid({ hero, items, className }: HomeFeaturedGridProps) {
   return (
-    <slot.root.Component {...slot.root.props}>
-      <slot.hero.Component {...slot.hero.props} item={hero} size="hero" />
+    <Box
+      component="section"
+      aria-label="Destacados"
+      sx={{ mx: "auto", maxWidth: "full" }}
+      className={className}
+    >
+      <FeaturedMediaCard item={hero} size="hero" />
       {items.length > 0 ? (
-        <slot.grid.Component {...slot.grid.props}>
+        <AutoFillGrid min="sm" gap="xs" sx={{ mt: "xs" }}>
           {items.map((item) => (
-            <slot.tile.Component
-              key={item.href}
-              {...slot.tile.props}
-              item={item}
-              size="small"
-            />
+            <FeaturedMediaCard key={item.href} item={item} size="small" />
           ))}
-        </slot.grid.Component>
+        </AutoFillGrid>
       ) : null}
-    </slot.root.Component>
+    </Box>
   );
 }

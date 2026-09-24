@@ -1,6 +1,4 @@
 import type { NavMenuItem } from "../../../../../moto125/nav/navModel.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-import type { SiteHeaderSlotMap } from "./SiteHeader.styles.js";
 
 /**
  * Props for {@link SiteHeader}: main header bar + mobile drawer (shared menu state).
@@ -23,5 +21,4 @@ export type SiteHeaderOwnProps = {
   className?: string;
 };
 
-export type SiteHeaderProps = SiteHeaderOwnProps &
-  SlotableComponentProps<SiteHeaderSlotMap>;
+export type SiteHeaderProps = SiteHeaderOwnProps;

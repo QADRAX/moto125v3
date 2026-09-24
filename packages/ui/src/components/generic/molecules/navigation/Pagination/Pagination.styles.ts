@@ -1,4 +1,4 @@
-import { Box } from "../../../atoms/layout/Box/Box.js";
+import { Stack } from "../../../atoms/layout/Stack/Stack.js";
 import { Anchor } from "../../../atoms/actions/Anchor/Anchor.js";
 import { Text } from "../../../atoms/typography/Text/Text.js";
 import type { SlotPropsOf } from "../../../../../types/slots.js";
@@ -14,7 +14,7 @@ export const paginationLinkSx = {
 };
 
 export const paginationSlotComponents = {
-  root: Box,
+  root: Stack,
   pageLink: Anchor,
   ellipsis: Text,
 } as const;
@@ -23,13 +23,11 @@ export type PaginationSlotMap = typeof paginationSlotComponents;
 
 export const paginationSlotPropsDefaults = {
   root: {
-    sx: {
-      mt: "lg",
-      display: "flex",
-      alignItems: "center",
-      gap: "sm",
-      flexWrap: "wrap",
-    },
+    direction: "row" as const,
+    wrap: true,
+    align: "center" as const,
+    gap: "sm" as const,
+    sx: { mt: "lg" },
   },
   pageLink: {
     sx: paginationLinkSx,

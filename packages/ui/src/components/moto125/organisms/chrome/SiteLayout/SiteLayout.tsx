@@ -1,9 +1,12 @@
 "use client";
 
+import * as React from "react";
+import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { SiteHeader } from "../SiteHeader/SiteHeader.js";
+import { SiteFooter } from "../SiteFooter/SiteFooter.js";
 import { cn } from "../../../../../utils/cn.js";
-import { useSlots } from "../../../../../types/useSlots.js";
 import type { SiteLayoutProps } from "./SiteLayout.type.js";
-import { siteLayoutStyles } from "./SiteLayout.styles.js";
 
 /**
  * Base page layout for every moto125 page: sticky site header + main + footer.
@@ -23,20 +26,18 @@ export function SiteLayout({
   stickyHeader = true,
   className,
   mainClassName,
-  slots,
-  slotProps,
 }: SiteLayoutProps) {
-  const slot = useSlots(siteLayoutStyles, {
-    slots,
-    slotProps,
-    className: cn(className),
-    extras: { main: { className: cn(mainClassName) } },
-  });
-
   return (
-    <slot.root.Component {...slot.root.props}>
-      <slot.header.Component
-        {...slot.header.props}
+    <Stack
+      direction="column"
+      gap="none"
+      sx={{
+        minHeight: "screen",
+        bg: "bg",
+      }}
+      className={cn(className)}
+    >
+      <SiteHeader
         siteName={siteName}
         logoUrl={logoUrl}
         logoAlt={logoAlt}
@@ -45,9 +46,10 @@ export function SiteLayout({
         showSearch={showSearch}
         sticky={stickyHeader}
       />
-      <slot.main.Component {...slot.main.props}>{children}</slot.main.Component>
-      <slot.footer.Component
-        {...slot.footer.props}
+      <Box component="main" sx={{ flex: 1 }} className={cn(mainClassName)}>
+        {children}
+      </Box>
+      <SiteFooter
         siteName={siteName}
         siteDescription={siteDescription ?? undefined}
         logoUrl={logoUrl}
@@ -56,6 +58,6 @@ export function SiteLayout({
         socialLinks={socialLinks}
         bottom={footerBottom}
       />
-    </slot.root.Component>
+    </Stack>
   );
 }

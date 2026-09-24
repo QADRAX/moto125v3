@@ -15,22 +15,22 @@ export const TokensAndAtoms: StoryObj = {
   render: () => (
     <Stack gap="lg">
       <Heading level={1}>Design tokens</Heading>
-      <Box sx={{ display: "flex", gap: "sm" }}>
+      <Stack direction="row" gap="sm">
         <Box sx={{ bg: "primary", p: "sm", width: "fit" }} title="primary" />
         <Box sx={{ bg: "success", p: "sm", width: "fit" }} title="success" />
         <Box sx={{ bg: "surface", border: "default", p: "sm", width: "fit" }} />
         <Box sx={{ bg: "code", p: "sm", width: "fit" }} />
-      </Box>
+      </Stack>
       <Heading level={2}>Heading / Text / Button / Badge</Heading>
       <Text>Body text using theme tokens.</Text>
       <Text variant="muted">Muted text.</Text>
-      <Box sx={{ display: "flex", gap: "sm", flexWrap: "wrap" }}>
+      <Stack direction="row" gap="sm" wrap>
         <Button variant="contained">Contained</Button>
         <Button variant="outlined">Outlined</Button>
         <Button variant="text">Text</Button>
         <Badge>Badge</Badge>
         <Badge variant="outlined">Outlined</Badge>
-      </Box>
+      </Stack>
     </Stack>
   ),
 };

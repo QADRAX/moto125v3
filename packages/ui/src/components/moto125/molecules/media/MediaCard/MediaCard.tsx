@@ -1,9 +1,15 @@
+import * as React from "react";
+import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { Image } from "../../../../generic/atoms/media/Image/Image.js";
+import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
+import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
+import { Card } from "../../../../generic/atoms/surfaces/Card/Card.js";
+import { CardActionArea } from "../../../../generic/atoms/surfaces/CardActionArea/CardActionArea.js";
 import { CardMedia } from "../../../../generic/atoms/surfaces/CardMedia/CardMedia.js";
 import { CardContent } from "../../../../generic/atoms/surfaces/CardContent/CardContent.js";
-import { useSlots } from "../../../../../types/useSlots.js";
 import type { MediaCardProps } from "./MediaCard.type.js";
-import { mediaCardStyles } from "./MediaCard.styles.js";
 
 const mediaHeightBySize = {
   small: "clamp(140px, 18vw, 200px)",
@@ -16,8 +22,6 @@ export function MediaCard({
   variant = "flat",
   layout = "media",
   size = "medium",
-  slots,
-  slotProps,
   className,
   sx,
 }: MediaCardProps) {
@@ -31,126 +35,133 @@ export function MediaCard({
         ? "elevation"
         : "flat";
 
-  const slot = useSlots(mediaCardStyles, {
-    slots,
-    slotProps,
-    className,
-    sx,
-    extras: {
-      root: {
-        variant: cardVariant,
-        sx: {
-          display: "flex",
-          flexDirection: "column",
-          height: "full",
-          group: true,
-          ...(isLogo ? { rounded: "lg" as const } : {}),
-        },
-      },
-      link: {
-        href: item.href,
-        "aria-label": item.title,
-      },
-      media: {
-        src: item.imageUrl ?? "",
-        alt: item.imageAlt ?? item.title,
-        loading: mediaSize === "large" ? ("eager" as const) : ("lazy" as const),
-        fit: isLogo ? ("contain" as const) : ("cover" as const),
-        fullWidth: !isLogo,
-        sx: isLogo
-          ? { height: "auto", hoverScale: "subtle" }
-          : {
-              height: "full",
-              hoverScale: "subtle",
-              transition: "transform",
-            },
-        style: isLogo ? { maxHeight: "70%" } : undefined,
-      },
-      badge: item.badgeLabel ? { children: item.badgeLabel } : undefined,
-      meta: item.meta ? { children: item.meta } : undefined,
-      title: { children: item.title },
-    },
-  });
-
   return (
-    <slot.root.Component {...slot.root.props}>
-      <slot.link.Component {...slot.link.props}>
-        <CardMedia
-          sx={{
-            bg: "placeholder",
-            ...(isLogo
-              ? {
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
+    <Card
+      variant={cardVariant}
+      className={className}
+      sx={{
+        height: "full",
+        group: true,
+        ...(isLogo ? { rounded: "lg" } : {}),
+        ...sx,
+      }}
+    >
+      <CardActionArea
+        href={item.href}
+        aria-label={item.title}
+        sx={{ height: "full" }}
+      >
+        <Stack direction="column" sx={{ height: "full" }}>
+          <CardMedia
+            sx={{ bg: "placeholder" }}
+            style={
+              isLogo ? { height: 128 } : { height: mediaHeightBySize[mediaSize] }
+            }
+          >
+            {isLogo ? (
+              <Stack
+                direction="row"
+                align="center"
+                justify="center"
+                sx={{ height: "full", width: "full" }}
+              >
+                {item.imageUrl ? (
+                  <Image
+                src={item.imageUrl}
+                alt={item.imageAlt ?? item.title}
+                loading={mediaSize === "large" ? "eager" : "lazy"}
+                fit={isLogo ? "contain" : "cover"}
+                fullWidth={!isLogo}
+                sx={
+                  isLogo
+                    ? { height: "auto", hoverScale: "subtle" }
+                    : {
+                        height: "full",
+                        hoverScale: "subtle",
+                        transition: "transform",
+                      }
                 }
-              : {}),
-          }}
-          style={
-            isLogo ? { height: 128 } : { height: mediaHeightBySize[mediaSize] }
-          }
-        >
-          {item.imageUrl ? (
-            <slot.media.Component {...slot.media.props} />
-          ) : isLogo ? (
-            <Box sx={{ height: "md", width: "sm", bg: "placeholder" }} />
-          ) : null}
-          {item.badgeLabel ? (
-            <slot.badge.Component
-              {...slot.badge.props}
-              style={{ top: 8, left: 8, ...slot.badge.props.style }}
-            />
-          ) : null}
-        </CardMedia>
+                style={isLogo ? { maxHeight: "70%" } : undefined}
+                  />
+                ) : (
+                  <Box sx={{ height: "sm", bg: "placeholder" }} />
+                )}
+              </Stack>
+            ) : item.imageUrl ? (
+              <Image
+                src={item.imageUrl}
+                alt={item.imageAlt ?? item.title}
+                loading={mediaSize === "large" ? "eager" : "lazy"}
+                fit="cover"
+                fullWidth
+                sx={{
+                  height: "full",
+                  hoverScale: "subtle",
+                  transition: "transform",
+                }}
+              />
+            ) : null}
+            {item.badgeLabel ? (
+              <Badge sx={{ position: "absolute" }} style={{ top: 8, left: 8 }}>
+                {item.badgeLabel}
+              </Badge>
+            ) : null}
+          </CardMedia>
 
-        <CardContent
-          sx={
-            isLogo
-              ? { p: "md", textAlign: "center" }
-              : { p: "xs", display: "flex", flexDirection: "column", flex: 1 }
-          }
-        >
-          {!isLogo && item.meta ? (
-            <slot.meta.Component
-              {...slot.meta.props}
-              component="p"
-              variant="caption"
-              sx={{ m: "none", fontSize: "xs", color: "muted" }}
-            />
-          ) : null}
-          <slot.title.Component
-            {...slot.title.props}
-            level={3}
+          <CardContent
             sx={
               isLogo
-                ? {
-                    m: "none",
-                    fontSize: "base",
-                    fontWeight: "semibold",
-                    tracking: "normal",
-                  }
-                : {
-                    mt: "xs",
-                    mb: "sm",
-                    fontWeight: "bold",
-                    textTransform: "uppercase",
-                    leading: "tight",
-                    fontSize: mediaSize === "large" ? "2xl" : "lg",
-                    transition: "colors",
-                    color: "heading",
-                  }
+                ? { p: "md", textAlign: "center" }
+                : { p: "xs", flex: 1 }
             }
-          />
-          {isLogo && item.meta ? (
-            <slot.meta.Component
-              {...slot.meta.props}
-              component="p"
-              variant="caption"
-              sx={{ mt: "xs", fontSize: "sm", opacity: "muted" }}
-            />
-          ) : null}
-        </CardContent>
-      </slot.link.Component>
-    </slot.root.Component>
+          >
+            <Stack direction="column" gap="xs" sx={{ flex: 1 }}>
+              {!isLogo && item.meta ? (
+                <Text
+                  component="p"
+                  variant="caption"
+                  sx={{ m: "none", fontSize: "xs", color: "muted" }}
+                >
+                  {item.meta}
+                </Text>
+              ) : null}
+              <Heading
+                level={3}
+                sx={
+                  isLogo
+                    ? {
+                        m: "none",
+                        fontSize: "base",
+                        fontWeight: "semibold",
+                        tracking: "normal",
+                      }
+                    : {
+                        mt: "xs",
+                        mb: "sm",
+                        fontWeight: "bold",
+                        textTransform: "uppercase",
+                        leading: "tight",
+                        fontSize: mediaSize === "large" ? "2xl" : "lg",
+                        transition: "colors",
+                        color: "heading",
+                      }
+                }
+              >
+                {item.title}
+              </Heading>
+              {isLogo && item.meta ? (
+                <Text
+                  component="p"
+                  variant="caption"
+                  sx={{ mt: "xs", fontSize: "sm", opacity: "muted" }}
+                >
+                  {item.meta}
+                </Text>
+              ) : null}
+            </Stack>
+          </CardContent>
+        </Stack>
+      </CardActionArea>
+    </Card>
   );
 }

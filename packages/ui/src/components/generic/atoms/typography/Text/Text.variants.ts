@@ -6,6 +6,8 @@ export const textVariants = cva("font-body", {
       body: "text-base text-[var(--color-text)]",
       muted: "text-base text-[var(--color-muted)]",
       caption: "text-sm text-[var(--color-muted)]",
+      overline:
+        "text-xs uppercase tracking-[var(--tracking-wide-1)] text-[var(--color-muted)]",
     },
   },
   defaultVariants: {

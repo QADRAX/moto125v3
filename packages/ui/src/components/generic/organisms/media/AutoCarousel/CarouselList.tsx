@@ -2,7 +2,7 @@
 
 import { forwardRef } from "react";
 import type { PropsWithChildren } from "react";
-import { Box } from "../../../atoms/layout/Box/Box.js";
+import { Stack } from "../../../atoms/layout/Stack/Stack.js";
 
 /**
  * Presentational list wrapper for the carousel.
@@ -15,14 +15,14 @@ export const CarouselList = forwardRef<
   }>
 >(function CarouselList({ children, snapping, draggingMouse }, ref) {
   return (
-    <Box
+    <Stack
       component="ul"
       ref={ref}
       role="list"
       tabIndex={0}
+      direction="row"
+      gap="md"
       sx={{
-        display: "flex",
-        gap: "md",
         overflow: "xAuto",
         pb: "sm",
         select: "none",
@@ -36,6 +36,6 @@ export const CarouselList = forwardRef<
       aria-live="polite"
     >
       {children}
-    </Box>
+    </Stack>
   );
 });

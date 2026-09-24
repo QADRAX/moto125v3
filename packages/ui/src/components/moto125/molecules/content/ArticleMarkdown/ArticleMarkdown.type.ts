@@ -1,7 +1,9 @@
-import type { MarkdownProps } from "../../../../generic/organisms/content/Markdown/Markdown.type.js";
+import type { Sx } from "../../../../../utils/sx.js";
 
-/**
- * Props for {@link ArticleMarkdown}: article markdown with zoomable images.
- * Forwards Markdown slots/slotProps.
- */
-export type ArticleMarkdownProps = Omit<MarkdownProps, "components">;
+export type ArticleMarkdownOwnProps = {
+  source: string;
+  className?: string;
+  sx?: Sx;
+};
+
+export type ArticleMarkdownProps = ArticleMarkdownOwnProps;

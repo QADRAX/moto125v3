@@ -1,9 +1,11 @@
 "use client";
-
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { useSlots } from "../../../../../types/useSlots.js";
+
+import * as React from "react";
+import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
+import { YouTubeEmbed } from "../../../../generic/molecules/media/YouTubeEmbed/YouTubeEmbed.js";
 import type { ArticleVideoSectionProps } from "./ArticleVideoSection.type.js";
-import { articleVideoSectionStyles } from "./ArticleVideoSection.styles.js";
 
 /**
  * Article body section: heading + YouTube embed.
@@ -11,30 +13,14 @@ import { articleVideoSectionStyles } from "./ArticleVideoSection.styles.js";
 export function ArticleVideoSection({
   src,
   title,
-  heading,
+  heading = "Vídeo de Youtube",
   className,
-  slots,
-  slotProps,
 }: ArticleVideoSectionProps) {
   const m = useUiMessages();
-  const resolvedHeading = heading ?? m.article.videoTitle;
-
-  const slot = useSlots(articleVideoSectionStyles, {
-    slots,
-    slotProps,
-    className,
-  });
-
   return (
-    <slot.root.Component {...slot.root.props}>
-      <slot.header.Component {...slot.header.props}>
-        {resolvedHeading}
-      </slot.header.Component>
-      <slot.embed.Component
-        {...slot.embed.props}
-        src={src}
-        title={title ?? m.article.videoEmbed}
-      />
-    </slot.root.Component>
+    <Box component="section" sx={{ mb: "lg", spaceY: "md" }} className={className}>
+      <SectionHeader>{heading}</SectionHeader>
+      <YouTubeEmbed src={src} title={title ?? "Vídeo"} />
+    </Box>
   );
 }

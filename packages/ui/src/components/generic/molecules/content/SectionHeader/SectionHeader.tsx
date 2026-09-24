@@ -13,14 +13,7 @@ export function SectionHeader({
 
   return (
     <slot.root.Component {...slot.root.props}>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "between",
-          gap: "sm",
-        }}
-      >
+      <slot.row.Component {...slot.row.props}>
         <slot.title.Component {...slot.title.props}>
           <Box
             component="span"
@@ -40,7 +33,7 @@ export function SectionHeader({
             {action}
           </slot.action.Component>
         ) : null}
-      </Box>
+      </slot.row.Component>
     </slot.root.Component>
   );
 }

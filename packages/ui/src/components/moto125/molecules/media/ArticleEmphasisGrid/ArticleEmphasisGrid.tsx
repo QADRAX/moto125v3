@@ -1,8 +1,9 @@
-import { mergeSlotProps } from "../../../../../types/slots.js";
-import { useSlots } from "../../../../../types/useSlots.js";
-import type { BoxProps } from "../../../../generic/atoms/layout/Box/Box.type.js";
+"use client";
+
+import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
+import { ArticleMediaCard } from "../ArticleMediaCard/ArticleMediaCard.js";
 import type { ArticleEmphasisGridProps } from "./ArticleEmphasisGrid.type.js";
-import { articleEmphasisGridStyles } from "./ArticleEmphasisGrid.styles.js";
 
 /**
  * Article card grid matching moto125-ui ArticleGrid:
@@ -13,42 +14,34 @@ export function ArticleEmphasisGrid({
   allEmphasis = false,
   className,
   sx,
-  slots,
-  slotProps,
 }: ArticleEmphasisGridProps) {
-  const slot = useSlots(articleEmphasisGridStyles, {
-    slots,
-    slotProps,
-    className,
-    sx,
-  });
-
   return (
-    <slot.root.Component {...slot.root.props}>
+    <EntityGrid
+      columns={1}
+      columnsSm={2}
+      columnsLg={4}
+      gap="lg"
+      className={className}
+      sx={{ itemsStretch: true, ...sx }}
+    >
       {articles.map((article, i) => {
         const emphasis = allEmphasis || i < 2;
-        const itemProps = mergeSlotProps<BoxProps>(
-          slot.item.props as BoxProps,
-          {
-            sx: {
-              ...(emphasis || allEmphasis ? { colSpanLg: 2 } : {}),
-            },
-          },
-        );
         return (
-          <slot.item.Component
+          <Box
             key={article.documentId ?? article.id}
-            {...itemProps}
+            sx={{
+              height: "full",
+              ...(emphasis ? { colSpan: 2 as const } : {}),
+            }}
           >
-            <slot.card.Component
-              {...slot.card.props}
+            <ArticleMediaCard
               article={article}
               emphasis={emphasis}
               size={emphasis ? "large" : "medium"}
             />
-          </slot.item.Component>
+          </Box>
         );
       })}
-    </slot.root.Component>
+    </EntityGrid>
   );
 }

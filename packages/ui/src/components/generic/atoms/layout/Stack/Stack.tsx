@@ -1,12 +1,15 @@
 import * as React from "react";
 import { cn } from "../../../../../utils/cn.js";
+import { sxToClassName } from "../../../../../utils/sx.js";
 import type { StackProps } from "./Stack.type.js";
 
 const gapClass = {
   none: "gap-0",
+  xs: "gap-1",
   sm: "gap-2",
   md: "gap-4",
   lg: "gap-6",
+  xl: "gap-8",
 } as const;
 
 const justifyClass = {
@@ -23,7 +26,10 @@ const alignClass = {
   stretch: "items-stretch",
 } as const;
 
-/** Flex stack for row/column layouts with gap and alignment tokens. */
+/**
+ * Flex stack for row/column layouts with gap and alignment tokens.
+ * Prefer this over Box + sx flex recipes.
+ */
 export const Stack = React.forwardRef(function Stack(
   props: StackProps,
   ref: React.Ref<Element>,
@@ -36,6 +42,7 @@ export const Stack = React.forwardRef(function Stack(
     wrap = false,
     justify,
     align,
+    sx,
     children,
     ...rest
   } = props;
@@ -50,6 +57,7 @@ export const Stack = React.forwardRef(function Stack(
         wrap && "flex-wrap",
         justify && justifyClass[justify],
         align && alignClass[align],
+        sxToClassName(sx),
         className,
       )}
       {...rest}

@@ -1,6 +1,7 @@
 "use client";
 
 import { Box } from "../../../atoms/layout/Box/Box.js";
+import { Stack } from "../../../atoms/layout/Stack/Stack.js";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { useSlots } from "../../../../../types/useSlots.js";
 import type { BreadcrumbsProps } from "./Breadcrumbs.type.js";
@@ -22,14 +23,16 @@ export function Breadcrumbs({
 
   return (
     <slot.root.Component component="nav" {...slot.root.props}>
-      <slot.list.Component component="ol" {...slot.list.props}>
+      <slot.list.Component {...slot.list.props}>
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
-            <Box
+            <Stack
               component="li"
               key={`${item.label}-${index}`}
-              sx={{ display: "flex", alignItems: "center", gap: "sm" }}
+              direction="row"
+              align="center"
+              gap="sm"
             >
               {index > 0 ? (
                 <Box
@@ -48,7 +51,7 @@ export function Breadcrumbs({
                   {item.label}
                 </slot.current.Component>
               )}
-            </Box>
+            </Stack>
           );
         })}
       </slot.list.Component>

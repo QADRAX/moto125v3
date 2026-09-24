@@ -4,19 +4,12 @@ import type { AnchorProps } from "../../../../generic/atoms/actions/Anchor/Ancho
 import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import type { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import type { Container } from "../../../../generic/atoms/layout/Container/Container.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 export type FooterLink = { href: string; label: string };
 export type SocialLink = {
   href: string;
   label: string;
   icon?: "youtube" | "github" | "facebook";
-};
-
-type SiteFooterSlotMap = {
-  root: typeof Box;
-  container: typeof Container;
-  link: typeof Anchor;
 };
 
 /**
@@ -34,5 +27,4 @@ export type SiteFooterOwnProps = {
   className?: string;
 };
 
-export type SiteFooterProps = SiteFooterOwnProps &
-  SlotableComponentProps<SiteFooterSlotMap>;
+export type SiteFooterProps = SiteFooterOwnProps;

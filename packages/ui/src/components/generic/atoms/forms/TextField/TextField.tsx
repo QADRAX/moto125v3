@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Box } from "../../layout/Box/Box.js";
+import { Stack } from "../../layout/Stack/Stack.js";
 import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
 import { textFieldVariants } from "./TextField.variants.js";
@@ -36,20 +37,19 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
           {...rest}
         />
         {endAdornment ? (
-          <Box
+          <Stack
             component="span"
             className={slotProps?.adornment?.className}
+            align="center"
             sx={{
               pointerEvents: "none",
               position: "absolute",
               right: "sm",
               inset: "y0",
-              display: "flex",
-              alignItems: "center",
             }}
           >
             {endAdornment}
-          </Box>
+          </Stack>
         ) : null}
       </Box>
     );

@@ -1,13 +1,14 @@
 "use client";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
 import * as React from "react";
 import type { Article } from "@moto125/domain-types";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { mergeSlotProps } from "../../../../../types/slots.js";
-import { useSlots } from "../../../../../types/useSlots.js";
+import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
+import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
+import { RelatedArticleRow } from "../RelatedArticleRow/RelatedArticleRow.js";
 import type { RelatedArticlesListProps } from "./RelatedArticlesList.type.js";
-import { relatedArticlesListStyles } from "./RelatedArticlesList.styles.js";
 
 function toTime(value?: string | null): number {
   if (!value) return 0;
@@ -27,17 +28,13 @@ function sortKey(a: Article): number {
 /** Related articles list with “Cargar más” (RelatedArticles parity). */
 export function RelatedArticlesList({
   articles,
-  title,
+  title = "Artículos relacionados",
   limit = 10,
   batchSize = 5,
   className,
   sx,
-  slots,
-  slotProps,
 }: RelatedArticlesListProps) {
   const m = useUiMessages();
-  const resolvedTitle = title ?? m.related.listTitle;
-
   const list = React.useMemo(
     () =>
       (articles ?? [])
@@ -55,52 +52,45 @@ export function RelatedArticlesList({
     setVisibleCount((prev) => Math.min(Math.max(prev, safeInitial), list.length));
   }, [list.length, safeInitial]);
 
-  const slot = useSlots(relatedArticlesListStyles, {
-    slots,
-    slotProps,
-    className,
-    sx,
-    extras: {
-      loadMore: { "aria-label": m.common.loadMoreAria },
-    },
-  });
-
   if (!list.length) return null;
 
   const visibleItems = list.slice(0, Math.min(visibleCount, list.length));
   const hasMore = visibleCount < list.length;
 
-  const headerProps = mergeSlotProps(
-    { children: resolvedTitle },
-    slot.header.props as Record<string, unknown>,
-  );
-
   return (
-    <slot.root.Component {...slot.root.props}>
-      <slot.header.Component {...headerProps} />
+    <Box component="section" sx={{ mt: "xl", ...sx }} className={className}>
+      <SectionHeader>{title}</SectionHeader>
       <Box sx={{ mx: "auto", p: "sm" }}>
-        <slot.list.Component {...slot.list.props}>
+        <Stack
+          component="ul"
+          role="list"
+          direction="column"
+          gap="sm"
+          sx={{ listStyle: "none", m: "none", p: "none" }}
+        >
           {visibleItems.map((a) => (
             <Box component="li" key={a.documentId ?? a.id}>
-              <slot.row.Component {...slot.row.props} article={a} />
+              <RelatedArticleRow article={a} />
             </Box>
           ))}
-        </slot.list.Component>
+        </Stack>
         {hasMore ? (
-          <Box sx={{ mt: "md", display: "flex", justifyContent: "center" }}>
-            <slot.loadMore.Component
-              {...slot.loadMore.props}
+          <Stack direction="row" justify="center" gap="none" sx={{ mt: "md" }}>
+            <Button
+              type="button"
+              variant="outlined"
               onClick={() =>
                 setVisibleCount((prev) =>
                   Math.min(prev + safeBatch, list.length),
                 )
               }
+              aria-label="Cargar más artículos"
             >
-              {m.common.loadMore}
-            </slot.loadMore.Component>
-          </Box>
+              Cargar más
+            </Button>
+          </Stack>
         ) : null}
       </Box>
-    </slot.root.Component>
+    </Box>
   );
 }

@@ -1,39 +1,31 @@
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 ﻿"use client";
 
 import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { ChevronDownIcon } from "../../../../generic/atoms/icons/ChevronDownIcon.js";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { useSlots } from "../../../../../types/useSlots.js";
+import { Menu } from "../../../../generic/atoms/navigation/Menu/Menu.js";
+import { MenuButton } from "../../../../generic/atoms/navigation/MenuButton/MenuButton.js";
+import { MenuPanel } from "../../../../generic/atoms/navigation/MenuPanel/MenuPanel.js";
+import { MenuList } from "../../../../generic/atoms/navigation/MenuList/MenuList.js";
+import { MenuItem } from "../../../../generic/atoms/navigation/MenuItem/MenuItem.js";
+import { MenuItemText } from "../../../../generic/atoms/navigation/MenuItemText/MenuItemText.js";
 import type { NavDropdownProps } from "./NavDropdown.type.js";
-import { navDropdownStyles } from "./NavDropdown.styles.js";
 
 /**
  * Nav dropdown — composes generic Menu atoms.
  */
-export function NavDropdown({
-  label,
-  items,
-  className,
-  slots,
-  slotProps,
-}: NavDropdownProps) {
+export function NavDropdown({ label, items, className }: NavDropdownProps) {
   const m = useUiMessages();
   const [open, setOpen] = React.useState(false);
 
-  const slot = useSlots(navDropdownStyles, {
-    slots,
-    slotProps,
-    className,
-    extras: {
-      button: { "aria-expanded": open },
-      panel: { open },
-    },
-  });
-
   return (
-    <slot.root.Component {...slot.root.props}>
-      <slot.menu.Component
+    <Box
+      component="li"
+      className={className}
+      sx={{ position: "relative", textTransform: "uppercase" }}
+    >
+      <Menu
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
         onFocus={() => setOpen(true)}
@@ -42,31 +34,26 @@ export function NavDropdown({
             setOpen(false);
           }
         }}
-        {...slot.menu.props}
       >
-        <slot.button.Component {...slot.button.props}>
-          {(label ?? m.chrome.articlesFallback).toUpperCase()}
+        <MenuButton aria-expanded={open} aria-haspopup="menu">
+          {(label ?? "Artículos").toUpperCase()}
           <ChevronDownIcon />
-        </slot.button.Component>
+        </MenuButton>
 
-        <slot.panel.Component {...slot.panel.props}>
-          <slot.list.Component {...slot.list.props}>
+        <MenuPanel open={open}>
+          <MenuList>
             {items.length > 0 ? (
               items.map((link) => (
                 <Box component="li" key={link.key}>
-                  <slot.item.Component {...slot.item.props} href={link.href}>
-                    {link.label}
-                  </slot.item.Component>
+                  <MenuItem href={link.href}>{link.label}</MenuItem>
                 </Box>
               ))
             ) : (
-              <slot.emptyText.Component {...slot.emptyText.props}>
-                {m.chrome.noTypes}
-              </slot.emptyText.Component>
+              <MenuItemText>Sin tipos disponibles</MenuItemText>
             )}
-          </slot.list.Component>
-        </slot.panel.Component>
-      </slot.menu.Component>
-    </slot.root.Component>
+          </MenuList>
+        </MenuPanel>
+      </Menu>
+    </Box>
   );
 }

@@ -1,7 +1,5 @@
 import type { Article } from "@moto125/domain-types";
 import type { Sx } from "../../../../../utils/sx.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-import type { ArticleCategorySectionSlotMap } from "./ArticleCategorySection.styles.js";
 
 /** Props for {@link ArticleCategorySection}: home category row. */
 export type ArticleCategorySectionOwnProps = {
@@ -13,5 +11,4 @@ export type ArticleCategorySectionOwnProps = {
   sx?: Sx;
 };
 
-export type ArticleCategorySectionProps = ArticleCategorySectionOwnProps &
-  SlotableComponentProps<ArticleCategorySectionSlotMap>;
+export type ArticleCategorySectionProps = ArticleCategorySectionOwnProps;

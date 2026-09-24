@@ -1,23 +1,25 @@
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 ﻿"use client";
 
 import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { SearchIcon } from "../../../../generic/atoms/icons/SearchIcon.js";
+import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
+import { IconButton } from "../../../../generic/atoms/actions/IconButton/IconButton.js";
+import { Overlay } from "../../../../generic/atoms/feedback/Overlay/Overlay.js";
+import { Dialog } from "../../../../generic/atoms/feedback/Dialog/Dialog.js";
+import { TextField } from "../../../../generic/atoms/forms/TextField/TextField.js";
 import { VisuallyHidden } from "../../../../generic/atoms/typography/VisuallyHidden/VisuallyHidden.js";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { useSlots } from "../../../../../types/useSlots.js";
+import { SearchIcon } from "../../../../generic/atoms/icons/SearchIcon.js";
+import { cn } from "../../../../../utils/cn.js";
 import type { HeaderSearchProps } from "./HeaderSearch.type.js";
-import { headerSearchStyles } from "./HeaderSearch.styles.js";
 
 export function HeaderSearch({
   onSearch,
-  placeholder,
+  placeholder = "Buscar artículos…",
   className,
-  slots,
-  slotProps,
 }: HeaderSearchProps) {
   const m = useUiMessages();
-  const resolvedPlaceholder = placeholder ?? m.search.placeholder;
   const [open, setOpen] = React.useState(false);
   const [q, setQ] = React.useState("");
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -61,63 +63,92 @@ export function HeaderSearch({
     onSearch?.(term);
   };
 
-  const slot = useSlots(headerSearchStyles, {
-    slots,
-    slotProps,
-    className,
-    extras: {
-      trigger: {
-        "aria-expanded": open,
-        onClick: () => setOpen(true),
-      },
-      dialog: open
-        ? { id: "header-search-dialog", open: true, "aria-label": m.search.submit }
-        : undefined,
-      field: {
-        ref: inputRef,
-        placeholder: resolvedPlaceholder,
-        value: q,
-        onChange: (e: React.ChangeEvent<HTMLInputElement>) => setQ(e.target.value),
-        "aria-label": m.search.submit,
-        endAdornment: <SearchIcon />,
-      },
-      submit: { children: m.search.submit },
-      cancel: {
-        onClick: () => setOpen(false),
-        "aria-label": m.common.close,
-        children: m.common.close,
-      },
-    },
-  });
-
   return (
-    <slot.root.Component {...slot.root.props}>
-      <slot.trigger.Component {...slot.trigger.props}>
+    <Stack
+      component="li"
+      direction="row"
+      align="center"
+      gap="none"
+      className={cn(className)}
+      sx={{ position: "relative" }}
+    >
+      <IconButton
+        type="button"
+        variant="ghost"
+        size="comfortable"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-controls="header-search-dialog"
+        onClick={() => setOpen(true)}
+      >
         <SearchIcon />
-        <VisuallyHidden>{m.chrome.search}</VisuallyHidden>
-      </slot.trigger.Component>
+        <VisuallyHidden>Buscar</VisuallyHidden>
+      </IconButton>
 
       {open ? (
         <>
-          <slot.backdrop.Component
-            {...slot.backdrop.props}
+          <Overlay
+            variant="backdrop"
             open
             onClose={() => setOpen(false)}
             aria-hidden="true"
           />
-          <slot.dialog.Component {...slot.dialog.props}>
-            <Box
+          <Dialog
+            id="header-search-dialog"
+            open
+            placement="topCenter"
+            aria-label="Buscar"
+          >
+            <Stack
               component="form"
+              direction="row"
+              align="center"
+              gap="sm"
               onSubmit={submit}
-              sx={{ display: "flex", alignItems: "center", gap: "sm" }}
             >
-              <slot.field.Component {...slot.field.props} />
-              <slot.submit.Component {...slot.submit.props} />
-              <slot.cancel.Component {...slot.cancel.props} />
-            </Box>
-          </slot.dialog.Component>
+              <TextField
+                ref={inputRef}
+                type="search"
+                name="q"
+                placeholder={placeholder}
+                autoComplete="off"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                aria-label="Buscar"
+                endAdornment={<SearchIcon />}
+              />
+              <Button
+                type="submit"
+                variant="outlined"
+                size="small"
+                sx={{
+                  font: "body",
+                  fontWeight: "normal",
+                  fontSize: "sm",
+                  textTransform: "normalCase",
+                }}
+              >
+                Buscar
+              </Button>
+              <Button
+                type="button"
+                variant="outlined"
+                size="small"
+                onClick={() => setOpen(false)}
+                aria-label="Cerrar"
+                sx={{
+                  font: "body",
+                  fontWeight: "normal",
+                  fontSize: "sm",
+                  textTransform: "normalCase",
+                }}
+              >
+                Cerrar
+              </Button>
+            </Stack>
+          </Dialog>
         </>
       ) : null}
-    </slot.root.Component>
+    </Stack>
   );
 }

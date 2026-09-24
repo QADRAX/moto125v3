@@ -3,15 +3,6 @@ import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import type { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import type { NavDropdown } from "../NavDropdown/NavDropdown.js";
 import type { HeaderSearch } from "../HeaderSearch/HeaderSearch.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-
-type HeaderNavSlotMap = {
-  root: typeof Box;
-  list: typeof Box;
-  link: typeof Anchor;
-  dropdown: typeof NavDropdown;
-  search: typeof HeaderSearch;
-};
 
 /** Props for {@link HeaderNav}: horizontal primary navigation row. */
 export type HeaderNavOwnProps = {
@@ -23,5 +14,4 @@ export type HeaderNavOwnProps = {
   className?: string;
 };
 
-export type HeaderNavProps = HeaderNavOwnProps &
-  SlotableComponentProps<HeaderNavSlotMap>;
+export type HeaderNavProps = HeaderNavOwnProps;

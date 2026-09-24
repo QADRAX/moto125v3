@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Stack } from "../../layout/Stack/Stack.js";
 import { ButtonBase } from "../../actions/ButtonBase/ButtonBase.js";
 import type { MenuButtonProps } from "./MenuButton.type.js";
 
@@ -12,13 +13,14 @@ export function MenuButton({
   ...rest
 }: MenuButtonProps) {
   return (
-    <ButtonBase
+    <Stack
+      component={ButtonBase}
       type="button"
       focusRing="dark"
+      direction="row"
+      align="center"
+      gap="xs"
       sx={{
-        display: "flex",
-        alignItems: "center",
-        gap: "xs",
         px: "sm",
         py: "xs",
         leading: "none",
@@ -30,6 +32,6 @@ export function MenuButton({
       {...rest}
     >
       {children}
-    </ButtonBase>
+    </Stack>
   );
 }

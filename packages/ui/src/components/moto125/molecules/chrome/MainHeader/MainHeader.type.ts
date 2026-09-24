@@ -1,6 +1,4 @@
 import type { NavMenuItem } from "../../../../../moto125/nav/navModel.js";
-import type { SlotableComponentProps } from "../../../../../types/slots.js";
-import type { MainHeaderSlotMap } from "./MainHeader.styles.js";
 
 /**
  * Props for {@link MainHeader}: fixed/static header bar (desktop nav + mobile bar).
@@ -30,5 +28,4 @@ export type MainHeaderOwnProps = {
   id?: string;
 };
 
-export type MainHeaderProps = MainHeaderOwnProps &
-  SlotableComponentProps<MainHeaderSlotMap>;
+export type MainHeaderProps = MainHeaderOwnProps;

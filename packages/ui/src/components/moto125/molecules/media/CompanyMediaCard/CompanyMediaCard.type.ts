@@ -7,4 +7,4 @@ export type CompanyMediaCardOwnProps = {
 };
 
 export type CompanyMediaCardProps = CompanyMediaCardOwnProps &
-  Omit<MediaCardProps, "item">;
+  Omit<MediaCardProps, "item" | "slots" | "slotProps">;
