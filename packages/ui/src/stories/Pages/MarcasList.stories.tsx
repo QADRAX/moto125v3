@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { PageShell } from "../_helpers/PageShell";
-import { Container } from "../../components/generic/atoms/Container/Container";
-import { Heading } from "../../components/generic/atoms/Heading/Heading";
-import { Breadcrumbs } from "../../components/generic/molecules/Breadcrumbs/Breadcrumbs";
-import { EntityGrid } from "../../components/generic/organisms/EntityGrid/EntityGrid";
-import { CompanyMediaCard } from "../../components/moto125/organisms/CompanyMediaCard/CompanyMediaCard";
-import { ActiveFilterToggle } from "../../components/generic/molecules/ActiveFilterToggle/ActiveFilterToggle";
+import { Container } from "../../components/generic/atoms/layout/Container/Container";
+import { Heading } from "../../components/generic/atoms/typography/Heading/Heading";
+import { Breadcrumbs } from "../../components/generic/molecules/navigation/Breadcrumbs/Breadcrumbs";
+import { EntityGrid } from "../../components/generic/organisms/layout/EntityGrid/EntityGrid";
+import { CompanyMediaCard } from "../../components/moto125/organisms/media/CompanyMediaCard/CompanyMediaCard";
+import { ActiveFilterToggle } from "../../components/generic/molecules/forms/ActiveFilterToggle/ActiveFilterToggle";
 import { brandsGridSample } from "../../fixtures/loaders";
 import { useState } from "react";
 

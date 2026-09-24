@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { PageShell } from "../_helpers/PageShell";
-import { ArticleView } from "../../components/moto125/organisms/ArticleView/ArticleView";
+import { ArticleView } from "../../components/moto125/organisms/article/ArticleView/ArticleView";
 import { selectRelatedArticles } from "../../moto125/utils/selectRelatedArticles.js";
 import {
   articleDetailFullData,

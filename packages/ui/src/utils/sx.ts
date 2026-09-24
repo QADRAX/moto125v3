@@ -108,7 +108,7 @@ export type Sx = {
   focusRing?: "primary" | "light" | "dark" | "none";
   hoverScale?: "subtle";
   dropShadow?: boolean;
-  gridCols?: 1 | 2 | 3 | "featured" | "autoFillSpec";
+  gridCols?: 1 | 2 | 3 | 4 | "featured" | "autoFillSpec";
   absoluteFill?: boolean;
   /** Enables Tailwind `group` for child `group-hover:` / `opacity: hoverReveal`. */
   group?: boolean;
@@ -401,6 +401,7 @@ export function sxToClassName(sx?: Sx | null): string | undefined {
     sx.gridCols === 1 && "grid-cols-1",
     sx.gridCols === 2 && "grid-cols-1 sm:grid-cols-2",
     sx.gridCols === 3 && "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
+    sx.gridCols === 4 && "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
     sx.gridCols === "featured" && "grid-cols-1 sm:grid-cols-3",
     sx.gridCols === "autoFillSpec" &&
       "grid-cols-[repeat(auto-fill,minmax(140px,1fr))]",

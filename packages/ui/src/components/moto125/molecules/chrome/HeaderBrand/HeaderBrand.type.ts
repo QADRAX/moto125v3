@@ -1,0 +1,15 @@
+/**
+ * Props for {@link HeaderBrand}: site logo + name link used in headers.
+ */
+export type HeaderBrandSize = "sm" | "md" | "lg" | "xl" | "bar";
+
+export type HeaderBrandProps = {
+  siteName: string;
+  logoUrl?: string | null;
+  logoAlt?: string | null;
+  /** `bar` fixes logo height for main/compact headers (reduces scroll flicker). */
+  size?: HeaderBrandSize;
+  href?: string;
+  className?: string;
+  onNavigate?: () => void;
+};

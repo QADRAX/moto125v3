@@ -6,3 +6,10 @@ export {
   mapMotoToMediaCardItem,
   mapCompanyToMediaCardItem,
 } from "./mappers/mediaCardMappers.js";
+
+export { buildNavFromArticleTypes } from "./nav/navModel.js";
+export type {
+  NavMenuItem,
+  NavMenuLink,
+  ArticleTypeNavInput,
+} from "./nav/navModel.js";
