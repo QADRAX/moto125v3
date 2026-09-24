@@ -11,7 +11,10 @@ import {
   hasActiveBrandFilters,
 } from "../../../../../utils/catalog/brandCatalog.js";
 import { legacyToPowertrain, powertrainLabel } from "../../../../../utils/catalog/powertrain.js";
-import { toggleFacetValue } from "../../../../../utils/catalog/searchParams.js";
+import {
+  brandCatalogHref,
+  toggleFacetValue,
+} from "../../../../../utils/catalog/searchParams.js";
 import { FilterSearchField } from "../../../../generic/molecules/forms/FilterSearchField/FilterSearchField.js";
 import type { FilterSearchChip } from "../../../../generic/molecules/forms/FilterSearchField/FilterSearchField.js";
 import { IconFacetMenu } from "../../../../generic/molecules/forms/IconFacetMenu/IconFacetMenu.js";
@@ -23,7 +26,8 @@ import { cn } from "../../../../../utils/cn.js";
 export type BrandCatalogFilterBarProps = {
   query: BrandCatalogQuery;
   facets: BrandFacetOptions;
-  onQueryChange: (query: BrandCatalogQuery) => void;
+  onQueryChange?: (query: BrandCatalogQuery) => void;
+  pathname?: string;
   className?: string;
 };
 
@@ -48,9 +52,11 @@ export function BrandCatalogFilterBar({
   query,
   facets,
   onQueryChange,
+  pathname = "",
   className,
 }: BrandCatalogFilterBarProps) {
   const m = useUiMessages();
+  const interactive = Boolean(onQueryChange);
   const withActive =
     query.withActiveMotos === undefined &&
     query.includeHistorical === undefined
@@ -61,7 +67,26 @@ export function BrandCatalogFilterBar({
     query.powertrain ?? legacyToPowertrain({ engineType: query.engineType }) ?? [];
 
   const apply = (next: Partial<BrandCatalogQuery>) => {
-    onQueryChange(patch(query, next));
+    const updated = patch(query, next);
+    if (interactive) {
+      onQueryChange?.(updated);
+      return;
+    }
+    if (pathname) {
+      window.location.assign(brandCatalogHref(pathname, updated));
+    }
+  };
+
+  const navigateClear = () => {
+    if (interactive) {
+      onQueryChange?.(clearBrandCatalogQuery());
+      return;
+    }
+    if (pathname) {
+      window.location.assign(
+        brandCatalogHref(pathname, clearBrandCatalogQuery()),
+      );
+    }
   };
 
   const chips: FilterSearchChip[] = [];
@@ -118,9 +143,7 @@ export function BrandCatalogFilterBar({
           placeholder={m.catalog.searchBrands}
           ariaLabel={m.catalog.searchBrands}
           onClearAll={
-            hasActiveBrandFilters(query)
-              ? () => onQueryChange(clearBrandCatalogQuery())
-              : undefined
+            hasActiveBrandFilters(query) ? navigateClear : undefined
           }
           clearAllLabel={m.catalog.clearAll}
         />

@@ -11,6 +11,7 @@ export type BrandsListViewOwnProps = {
   enableFilters?: boolean;
   query?: BrandCatalogQuery;
   onQueryChange?: (query: BrandCatalogQuery) => void;
+  pathname?: string;
   /** @deprecated Prefer catalog query `q`. */
   searchQuery?: string;
   /** @deprecated Prefer onQueryChange. */

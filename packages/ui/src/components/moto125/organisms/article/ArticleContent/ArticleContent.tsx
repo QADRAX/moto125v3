@@ -20,6 +20,7 @@ export function ArticleContent({
   youtubeTitle,
   motos,
   companies,
+  markdownComponents,
 }: ArticleContentProps) {
   if (!blocks?.length && !youtubeLink && !motos?.length && !companies?.length) {
     return null;
@@ -32,7 +33,10 @@ export function ArticleContent({
           case "article-content.text-content":
             return (
               <Box key={`b-${block.id}`}>
-                <ArticleMarkdown source={block.Text ?? ""} />
+                <ArticleMarkdown
+                  source={block.Text ?? ""}
+                  components={markdownComponents}
+                />
               </Box>
             );
           case "article-content.prestaciones":

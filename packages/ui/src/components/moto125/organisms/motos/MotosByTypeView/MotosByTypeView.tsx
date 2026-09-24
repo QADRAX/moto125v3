@@ -12,6 +12,7 @@ import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js"
 import { filterMotos } from "../../../../../utils/catalog/filterMotos.js";
 import { buildMotoFacetOptions } from "../../../../../utils/catalog/facets.js";
 import { buildCatalogIconIndex } from "../../../../../utils/catalog/catalogIcons.js";
+import { serializeMotoCatalogQuery } from "../../../../../utils/catalog/searchParams.js";
 import type { MotoCatalogQuery } from "../../../../../utils/catalog/types.js";
 import type { MotosByTypeViewProps } from "./MotosByTypeView.type.js";
 
@@ -76,6 +77,11 @@ export function MotosByTypeView({
     [interactive, universe, query],
   );
 
+  const hrefQuery = React.useMemo(
+    () => serializeMotoCatalogQuery(query),
+    [query],
+  );
+
   return (
     <Container>
       {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
@@ -99,7 +105,11 @@ export function MotosByTypeView({
       ) : (
         <EntityGrid columns={2} columnsMd={3} gap="lg">
           {visible.map((moto) => (
-            <MotoMediaGridItem key={moto.documentId} moto={moto} />
+            <MotoMediaGridItem
+              key={moto.documentId}
+              moto={moto}
+              hrefQuery={hrefQuery}
+            />
           ))}
         </EntityGrid>
       )}

@@ -1,14 +1,48 @@
 import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { Sx } from "../../../../../utils/sx.js";
+import { catalogHref } from "../../../../../utils/catalog/searchParams.js";
 import type { PaginationSlotMap } from "./Pagination.styles.js";
+
+/**
+ * Serializable pagination link builder (safe to pass from Server → Client Components).
+ * - With `pagePathPrefix`: page 1 → `pathname`, page N → `${pagePathPrefix}/${N}` (+ query).
+ * - Without: same `pathname`, page N adds `pageQueryKey` (default `p`) to the query.
+ */
+export type PaginationHrefSpec = {
+  pathname: string;
+  pagePathPrefix?: string;
+  query?: Record<string, string>;
+  pageQueryKey?: string;
+};
+
+/** Build href for a 1-based page from a serializable {@link PaginationHrefSpec}. */
+export function hrefFromPaginationSpec(
+  spec: PaginationHrefSpec,
+  page: number,
+): string {
+  if (spec.pagePathPrefix) {
+    const path = page <= 1 ? spec.pathname : `${spec.pagePathPrefix}/${page}`;
+    return catalogHref(path, spec.query ?? {});
+  }
+  const pageKey = spec.pageQueryKey ?? "p";
+  return catalogHref(spec.pathname, {
+    ...spec.query,
+    [pageKey]: page > 1 ? String(page) : undefined,
+  });
+}
 
 /** Props for {@link Pagination}. */
 export type PaginationOwnProps = {
   page: number;
   totalPages: number;
-  /** Prefer this; receives 1-based page number. */
+  /**
+   * Client-only callback (Storybook / interactive). Prefer {@link hrefSpec}
+   * when props cross the Server → Client boundary.
+   */
   hrefForPage?: (page: number) => string;
-  /** Articles-style: page 1 = baseHref, else `${baseHref}/p/${n}`. */
+  /** Serializable href builder for RSC → client. */
+  hrefSpec?: PaginationHrefSpec;
+  /** Articles-style fallback: page 1 = baseHref, else `${baseHref}/p/${n}`. */
   baseHref?: string;
   className?: string;
   sx?: Sx;

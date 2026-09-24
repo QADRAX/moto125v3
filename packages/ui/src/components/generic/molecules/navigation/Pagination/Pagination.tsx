@@ -6,6 +6,7 @@ import { useSlots } from "../../../../../types/useSlots.js";
 import type { AnchorProps } from "../../../atoms/actions/Anchor/Anchor.type.js";
 import {
   pageHrefFromBase,
+  hrefFromPaginationSpec,
   type PaginationProps,
 } from "./Pagination.type.js";
 import {
@@ -20,6 +21,7 @@ export function Pagination({
   page,
   totalPages,
   hrefForPage,
+  hrefSpec,
   baseHref = "",
   className,
   sx,
@@ -37,8 +39,11 @@ export function Pagination({
     extras: { root: { "aria-label": m.pagination.ariaLabel } },
   });
 
-  const href = (p: number) =>
-    hrefForPage ? hrefForPage(p) : pageHrefFromBase(baseHref, p);
+  const href = (p: number) => {
+    if (hrefForPage) return hrefForPage(p);
+    if (hrefSpec) return hrefFromPaginationSpec(hrefSpec, p);
+    return pageHrefFromBase(baseHref, p);
+  };
 
   const windowSize = 5;
   const start = Math.max(1, page - Math.floor(windowSize / 2));

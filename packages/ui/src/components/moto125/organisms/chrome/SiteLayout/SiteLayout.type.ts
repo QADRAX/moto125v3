@@ -15,6 +15,8 @@ export type SiteLayoutOwnProps = {
   footerNavLinks?: SiteFooterProps["navLinks"];
   socialLinks?: SiteFooterProps["socialLinks"];
   footerBottom?: SiteFooterProps["bottom"];
+  /** Forwarded to {@link SiteFooter} `extraNavSlot` (e.g. reset-consent control). */
+  footerExtraNavSlot?: SiteFooterProps["extraNavSlot"];
   onSearch?: (query: string) => void;
   showSearch?: boolean;
   stickyHeader?: boolean;

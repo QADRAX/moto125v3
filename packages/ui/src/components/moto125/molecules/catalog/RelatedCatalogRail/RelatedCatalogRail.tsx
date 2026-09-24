@@ -12,6 +12,8 @@ export type RelatedCatalogRailProps = {
   motos: Moto[];
   viewAllHref?: string;
   viewAllLabel?: string;
+  /** Preserves catalog filters on moto cards. */
+  hrefQuery?: Record<string, string>;
   className?: string;
 };
 
@@ -21,6 +23,7 @@ export function RelatedCatalogRail({
   motos,
   viewAllHref,
   viewAllLabel,
+  hrefQuery,
   className,
 }: RelatedCatalogRailProps) {
   const m = useUiMessages();
@@ -48,7 +51,11 @@ export function RelatedCatalogRail({
     >
       <EntityGrid columns={2} columnsMd={3} columnsLg={4} gap="md">
         {motos.map((moto) => (
-          <MotoMediaGridItem key={moto.documentId} moto={moto} />
+          <MotoMediaGridItem
+            key={moto.documentId}
+            moto={moto}
+            hrefQuery={hrefQuery}
+          />
         ))}
       </EntityGrid>
     </Section>

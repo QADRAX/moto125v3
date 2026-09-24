@@ -13,6 +13,8 @@ export type MotoViewOwnProps = {
   /** Other motos of the same brand. */
   relatedByBrand?: Moto[];
   relatedByBrandHref?: string;
+  /** Preserves inbound catalog filters on internal links. */
+  hrefQuery?: Record<string, string>;
 };
 
 export type MotoViewProps = MotoViewOwnProps;

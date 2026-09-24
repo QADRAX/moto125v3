@@ -7,7 +7,6 @@ import {
   type BreadcrumbItem,
 } from "@moto125/ui";
 import type { Moto } from "@moto125/api-client";
-import { UiAppProvider } from "@/components/providers/UiAppProvider";
 
 export type MotosByTypeClientProps = {
   title: string;
@@ -19,9 +18,5 @@ export type MotosByTypeClientProps = {
 };
 
 export default function MotosByTypeClient(props: MotosByTypeClientProps) {
-  return (
-    <UiAppProvider>
-      <MotosByTypeView {...props} />
-    </UiAppProvider>
-  );
+  return <MotosByTypeView {...props} />;
 }

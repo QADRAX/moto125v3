@@ -2,7 +2,6 @@ import "server-only";
 import { notFound } from "next/navigation";
 import type { Metadata, ResolvingMetadata } from "next";
 import {
-  articleCatalogHref,
   buildArticleFacetOptions,
   filterArticles,
   parseArticleCatalogSearchParams,
@@ -69,12 +68,6 @@ export default async function ArticulosTipoPagedPage(props: Props) {
       pagination={{
         page: info.page,
         totalPages: info.totalPages,
-        baseHref: pathname,
-        hrefForPage: (p) =>
-          articleCatalogHref(
-            p <= 1 ? pathname : `${pathname}/p/${p}`,
-            baseQuery,
-          ),
       }}
     />
   );

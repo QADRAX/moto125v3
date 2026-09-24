@@ -1,7 +1,6 @@
 import "server-only";
 import type { Metadata } from "next";
 import {
-  articleCatalogHref,
   buildArticleFacetOptions,
   filterArticles,
   parseArticleCatalogSearchParams,
@@ -41,12 +40,6 @@ export default async function ArticulosIndexPage(props: {
       pagination={{
         page: info.page,
         totalPages: info.totalPages,
-        baseHref: pathname,
-        hrefForPage: (p) =>
-          articleCatalogHref(
-            p <= 1 ? pathname : `${pathname}/p/${p}`,
-            query,
-          ),
       }}
     />
   );

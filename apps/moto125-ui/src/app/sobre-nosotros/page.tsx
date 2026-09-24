@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
+import { Container, Markdown } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import { buildSiteMetadataFromConfig } from "@/server/seo";
-import Markdown from "@/components/markdown/Markdown";
-import { Container } from "@/components/common/Container";
 
 export async function generateMetadata(): Promise<Metadata> {
   const state = await getMirrorState();
@@ -22,15 +21,12 @@ export default async function AboutUsPage() {
   const contentMd: string | undefined = state?.data?.pages?.aboutUs?.content;
 
   if (!contentMd || !contentMd.trim()) {
-    // No content -> no render
     return null;
   }
 
   return (
     <Container>
-        {
-            contentMd && <Markdown source={contentMd} className="prose-neutral" />
-        }
+      <Markdown source={contentMd} className="prose-neutral" />
     </Container>
   );
 }

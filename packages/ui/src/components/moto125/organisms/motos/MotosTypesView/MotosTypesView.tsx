@@ -17,8 +17,28 @@ import {
   clearTaxonomyNavQuery,
   filterMotoTypes,
 } from "../../../../../utils/catalog/taxonomyNav.js";
-import type { TaxonomyNavQuery } from "../../../../../utils/catalog/types.js";
+import {
+  catalogHref,
+  serializeMotoCatalogQuery,
+} from "../../../../../utils/catalog/searchParams.js";
+import type {
+  MotoCatalogQuery,
+  TaxonomyNavQuery,
+} from "../../../../../utils/catalog/types.js";
 import type { MotosTypesViewProps } from "./MotosTypesView.type.js";
+
+function taxonomyAsMotoQuery(q: TaxonomyNavQuery): MotoCatalogQuery {
+  return {
+    q: q.q,
+    includeActive: q.includeActive,
+    includeHistorical: q.includeHistorical,
+    activeOnly: q.includeActive !== false && q.includeHistorical !== true,
+    marcas: q.marcas,
+    powertrain: q.powertrain,
+    engineType: q.engineType,
+    normativa: q.normativa,
+  };
+}
 
 /** `/motos/[class]` type picker view with catalog navigation filters. */
 export function MotosTypesView({
@@ -28,11 +48,20 @@ export function MotosTypesView({
   counts,
   breadcrumbs,
   enableFilters = true,
+  query: controlledQuery,
+  pathname,
+  onQueryChange: controlledOnChange,
+  classSlug: classSlugProp,
 }: MotosTypesViewProps) {
   const m = useUiMessages();
-  const [query, setQuery] = React.useState<TaxonomyNavQuery>(() =>
+  const [internalQuery, setInternalQuery] = React.useState<TaxonomyNavQuery>(() =>
     clearTaxonomyNavQuery(),
   );
+
+  const isControlled = controlledQuery !== undefined;
+  const interactive = Boolean(controlledOnChange) || !isControlled;
+  const query = isControlled ? controlledQuery! : internalQuery;
+  const setQuery = controlledOnChange ?? setInternalQuery;
 
   const universe = (motos ?? []) as Moto[];
   const facets = React.useMemo(
@@ -50,6 +79,11 @@ export function MotosTypesView({
     return filterMotoTypes(motoTypes, universe, query);
   }, [enableFilters, universe, motoTypes, counts, query]);
 
+  const hrefQuery = React.useMemo(
+    () => serializeMotoCatalogQuery(taxonomyAsMotoQuery(query)),
+    [query],
+  );
+
   return (
     <Container>
       {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
@@ -61,7 +95,8 @@ export function MotosTypesView({
           query={query}
           facets={facets}
           optionCount={visible.length}
-          onQueryChange={setQuery}
+          onQueryChange={interactive ? setQuery : undefined}
+          pathname={interactive ? undefined : pathname}
         />
       ) : null}
       {visible.length === 0 ? (
@@ -72,14 +107,16 @@ export function MotosTypesView({
         <EntityGrid columns={2} columnsMd={3} gap="lg">
           {visible.map((type) => {
             const label = type.fullName ?? type.name ?? "Tipo";
-            const classSlug = slugify(type.motoClass?.name ?? title);
+            const classSlug =
+              classSlugProp ??
+              slugify(type.motoClass?.name ?? "");
             const typeSlug = slugify(type.name ?? type.fullName ?? label);
             return (
               <TaxonomyCard
                 key={type.documentId}
                 variant="type"
                 name={label}
-                href={`/motos/${classSlug}/${typeSlug}`}
+                href={catalogHref(`/motos/${classSlug}/${typeSlug}`, hrefQuery)}
                 imageUrl={mediaUrl(type.image?.url) ?? undefined}
                 count={type.matchCount || counts?.[type.documentId]}
               />

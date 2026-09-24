@@ -4,6 +4,7 @@ import type {
   MotoFacetOptions,
   SearchTab,
 } from "../../../../../utils/catalog/types.js";
+import type { PaginationHrefSpec } from "../../../../generic/molecules/navigation/Pagination/Pagination.type.js";
 
 export type SearchArticleResult = {
   article: Article;
@@ -39,7 +40,8 @@ export type SearchViewOwnProps = {
   pagination?: {
     page: number;
     totalPages: number;
-    hrefForPage: (p: number) => string;
+    /** Serializable — do not pass functions from RSC. */
+    hrefSpec: PaginationHrefSpec;
   };
 };
 

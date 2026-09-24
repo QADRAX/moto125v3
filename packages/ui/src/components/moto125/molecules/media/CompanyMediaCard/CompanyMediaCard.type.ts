@@ -7,6 +7,8 @@ export type CompanyMediaCardOwnProps = {
   /** Override card meta line (e.g. model counts). */
   meta?: string;
   badgeLabel?: string;
+  /** Extra query params appended to the brand href (preserves catalog filters). */
+  hrefQuery?: Record<string, string>;
 };
 
 export type CompanyMediaCardProps = CompanyMediaCardOwnProps &

@@ -17,6 +17,10 @@ import { slugify } from "../../../../../utils/slugify.js";
 import { filterMotos } from "../../../../../utils/catalog/filterMotos.js";
 import { buildMotoFacetOptions } from "../../../../../utils/catalog/facets.js";
 import { buildCatalogIconIndex } from "../../../../../utils/catalog/catalogIcons.js";
+import {
+  catalogHref,
+  serializeMotoCatalogQuery,
+} from "../../../../../utils/catalog/searchParams.js";
 import type { MotoCatalogQuery } from "../../../../../utils/catalog/types.js";
 import type { BrandMotoSectionsProps } from "./BrandMotoSections.type.js";
 
@@ -151,6 +155,11 @@ export function BrandMotoSections({
     [filtered, typeIndex],
   );
 
+  const hrefQuery = React.useMemo(
+    () => serializeMotoCatalogQuery(query),
+    [query],
+  );
+
   if (!universe.length) return null;
 
   return (
@@ -180,12 +189,16 @@ export function BrandMotoSections({
                   icon={section.icon}
                   label={section.label}
                   count={section.items.length}
-                  href={section.href}
+                  href={catalogHref(section.href, hrefQuery)}
                 />
               </Box>
               <EntityGrid columns={1} columnsSm={2} columnsLg={3} gap="md">
                 {section.items.map((moto) => (
-                  <MotoMediaGridItem key={moto.documentId} moto={moto} />
+                  <MotoMediaGridItem
+                    key={moto.documentId}
+                    moto={moto}
+                    hrefQuery={hrefQuery}
+                  />
                 ))}
               </EntityGrid>
             </Section>

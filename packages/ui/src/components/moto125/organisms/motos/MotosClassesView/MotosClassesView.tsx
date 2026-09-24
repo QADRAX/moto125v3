@@ -17,8 +17,26 @@ import {
   clearTaxonomyNavQuery,
   filterMotoClasses,
 } from "../../../../../utils/catalog/taxonomyNav.js";
+import {
+  catalogHref,
+  serializeMotoCatalogQuery,
+} from "../../../../../utils/catalog/searchParams.js";
+import type { MotoCatalogQuery } from "../../../../../utils/catalog/types.js";
 import type { TaxonomyNavQuery } from "../../../../../utils/catalog/types.js";
 import type { MotosClassesViewProps } from "./MotosClassesView.type.js";
+
+function taxonomyAsMotoQuery(q: TaxonomyNavQuery): MotoCatalogQuery {
+  return {
+    q: q.q,
+    includeActive: q.includeActive,
+    includeHistorical: q.includeHistorical,
+    activeOnly: q.includeActive !== false && q.includeHistorical !== true,
+    marcas: q.marcas,
+    powertrain: q.powertrain,
+    engineType: q.engineType,
+    normativa: q.normativa,
+  };
+}
 
 /** `/motos` class picker view with catalog navigation filters. */
 export function MotosClassesView({
@@ -28,11 +46,19 @@ export function MotosClassesView({
   breadcrumbs,
   title = "Selecciona la clase de moto",
   enableFilters = true,
+  query: controlledQuery,
+  pathname,
+  onQueryChange: controlledOnChange,
 }: MotosClassesViewProps) {
   const m = useUiMessages();
-  const [query, setQuery] = React.useState<TaxonomyNavQuery>(() =>
+  const [internalQuery, setInternalQuery] = React.useState<TaxonomyNavQuery>(() =>
     clearTaxonomyNavQuery(),
   );
+
+  const isControlled = controlledQuery !== undefined;
+  const interactive = Boolean(controlledOnChange) || !isControlled;
+  const query = isControlled ? controlledQuery! : internalQuery;
+  const setQuery = controlledOnChange ?? setInternalQuery;
 
   const universe = (motos ?? []) as Moto[];
   const facets = React.useMemo(
@@ -50,6 +76,11 @@ export function MotosClassesView({
     return filterMotoClasses(motoClasses, universe, query);
   }, [enableFilters, universe, motoClasses, counts, query]);
 
+  const hrefQuery = React.useMemo(
+    () => serializeMotoCatalogQuery(taxonomyAsMotoQuery(query)),
+    [query],
+  );
+
   return (
     <Container>
       {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
@@ -61,7 +92,8 @@ export function MotosClassesView({
           query={query}
           facets={facets}
           optionCount={visible.length}
-          onQueryChange={setQuery}
+          onQueryChange={interactive ? setQuery : undefined}
+          pathname={interactive ? undefined : pathname}
         />
       ) : null}
       {visible.length === 0 ? (
@@ -75,7 +107,7 @@ export function MotosClassesView({
               key={clazz.documentId}
               variant="class"
               name={clazz.name}
-              href={`/motos/${slugify(clazz.name)}`}
+              href={catalogHref(`/motos/${slugify(clazz.name)}`, hrefQuery)}
               imageUrl={mediaUrl(clazz.image?.url) ?? undefined}
               count={clazz.matchCount || counts?.[clazz.documentId]}
             />

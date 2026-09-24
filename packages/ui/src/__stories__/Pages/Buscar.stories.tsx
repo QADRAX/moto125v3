@@ -5,14 +5,6 @@ import { listArticles } from "@moto125/ui-fixtures/loaders";
 
 type StoryArgs = { query: string; page: number };
 
-function pageLink(q: string, p: number) {
-  const sp = new URLSearchParams();
-  if (q) sp.set("q", q);
-  if (p > 1) sp.set("p", String(p));
-  const qs = sp.toString();
-  return qs ? `/buscar?${qs}` : "/buscar";
-}
-
 const meta: Meta<StoryArgs> = {
   title: "Pages/Buscar",
   parameters: { layout: "fullscreen" },
@@ -24,7 +16,13 @@ export const SinQuery: StoryObj<StoryArgs> = {
   name: "Sin query",
   render: () => (
     <PageShell>
-      <SearchView query="" results={[]} total={0} rangeStart={1} />
+      <SearchView
+        query=""
+        tab="articulos"
+        articleResults={[]}
+        articleTotal={0}
+        articleRangeStart={1}
+      />
     </PageShell>
   ),
 };
@@ -45,15 +43,19 @@ export const ConResultados: StoryObj<StoryArgs> = {
       <PageShell>
         <SearchView
           query={q}
-          results={slice.map((article) => ({ article }))}
-          total={all.length}
-          rangeStart={all.length ? start + 1 : 1}
+          tab="articulos"
+          articleResults={slice.map((article) => ({ article }))}
+          articleTotal={all.length}
+          articleRangeStart={all.length ? start + 1 : 1}
           pagination={
             totalPages > 1
               ? {
                   page: safePage,
                   totalPages,
-                  hrefForPage: (p) => pageLink(q, p),
+                  hrefSpec: {
+                    pathname: "/buscar",
+                    query: q ? { q } : {},
+                  },
                 }
               : undefined
           }

@@ -5,8 +5,10 @@ import type { MotoClass, MotoType, Moto } from "@moto125/api-client";
 import {
   buildCatalogIconIndex,
   buildMotoFacetOptions,
+  catalogHref,
   filterMotos,
   parseMotoCatalogSearchParams,
+  serializeMotoCatalogQuery,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import { slugify } from "@/utils/utils";
@@ -66,6 +68,7 @@ export default async function MotosByTypePage(props: {
   const universe = getMotosByType(state, mt);
   const pathname = `/motos/${params.class}/${params.type}`;
   const query = parseMotoCatalogSearchParams(searchParams);
+  const hrefQuery = serializeMotoCatalogQuery(query);
   const icons = buildCatalogIconIndex({
     companies: state.data?.companies,
     motoTypes: state.data?.taxonomies?.motoTypes,
@@ -82,8 +85,11 @@ export default async function MotosByTypePage(props: {
       query={query}
       facets={facets}
       breadcrumbs={[
-        { label: "Motos", href: "/motos" },
-        { label: mc.name, href: `/motos/${params.class}` },
+        { label: "Motos", href: catalogHref("/motos", hrefQuery) },
+        {
+          label: mc.name,
+          href: catalogHref(`/motos/${params.class}`, hrefQuery),
+        },
         { label: mt.fullName ?? mt.name ?? "" },
       ]}
     />

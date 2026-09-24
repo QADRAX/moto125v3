@@ -22,6 +22,7 @@ export function MotoView({
   relatedByTypeHref,
   relatedByBrand,
   relatedByBrandHref,
+  hrefQuery,
 }: MotoViewProps) {
   const m = useUiMessages();
   const brandName = moto.company?.name;
@@ -31,7 +32,11 @@ export function MotoView({
       {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
       <MotoPageHeader moto={moto} />
       {generations?.length ? (
-        <MotoGenerationStrip current={moto} generations={generations} />
+        <MotoGenerationStrip
+          current={moto}
+          generations={generations}
+          hrefQuery={hrefQuery}
+        />
       ) : null}
       <MotoFichaTecnicaBlock ficha={moto.fichaTecnica} />
       {relatedByType?.length ? (
@@ -39,6 +44,7 @@ export function MotoView({
           title={m.catalog.relatedByType}
           motos={relatedByType}
           viewAllHref={relatedByTypeHref}
+          hrefQuery={hrefQuery}
         />
       ) : null}
       {relatedByBrand?.length && brandName ? (
@@ -46,6 +52,7 @@ export function MotoView({
           title={formatMessage(m.catalog.relatedByBrand, { brand: brandName })}
           motos={relatedByBrand}
           viewAllHref={relatedByBrandHref}
+          hrefQuery={hrefQuery}
         />
       ) : null}
       <RelatedArticlesList articles={relatedArticles} />

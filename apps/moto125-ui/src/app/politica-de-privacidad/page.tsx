@@ -1,4 +1,4 @@
-import { Container } from "@/components/common/Container";
+import { Container } from "@moto125/ui";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

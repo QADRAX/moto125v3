@@ -15,6 +15,7 @@ import type { ArticleViewProps } from "./ArticleView.type.js";
 export function ArticleView({
   article,
   relatedArticles = [],
+  markdownComponents,
 }: ArticleViewProps) {
   return (
     <Box>
@@ -26,6 +27,7 @@ export function ArticleView({
           youtubeTitle={article.title ?? article.slug}
           motos={article.relatedMotos}
           companies={article.relatedCompanies}
+          markdownComponents={markdownComponents}
         />
         <ArticleFooter article={article} />
       </Container>

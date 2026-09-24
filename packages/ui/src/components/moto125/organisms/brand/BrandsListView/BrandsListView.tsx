@@ -16,6 +16,7 @@ import {
   buildBrandListItems,
   filterBrandListItems,
 } from "../../../../../utils/catalog/brandCatalog.js";
+import { serializeBrandCatalogQuery } from "../../../../../utils/catalog/searchParams.js";
 import type { BrandCatalogQuery } from "../../../../../utils/catalog/types.js";
 import type { BrandsListViewProps } from "./BrandsListView.type.js";
 
@@ -32,12 +33,14 @@ export function BrandsListView({
   enableFilters = true,
   query: controlledQuery,
   onQueryChange,
+  pathname,
 }: BrandsListViewProps) {
   const m = useUiMessages();
   const [internalQuery, setInternalQuery] =
     React.useState<BrandCatalogQuery>(DEFAULT_QUERY);
 
-  const interactive = Boolean(onQueryChange) || controlledQuery === undefined;
+  const isControlled = controlledQuery !== undefined;
+  const interactive = Boolean(onQueryChange) || !isControlled;
   const query = controlledQuery ?? internalQuery;
   const setQuery = onQueryChange ?? setInternalQuery;
 
@@ -61,10 +64,15 @@ export function BrandsListView({
       return items.filter((i) => i.company.name.toLowerCase().includes(q));
     }
     if (!interactive) {
-      return items.filter((i) => i.activeCount > 0);
+      return filterBrandListItems(items, query, universeMotos);
     }
     return filterBrandListItems(items, query, universeMotos);
   }, [enableFilters, hasMotoUniverse, interactive, items, query, universeMotos]);
+
+  const hrefQuery = React.useMemo(
+    () => serializeBrandCatalogQuery(query),
+    [query],
+  );
 
   return (
     <Container>
@@ -76,7 +84,8 @@ export function BrandsListView({
         <BrandCatalogFilterBar
           query={query}
           facets={facets}
-          onQueryChange={setQuery}
+          onQueryChange={interactive ? setQuery : undefined}
+          pathname={interactive ? undefined : pathname}
         />
       ) : null}
       {filtered.length === 0 ? (
@@ -89,6 +98,7 @@ export function BrandsListView({
             <CompanyMediaCard
               key={item.company.documentId}
               company={item.company}
+              hrefQuery={hrefQuery}
               meta={formatMessage(m.catalog.brandModelsMeta, {
                 active: item.activeCount,
                 types: item.typeLabels.length,

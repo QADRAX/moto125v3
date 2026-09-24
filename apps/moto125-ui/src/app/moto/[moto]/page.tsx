@@ -3,11 +3,14 @@ import { notFound } from "next/navigation";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import type { Moto } from "@moto125/api-client";
 import {
+  catalogHref,
   catalogSlug,
   findMotoGenerations,
   findRelatedByBrand,
   findRelatedByType,
   motoCatalogHref,
+  parseMotoCatalogSearchParams,
+  serializeMotoCatalogQuery,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import { getThumbnailUrl, slugify } from "@/utils/utils";
@@ -20,6 +23,14 @@ function findMotoByParam(
 ): Moto | null {
   const motos = state?.data?.motos ?? [];
   return motos.find((m) => m.moto125Id === param) ?? null;
+}
+
+function withQuery(
+  href: string | undefined,
+  query: Record<string, string>,
+): string | undefined {
+  if (!href) return undefined;
+  return catalogHref(href, query);
 }
 
 export async function generateMetadata(props: {
@@ -51,25 +62,33 @@ export async function generateMetadata(props: {
 
 export default async function MotoDetailPage(props: {
   params: Promise<{ moto: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await props.params;
+  const searchParams = await props.searchParams;
   const state: ContentCacheRootState = await getMirrorState();
   const moto = findMotoByParam(state, params.moto);
 
   if (!moto) notFound();
+
+  const catalogQuery = parseMotoCatalogSearchParams(searchParams);
+  const hrefQuery = serializeMotoCatalogQuery(catalogQuery);
 
   const allMotos = state?.data?.motos ?? [];
   const mc = moto.motoType?.motoClass ?? null;
   const mt = moto.motoType ?? null;
 
   const crumbs: Array<{ label: string; href?: string }> = [
-    { label: "Motos", href: "/motos" },
+    { label: "Motos", href: withQuery("/motos", hrefQuery) },
   ];
 
   let typeListPath: string | undefined;
   if (mc?.name) {
     const classSlug = slugify(mc.name);
-    crumbs.push({ label: mc.name, href: `/motos/${classSlug}` });
+    crumbs.push({
+      label: mc.name,
+      href: withQuery(`/motos/${classSlug}`, hrefQuery),
+    });
   }
 
   if (mt?.name || mt?.fullName) {
@@ -78,14 +97,20 @@ export default async function MotoDetailPage(props: {
     const baseSegments = ["", "motos"];
     if (mc?.name) baseSegments.push(slugify(mc.name));
     typeListPath = baseSegments.concat(typeSlug).join("/");
-    crumbs.push({ label: typeLabel, href: typeListPath });
+    crumbs.push({
+      label: typeLabel,
+      href: withQuery(typeListPath, hrefQuery),
+    });
   }
 
   let brandPath: string | undefined;
   if (moto.company) {
     const companyNameSlug = slugify(moto.company.name);
     brandPath = `/marcas/${companyNameSlug}`;
-    crumbs.push({ label: moto.company.name, href: brandPath });
+    crumbs.push({
+      label: moto.company.name,
+      href: withQuery(brandPath, hrefQuery),
+    });
   }
 
   crumbs.push({ label: moto.fullName ?? moto.modelName });
@@ -102,20 +127,24 @@ export default async function MotoDetailPage(props: {
 
   const relatedByTypeHref = typeListPath
     ? motoCatalogHref(typeListPath, {
+        ...catalogQuery,
         activeOnly: true,
         marcas: moto.company?.name
           ? [catalogSlug(moto.company.name)]
-          : undefined,
+          : catalogQuery.marcas,
       })
     : undefined;
 
   const relatedByBrandHref =
     brandPath && mt?.name
       ? motoCatalogHref(brandPath, {
+          ...catalogQuery,
           activeOnly: true,
           tipos: [catalogSlug(mt.name)],
         })
-      : brandPath;
+      : brandPath
+        ? withQuery(brandPath, hrefQuery)
+        : undefined;
 
   return (
     <>
@@ -129,6 +158,7 @@ export default async function MotoDetailPage(props: {
         relatedByTypeHref={relatedByTypeHref}
         relatedByBrand={relatedByBrand}
         relatedByBrandHref={relatedByBrandHref}
+        hrefQuery={hrefQuery}
       />
     </>
   );

@@ -11,7 +11,7 @@ export type ArticlesListViewOwnProps = {
   articles: Article[];
   pagination?: Pick<
     PaginationProps,
-    "page" | "totalPages" | "baseHref" | "hrefForPage"
+    "page" | "totalPages" | "baseHref" | "hrefForPage" | "hrefSpec"
   >;
   allEmphasis?: boolean;
   titleVisuallyHidden?: boolean;

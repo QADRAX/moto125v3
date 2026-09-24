@@ -17,7 +17,7 @@ import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGri
 import { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
 import { MotoCatalogFilterBar } from "../../../molecules/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
 import { FilterChip } from "../../../../generic/molecules/forms/FilterChip/FilterChip.js";
-import { catalogHref } from "../../../../../utils/catalog/searchParams.js";
+import { catalogHref, serializeMotoCatalogQuery } from "../../../../../utils/catalog/searchParams.js";
 import type { SearchTab } from "../../../../../utils/catalog/types.js";
 import type { SearchViewProps } from "./SearchView.type.js";
 
@@ -46,6 +46,11 @@ export function SearchView({
   pagination,
 }: SearchViewProps) {
   const m = useUiMessages();
+
+  const motoHrefQuery = motoQuery
+    ? serializeMotoCatalogQuery(motoQuery)
+    : undefined;
+  const brandHrefQuery = query ? { q: query } : undefined;
 
   const tabs: { id: SearchTab; label: string; count: number }[] = [
     { id: "articulos", label: m.catalog.tabArticles, count: articleTotal },
@@ -144,7 +149,11 @@ export function SearchView({
               ) : null}
               <EntityGrid columns={2} columnsMd={3} gap="lg">
                 {motoResults.map(({ moto }) => (
-                  <MotoMediaGridItem key={moto.documentId} moto={moto} />
+                  <MotoMediaGridItem
+                    key={moto.documentId}
+                    moto={moto}
+                    hrefQuery={motoHrefQuery}
+                  />
                 ))}
               </EntityGrid>
             </>
@@ -153,7 +162,11 @@ export function SearchView({
           {tab === "marcas" ? (
             <EntityGrid columns={2} columnsMd={3} columnsLg={4} gap="lg">
               {brandResults.map(({ company }) => (
-                <CompanyMediaCard key={company.documentId} company={company} />
+                <CompanyMediaCard
+                  key={company.documentId}
+                  company={company}
+                  hrefQuery={brandHrefQuery}
+                />
               ))}
             </EntityGrid>
           ) : null}
@@ -162,7 +175,7 @@ export function SearchView({
             <Pagination
               page={pagination.page}
               totalPages={pagination.totalPages}
-              hrefForPage={pagination.hrefForPage}
+              hrefSpec={pagination.hrefSpec}
             />
           ) : null}
         </>

@@ -1,35 +1,46 @@
-import HomeFeatured from "@/components/home/homeFeatured/HomeFeatured";
-import CategoryLatest from "@/components/home/categoryLatest/CategoryLatest";
-import { Container } from "@/components/common/Container";
+import {
+  HomeView,
+  mapArticleToFeaturedItem,
+  slugify,
+} from "@moto125/ui";
+import { pickLatestArticles } from "@/server/selectors";
+import { getMirrorState } from "@/server/dataMirror";
 
 export async function generateMetadata() {
   return {
-    alternates: { canonical: "/" }
+    alternates: { canonical: "/" },
   };
 }
 
 export default async function Home() {
-  return (
-    <>
-      <HomeFeatured />
+  const state = await getMirrorState();
+  const featuredPool = pickLatestArticles(state, 4);
+  if (!featuredPool.length) return null;
 
-      <Container>
-        <CategoryLatest
-            articleType="PRUEBAS"
-            limit={10}
-            headerText="ÚLTIMAS PRUEBAS"
-          />
-          <CategoryLatest
-            articleType="ACTUALIDAD"
-            limit={10}
-            headerText="ÚLTIMAS NOVEDADES"
-          />
-          <CategoryLatest
-            articleType="INICIACIÓN"
-            limit={10}
-            headerText="ÚLTIMOS REPORTAJES"
-          />
-      </Container>
-    </>
+  const [hero, ...rest] = featuredPool;
+
+  const categoryDefs = [
+    ["PRUEBAS", "ÚLTIMAS PRUEBAS"],
+    ["ACTUALIDAD", "ÚLTIMAS NOVEDADES"],
+    ["INICIACIÓN", "ÚLTIMOS REPORTAJES"],
+  ] as const;
+
+  const categories = categoryDefs.map(([type, title]) => {
+    const articles = pickLatestArticles(state, 10, type);
+    return {
+      title,
+      moreHref: `/articulos/tipo/${slugify(type)}`,
+      articles,
+    };
+  });
+
+  return (
+    <HomeView
+      featured={{
+        hero: mapArticleToFeaturedItem(hero),
+        items: rest.map(mapArticleToFeaturedItem),
+      }}
+      categories={categories}
+    />
   );
 }

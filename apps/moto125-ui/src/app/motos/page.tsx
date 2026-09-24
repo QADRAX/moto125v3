@@ -2,34 +2,55 @@ import "server-only";
 import { redirect, notFound } from "next/navigation";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import type { MotoClass } from "@moto125/api-client";
+import {
+  catalogHref,
+  parseMotoCatalogSearchParams,
+  serializeMotoCatalogQuery,
+  slugify,
+} from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
-import { slugify } from "@/utils/utils";
-import ClassGrid from "@/components/motos/ClassGrid";
-import Breadcrumbs from "@/components/common/Breadcrumbs";
-import { Container } from "@/components/common/Container";
+import MotosClassesClient from "@/components/motos/MotosClassesClient";
 
 function getClasses(state: ContentCacheRootState): MotoClass[] {
   return state?.data?.taxonomies?.motoClasses ?? [];
 }
 
-export default async function MotosClassesPage() {
+export default async function MotosClassesPage(props: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const searchParams = await props.searchParams;
   const state: ContentCacheRootState = await getMirrorState();
   const classes = getClasses(state).filter(Boolean);
   if (!classes.length) notFound();
 
+  const motoQuery = parseMotoCatalogSearchParams(searchParams);
+  const hrefQuery = serializeMotoCatalogQuery(motoQuery);
+
   if (classes.length === 1) {
     const only = classes[0];
-    redirect(`/motos/${slugify(only.name)}`);
+    redirect(catalogHref(`/motos/${slugify(only.name)}`, hrefQuery));
   }
 
+  const motos = state?.data?.motos ?? [];
+  const query = {
+    q: motoQuery.q,
+    includeActive: motoQuery.includeActive,
+    includeHistorical: motoQuery.includeHistorical,
+    marcas: motoQuery.marcas,
+    powertrain: motoQuery.powertrain,
+    engineType: motoQuery.engineType,
+    normativa: motoQuery.normativa,
+  };
+
   return (
-    <Container>
-      <Breadcrumbs items={[{ label: "Motos" }]} />
-      <h1 className="mb-6 text-3xl font-semibold">
-        Selecciona la clase de moto
-      </h1>
-      <ClassGrid classes={classes} />
-    </Container>
+    <MotosClassesClient
+      motoClasses={classes}
+      motos={motos}
+      breadcrumbs={[{ label: "Motos" }]}
+      enableFilters
+      query={query}
+      pathname="/motos"
+    />
   );
 }
 
@@ -37,6 +58,6 @@ export async function generateMetadata() {
   return {
     title: "Motos por clase",
     description: "Explora scooters y motos por clase.",
-    alternates: { canonical: "/motos" }
+    alternates: { canonical: "/motos" },
   };
 }

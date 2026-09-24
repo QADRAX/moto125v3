@@ -87,6 +87,7 @@ export function ArticlesListView({
             page={pagination.page}
             totalPages={pagination.totalPages}
             baseHref={pagination.baseHref}
+            hrefSpec={pagination.hrefSpec}
             hrefForPage={pagination.hrefForPage}
           />
         </Box>

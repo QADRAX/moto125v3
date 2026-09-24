@@ -3,10 +3,10 @@ import { MotoMediaCard } from "../../molecules/media/MotoMediaCard/MotoMediaCard
 import type { MotoMediaGridItemProps } from "./MotoMediaGridItem.type.js";
 
 /** Grid tile wrapping {@link MotoMediaCard} with moto125 hover lift. */
-export function MotoMediaGridItem({ moto }: MotoMediaGridItemProps) {
+export function MotoMediaGridItem({ moto, hrefQuery }: MotoMediaGridItemProps) {
   return (
     <Box width="full" hoverScale="subtle">
-      <MotoMediaCard moto={moto} />
+      <MotoMediaCard moto={moto} hrefQuery={hrefQuery} />
     </Box>
   );
 }

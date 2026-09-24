@@ -5,6 +5,7 @@ import type {
 import type {
   ArticleCatalogQuery,
   ArticleCatalogSort,
+  BrandCatalogQuery,
   MotoCatalogQuery,
   MotoCatalogSort,
   SearchTab,
@@ -355,4 +356,46 @@ export function hasActiveArticleFilters(query: ArticleCatalogQuery): boolean {
 
 export function clearArticleCatalogQuery(): ArticleCatalogQuery {
   return {};
+}
+
+/** Map moto URL params onto brand-index filters. */
+export function parseBrandCatalogSearchParams(
+  params: SearchParamsLike | SearchParamsRecord,
+): BrandCatalogQuery {
+  const moto = parseMotoCatalogSearchParams(params);
+  return {
+    q: moto.q,
+    withActiveMotos: moto.includeActive !== false,
+    includeHistorical: moto.includeHistorical === true,
+    tipos: moto.tipos,
+    clases: moto.clases,
+    powertrain: moto.powertrain,
+    engineType: moto.engineType,
+  };
+}
+
+export function serializeBrandCatalogQuery(
+  query: BrandCatalogQuery,
+): Record<string, string> {
+  return serializeMotoCatalogQuery({
+    q: query.q,
+    includeActive: query.withActiveMotos !== false,
+    includeHistorical: query.includeHistorical === true,
+    tipos: query.tipos,
+    clases: query.clases,
+    powertrain: query.powertrain,
+    engineType: query.engineType,
+  });
+}
+
+export function brandCatalogHref(
+  pathname: string,
+  query: BrandCatalogQuery,
+  patch?: Partial<BrandCatalogQuery>,
+  extra?: Record<string, string | undefined>,
+): string {
+  return catalogHref(pathname, {
+    ...serializeBrandCatalogQuery({ ...query, ...patch }),
+    ...extra,
+  });
 }

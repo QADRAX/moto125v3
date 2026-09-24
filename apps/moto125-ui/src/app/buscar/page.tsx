@@ -2,7 +2,6 @@ import "server-only";
 import {
   buildCatalogIconIndex,
   buildMotoFacetOptions,
-  catalogHref,
   filterArticles,
   filterMotos,
   makeArticleSnippet,
@@ -92,6 +91,10 @@ export default async function SearchPage(props: Props) {
   const start = (page - 1) * PAGE_SIZE;
   const articleSlice = articleHits.slice(start, start + PAGE_SIZE);
 
+  const searchQueryRecord: Record<string, string> = {};
+  if (q) searchQueryRecord.q = q;
+  if (tab && tab !== "articulos") searchQueryRecord.tab = tab;
+
   return (
     <SearchClient
       query={q}
@@ -111,11 +114,10 @@ export default async function SearchPage(props: Props) {
           ? {
               page,
               totalPages,
-              hrefForPage: (p) =>
-                catalogHref("/buscar", {
-                  q: q || undefined,
-                  p: p > 1 ? String(p) : undefined,
-                }),
+              hrefSpec: {
+                pathname: "/buscar",
+                query: searchQueryRecord,
+              },
             }
           : undefined
       }

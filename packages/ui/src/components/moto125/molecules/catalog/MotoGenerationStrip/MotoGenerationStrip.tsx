@@ -7,10 +7,13 @@ import { Section } from "../../../../generic/molecules/content/Section/Section.j
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
 import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { catalogHref } from "../../../../../utils/catalog/searchParams.js";
 
 export type MotoGenerationStripProps = {
   current: Moto;
   generations: Moto[];
+  /** Preserves catalog filters on generation links. */
+  hrefQuery?: Record<string, string>;
   className?: string;
 };
 
@@ -18,6 +21,7 @@ export type MotoGenerationStripProps = {
 export function MotoGenerationStrip({
   current,
   generations,
+  hrefQuery,
   className,
 }: MotoGenerationStripProps) {
   const m = useUiMessages();
@@ -63,7 +67,7 @@ export function MotoGenerationStrip({
           return (
             <Link
               key={moto.documentId}
-              href={`/moto/${moto.moto125Id}`}
+              href={catalogHref(`/moto/${moto.moto125Id}`, hrefQuery ?? {})}
               className="no-underline"
             >
               {inner}

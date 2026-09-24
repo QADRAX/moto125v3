@@ -20,6 +20,7 @@ export function SiteLayout({
   footerNavLinks = [],
   socialLinks = [],
   footerBottom,
+  footerExtraNavSlot,
   onSearch,
   showSearch = true,
   stickyHeader = true,
@@ -44,6 +45,7 @@ export function SiteLayout({
         navLinks={footerNavLinks}
         socialLinks={socialLinks}
         bottom={footerBottom}
+        extraNavSlot={footerExtraNavSlot}
       />
     </Stack>
   );

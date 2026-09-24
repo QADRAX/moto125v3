@@ -1,5 +1,6 @@
 import type { Article, Company, Moto } from "@moto125/domain-types";
 import type { MediaCardItem } from "../../components/moto125/molecules/media/MediaCard/MediaCard.type.js";
+import { slugify } from "../../utils/slugify.js";
 
 function mediaUrl(url?: string | null): string | undefined {
   if (!url) return undefined;
@@ -65,7 +66,7 @@ export function mapMotoToMediaCardItem(moto: Moto): MediaCardItem {
 
 export function mapCompanyToMediaCardItem(company: Company): MediaCardItem {
   return {
-    href: `/marcas/${company.name.toLowerCase().replace(/\s+/g, "-")}`,
+    href: `/marcas/${slugify(company.name)}`,
     title: company.name,
     imageUrl: mediaUrl(company.image?.url),
     imageAlt: company.image?.alternativeText ?? company.name,

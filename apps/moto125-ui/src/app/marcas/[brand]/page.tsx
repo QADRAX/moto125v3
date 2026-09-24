@@ -6,16 +6,14 @@ import type { Company, Moto } from "@moto125/api-client";
 import {
   buildCatalogIconIndex,
   buildMotoFacetOptions,
+  catalogHref,
   parseMotoCatalogSearchParams,
+  serializeMotoCatalogQuery,
+  slugify,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
-import Breadcrumbs from "@/components/common/Breadcrumbs";
-import { slugify } from "@/utils/utils";
-import BrandHeader from "@/components/brands/BrandHeader";
-import BrandMotoListClient from "@/components/brands/BrandMotoListClient";
-import { Container } from "@/components/common/Container";
 import { BrandJsonLdFromCompany } from "@/components/seo/BrandJsonLd";
-import RelatedArticles from "@/components/articles/RelatedArticles";
+import BrandDetailClient from "@/components/brands/BrandDetailClient";
 
 function findCompanyBySlug(
   state: ContentCacheRootState,
@@ -69,6 +67,7 @@ export default async function BrandDetailPage(props: {
   const motoTypes = state?.data?.taxonomies?.motoTypes ?? [];
   const pathname = `/marcas/${params.brand}`;
   const query = parseMotoCatalogSearchParams(searchParams);
+  const hrefQuery = serializeMotoCatalogQuery(query);
   const icons = buildCatalogIconIndex({
     companies: state.data?.companies,
     motoTypes: state.data?.taxonomies?.motoTypes,
@@ -77,22 +76,21 @@ export default async function BrandDetailPage(props: {
   const facets = buildMotoFacetOptions(motos, query, icons);
 
   return (
-    <Container>
+    <>
       <BrandJsonLdFromCompany company={company} />
-      <Breadcrumbs
-        items={[{ label: "Marcas", href: "/marcas" }, { label: company.name }]}
-      />
-      <BrandHeader company={company} />
-      {company.articles && <RelatedArticles articles={company.articles} />}
-      <BrandMotoListClient
+      <BrandDetailClient
+        company={company}
+        breadcrumbs={[
+          { label: "Marcas", href: catalogHref("/marcas", hrefQuery) },
+          { label: company.name },
+        ]}
+        relatedArticles={company.articles ?? []}
         motos={motos}
         motoTypes={motoTypes}
-        title={`Modelos 125 de ${company.name}`}
         pathname={pathname}
         query={query}
         facets={facets}
-        className="mt-8"
       />
-    </Container>
+    </>
   );
 }

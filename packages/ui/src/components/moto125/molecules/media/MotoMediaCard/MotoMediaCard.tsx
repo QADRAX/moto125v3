@@ -9,6 +9,7 @@ import { CardActionArea } from "../../../../generic/atoms/surfaces/CardActionAre
 import { CardMedia } from "../../../../generic/atoms/surfaces/CardMedia/CardMedia.js";
 import { CardContent } from "../../../../generic/atoms/surfaces/CardContent/CardContent.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
+import { catalogHref } from "../../../../../utils/catalog/searchParams.js";
 import type { MotoMediaCardProps } from "./MotoMediaCard.type.js";
 
 function formatNormativa(n?: string | null): string {
@@ -20,13 +21,13 @@ function formatNormativa(n?: string | null): string {
  * Catalog moto card — parity with moto125-ui MotoCard
  * (aspect-video cover, En tiendas chip, title + company + normativa pill).
  */
-export function MotoMediaCard({ moto }: MotoMediaCardProps) {
+export function MotoMediaCard({ moto, hrefQuery }: MotoMediaCardProps) {
   const image = moto.images?.[0];
   const imageUrl = mediaUrl(image?.url);
   const title = moto.fullName ?? moto.modelName;
   const company = moto.company?.name;
   const normativa = formatNormativa(moto.normativa);
-  const href = `/moto/${moto.moto125Id}`;
+  const href = catalogHref(`/moto/${moto.moto125Id}`, hrefQuery ?? {});
   const ariaLabel = company ? `${title} — ${company}` : title;
 
   return (

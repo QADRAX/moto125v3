@@ -12,7 +12,11 @@ import {
 } from "../../../../../utils/catalog/taxonomyNav.js";
 import { resolveQueryPowertrain } from "../../../../../utils/catalog/filterMotos.js";
 import { powertrainLabel } from "../../../../../utils/catalog/powertrain.js";
-import { toggleFacetValue } from "../../../../../utils/catalog/searchParams.js";
+import {
+  motoCatalogHref,
+  toggleFacetValue,
+} from "../../../../../utils/catalog/searchParams.js";
+import type { MotoCatalogQuery } from "../../../../../utils/catalog/types.js";
 import { FilterSearchField } from "../../../../generic/molecules/forms/FilterSearchField/FilterSearchField.js";
 import type { FilterSearchChip } from "../../../../generic/molecules/forms/FilterSearchField/FilterSearchField.js";
 import { IconFacetMenu } from "../../../../generic/molecules/forms/IconFacetMenu/IconFacetMenu.js";
@@ -25,9 +29,25 @@ export type TaxonomyNavFilterBarProps = {
   query: TaxonomyNavQuery;
   facets: TaxonomyNavFacetOptions;
   optionCount: number;
-  onQueryChange: (query: TaxonomyNavQuery) => void;
+  /** Interactive mode. Omit (with `pathname`) for URL navigation. */
+  onQueryChange?: (query: TaxonomyNavQuery) => void;
+  /** URL mode: navigate via moto catalog query params. */
+  pathname?: string;
   className?: string;
 };
+
+function taxonomyAsMotoQuery(q: TaxonomyNavQuery): MotoCatalogQuery {
+  return {
+    q: q.q,
+    includeActive: q.includeActive,
+    includeHistorical: q.includeHistorical,
+    activeOnly: q.includeActive !== false && q.includeHistorical !== true,
+    marcas: q.marcas,
+    powertrain: q.powertrain,
+    engineType: q.engineType,
+    normativa: q.normativa,
+  };
+}
 
 function toggleBtnClass(on: boolean): string {
   return cn(
@@ -44,12 +64,13 @@ export function TaxonomyNavFilterBar({
   facets,
   optionCount,
   onQueryChange,
+  pathname = "",
   className,
 }: TaxonomyNavFilterBarProps) {
   const m = useUiMessages();
+  const interactive = Boolean(onQueryChange);
   const includeActive = query.includeActive === true;
   const includeHistorical = query.includeHistorical === true;
-  // Default when unset: Solo en tiendas on
   const activeOn =
     query.includeActive === undefined && query.includeHistorical === undefined
       ? true
@@ -58,7 +79,28 @@ export function TaxonomyNavFilterBar({
   const powertrain = resolveQueryPowertrain(query) ?? [];
 
   const apply = (patch: Partial<TaxonomyNavQuery>) => {
-    onQueryChange({ ...query, ...patch });
+    const next = { ...query, ...patch };
+    if (interactive) {
+      onQueryChange?.(next);
+      return;
+    }
+    if (pathname) {
+      window.location.assign(
+        motoCatalogHref(pathname, taxonomyAsMotoQuery(next)),
+      );
+    }
+  };
+
+  const navigateClear = () => {
+    if (interactive) {
+      onQueryChange?.(clearTaxonomyNavQuery());
+      return;
+    }
+    if (pathname) {
+      window.location.assign(
+        motoCatalogHref(pathname, taxonomyAsMotoQuery(clearTaxonomyNavQuery())),
+      );
+    }
   };
 
   const chips: FilterSearchChip[] = [];
@@ -107,9 +149,7 @@ export function TaxonomyNavFilterBar({
           placeholder={m.catalog.searchTaxonomy}
           ariaLabel={m.catalog.searchTaxonomy}
           onClearAll={
-            hasActiveTaxonomyNavFilters(query)
-              ? () => onQueryChange(clearTaxonomyNavQuery())
-              : undefined
+            hasActiveTaxonomyNavFilters(query) ? navigateClear : undefined
           }
           clearAllLabel={m.catalog.clearAll}
         />
