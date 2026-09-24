@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { PageShell } from "../_helpers/PageShell";
 import { Container } from "../../components/generic/atoms/layout/Container/Container";
 import { Heading } from "../../components/generic/atoms/typography/Heading/Heading";
-import { EntityGrid } from "../../components/generic/organisms/layout/EntityGrid/EntityGrid";
-import { ArticleMediaCard } from "../../components/moto125/organisms/media/ArticleMediaCard/ArticleMediaCard";
+import { EntityGrid } from "../../components/generic/molecules/layout/EntityGrid/EntityGrid";
+import { ArticleMediaCard } from "../../components/moto125/molecules/media/ArticleMediaCard/ArticleMediaCard";
 import { articlesCardGrid } from "../../fixtures/loaders";
 
 const meta: Meta = {

@@ -139,10 +139,9 @@ export type { BadgeLinkProps } from "./molecules/navigation/BadgeLink/BadgeLink.
 export { ActiveFilterToggle } from "./molecules/forms/ActiveFilterToggle/ActiveFilterToggle.js";
 export type { ActiveFilterToggleProps } from "./molecules/forms/ActiveFilterToggle/ActiveFilterToggle.type.js";
 
-export { Markdown } from "./molecules/content/Markdown/Markdown.js";
-export type { MarkdownProps } from "./molecules/content/Markdown/Markdown.type.js";
-export { createMarkdownComponents } from "./molecules/content/Markdown/createMarkdownComponents.js";
-export { defaultMarkdownComponents } from "./molecules/content/Markdown/defaultMarkdownComponents.js";
+export { Markdown } from "./organisms/content/Markdown/Markdown.js";
+export type { MarkdownProps } from "./organisms/content/Markdown/Markdown.type.js";
+export { defaultMarkdownComponents } from "./molecules/content/DefaultMarkdownComponents/defaultMarkdownComponents.js";
 
 export { ZoomableImage } from "./molecules/media/ZoomableImage/ZoomableImage.js";
 export type { ZoomableImageProps } from "./molecules/media/ZoomableImage/ZoomableImage.type.js";
@@ -153,8 +152,8 @@ export type { YouTubeEmbedProps } from "./molecules/media/YouTubeEmbed/YouTubeEm
 export { YouTubeLink } from "./molecules/media/YouTubeLink/YouTubeLink.js";
 export type { YouTubeLinkProps } from "./molecules/media/YouTubeLink/YouTubeLink.type.js";
 
-export { EntityGrid } from "./organisms/layout/EntityGrid/EntityGrid.js";
-export type { EntityGridProps } from "./organisms/layout/EntityGrid/EntityGrid.type.js";
+export { EntityGrid } from "./molecules/layout/EntityGrid/EntityGrid.js";
+export type { EntityGridProps } from "./molecules/layout/EntityGrid/EntityGrid.type.js";
 
 export { AutoCarousel } from "./organisms/media/AutoCarousel/AutoCarousel.js";
 export type { AutoCarouselProps } from "./organisms/media/AutoCarousel/AutoCarousel.type.js";

@@ -1,6 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import type { ReactNode } from "react";
 import { SiteHeader } from "./SiteHeader";
 import { SITE } from "../../../../stories/_helpers/site";
+import { Container } from "../../../../generic/atoms/layout/Container/Container";
+import { Text } from "../../../../generic/atoms/typography/Text/Text";
+import { Heading } from "../../../../generic/atoms/typography/Heading/Heading";
+import { Stack } from "../../../../generic/atoms/layout/Stack/Stack";
 
 const meta: Meta<typeof SiteHeader> = {
   title: "Moto125/Organisms/Chrome/SiteHeader",
@@ -11,12 +16,41 @@ export default meta;
 
 type Story = StoryObj<typeof SiteHeader>;
 
-export const StickyLogoOnly: Story = {
+function LongPage({ children }: { children?: ReactNode }) {
+  return (
+    <>
+      {children}
+      <Container>
+        <Stack gap="md">
+          <Heading level={1} sx={{ textTransform: "uppercase" }}>
+            Header sticky
+          </Heading>
+          <Text>
+            Un solo header fijo al hacer scroll. En móvil, el menú hamburguesa
+            abre el drawer.
+          </Text>
+          {Array.from({ length: 24 }).map((_, i) => (
+            <Text key={i}>
+              Bloque de contenido #{i + 1}. Motos 125, scooters y carnet B.
+            </Text>
+          ))}
+        </Stack>
+      </Container>
+    </>
+  );
+}
+
+export const LogoOnly: Story = {
+  name: "Logo only (sticky)",
   args: {
     siteName: SITE.name,
     logoUrl: SITE.logoUrl,
+    logoAlt: SITE.name,
     navItems: [...SITE.navItems],
-    sticky: true,
-    onOpenMenu: () => undefined,
   },
+  render: (args) => (
+    <LongPage>
+      <SiteHeader {...args} />
+    </LongPage>
+  ),
 };

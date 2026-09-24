@@ -3,10 +3,13 @@ import { renderWithUi, screen } from "../../../../../test/renderWithUi.js";
 import { SiteHeader } from "./SiteHeader.js";
 
 describe("SiteHeader", () => {
-  it("renders main header landmark", () => {
+  it("renders site header landmark", () => {
     renderWithUi(
-      <SiteHeader siteName="Moto125.cc" navItems={[{ key: "motos", label: "Motos", href: "/motos" }]} id="main-header" />,
+      <SiteHeader
+        siteName="Moto125.cc"
+        navItems={[{ key: "motos", label: "Motos", href: "/motos" }]}
+      />,
     );
-    expect(document.getElementById("main-header")).toBeInTheDocument();
+    expect(screen.getByRole("banner")).toBeInTheDocument();
   });
 });

@@ -7,8 +7,8 @@ import { Breadcrumbs } from "../../components/generic/molecules/navigation/Bread
 import { Badge } from "../../components/generic/atoms/feedback/Badge/Badge";
 import { Image } from "../../components/generic/atoms/media/Image/Image";
 import { SectionHeader } from "../../components/generic/molecules/content/SectionHeader/SectionHeader";
-import { EntityGrid } from "../../components/generic/organisms/layout/EntityGrid/EntityGrid";
-import { ArticleMediaCard } from "../../components/moto125/organisms/media/ArticleMediaCard/ArticleMediaCard";
+import { EntityGrid } from "../../components/generic/molecules/layout/EntityGrid/EntityGrid";
+import { ArticleMediaCard } from "../../components/moto125/molecules/media/ArticleMediaCard/ArticleMediaCard";
 import { articlesCardGrid, motoDetailFull } from "../../fixtures/loaders";
 
 const meta: Meta = {

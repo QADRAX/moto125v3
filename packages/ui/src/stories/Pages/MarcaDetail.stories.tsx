@@ -5,10 +5,10 @@ import { Heading } from "../../components/generic/atoms/typography/Heading/Headi
 import { Text } from "../../components/generic/atoms/typography/Text/Text";
 import { Breadcrumbs } from "../../components/generic/molecules/navigation/Breadcrumbs/Breadcrumbs";
 import { SectionHeader } from "../../components/generic/molecules/content/SectionHeader/SectionHeader";
-import { EntityGrid } from "../../components/generic/organisms/layout/EntityGrid/EntityGrid";
+import { EntityGrid } from "../../components/generic/molecules/layout/EntityGrid/EntityGrid";
 import { Image } from "../../components/generic/atoms/media/Image/Image";
-import { MotoMediaCard } from "../../components/moto125/organisms/media/MotoMediaCard/MotoMediaCard";
-import { ArticleMediaCard } from "../../components/moto125/organisms/media/ArticleMediaCard/ArticleMediaCard";
+import { MotoMediaCard } from "../../components/moto125/molecules/media/MotoMediaCard/MotoMediaCard";
+import { ArticleMediaCard } from "../../components/moto125/molecules/media/ArticleMediaCard/ArticleMediaCard";
 import {
   articlesCardGrid,
   brandDetailFull,

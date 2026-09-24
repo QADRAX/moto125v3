@@ -13,3 +13,5 @@ export type {
   NavMenuLink,
   ArticleTypeNavInput,
 } from "./nav/navModel.js";
+
+export { articleMarkdownComponents } from "./markdown/articleMarkdownComponents.js";

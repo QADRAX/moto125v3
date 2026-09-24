@@ -2,19 +2,17 @@
 
 import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
-import { ArticleMarkdown } from "../../../molecules/content/ArticleMarkdown/ArticleMarkdown.js";
-import { YouTubeEmbed } from "../../../../generic/molecules/media/YouTubeEmbed/YouTubeEmbed.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { FortalezasDebilidadesBlock } from "../../specs/FortalezasDebilidadesBlock/FortalezasDebilidadesBlock.js";
-import { PrestacionesBlock } from "../../specs/PrestacionesBlock/PrestacionesBlock.js";
-import { MotoMediaCard } from "../../media/MotoMediaCard/MotoMediaCard.js";
-import { CompanyMediaCard } from "../../media/CompanyMediaCard/CompanyMediaCard.js";
+import { ArticleMarkdown } from "../../../molecules/content/ArticleMarkdown/ArticleMarkdown.js";
+import { FortalezasDebilidadesBlock } from "../../../molecules/specs/FortalezasDebilidadesBlock/FortalezasDebilidadesBlock.js";
+import { PrestacionesBlock } from "../../../molecules/specs/PrestacionesBlock/PrestacionesBlock.js";
+import { ArticleVideoSection } from "../../../molecules/article/ArticleVideoSection/ArticleVideoSection.js";
+import { ArticleRelatedMotosSection } from "../../../molecules/article/ArticleRelatedMotosSection/ArticleRelatedMotosSection.js";
+import { ArticleRelatedCompaniesSection } from "../../../molecules/article/ArticleRelatedCompaniesSection/ArticleRelatedCompaniesSection.js";
 import type { ArticleContentProps } from "./ArticleContent.type.js";
 
 /**
- * Renders article CMS blocks (markdown, pros/contras, prestaciones) plus optional
- * YouTube embed and related moto/brand cards.
+ * Article body orchestrator: CMS blocks + optional video and related entity sections.
  */
 export function ArticleContent({
   blocks,
@@ -61,50 +59,13 @@ export function ArticleContent({
       })}
 
       {youtubeLink ? (
-        <Box component="section" sx={{ mb: "lg", spaceY: "md" }}>
-          <SectionHeader>Vídeo de Youtube</SectionHeader>
-          <YouTubeEmbed src={youtubeLink} title={youtubeTitle ?? "Vídeo"} />
-        </Box>
+        <ArticleVideoSection src={youtubeLink} title={youtubeTitle} />
       ) : null}
 
-      {motos?.length ? (
-        <Box component="section">
-          <SectionHeader>Motos de este artículo</SectionHeader>
-          <Box
-            sx={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "center",
-              gap: "md",
-            }}
-          >
-            {motos.map((m) => (
-              <Box key={m.documentId ?? m.id} sx={{ width: "full", maxWidth: "card" }}>
-                <MotoMediaCard moto={m} />
-              </Box>
-            ))}
-          </Box>
-        </Box>
-      ) : null}
+      {motos?.length ? <ArticleRelatedMotosSection motos={motos} /> : null}
 
       {companies?.length ? (
-        <Box component="section">
-          <SectionHeader>Marcas de este artículo</SectionHeader>
-          <Box
-            sx={{
-              display: "flex",
-              flexWrap: "wrap",
-              justifyContent: "center",
-              gap: "md",
-            }}
-          >
-            {companies.map((c) => (
-              <Box key={c.documentId ?? c.id} sx={{ width: "full", maxWidth: "card" }}>
-                <CompanyMediaCard company={c} />
-              </Box>
-            ))}
-          </Box>
-        </Box>
+        <ArticleRelatedCompaniesSection companies={companies} />
       ) : null}
     </Stack>
   );

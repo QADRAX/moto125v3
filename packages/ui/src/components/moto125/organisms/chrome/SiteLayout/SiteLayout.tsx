@@ -2,13 +2,13 @@
 
 import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { SiteChrome } from "../SiteChrome/SiteChrome.js";
+import { SiteHeader } from "../SiteHeader/SiteHeader.js";
 import { SiteFooter } from "../SiteFooter/SiteFooter.js";
 import { cn } from "../../../../../utils/cn.js";
 import type { SiteLayoutProps } from "./SiteLayout.type.js";
 
 /**
- * Base page layout for every moto125 page: sticky header chrome + main + footer.
+ * Base page layout for every moto125 page: sticky site header + main + footer.
  */
 export function SiteLayout({
   children,
@@ -36,7 +36,7 @@ export function SiteLayout({
       }}
       className={cn(className)}
     >
-      <SiteChrome
+      <SiteHeader
         siteName={siteName}
         logoUrl={logoUrl}
         logoAlt={logoAlt}

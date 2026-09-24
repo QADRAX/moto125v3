@@ -6,7 +6,7 @@ import { Container } from "../../../../generic/atoms/layout/Container/Container.
 import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
 import { AutoCarousel } from "../../../../generic/organisms/media/AutoCarousel/AutoCarousel.js";
-import { ArticleMediaCard } from "../../media/ArticleMediaCard/ArticleMediaCard.js";
+import { ArticleMediaCard } from "../../../molecules/media/ArticleMediaCard/ArticleMediaCard.js";
 import type { RelatedArticlesCarouselProps } from "./RelatedArticlesCarousel.type.js";
 
 /**
