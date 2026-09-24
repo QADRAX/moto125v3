@@ -3,7 +3,7 @@ import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import type { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import type { NavDropdown } from "../NavDropdown/NavDropdown.js";
 import type { HeaderSearch } from "../HeaderSearch/HeaderSearch.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type HeaderNavSlotMap = {
   root: typeof Box;
@@ -24,4 +24,4 @@ export type HeaderNavOwnProps = {
 };
 
 export type HeaderNavProps = HeaderNavOwnProps &
-  CreateSlotsAndSlotProps<HeaderNavSlotMap>;
+  SlotableComponentProps<HeaderNavSlotMap>;

@@ -6,7 +6,7 @@ import type { Image } from "../../../../generic/atoms/media/Image/Image.js";
 import type { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import type { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import type { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type RelatedArticleRowSlotMap = {
   root: typeof Anchor;
@@ -25,4 +25,4 @@ export type RelatedArticleRowOwnProps = {
 };
 
 export type RelatedArticleRowProps = RelatedArticleRowOwnProps &
-  CreateSlotsAndSlotProps<RelatedArticleRowSlotMap>;
+  SlotableComponentProps<RelatedArticleRowSlotMap>;

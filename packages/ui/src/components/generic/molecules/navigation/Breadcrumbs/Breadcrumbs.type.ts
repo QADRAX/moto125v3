@@ -1,4 +1,4 @@
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { BreadcrumbsSlotMap } from "./Breadcrumbs.styles.js";
 
 /** Single crumb in a trail; last item may omit `href` (current page). */
@@ -16,4 +16,4 @@ export type BreadcrumbsOwnProps = {
 };
 
 export type BreadcrumbsProps = BreadcrumbsOwnProps &
-  CreateSlotsAndSlotProps<BreadcrumbsSlotMap>;
+  SlotableComponentProps<BreadcrumbsSlotMap>;

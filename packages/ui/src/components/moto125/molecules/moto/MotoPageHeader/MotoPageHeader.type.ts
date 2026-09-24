@@ -5,7 +5,7 @@ import type { Heading } from "../../../../generic/atoms/typography/Heading/Headi
 import type { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import type { Image } from "../../../../generic/atoms/media/Image/Image.js";
 import type { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type MotoPageHeaderSlotMap = {
   root: typeof Box;
@@ -25,4 +25,4 @@ export type MotoPageHeaderOwnProps = {
 };
 
 export type MotoPageHeaderProps = MotoPageHeaderOwnProps &
-  CreateSlotsAndSlotProps<MotoPageHeaderSlotMap>;
+  SlotableComponentProps<MotoPageHeaderSlotMap>;

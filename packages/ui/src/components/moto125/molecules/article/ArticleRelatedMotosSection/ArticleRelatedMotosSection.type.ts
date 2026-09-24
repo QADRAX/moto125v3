@@ -1,5 +1,5 @@
 import type { Moto } from "@moto125/domain-types";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { ArticleRelatedMotosSectionSlotMap } from "./ArticleRelatedMotosSection.styles.js";
 
 /**
@@ -13,4 +13,4 @@ export type ArticleRelatedMotosSectionOwnProps = {
 };
 
 export type ArticleRelatedMotosSectionProps = ArticleRelatedMotosSectionOwnProps &
-  CreateSlotsAndSlotProps<ArticleRelatedMotosSectionSlotMap>;
+  SlotableComponentProps<ArticleRelatedMotosSectionSlotMap>;

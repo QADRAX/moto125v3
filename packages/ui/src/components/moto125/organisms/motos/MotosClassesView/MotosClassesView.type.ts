@@ -6,7 +6,7 @@ import type { Breadcrumbs } from "../../../../generic/molecules/navigation/Bread
 import type { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import type { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
 import type { TaxonomyCard } from "../../../molecules/motos/TaxonomyCard/TaxonomyCard.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type MotosClassesViewSlotMap = {
   root: typeof Container;
@@ -27,4 +27,4 @@ export type MotosClassesViewOwnProps = {
 };
 
 export type MotosClassesViewProps = MotosClassesViewOwnProps &
-  CreateSlotsAndSlotProps<MotosClassesViewSlotMap>;
+  SlotableComponentProps<MotosClassesViewSlotMap>;

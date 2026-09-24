@@ -4,7 +4,7 @@ import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import type { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
 import type { Button } from "../../../../generic/atoms/actions/Button/Button.js";
 import type { RelatedArticleRow } from "../RelatedArticleRow/RelatedArticleRow.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type RelatedArticlesListSlotMap = {
   root: typeof Box;
@@ -24,4 +24,4 @@ export type RelatedArticlesListOwnProps = {
 };
 
 export type RelatedArticlesListProps = RelatedArticlesListOwnProps &
-  CreateSlotsAndSlotProps<RelatedArticlesListSlotMap>;
+  SlotableComponentProps<RelatedArticlesListSlotMap>;

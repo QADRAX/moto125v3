@@ -1,5 +1,5 @@
 import type { Company } from "@moto125/domain-types";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { ArticleRelatedCompaniesSectionSlotMap } from "./ArticleRelatedCompaniesSection.styles.js";
 
 /**
@@ -14,4 +14,4 @@ export type ArticleRelatedCompaniesSectionOwnProps = {
 
 export type ArticleRelatedCompaniesSectionProps =
   ArticleRelatedCompaniesSectionOwnProps &
-    CreateSlotsAndSlotProps<ArticleRelatedCompaniesSectionSlotMap>;
+    SlotableComponentProps<ArticleRelatedCompaniesSectionSlotMap>;

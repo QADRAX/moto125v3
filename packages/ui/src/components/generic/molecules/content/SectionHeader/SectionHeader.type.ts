@@ -1,5 +1,5 @@
 import type * as React from "react";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { SectionHeaderSlotMap } from "./SectionHeader.styles.js";
 
 /**
@@ -13,4 +13,4 @@ export type SectionHeaderOwnProps = {
 };
 
 export type SectionHeaderProps = SectionHeaderOwnProps &
-  CreateSlotsAndSlotProps<SectionHeaderSlotMap>;
+  SlotableComponentProps<SectionHeaderSlotMap>;

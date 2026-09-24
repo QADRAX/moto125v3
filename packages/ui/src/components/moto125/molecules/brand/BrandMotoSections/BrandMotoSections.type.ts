@@ -5,7 +5,7 @@ import type { SectionHeader } from "../../../../generic/molecules/content/Sectio
 import type { ActiveFilterToggle } from "../../../../generic/molecules/forms/ActiveFilterToggle/ActiveFilterToggle.js";
 import type { SectionTypeHeader } from "../SectionTypeHeader/SectionTypeHeader.js";
 import type { MotoMediaCard } from "../../media/MotoMediaCard/MotoMediaCard.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type BrandMotoSectionsSlotMap = {
   root: typeof Box;
@@ -27,4 +27,4 @@ export type BrandMotoSectionsOwnProps = {
 };
 
 export type BrandMotoSectionsProps = BrandMotoSectionsOwnProps &
-  CreateSlotsAndSlotProps<BrandMotoSectionsSlotMap>;
+  SlotableComponentProps<BrandMotoSectionsSlotMap>;

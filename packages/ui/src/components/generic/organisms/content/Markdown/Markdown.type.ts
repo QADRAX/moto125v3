@@ -1,5 +1,5 @@
 import type { Components } from "react-markdown";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { Sx } from "../../../../../utils/sx.js";
 import type { MarkdownSlotMap } from "./Markdown.styles.js";
 
@@ -19,4 +19,4 @@ export type MarkdownOwnProps = {
 };
 
 export type MarkdownProps = MarkdownOwnProps &
-  CreateSlotsAndSlotProps<MarkdownSlotMap>;
+  SlotableComponentProps<MarkdownSlotMap>;

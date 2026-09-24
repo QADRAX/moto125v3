@@ -5,7 +5,7 @@ import type { TextProps } from "../../../../generic/atoms/typography/Text/Text.t
 import type { BadgeProps } from "../../../../generic/atoms/feedback/Badge/Badge.type.js";
 import type { Sx } from "../../../../../utils/sx.js";
 import type {
-  CreateSlotsAndSlotProps,
+  SlotableComponentProps,
   SlotComponentOf,
 } from "../../../../../types/slots.js";
 import type { Card } from "../../../../generic/atoms/surfaces/Card/Card.js";
@@ -55,4 +55,4 @@ export type FeaturedMediaCardOwnProps = {
 };
 
 export type FeaturedMediaCardProps = FeaturedMediaCardOwnProps &
-  CreateSlotsAndSlotProps<FeaturedMediaCardSlotMap>;
+  SlotableComponentProps<FeaturedMediaCardSlotMap>;

@@ -3,7 +3,7 @@ import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import type { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import type { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
 import type { YouTubeLink } from "../../../../generic/molecules/media/YouTubeLink/YouTubeLink.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type ArticlePageHeroSlotMap = {
   root: typeof Box;
@@ -23,4 +23,4 @@ export type ArticlePageHeroOwnProps = {
 };
 
 export type ArticlePageHeroProps = ArticlePageHeroOwnProps &
-  CreateSlotsAndSlotProps<ArticlePageHeroSlotMap>;
+  SlotableComponentProps<ArticlePageHeroSlotMap>;

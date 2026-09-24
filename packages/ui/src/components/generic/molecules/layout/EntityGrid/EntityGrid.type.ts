@@ -1,5 +1,5 @@
 import type * as React from "react";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { Sx } from "../../../../../utils/sx.js";
 import type { EntityGridSlotMap } from "./EntityGrid.styles.js";
 
@@ -19,4 +19,4 @@ export type EntityGridOwnProps = {
 };
 
 export type EntityGridProps = EntityGridOwnProps &
-  CreateSlotsAndSlotProps<EntityGridSlotMap>;
+  SlotableComponentProps<EntityGridSlotMap>;

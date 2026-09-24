@@ -7,7 +7,7 @@ import type { BrandHeader } from "../../../molecules/brand/BrandHeader/BrandHead
 import type { RelatedArticlesList } from "../../../molecules/article/RelatedArticlesList/RelatedArticlesList.js";
 import type { BrandMotoSections } from "../../../molecules/brand/BrandMotoSections/BrandMotoSections.js";
 import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type BrandViewSlotMap = {
   root: typeof Container;
@@ -30,4 +30,4 @@ export type BrandViewOwnProps = {
 };
 
 export type BrandViewProps = BrandViewOwnProps &
-  CreateSlotsAndSlotProps<BrandViewSlotMap>;
+  SlotableComponentProps<BrandViewSlotMap>;

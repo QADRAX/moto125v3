@@ -21,7 +21,7 @@ export type SlotPropsOf<Slots extends SlotMap> = {
 };
 
 /** Public MUI-like shape: `slots` + `slotProps` together. */
-export type CreateSlotsAndSlotProps<Slots extends SlotMap> = {
+export type SlotableComponentProps<Slots extends SlotMap> = {
   slots?: { [K in keyof Slots]?: SlotComponentOf<Slots[K]> };
   slotProps?: SlotPropsOf<Slots>;
 };

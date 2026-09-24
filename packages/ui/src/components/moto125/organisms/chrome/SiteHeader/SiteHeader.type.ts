@@ -1,5 +1,5 @@
 import type { NavMenuItem } from "../../../../../moto125/nav/navModel.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { SiteHeaderSlotMap } from "./SiteHeader.styles.js";
 
 /**
@@ -24,4 +24,4 @@ export type SiteHeaderOwnProps = {
 };
 
 export type SiteHeaderProps = SiteHeaderOwnProps &
-  CreateSlotsAndSlotProps<SiteHeaderSlotMap>;
+  SlotableComponentProps<SiteHeaderSlotMap>;

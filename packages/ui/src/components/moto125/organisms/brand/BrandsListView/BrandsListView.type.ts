@@ -7,7 +7,7 @@ import type { Heading } from "../../../../generic/atoms/typography/Heading/Headi
 import type { TextField } from "../../../../generic/atoms/forms/TextField/TextField.js";
 import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import type { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type BrandsListViewSlotMap = {
   root: typeof Container;
@@ -29,4 +29,4 @@ export type BrandsListViewOwnProps = {
 };
 
 export type BrandsListViewProps = BrandsListViewOwnProps &
-  CreateSlotsAndSlotProps<BrandsListViewSlotMap>;
+  SlotableComponentProps<BrandsListViewSlotMap>;

@@ -4,7 +4,7 @@ import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import type { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import type { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import type { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type MotoFichaTecnicaBlockSlotMap = {
   root: typeof Box;
@@ -21,4 +21,4 @@ export type MotoFichaTecnicaBlockOwnProps = {
 };
 
 export type MotoFichaTecnicaBlockProps = MotoFichaTecnicaBlockOwnProps &
-  CreateSlotsAndSlotProps<MotoFichaTecnicaBlockSlotMap>;
+  SlotableComponentProps<MotoFichaTecnicaBlockSlotMap>;

@@ -5,7 +5,7 @@ import type { Image } from "../../../../generic/atoms/media/Image/Image.js";
 import type { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import type { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import type { Markdown } from "../../../../generic/organisms/content/Markdown/Markdown.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type BrandHeaderSlotMap = {
   root: typeof Box;
@@ -23,4 +23,4 @@ export type BrandHeaderOwnProps = {
 };
 
 export type BrandHeaderProps = BrandHeaderOwnProps &
-  CreateSlotsAndSlotProps<BrandHeaderSlotMap>;
+  SlotableComponentProps<BrandHeaderSlotMap>;

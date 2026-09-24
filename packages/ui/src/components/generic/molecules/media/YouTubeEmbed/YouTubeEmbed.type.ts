@@ -1,4 +1,4 @@
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { YouTubeEmbedSlotMap } from "./YouTubeEmbed.styles.js";
 
 /**
@@ -17,4 +17,4 @@ export type YouTubeEmbedOwnProps = {
 };
 
 export type YouTubeEmbedProps = YouTubeEmbedOwnProps &
-  CreateSlotsAndSlotProps<YouTubeEmbedSlotMap>;
+  SlotableComponentProps<YouTubeEmbedSlotMap>;

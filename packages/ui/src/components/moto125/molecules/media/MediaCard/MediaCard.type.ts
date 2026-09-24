@@ -6,7 +6,7 @@ import type { AnchorProps } from "../../../../generic/atoms/actions/Anchor/Ancho
 import type { BadgeProps } from "../../../../generic/atoms/feedback/Badge/Badge.type.js";
 import type { Sx } from "../../../../../utils/sx.js";
 import type {
-  CreateSlotsAndSlotProps,
+  SlotableComponentProps,
   SlotComponentOf,
 } from "../../../../../types/slots.js";
 import type { Card } from "../../../../generic/atoms/surfaces/Card/Card.js";
@@ -61,4 +61,4 @@ export type MediaCardOwnProps = {
 };
 
 export type MediaCardProps = MediaCardOwnProps &
-  CreateSlotsAndSlotProps<MediaCardSlotMap>;
+  SlotableComponentProps<MediaCardSlotMap>;

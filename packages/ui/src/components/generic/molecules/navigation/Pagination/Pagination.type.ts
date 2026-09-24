@@ -1,4 +1,4 @@
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { Sx } from "../../../../../utils/sx.js";
 import type { PaginationSlotMap } from "./Pagination.styles.js";
 
@@ -15,7 +15,7 @@ export type PaginationOwnProps = {
 };
 
 export type PaginationProps = PaginationOwnProps &
-  CreateSlotsAndSlotProps<PaginationSlotMap>;
+  SlotableComponentProps<PaginationSlotMap>;
 
 export function pageHrefFromBase(baseHref: string, page: number): string {
   return page <= 1 ? baseHref : `${baseHref}/p/${page}`;

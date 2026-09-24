@@ -1,5 +1,5 @@
 import type * as React from "react";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { Sx } from "../../../../../utils/sx.js";
 import type { AutoFillGridSlotMap } from "./AutoFillGrid.styles.js";
 
@@ -13,4 +13,4 @@ export type AutoFillGridOwnProps = {
 };
 
 export type AutoFillGridProps = AutoFillGridOwnProps &
-  CreateSlotsAndSlotProps<AutoFillGridSlotMap>;
+  SlotableComponentProps<AutoFillGridSlotMap>;

@@ -13,7 +13,7 @@ export type {
   PropsOfSlot,
   SlotComponentOf,
   SlotPropsOf,
-  CreateSlotsAndSlotProps,
+  SlotableComponentProps as CreateSlotsAndSlotProps,
 } from "./types/slots.js";
 export { mergeSlotProps, mergeRootSlotProps } from "./types/slots.js";
 export { resolveSlots, useSlots } from "./types/useSlots.js";

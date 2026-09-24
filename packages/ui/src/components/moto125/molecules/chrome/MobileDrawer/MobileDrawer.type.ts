@@ -4,7 +4,7 @@ import type { Overlay } from "../../../../generic/atoms/feedback/Overlay/Overlay
 import type { Button } from "../../../../generic/atoms/actions/Button/Button.js";
 import type { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import type { HeaderBrand } from "../HeaderBrand/HeaderBrand.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type MobileDrawerSlotMap = {
   root: typeof Box;
@@ -30,4 +30,4 @@ export type MobileDrawerOwnProps = {
 };
 
 export type MobileDrawerProps = MobileDrawerOwnProps &
-  CreateSlotsAndSlotProps<MobileDrawerSlotMap>;
+  SlotableComponentProps<MobileDrawerSlotMap>;

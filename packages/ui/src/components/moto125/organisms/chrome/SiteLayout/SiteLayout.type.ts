@@ -1,7 +1,7 @@
 import type * as React from "react";
 import type { NavMenuItem } from "../../../../../moto125/nav/navModel.js";
 import type { SiteFooterProps } from "../SiteFooter/SiteFooter.type.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { SiteLayoutSlotMap } from "./SiteLayout.styles.js";
 
 /**
@@ -25,4 +25,4 @@ export type SiteLayoutOwnProps = {
 };
 
 export type SiteLayoutProps = SiteLayoutOwnProps &
-  CreateSlotsAndSlotProps<SiteLayoutSlotMap>;
+  SlotableComponentProps<SiteLayoutSlotMap>;

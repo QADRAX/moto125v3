@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { AutoCarouselSlotMap } from "./AutoCarousel.styles.js";
 
 /**
@@ -18,4 +18,4 @@ export type AutoCarouselOwnProps = {
 };
 
 export type AutoCarouselProps = AutoCarouselOwnProps &
-  CreateSlotsAndSlotProps<AutoCarouselSlotMap>;
+  SlotableComponentProps<AutoCarouselSlotMap>;

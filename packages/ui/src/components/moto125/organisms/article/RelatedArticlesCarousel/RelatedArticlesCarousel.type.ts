@@ -5,7 +5,7 @@ import type { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js"
 import type { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
 import type { AutoCarousel } from "../../../../generic/organisms/media/AutoCarousel/AutoCarousel.js";
 import type { ArticleMediaCard } from "../../../molecules/media/ArticleMediaCard/ArticleMediaCard.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type RelatedArticlesCarouselSlotMap = {
   root: typeof Box;
@@ -31,4 +31,4 @@ export type RelatedArticlesCarouselOwnProps = {
 };
 
 export type RelatedArticlesCarouselProps = RelatedArticlesCarouselOwnProps &
-  CreateSlotsAndSlotProps<RelatedArticlesCarouselSlotMap>;
+  SlotableComponentProps<RelatedArticlesCarouselSlotMap>;

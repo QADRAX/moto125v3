@@ -1,4 +1,4 @@
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { Sx } from "../../../../../utils/sx.js";
 import type { ZoomableImageSlotMap } from "./ZoomableImage.styles.js";
 
@@ -15,4 +15,4 @@ export type ZoomableImageOwnProps = {
 };
 
 export type ZoomableImageProps = ZoomableImageOwnProps &
-  CreateSlotsAndSlotProps<ZoomableImageSlotMap>;
+  SlotableComponentProps<ZoomableImageSlotMap>;

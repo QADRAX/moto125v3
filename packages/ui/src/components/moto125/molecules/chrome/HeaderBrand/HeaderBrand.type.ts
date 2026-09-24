@@ -1,4 +1,4 @@
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { HeaderBrandSlotMap } from "./HeaderBrand.styles.js";
 
 /**
@@ -18,4 +18,4 @@ export type HeaderBrandOwnProps = {
 };
 
 export type HeaderBrandProps = HeaderBrandOwnProps &
-  CreateSlotsAndSlotProps<HeaderBrandSlotMap>;
+  SlotableComponentProps<HeaderBrandSlotMap>;

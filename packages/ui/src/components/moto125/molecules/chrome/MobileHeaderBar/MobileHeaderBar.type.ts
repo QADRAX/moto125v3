@@ -1,7 +1,7 @@
 import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import type { Button } from "../../../../generic/atoms/actions/Button/Button.js";
 import type { HeaderBrand } from "../HeaderBrand/HeaderBrand.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type MobileHeaderBarSlotMap = {
   root: typeof Box;
@@ -20,4 +20,4 @@ export type MobileHeaderBarOwnProps = {
 };
 
 export type MobileHeaderBarProps = MobileHeaderBarOwnProps &
-  CreateSlotsAndSlotProps<MobileHeaderBarSlotMap>;
+  SlotableComponentProps<MobileHeaderBarSlotMap>;

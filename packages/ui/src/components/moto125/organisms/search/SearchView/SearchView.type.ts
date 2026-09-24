@@ -8,7 +8,7 @@ import type { Button } from "../../../../generic/atoms/actions/Button/Button.js"
 import type { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import type { SearchResultRow } from "../../../molecules/search/SearchResultRow/SearchResultRow.js";
 import type { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 export type SearchResultItem = {
   article: Article;
@@ -43,4 +43,4 @@ export type SearchViewOwnProps = {
 };
 
 export type SearchViewProps = SearchViewOwnProps &
-  CreateSlotsAndSlotProps<SearchViewSlotMap>;
+  SlotableComponentProps<SearchViewSlotMap>;

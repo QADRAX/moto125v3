@@ -1,7 +1,7 @@
 import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import type { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import type { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 /** Single pro or con row from CMS. */
 export type FortalezaDebilidadItem = {
@@ -27,4 +27,4 @@ export type FortalezasDebilidadesBlockOwnProps = {
 
 export type FortalezasDebilidadesBlockProps =
   FortalezasDebilidadesBlockOwnProps &
-    CreateSlotsAndSlotProps<FortalezasDebilidadesBlockSlotMap>;
+    SlotableComponentProps<FortalezasDebilidadesBlockSlotMap>;

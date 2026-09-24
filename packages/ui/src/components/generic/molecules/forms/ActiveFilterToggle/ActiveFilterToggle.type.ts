@@ -1,4 +1,4 @@
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { ActiveFilterToggleSlotMap } from "./ActiveFilterToggle.styles.js";
 
 /**
@@ -13,4 +13,4 @@ export type ActiveFilterToggleOwnProps = {
 };
 
 export type ActiveFilterToggleProps = ActiveFilterToggleOwnProps &
-  CreateSlotsAndSlotProps<ActiveFilterToggleSlotMap>;
+  SlotableComponentProps<ActiveFilterToggleSlotMap>;

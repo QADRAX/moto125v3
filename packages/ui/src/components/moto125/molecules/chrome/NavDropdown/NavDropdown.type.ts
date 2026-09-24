@@ -6,7 +6,7 @@ import type { MenuPanel } from "../../../../generic/atoms/navigation/MenuPanel/M
 import type { MenuList } from "../../../../generic/atoms/navigation/MenuList/MenuList.js";
 import type { MenuItem } from "../../../../generic/atoms/navigation/MenuItem/MenuItem.js";
 import type { MenuItemText } from "../../../../generic/atoms/navigation/MenuItemText/MenuItemText.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type NavDropdownSlotMap = {
   root: typeof Box;
@@ -29,4 +29,4 @@ export type NavDropdownOwnProps = {
 };
 
 export type NavDropdownProps = NavDropdownOwnProps &
-  CreateSlotsAndSlotProps<NavDropdownSlotMap>;
+  SlotableComponentProps<NavDropdownSlotMap>;

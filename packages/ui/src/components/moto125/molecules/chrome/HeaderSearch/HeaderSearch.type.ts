@@ -4,7 +4,7 @@ import type { Overlay } from "../../../../generic/atoms/feedback/Overlay/Overlay
 import type { Dialog } from "../../../../generic/atoms/feedback/Dialog/Dialog.js";
 import type { TextField } from "../../../../generic/atoms/forms/TextField/TextField.js";
 import type { Button } from "../../../../generic/atoms/actions/Button/Button.js";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 
 type HeaderSearchSlotMap = {
   root: typeof Box;
@@ -26,4 +26,4 @@ export type HeaderSearchOwnProps = {
 };
 
 export type HeaderSearchProps = HeaderSearchOwnProps &
-  CreateSlotsAndSlotProps<HeaderSearchSlotMap>;
+  SlotableComponentProps<HeaderSearchSlotMap>;

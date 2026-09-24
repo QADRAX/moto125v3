@@ -1,5 +1,5 @@
 import type { Article } from "@moto125/domain-types";
-import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { ArticleViewSlotMap } from "./ArticleView.styles.js";
 
 /**
@@ -13,4 +13,4 @@ export type ArticleViewOwnProps = {
 };
 
 export type ArticleViewProps = ArticleViewOwnProps &
-  CreateSlotsAndSlotProps<ArticleViewSlotMap>;
+  SlotableComponentProps<ArticleViewSlotMap>;
