@@ -1,5 +1,5 @@
 import { MediaCard } from "../MediaCard/MediaCard.js";
-import { mapCompanyToMediaCardItem } from "../../mappers/mediaCardMappers.js";
+import { mapCompanyToMediaCardItem } from "../../../../moto125/mappers/mediaCardMappers.js";
 import type { CompanyMediaCardProps } from "./CompanyMediaCard.type.js";
 
 export function CompanyMediaCard({

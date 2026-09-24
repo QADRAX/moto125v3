@@ -6,7 +6,7 @@ import { EntityGrid } from "../../components/generic/organisms/EntityGrid/Entity
 import { HomeFeaturedGrid } from "../../components/moto125/organisms/HomeFeaturedGrid/HomeFeaturedGrid";
 import { ArticleMediaCard } from "../../components/moto125/organisms/ArticleMediaCard/ArticleMediaCard";
 import { Anchor } from "../../components/generic/atoms/Anchor/Anchor";
-import { mapArticleToFeaturedItem } from "../../components/moto125/mappers/mediaCardMappers";
+import { mapArticleToFeaturedItem } from "../../moto125/mappers/mediaCardMappers.js";
 import { articlesCardGrid } from "../../fixtures/loaders";
 
 const meta: Meta = {

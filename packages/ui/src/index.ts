@@ -15,3 +15,4 @@ export type {
 
 export * from "./components/generic/index.js";
 export * from "./components/moto125/index.js";
+export * from "./moto125/index.js";

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { HomeFeaturedGrid } from "./HomeFeaturedGrid";
-import { mapArticleToFeaturedItem } from "../../../moto125/mappers/mediaCardMappers";
+import { mapArticleToFeaturedItem } from "../../../../moto125/mappers/mediaCardMappers.js";
 import { articlesCardGrid } from "../../../../fixtures/loaders";
 
 const meta: Meta<typeof HomeFeaturedGrid> = {
