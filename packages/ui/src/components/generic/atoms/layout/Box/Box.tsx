@@ -52,6 +52,10 @@ export const Box = React.forwardRef(function Box(
     absoluteFill,
     compactHeaderShell,
     hoverScale,
+    colSpan,
+    colSpanSm,
+    colSpanMd,
+    colSpanLg,
     children,
     ...rest
   } = props;
@@ -102,6 +106,10 @@ export const Box = React.forwardRef(function Box(
           display,
           absoluteFill,
           hoverScale,
+          colSpan,
+          colSpanSm,
+          colSpanMd,
+          colSpanLg,
           ...sx,
         }),
         className,

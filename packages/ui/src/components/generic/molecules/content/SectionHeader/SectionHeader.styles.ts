@@ -26,10 +26,7 @@ export const sectionHeaderSlotPropsDefaults = {
   },
   title: {
     level: 2,
-    sx: {
-      m: "none",
-      textTransform: "uppercase",
-    },
+    appearance: "sectionHeader" as const,
   },
   action: {
     component: "span" as const,

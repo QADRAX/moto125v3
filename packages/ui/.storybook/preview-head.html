@@ -10,11 +10,6 @@
     --font-body: "Lato", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   }
 
-  /* Match moto125-ui: rem root stays 16px; body uses --text-base clamp */
-  html {
-    font-size: 16px;
-  }
-
   html,
   body,
   #storybook-root {
@@ -25,7 +20,7 @@
 
   body,
   #storybook-root {
-    font-size: var(--text-base, clamp(0.95rem, 0.35vw + 0.85rem, 1.05rem));
+    font-size: var(--text-base);
     line-height: 1.6;
   }
 </style>

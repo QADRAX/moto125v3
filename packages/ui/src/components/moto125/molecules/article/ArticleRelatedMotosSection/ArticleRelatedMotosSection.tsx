@@ -1,13 +1,15 @@
 "use client";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
-import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
+import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
 import type { ArticleRelatedMotosSectionProps } from "./ArticleRelatedMotosSection.type.js";
 
 /**
  * Article body section listing related motos as media cards.
+ * Matches moto125-ui: centered flex wrap with max-w-[300px] tiles.
  */
 export function ArticleRelatedMotosSection({
   motos,
@@ -19,11 +21,13 @@ export function ArticleRelatedMotosSection({
 
   return (
     <Section title={sectionTitle} mt="none">
-      <EntityGrid columns={3}>
+      <Stack direction="row" wrap justify="center" gap="md">
         {motos.map((moto) => (
-          <MotoMediaGridItem key={moto.documentId ?? moto.id} moto={moto} />
+          <Box key={moto.documentId ?? moto.id} width="full" maxWidth="sm">
+            <MotoMediaGridItem moto={moto} />
+          </Box>
         ))}
-      </EntityGrid>
+      </Stack>
     </Section>
   );
 }

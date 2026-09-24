@@ -25,12 +25,23 @@ export const Heading = React.forwardRef(function Heading(
 
   const tagLevel = level ?? 2;
   const Component = component ?? levelToTag[tagLevel];
+  /**
+   * Appearances that ship their own font-size must not also apply `level` size
+   * (Tailwind class conflict — e.g. sectionHeader text-lg vs level-2 text-3xl).
+   */
+  const appearanceOwnsSize =
+    appearance !== "default" &&
+    appearance !== "card" &&
+    appearance !== "section";
 
   return (
     <Component
       ref={ref as never}
       className={cn(
-        headingVariants({ level: tagLevel, appearance }),
+        headingVariants({
+          level: appearanceOwnsSize ? null : tagLevel,
+          appearance,
+        }),
         sxToClassName({ mt, mb, lineClamp, visibility, ...sx }),
         className,
       )}

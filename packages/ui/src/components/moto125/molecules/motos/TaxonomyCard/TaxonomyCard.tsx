@@ -51,7 +51,7 @@ export function TaxonomyCard({
             alt={name}
             loading="lazy"
             fit="contain"
-            boxMaxHeight="12"
+            boxMaxHeight="md"
             boxWidth="auto"
             interactive
           />

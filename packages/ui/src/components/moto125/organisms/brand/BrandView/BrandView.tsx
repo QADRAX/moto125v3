@@ -24,6 +24,7 @@ export function BrandView({
         <BrandMotoSections
           motos={motos}
           motoTypes={motoTypes}
+          title={`Modelos 125 de ${company.name}`}
           defaultActiveOnly={defaultActiveOnly}
         />
       </Box>

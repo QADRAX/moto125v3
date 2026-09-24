@@ -3,10 +3,11 @@ import { Image } from "../../media/Image/Image.js";
 import { cn } from "../../../../../utils/cn.js";
 import type { MediaThumbProps } from "./MediaThumb.type.js";
 
+/** Presets aligned with moto125-ui search (w-32 h-20) and related rows (w-44 h-28). */
 const sizeSx = {
-  sm: { width: "sm" as const, height: "sm" as const },
-  md: { width: "md" as const, height: "md" as const },
-  lg: { width: "lg" as const, height: "lg" as const },
+  sm: { width: "md" as const, height: "xl" as const },
+  md: { width: "lg" as const, height: "thumb" as const },
+  lg: { width: "xl" as const, height: "2xl" as const },
 } as const;
 
 /** Fixed-size cover thumbnail with placeholder when `src` is absent. */

@@ -18,7 +18,12 @@ describe("MotosClassesView", () => {
     renderWithUi(
       <MotosClassesView motoClasses={sample} counts={{ c1: 5 }} />,
     );
-    expect(screen.getByRole("heading", { level: 1, name: "Motos" })).toBeTruthy();
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Selecciona la clase de moto",
+      }),
+    ).toBeTruthy();
     expect(screen.getByText("5 modelos")).toBeTruthy();
   });
 });

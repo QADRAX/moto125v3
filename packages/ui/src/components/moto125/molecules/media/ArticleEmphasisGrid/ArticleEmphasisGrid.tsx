@@ -27,6 +27,7 @@ export function ArticleEmphasisGrid({
           <Box
             key={article.documentId ?? article.id}
             height="full"
+            colSpanLg={emphasis ? 2 : 1}
           >
             <ArticleMediaCard
               article={article}

@@ -4,6 +4,7 @@ export type { Sx } from "./utils/sx.js";
 export { mediaUrl } from "./utils/mediaUrl.js";
 export { normalizeYouTube } from "./utils/normalizeYouTube.js";
 export type { NormalizedYouTube } from "./utils/normalizeYouTube.js";
+export { isolateMarkdownBlockImages } from "./utils/isolateMarkdownBlockImages.js";
 export { createMarkdownComponents } from "./utils/createMarkdownComponents.js";
 export type { PolymorphicProps, OverrideProps } from "./types/polymorphic.js";
 export type { TypographyOwnProps } from "./types/typography.js";

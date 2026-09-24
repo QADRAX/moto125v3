@@ -1,0 +1,22 @@
+/**
+ * Storybook canvas reads smaller than production (narrow iframe `vw` + chrome).
+ * Two toolbar zoom steps (~20%) so rem type, spacing, and UI match the size
+ * you need when comparing to moto125.cc without using the zoom control.
+ */
+html {
+  font-size: 120%;
+}
+
+/**
+ * Also pin fluid type tokens to their production *desktop maxima* so a narrow
+ * Storybook iframe does not undershoot the clamp preferred value.
+ * At 120% root: 1.05rem ≈ 20.2px visual (≈ production 16.8px + two zoom steps).
+ */
+:root {
+  --text-base: 1.05rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.6rem;
+  --text-4xl: 3.2rem;
+}

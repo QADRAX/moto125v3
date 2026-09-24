@@ -7,6 +7,8 @@ import type {
   MotoFichaTecnica,
 } from "@moto125/domain-types";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
+import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Table } from "../../../../generic/atoms/data/Table/Table.js";
 import { TableBody } from "../../../../generic/atoms/data/TableBody/TableBody.js";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
@@ -93,9 +95,12 @@ function ChassisTable({ f, title }: { f: MotoFichaTecnica; title: string }) {
     { label: "Material del chasis", value: fmtText(f.motorcycleFrameMaterialName) },
   ];
   return (
-    <Section title={title} mt="xl">
+    <Box mt="xl">
+      <Heading level={3} appearance="subsection" mb="md">
+        {title}
+      </Heading>
       <SpecRowsTable rows={rows} />
-    </Section>
+    </Box>
   );
 }
 
@@ -145,9 +150,12 @@ function CombustionTable({ e, title }: { e: CombustionEngineSpec; title: string 
     { label: "Caja de cambios", value: fmtText(e.gearboxName) },
   ];
   return (
-    <Section title={title} mt="xl">
+    <Box mt="xl">
+      <Heading level={3} appearance="subsection" mb="md">
+        {title}
+      </Heading>
       <SpecRowsTable rows={rows} />
-    </Section>
+    </Box>
   );
 }
 
@@ -171,9 +179,12 @@ function ElectricTable({ e, title }: { e: ElectricEngineSpec; title: string }) {
     { label: "Capacidad de batería", value: fmtNum(e.batteryCapacity, "kWh") },
   ];
   return (
-    <Section title={title} mt="xl">
+    <Box mt="xl">
+      <Heading level={3} appearance="subsection" mb="md">
+        {title}
+      </Heading>
       <SpecRowsTable rows={rows} />
-    </Section>
+    </Box>
   );
 }
 

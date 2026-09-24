@@ -44,7 +44,7 @@ export function MediaCard({
       variant={cardVariant}
       height="full"
       group
-      rounded={isLogo ? "lg" : undefined}
+      rounded={isLogo ? "xl" : undefined}
     >
       <CardActionArea href={item.href} aria-label={item.title}>
         <Stack direction="column" height="full">

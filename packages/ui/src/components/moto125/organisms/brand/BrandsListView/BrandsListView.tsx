@@ -34,9 +34,9 @@ export function BrandsListView({
   }, [companies, query]);
 
   return (
-    <Container variant="page">
+    <Container>
       {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
-      <Heading level={1} appearance="page" mb="md">
+      <Heading level={1} appearance="brand" mb="lg">
         {m.brands.title}
       </Heading>
       <TextField
@@ -47,9 +47,8 @@ export function BrandsListView({
         aria-label={m.search.brandAria}
         mb="lg"
         width="full"
-        maxWidth="md"
       />
-      <EntityGrid columns={2} columnsMd={3} columnsLg={4} gap="lg">
+      <EntityGrid columns={2} columnsMd={3} columnsLg={4} gap="md">
         {filtered.map((company) => (
           <CompanyMediaCard key={company.documentId} company={company} />
         ))}

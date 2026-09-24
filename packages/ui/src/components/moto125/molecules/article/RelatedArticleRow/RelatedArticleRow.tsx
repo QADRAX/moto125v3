@@ -36,10 +36,10 @@ export function RelatedArticleRow({
         group
       >
         <Stack direction="row" align="stretch" gap="sm">
-          <MediaThumb src={cover} alt={title} size="sm" />
+          <MediaThumb src={cover} alt={title} size="md" />
           <Stack direction="column" justify="center" gap="none" grow minWidthZero>
             <Heading level={3} appearance="card" lineClamp={2}>
-              <Text component="span" textUnderline="always">
+              <Text component="span" textUnderline="hover">
                 {title}
               </Text>
               {article.articleType?.name ? (

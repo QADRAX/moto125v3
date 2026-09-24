@@ -25,8 +25,10 @@ export const zoomableImageSlotPropsDefaults = {
     focusRing: "light" as const,
     sx: {
       position: "relative",
-      display: "inlineBlock",
+      display: "block",
+      width: "full",
       maxWidth: "full",
+      mx: "auto",
       my: "md",
       cursor: "zoomIn",
     },
@@ -34,7 +36,13 @@ export const zoomableImageSlotPropsDefaults = {
   thumbnail: {
     loading: "lazy" as const,
     decoding: "async" as const,
-    sx: { height: "auto", hoverScale: "subtle" },
+    sx: {
+      width: "full",
+      maxWidth: "full",
+      height: "auto",
+      mx: "auto",
+      hoverScale: "subtle",
+    },
   },
   overlay: {
     role: "dialog" as const,

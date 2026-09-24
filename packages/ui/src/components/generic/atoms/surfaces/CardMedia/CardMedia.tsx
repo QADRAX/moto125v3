@@ -7,19 +7,22 @@ import type { CardMediaProps } from "./CardMedia.type.js";
 export function CardMedia({
   component: Component = "div",
   className,
-    sx,
-    bg,
-    children,
-    ...rest
-  }: CardMediaProps) {
+  sx,
+  bg,
+  aspectRatio,
+  width,
+  children,
+  ...rest
+}: CardMediaProps) {
   return (
     <Component
       className={cn(
         sxToClassName({
           position: "relative",
-          width: "full",
+          width: width ?? "full",
           overflow: "hidden",
           bg,
+          aspectRatio,
           ...sx,
         }),
         className,

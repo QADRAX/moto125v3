@@ -1,6 +1,7 @@
 import type { Preview } from "@storybook/react";
 import React from "react";
 import "../src/styles/theme.css";
+import "./storybook-type-scale.css";
 import { UiProvider } from "../src/contexts/UiProvider/UiProvider";
 import { NoopLink } from "../src/__stories__/NoopLink";
 
@@ -18,11 +19,9 @@ const preview: Preview = {
       React.createElement(
         "div",
         {
-          className: "font-body antialiased bg-[var(--color-bg)] text-[var(--color-text)] min-h-screen",
-          style: {
-            fontSize: "var(--text-base)",
-            lineHeight: 1.6,
-          },
+          className:
+            "font-body antialiased bg-[var(--color-bg)] text-[var(--color-text)] min-h-screen text-base",
+          style: { lineHeight: 1.6 },
         },
         React.createElement(
           UiProvider,

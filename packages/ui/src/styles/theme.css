@@ -18,7 +18,7 @@
   --color-success: #15803d;
   --color-danger: #b91c1c;
 
-  --max-w-page: 1200px;
+  --max-width-page: 1200px;
   --max-w-content: 72ch;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05);

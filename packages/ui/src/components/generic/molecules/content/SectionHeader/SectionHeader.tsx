@@ -21,7 +21,7 @@ export function SectionHeader({
               display: "inlineBlock",
               bg: "primary",
               color: "white",
-              px: "sm",
+              px: "md",
               py: "sm",
             }}
           >

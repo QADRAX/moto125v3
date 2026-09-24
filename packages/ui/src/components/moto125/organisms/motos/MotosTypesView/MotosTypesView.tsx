@@ -17,14 +17,14 @@ export function MotosTypesView({
   counts,
   breadcrumbs,
 }: MotosTypesViewProps) {
-  const m = useUiMessages();
+  useUiMessages();
   return (
-    <Container variant="page">
+    <Container>
       {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
-      <Heading level={1} appearance="page" mb="md">
+      <Heading level={1} appearance="brand" mb="md">
         {title}
       </Heading>
-      <EntityGrid columns={1} columnsSm={2} columnsMd={3} gap="lg">
+      <EntityGrid columns={2} columnsMd={3} gap="lg">
         {motoTypes.map((type) => {
           const label = type.fullName ?? type.name ?? "Tipo";
           const classSlug = slugify(type.motoClass?.name ?? title);

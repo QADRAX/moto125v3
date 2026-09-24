@@ -156,6 +156,7 @@ const heightMap = {
   md: "h-12",
   lg: "h-14",
   xl: "h-20",
+  thumb: "h-28",
   "2xl": "h-40 sm:h-44 lg:h-48",
 } as const;
 

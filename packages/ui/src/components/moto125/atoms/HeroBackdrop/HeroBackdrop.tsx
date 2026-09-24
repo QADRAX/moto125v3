@@ -29,7 +29,7 @@ export function HeroBackdrop({
         aria-hidden
         absoluteFill
         pointerEvents="none"
-        opacity="muted"
+        opacity="soft"
         style={{ background: GRADIENT }}
       />
       <Box position="absolute" inset="x0" bottom="0" p="md">

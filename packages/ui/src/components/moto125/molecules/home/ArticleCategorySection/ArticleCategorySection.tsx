@@ -1,6 +1,7 @@
 "use client";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
+import { Show } from "../../../../generic/atoms/layout/Show/Show.js";
 import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { ArticleEmphasisGrid } from "../../media/ArticleEmphasisGrid/ArticleEmphasisGrid.js";
@@ -27,9 +28,11 @@ export function ArticleCategorySection({
       pt="lg"
       pb="lg"
       action={
-        <Anchor href={moreHref} typography="label" underline="always">
-          {linkLabel}
-        </Anchor>
+        <Show from="sm">
+          <Anchor href={moreHref} typography="label" underline="hover">
+            {linkLabel}
+          </Anchor>
+        </Show>
       }
     >
       <ArticleEmphasisGrid articles={articles} />

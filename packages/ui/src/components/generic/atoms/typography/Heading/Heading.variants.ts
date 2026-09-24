@@ -24,7 +24,11 @@ export const headingVariants = cva(
         cardLogoTitle:
           "m-0 font-semibold tracking-normal text-base transition-colors text-[var(--color-heading)]",
         section: "m-0 font-bold leading-tight",
-        hero: "m-0 font-bold uppercase leading-tight text-white drop-shadow text-[length:var(--text-3xl)]",
+        /** Pill section bar title (moto125-ui SectionHeader: text-lg). */
+        sectionHeader:
+          "m-0 font-bold uppercase text-lg tracking-[var(--tracking-wide-1)]",
+        subsection: "m-0 font-semibold text-lg",
+        hero: "m-0 font-bold uppercase leading-tight text-white drop-shadow text-2xl sm:text-3xl md:text-4xl",
         heroCompact:
           "m-0 font-bold uppercase leading-tight text-white drop-shadow text-xl",
         brand: "m-0 font-semibold leading-tight text-[length:var(--text-3xl)]",

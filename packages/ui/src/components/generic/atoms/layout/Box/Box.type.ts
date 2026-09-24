@@ -5,6 +5,7 @@ import type { SpaceScale, SpaceSx } from "../../../../../sx/types/space.js";
 import type { LayoutSx } from "../../../../../sx/types/layout.js";
 import type { ColorSx } from "../../../../../sx/types/color.js";
 import type { EffectsSx } from "../../../../../sx/types/effects.js";
+import type { GridSx } from "../../../../../sx/types/grid.js";
 
 /** Props for a polymorphic layout primitive with `sx` design tokens. */
 export type BoxOwnProps = {
@@ -56,6 +57,10 @@ export type BoxOwnProps = {
   /** Fixed compact header shell (pairs with `body.show-compact-header` in theme). */
   compactHeaderShell?: boolean;
   hoverScale?: EffectsSx["hoverScale"];
+  colSpan?: GridSx["colSpan"];
+  colSpanSm?: GridSx["colSpanSm"];
+  colSpanMd?: GridSx["colSpanMd"];
+  colSpanLg?: GridSx["colSpanLg"];
 };
 
 export type BoxProps<C extends React.ElementType = "div"> = PolymorphicProps<

@@ -12,12 +12,12 @@ export function MotosByTypeView({
   breadcrumbs,
 }: MotosByTypeViewProps) {
   return (
-    <Container variant="page">
+    <Container>
       {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
-      <Heading level={1} appearance="page" mb="md">
+      <Heading level={1} appearance="brand" mb="md">
         {title}
       </Heading>
-      <EntityGrid columns={1} columnsSm={2} columnsMd={3} gap="lg">
+      <EntityGrid columns={2} columnsMd={3} gap="lg">
         {motos.map((moto) => (
           <MotoMediaGridItem key={moto.documentId} moto={moto} />
         ))}

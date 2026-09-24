@@ -1,17 +1,18 @@
-import { Text } from "../../../generic/atoms/typography/Text/Text.js";
+import { Stack } from "../../../generic/atoms/layout/Stack/Stack.js";
 import type { HeroMetaProps } from "./HeroMeta.type.js";
 
 /** Inline meta row under article hero title (dates, authors, badges). */
 export function HeroMeta({ children }: HeroMetaProps) {
   return (
-    <Text
+    <Stack
       component="p"
-      variant="caption"
-      tone="whiteMuted"
+      direction="row"
+      wrap
+      align="center"
+      gap="sm"
       mt="sm"
-      mb="none"
     >
       {children}
-    </Text>
+    </Stack>
   );
 }

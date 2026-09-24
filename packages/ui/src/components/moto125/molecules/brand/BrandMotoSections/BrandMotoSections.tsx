@@ -135,7 +135,7 @@ export function BrandMotoSections({
                 href={section.href}
               />
             </Box>
-            <EntityGrid columns={2} columnsMd={3} columnsLg={4} gap="lg">
+            <EntityGrid columns={1} columnsSm={2} columnsLg={3} gap="md">
               {section.items.map((m) => (
                 <MotoMediaGridItem key={m.documentId} moto={m} />
               ))}

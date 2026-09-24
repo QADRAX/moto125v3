@@ -4,6 +4,7 @@ import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js"
 import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
+import { Show } from "../../../../generic/atoms/layout/Show/Show.js";
 import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
 import { AutoCarousel } from "../../../../generic/organisms/media/AutoCarousel/AutoCarousel.js";
@@ -29,9 +30,11 @@ export function RelatedArticlesCarousel({
         <Container>
           <SectionHeader
             action={
-              <Anchor href={moreHref} typography="label" underline="hover">
-                {moreLabel}
-              </Anchor>
+              <Show from="sm">
+                <Anchor href={moreHref} typography="label" underline="hover">
+                  {moreLabel}
+                </Anchor>
+              </Show>
             }
           >
             {title}

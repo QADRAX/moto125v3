@@ -12,11 +12,14 @@ export function PageHeader({
   mb,
   pt,
   pb,
+  mx,
+  maxWidth,
+  width,
 }: PageHeaderProps) {
   return (
     <header
       className={cn(
-        sxToClassName({ mt, mb, pt, pb }),
+        sxToClassName({ mt, mb, pt, pb, mx, maxWidth, width }),
         className,
       )}
     >

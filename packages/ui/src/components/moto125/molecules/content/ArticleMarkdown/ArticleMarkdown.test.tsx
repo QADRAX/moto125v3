@@ -9,4 +9,13 @@ describe("ArticleMarkdown", () => {
       screen.getByRole("heading", { name: "Título artículo" }),
     ).toBeInTheDocument();
   });
+
+  it("isolates inline images into a separate figure", () => {
+    renderWithUi(
+      <ArticleMarkdown source="Antes ![Alt foto](https://cdn.example/a.jpg) después" />,
+    );
+    expect(screen.getByRole("img", { name: "Alt foto" })).toBeInTheDocument();
+    expect(screen.getByText("Antes")).toBeInTheDocument();
+    expect(screen.getByText("después")).toBeInTheDocument();
+  });
 });
