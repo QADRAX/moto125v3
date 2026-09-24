@@ -3,7 +3,7 @@ import { PageShell } from "../_helpers/PageShell";
 import { Container } from "../../components/generic/atoms/Container/Container";
 import { SectionHeader } from "../../components/generic/molecules/SectionHeader/SectionHeader";
 import { EntityGrid } from "../../components/generic/organisms/EntityGrid/EntityGrid";
-import { HomeFeaturedGrid } from "../../components/generic/organisms/HomeFeaturedGrid/HomeFeaturedGrid";
+import { HomeFeaturedGrid } from "../../components/moto125/organisms/HomeFeaturedGrid/HomeFeaturedGrid";
 import { ArticleMediaCard } from "../../components/moto125/organisms/ArticleMediaCard/ArticleMediaCard";
 import { Anchor } from "../../components/generic/atoms/Anchor/Anchor";
 import { mapArticleToFeaturedItem } from "../../components/moto125/mappers/mediaCardMappers";

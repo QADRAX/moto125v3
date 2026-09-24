@@ -6,7 +6,12 @@ import { fileURLToPath } from "node:url";
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const config: StorybookConfig = {
-  stories: ["../src/**/*.stories.@(ts|tsx)"],
+  stories: [
+    {
+      directory: "../src",
+      files: "**/*.stories.@(ts|tsx)",
+    },
+  ],
   addons: ["@storybook/addon-essentials", "@storybook/addon-a11y"],
   framework: {
     name: "@storybook/react-vite",
@@ -17,6 +22,12 @@ const config: StorybookConfig = {
       resolve: {
         alias: {
           "@moto125/ui": path.resolve(dirname, "../src"),
+        },
+      },
+      // Avoid serving stale built storybook alongside the dev server
+      server: {
+        watch: {
+          ignored: ["**/storybook-static/**"],
         },
       },
     });

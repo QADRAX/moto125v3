@@ -1,5 +1,5 @@
 import type { Article, Company, Moto } from "@moto125/domain-types";
-import type { MediaCardItem } from "../../generic/organisms/MediaCard/MediaCard.type.js";
+import type { MediaCardItem } from "../organisms/MediaCard/MediaCard.type.js";
 
 function mediaUrl(url?: string | null): string | undefined {
   if (!url) return undefined;

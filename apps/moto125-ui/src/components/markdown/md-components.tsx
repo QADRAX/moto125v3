@@ -68,18 +68,18 @@ export const mdComponents: Components = {
   ),
   table: ({ children, ...props }) => (
     <div className="my-4 overflow-x-auto">
-      <table className="w-full border-collapse" {...(props as any)}>
+      <table className="w-full table-fixed border-collapse" {...(props as any)}>
         {children}
       </table>
     </div>
   ),
   th: ({ children, ...props }) => (
-    <th className=" py-2 pr-4 text-left font-medium" {...(props as any)}>
+    <th className="py-2 px-2 sm:px-3 align-top text-left font-medium" {...(props as any)}>
       {children}
     </th>
   ),
   td: ({ children, ...props }) => (
-    <td className=" py-2" {...(props as any)}>
+    <td className="py-2 px-2 sm:px-3 align-top" {...(props as any)}>
       {children}
     </td>
   ),
@@ -98,7 +98,7 @@ export const mdComponents: Components = {
       <ZoomableImage
         src={url}
         alt={alt ?? ""}
-        className="my-2"
+        className="my-2 w-full max-w-full"
         {...(props as any)}
       />
     );

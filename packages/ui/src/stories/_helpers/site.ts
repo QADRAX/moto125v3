@@ -1,3 +1,5 @@
+import type { NavMenuItem } from "../../components/moto125/organisms/header/navModel";
+
 export const SITE = {
   name: "Moto125.cc",
   description:
@@ -25,7 +27,7 @@ export const SITE = {
         },
       ],
     },
-  ],
+  ] satisfies NavMenuItem[],
   footerNav: [
     { href: "/sobre-nosotros", label: "Sobre nosotros" },
     { href: "/aviso-legal", label: "Aviso legal" },

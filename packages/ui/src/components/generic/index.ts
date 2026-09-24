@@ -25,6 +25,18 @@ export type { StackProps, StackOwnProps } from "./atoms/Stack/Stack.type.js";
 export { Container } from "./atoms/Container/Container.js";
 export type { ContainerProps, ContainerOwnProps } from "./atoms/Container/Container.type.js";
 
+export { Portal } from "./atoms/Portal/Portal.js";
+export type { PortalProps } from "./atoms/Portal/Portal.type.js";
+
+export {
+  MenuIcon,
+  CloseIcon,
+  SearchIcon,
+  ChevronDownIcon,
+} from "./atoms/icons/icons.js";
+
+export { YouTubeIcon } from "./atoms/icons/YouTubeIcon.js";
+
 export { SectionHeader } from "./molecules/SectionHeader/SectionHeader.js";
 export type {
   SectionHeaderProps,
@@ -43,34 +55,20 @@ export type { BadgeLinkProps } from "./molecules/BadgeLink/BadgeLink.type.js";
 export { ActiveFilterToggle } from "./molecules/ActiveFilterToggle/ActiveFilterToggle.js";
 export type { ActiveFilterToggleProps } from "./molecules/ActiveFilterToggle/ActiveFilterToggle.type.js";
 
-export { MediaCard } from "./organisms/MediaCard/MediaCard.js";
-export type {
-  MediaCardProps,
-  MediaCardItem,
-  MediaCardOwnProps,
-} from "./organisms/MediaCard/MediaCard.type.js";
+export { Markdown } from "./molecules/Markdown/Markdown.js";
+export type { MarkdownProps } from "./molecules/Markdown/Markdown.type.js";
 
-export { FeaturedMediaCard } from "./organisms/FeaturedMediaCard/FeaturedMediaCard.js";
-export type {
-  FeaturedMediaCardProps,
-  FeaturedMediaItem,
-} from "./organisms/FeaturedMediaCard/FeaturedMediaCard.type.js";
+export { ZoomableImage } from "./molecules/ZoomableImage/ZoomableImage.js";
+export type { ZoomableImageProps } from "./molecules/ZoomableImage/ZoomableImage.type.js";
 
-export { HomeFeaturedGrid } from "./organisms/HomeFeaturedGrid/HomeFeaturedGrid.js";
-export type { HomeFeaturedGridProps } from "./organisms/HomeFeaturedGrid/HomeFeaturedGrid.type.js";
+export { YouTubeEmbed } from "./molecules/YouTubeEmbed/YouTubeEmbed.js";
+export type { YouTubeEmbedProps } from "./molecules/YouTubeEmbed/YouTubeEmbed.type.js";
+
+export { YouTubeLink } from "./molecules/YouTubeLink/YouTubeLink.js";
+export type { YouTubeLinkProps } from "./molecules/YouTubeLink/YouTubeLink.type.js";
 
 export { EntityGrid } from "./organisms/EntityGrid/EntityGrid.js";
 export type { EntityGridProps } from "./organisms/EntityGrid/EntityGrid.type.js";
 
-export { SiteHeader } from "./organisms/SiteHeader/SiteHeader.js";
-export type {
-  SiteHeaderProps,
-  SiteNavItem,
-} from "./organisms/SiteHeader/SiteHeader.type.js";
-
-export { SiteFooter } from "./organisms/SiteFooter/SiteFooter.js";
-export type {
-  SiteFooterProps,
-  FooterLink,
-  SocialLink,
-} from "./organisms/SiteFooter/SiteFooter.type.js";
+export { AutoCarousel } from "./organisms/AutoCarousel/AutoCarousel.js";
+export type { AutoCarouselProps } from "./organisms/AutoCarousel/AutoCarousel.type.js";

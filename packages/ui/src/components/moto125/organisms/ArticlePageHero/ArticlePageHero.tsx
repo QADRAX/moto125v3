@@ -1,7 +1,8 @@
+import * as React from "react";
 import { Box } from "../../../generic/atoms/Box/Box.js";
 import { Heading } from "../../../generic/atoms/Heading/Heading.js";
-import { Text } from "../../../generic/atoms/Text/Text.js";
 import { Badge } from "../../../generic/atoms/Badge/Badge.js";
+import { YouTubeLink } from "../../../generic/molecules/YouTubeLink/YouTubeLink.js";
 import { cn } from "../../../../utils/cn.js";
 import type { ArticlePageHeroProps } from "./ArticlePageHero.type.js";
 
@@ -20,10 +21,72 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
   const date = formatDate(article.publicationDate ?? article.publishedAt);
   const typeName = article.articleType?.name;
 
-  const metaParts: string[] = [];
-  if (article.authorText) metaParts.push(`Autor del texto: ${article.authorText}`);
-  if (article.authorPhotos) metaParts.push(`Fotos: ${article.authorPhotos}`);
-  if (article.authorAction) metaParts.push(`Acción: ${article.authorAction}`);
+  const metaParts: Array<{ key: string; node: React.ReactNode }> = [];
+  if (date) {
+    metaParts.push({
+      key: "date",
+      node: (
+        <Box component="span" className="text-white/85">
+          {date}
+        </Box>
+      ),
+    });
+  }
+  if (article.authorText) {
+    metaParts.push({
+      key: "author",
+      node: (
+        <Box component="span" className="text-white/90">
+          <Box component="span" className="font-semibold">
+            Autor del texto:
+          </Box>{" "}
+          {article.authorText}
+        </Box>
+      ),
+    });
+  }
+  if (article.authorPhotos) {
+    metaParts.push({
+      key: "photos",
+      node: (
+        <Box component="span" className="text-white/90">
+          <Box component="span" className="font-semibold">
+            Fotos:
+          </Box>{" "}
+          {article.authorPhotos}
+        </Box>
+      ),
+    });
+  }
+  if (article.authorAction) {
+    metaParts.push({
+      key: "action",
+      node: (
+        <Box component="span" className="text-white/90">
+          <Box component="span" className="font-semibold">
+            Acción:
+          </Box>{" "}
+          {article.authorAction}
+        </Box>
+      ),
+    });
+  }
+  if (article.youtubeLink) {
+    metaParts.push({
+      key: "yt",
+      node: <YouTubeLink href={article.youtubeLink} />,
+    });
+  }
+  if (typeName) {
+    metaParts.push({
+      key: "type",
+      node: (
+        <Badge color="primary" className="uppercase text-xs">
+          {typeName}
+        </Badge>
+      ),
+    });
+  }
 
   return (
     <Box
@@ -58,30 +121,26 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
           >
             {title}
           </Heading>
-          <Text
-            component="p"
-            className="mt-2 m-0 text-white/90 text-[13px] sm:text-sm flex flex-wrap items-center gap-2"
-          >
-            {date ? <Text component="span" className="text-white/85">{date}</Text> : null}
-            {metaParts.map((part) => (
-              <Text key={part} component="span" className="text-white/90">
-                <Text component="span" className="opacity-70">
-                  {" | "}
-                </Text>
-                {part}
-              </Text>
-            ))}
-            {typeName ? (
-              <>
-                <Text component="span" className="opacity-70">
-                  {" | "}
-                </Text>
-                <Badge color="primary" className="uppercase text-xs">
-                  {typeName}
-                </Badge>
-              </>
-            ) : null}
-          </Text>
+          {metaParts.length > 0 ? (
+            <Box
+              component="p"
+              className="mt-2 m-0 text-white/90 text-[13px] sm:text-sm flex flex-wrap items-center gap-2"
+            >
+              {metaParts.map((part, i) => (
+                <React.Fragment key={part.key}>
+                  {i > 0 ? (
+                    <Box
+                      component="span"
+                      className="opacity-70 select-none"
+                    >
+                      |
+                    </Box>
+                  ) : null}
+                  {part.node}
+                </React.Fragment>
+              ))}
+            </Box>
+          ) : null}
         </Box>
       </Box>
     </Box>

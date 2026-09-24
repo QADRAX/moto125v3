@@ -1,4 +1,4 @@
-import { MediaCard } from "../../../generic/organisms/MediaCard/MediaCard.js";
+import { MediaCard } from "../MediaCard/MediaCard.js";
 import { mapArticleToMediaCardItem } from "../../mappers/mediaCardMappers.js";
 import type { ArticleMediaCardProps } from "./ArticleMediaCard.type.js";
 

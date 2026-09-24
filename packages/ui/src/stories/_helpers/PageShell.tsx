@@ -1,27 +1,22 @@
 import type { ReactNode } from "react";
-import { SiteHeader } from "../../components/generic/organisms/SiteHeader/SiteHeader";
-import { SiteFooter } from "../../components/generic/organisms/SiteFooter/SiteFooter";
+import { SiteLayout } from "../../components/moto125/organisms/SiteLayout/SiteLayout";
 import { SITE } from "./site";
 
+/** Storybook helper — all page stories should wrap content with this. */
 export function PageShell({ children }: { children: ReactNode }) {
   return (
-    <>
-      <SiteHeader
-        siteName={SITE.name}
-        logoUrl={SITE.logoUrl}
-        logoAlt={SITE.name}
-        navItems={[...SITE.navItems]}
-      />
-      <main>{children}</main>
-      <SiteFooter
-        siteName={SITE.name}
-        siteDescription={SITE.description}
-        logoUrl={SITE.logoUrl}
-        logoAlt={SITE.name}
-        navLinks={[...SITE.footerNav]}
-        socialLinks={[...SITE.social]}
-        bottom={{ version: "0.1.0" }}
-      />
-    </>
+    <SiteLayout
+      siteName={SITE.name}
+      logoUrl={SITE.logoUrl}
+      logoAlt={SITE.name}
+      navItems={[...SITE.navItems]}
+      siteDescription={SITE.description}
+      footerNavLinks={[...SITE.footerNav]}
+      socialLinks={[...SITE.social]}
+      footerBottom={{ version: "0.1.0" }}
+      stickyHeader
+    >
+      {children}
+    </SiteLayout>
   );
 }
