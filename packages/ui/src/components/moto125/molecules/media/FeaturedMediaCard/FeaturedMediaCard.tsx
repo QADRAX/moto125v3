@@ -30,18 +30,31 @@ const darkenHoverGradient =
 export function FeaturedMediaCard({
   item,
   size = "hero",
+  slots,
+  slotProps,
   className,
-  classes,
+  sx,
 }: FeaturedMediaCardProps) {
   const styles = sizeStyles[size];
   const isHero = size === "hero";
+  const Root = slots?.root ?? Card;
+  const Link = slots?.link ?? CardActionArea;
+  const Title = slots?.title ?? Heading;
+  const Meta = slots?.meta ?? Text;
+  const BadgeSlot = slots?.badge ?? Badge;
 
   return (
-    <Card variant="outlined" className={cn(classes?.root, className)}>
-      <CardActionArea
+    <Root
+      variant="outlined"
+      sx={sx}
+      {...slotProps?.root}
+      className={cn(className, slotProps?.root?.className)}
+    >
+      <Link
         href={item.href}
         aria-label={item.title}
-        className={classes?.link}
+        {...slotProps?.link}
+        className={slotProps?.link?.className}
         style={{
           height: styles.height,
           maxHeight: styles.maxHeight,
@@ -50,15 +63,15 @@ export function FeaturedMediaCard({
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
           backgroundColor: item.imageUrl ? undefined : "#eee",
+          ...slotProps?.link?.style,
         }}
       >
         <CardOverlay gradient={styles.gradient} />
         <CardOverlay gradient={darkenHoverGradient} hover />
 
         <CardContent overlay sx={{ p: isHero ? "md" : "sm" }}>
-          <Heading
+          <Title
             level={isHero ? 2 : 3}
-            className={classes?.title}
             sx={{
               m: "none",
               fontWeight: "bold",
@@ -68,14 +81,15 @@ export function FeaturedMediaCard({
               textTransform: "uppercase",
               dropShadow: isHero,
             }}
+            {...slotProps?.title}
+            className={slotProps?.title?.className}
           >
             {item.title}
-          </Heading>
+          </Title>
           {(item.meta || item.badgeLabel) && (
-            <Text
+            <Meta
               component="p"
               variant="caption"
-              className={classes?.meta}
               sx={{
                 mt: "xs",
                 mb: "none",
@@ -84,24 +98,27 @@ export function FeaturedMediaCard({
                 color: "whiteFaint",
                 fontSize: isHero ? "sm" : "xs",
               }}
+              {...slotProps?.meta}
+              className={slotProps?.meta?.className}
             >
               {item.meta}
               {item.badgeLabel ? (
-                <Badge
-                  className={classes?.badge}
+                <BadgeSlot
                   sx={{
                     fontWeight: isHero ? "bold" : "semibold",
                     ...(isHero ? { mb: "sm" } : {}),
                   }}
                   style={{ marginLeft: 8 }}
+                  {...slotProps?.badge}
+                  className={slotProps?.badge?.className}
                 >
                   {item.badgeLabel}
-                </Badge>
+                </BadgeSlot>
               ) : null}
-            </Text>
+            </Meta>
           )}
         </CardContent>
-      </CardActionArea>
-    </Card>
+      </Link>
+    </Root>
   );
 }

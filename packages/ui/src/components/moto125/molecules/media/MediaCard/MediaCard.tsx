@@ -24,15 +24,21 @@ export function MediaCard({
   size = "medium",
   slots,
   slotProps,
-  classes,
   className,
+  sx,
 }: MediaCardProps) {
   const Root = slots?.root ?? Card;
   const Link = slots?.link ?? CardActionArea;
   const mediaSize = size ?? "medium";
   const isLogo = layout === "logo";
   const cardVariant =
-    isLogo ? "elevation" : variant === "outlined" ? "outlined" : variant === "elevation" ? "elevation" : "flat";
+    isLogo
+      ? "elevation"
+      : variant === "outlined"
+        ? "outlined"
+        : variant === "elevation"
+          ? "elevation"
+          : "flat";
 
   return (
     <Root
@@ -43,16 +49,17 @@ export function MediaCard({
         height: "full",
         group: true,
         ...(isLogo ? { rounded: "lg" } : {}),
+        ...sx,
       }}
       {...slotProps?.root}
-      className={cn(classes?.root, className, slotProps?.root?.className)}
+      className={cn(className, slotProps?.root?.className)}
     >
       <Link
         href={item.href}
         aria-label={item.title}
         sx={{ display: "flex", flexDirection: "column", height: "full" }}
         {...slotProps?.link}
-        className={cn(classes?.link, slotProps?.link?.className)}
+        className={slotProps?.link?.className}
       >
         <CardMedia
           sx={{
@@ -87,7 +94,7 @@ export function MediaCard({
               }
               style={isLogo ? { maxHeight: "70%" } : undefined}
               {...slotProps?.media}
-              className={cn(classes?.media, slotProps?.media?.className)}
+              className={slotProps?.media?.className}
             />
           ) : isLogo ? (
             <Box sx={{ height: "placeholder", bg: "placeholder" }} />
@@ -97,7 +104,7 @@ export function MediaCard({
               sx={{ position: "absolute" }}
               style={{ top: 8, left: 8 }}
               {...slotProps?.badge}
-              className={cn(classes?.badge, slotProps?.badge?.className)}
+              className={slotProps?.badge?.className}
             >
               {item.badgeLabel}
             </Badge>
@@ -117,7 +124,7 @@ export function MediaCard({
               variant="caption"
               sx={{ m: "none", fontSize: "xs", color: "muted" }}
               {...slotProps?.meta}
-              className={cn(classes?.meta, slotProps?.meta?.className)}
+              className={slotProps?.meta?.className}
             >
               {item.meta}
             </Text>
@@ -138,14 +145,13 @@ export function MediaCard({
                     fontWeight: "bold",
                     textTransform: "uppercase",
                     leading: "tight",
-                    fontSize:
-                      mediaSize === "large" ? "2xl" : "lg",
+                    fontSize: mediaSize === "large" ? "2xl" : "lg",
                     transition: "colors",
                     color: "heading",
                   }
             }
             {...slotProps?.title}
-            className={cn(classes?.title, slotProps?.title?.className)}
+            className={slotProps?.title?.className}
           >
             {item.title}
           </Heading>
@@ -155,7 +161,7 @@ export function MediaCard({
               variant="caption"
               sx={{ mt: "xs", fontSize: "sm", opacity: "muted" }}
               {...slotProps?.meta}
-              className={cn(classes?.meta, slotProps?.meta?.className)}
+              className={slotProps?.meta?.className}
             >
               {item.meta}
             </Text>

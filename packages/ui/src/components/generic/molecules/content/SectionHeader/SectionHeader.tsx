@@ -1,13 +1,11 @@
 import * as React from "react";
 import { Box } from "../../../atoms/layout/Box/Box.js";
 import { Heading } from "../../../atoms/typography/Heading/Heading.js";
-import { cn } from "../../../../../utils/cn.js";
 import type { SectionHeaderProps } from "./SectionHeader.type.js";
 
 export function SectionHeader({
   slots,
   slotProps,
-  classes,
   action,
   children,
 }: SectionHeaderProps) {
@@ -19,7 +17,7 @@ export function SectionHeader({
     <Root
       sx={{ border: "default", bg: "surface", mb: "md" }}
       {...slotProps?.root}
-      className={cn(classes?.root, slotProps?.root?.className)}
+      className={slotProps?.root?.className}
     >
       <Box
         sx={{
@@ -31,9 +29,14 @@ export function SectionHeader({
       >
         <Title
           level={2}
-          sx={{ m: "none", fontSize: "lg", fontWeight: "bold", textTransform: "uppercase" }}
+          sx={{
+            m: "none",
+            fontSize: "lg",
+            fontWeight: "bold",
+            textTransform: "uppercase",
+          }}
           {...slotProps?.title}
-          className={cn(classes?.title, slotProps?.title?.className)}
+          className={slotProps?.title?.className}
         >
           <Box
             component="span"
@@ -58,7 +61,7 @@ export function SectionHeader({
             }}
             style={{ marginRight: 12 }}
             {...slotProps?.action}
-            className={cn(classes?.action, slotProps?.action?.className)}
+            className={slotProps?.action?.className}
           >
             {action}
           </Action>

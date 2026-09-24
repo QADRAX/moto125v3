@@ -5,6 +5,7 @@ import type { HeadingProps } from "../../../../generic/atoms/typography/Heading/
 import type { TextProps } from "../../../../generic/atoms/typography/Text/Text.type.js";
 import type { AnchorProps } from "../../../../generic/atoms/actions/Anchor/Anchor.type.js";
 import type { BadgeProps } from "../../../../generic/atoms/feedback/Badge/Badge.type.js";
+import type { Sx } from "../../../../../utils/sx.js";
 
 /** Normalized card payload for moto125 media tiles. */
 export type MediaCardItem = {
@@ -25,15 +26,6 @@ export type MediaCardSlots = {
   badge?: React.ElementType;
 };
 
-export type MediaCardClasses = {
-  root?: string;
-  link?: string;
-  media?: string;
-  title?: string;
-  meta?: string;
-  badge?: string;
-};
-
 /**
  * Props for {@link MediaCard}: linked card for articles, motos, or brands.
  */
@@ -51,8 +43,8 @@ export type MediaCardOwnProps = {
     meta?: TextProps;
     badge?: BadgeProps;
   };
-  classes?: MediaCardClasses;
   className?: string;
+  sx?: Sx;
 };
 
 export type MediaCardProps = MediaCardOwnProps;

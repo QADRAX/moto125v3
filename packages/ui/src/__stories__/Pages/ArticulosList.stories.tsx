@@ -1,57 +1,60 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { PageShell } from "../PageShell";
-import { Container } from "../../components/generic/atoms/layout/Container/Container";
-import { Heading } from "../../components/generic/atoms/typography/Heading/Heading";
-import { EntityGrid } from "../../components/generic/molecules/layout/EntityGrid/EntityGrid";
-import { ArticleMediaCard } from "../../components/moto125/molecules/media/ArticleMediaCard/ArticleMediaCard";
+import { ArticlesListView } from "../../components/moto125/organisms/article/ArticlesListView/ArticlesListView";
 import { listArticles } from "@moto125/ui-fixtures/loaders";
 import {
   articleTypeControl,
-  fixtureDefaults,
   fixtureLimitControl,
   fixtureMirrorStats,
 } from "../fixtureControls";
+import { slugify } from "../../utils/slugify";
 
 type StoryArgs = {
-  limit: number;
   articleType: string;
+  limit: number;
+  page: number;
 };
 
 const meta: Meta<StoryArgs> = {
   title: "Pages/Articulos",
   parameters: { layout: "fullscreen" },
   args: {
-    limit: fixtureDefaults.limit,
     articleType: "",
+    limit: Math.min(12, fixtureMirrorStats.articles),
+    page: 1,
   },
   argTypes: {
-    limit: fixtureLimitControl(fixtureMirrorStats.articles),
     articleType: articleTypeControl(),
+    limit: fixtureLimitControl(fixtureMirrorStats.articles),
+    page: { control: { type: "number", min: 1, max: 20 } },
   },
 };
 export default meta;
 
-export const ArticulosList: StoryObj<StoryArgs> = {
+export const Listado: StoryObj<StoryArgs> = {
   name: "Listado (/articulos)",
-  render: ({ limit, articleType }) => (
-    <PageShell>
-      <Container>
-        <Heading
-          level={1}
-          className="mb-4 text-2xl font-heading font-bold uppercase"
-        >
-          Artículos
-        </Heading>
-        <EntityGrid columns={3}>
-          {listArticles({
-            withCover: true,
-            type: articleType || undefined,
-            limit,
-          }).map((article) => (
-            <ArticleMediaCard key={article.documentId} article={article} />
-          ))}
-        </EntityGrid>
-      </Container>
-    </PageShell>
-  ),
+  render: ({ articleType, limit, page }) => {
+    const all = listArticles({
+      withCover: true,
+      type: articleType || undefined,
+    });
+    const pageSize = Math.max(1, limit);
+    const totalPages = Math.max(1, Math.ceil(all.length / pageSize));
+    const safePage = Math.min(page, totalPages);
+    const start = (safePage - 1) * pageSize;
+    const articles = all.slice(start, start + pageSize);
+    const baseHref = articleType
+      ? `/articulos/tipo/${slugify(articleType)}`
+      : "/articulos";
+    const title = articleType || "Artículos";
+    return (
+      <PageShell>
+        <ArticlesListView
+          title={title}
+          articles={articles}
+          pagination={{ baseHref, page: safePage, totalPages }}
+        />
+      </PageShell>
+    );
+  },
 };

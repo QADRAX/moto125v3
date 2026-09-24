@@ -14,19 +14,23 @@ export type Sx = {
   bottom?: "0";
   translate?: "centerX" | "centerY" | "nFullX";
   overflow?: "auto" | "hidden" | "visible" | "xAuto" | "yAuto";
-  width?: "full" | "auto" | "fit" | "half" | "drawer" | "carouselSlide";
-  maxWidth?: "full" | "prose" | "page" | "pageWide" | "none" | "md" | "card" | "brand";
+  width?: "full" | "auto" | "fit" | "half" | "drawer" | "carouselSlide" | "rowThumb" | "iconCircle";
+  maxWidth?: "full" | "prose" | "page" | "pageWide" | "none" | "md" | "card" | "brand" | "specs";
   minWidth?: 0 | "menu";
-  height?: "full" | "auto" | "header" | "logo" | "placeholder";
+  height?: "full" | "auto" | "header" | "logo" | "logoLg" | "logoSm" | "placeholder" | "thumb" | "rowThumb" | "gallery";
   minHeight?: "screen" | "carousel";
-  maxHeight?: "viewport95" | "menu";
+  maxHeight?: "viewport95" | "menu" | "thumbPct";
   flex?: 1 | "none";
   flexDirection?: "row" | "column";
   flexWrap?: "wrap" | "nowrap";
   alignItems?: "center" | "start" | "end" | "stretch";
   justifyContent?: "center" | "between" | "start" | "end";
   gap?: "none" | "xs" | "sm" | "md" | "lg";
-  spaceY?: "xs" | "sm" | "md" | "lg";
+  spaceY?: "xs" | "sm" | "md" | "lg" | "xl" | "section";
+  colSpan?: "lg2";
+  itemsStretch?: boolean;
+  breakWords?: boolean;
+  lineClamp?: 2 | 3;
   p?: "none" | "xs" | "sm" | "md" | "lg";
   px?: "none" | "xs" | "sm" | "md" | "lg";
   py?: "none" | "xs" | "sm" | "md" | "lg";
@@ -39,6 +43,8 @@ export type Sx = {
   my?: "none" | "xs" | "sm" | "md" | "lg";
   mt?: "none" | "xs" | "sm" | "md" | "lg" | "xl" | "section";
   mb?: "none" | "xs" | "sm" | "md" | "lg" | "xl";
+  ml?: "none" | "xs" | "sm" | "md" | "lg";
+  mr?: "none" | "xs" | "sm" | "md" | "lg";
   textAlign?: "left" | "center" | "right";
   cursor?: "pointer" | "grab" | "grabbing" | "zoomIn" | "default";
   zIndex?: "header" | "overlay" | "modal" | "drawer";
@@ -54,18 +60,19 @@ export type Sx = {
     | "code"
     | "placeholder"
     | "success"
-    | "danger";
+    | "danger"
+    | "countPill";
   hoverBg?: "subtle" | "white" | "none";
   border?: "none" | "default" | "primaryThick" | "primaryTop" | "bDefault" | "rDefault";
   borderLeft?: "primary";
-  rounded?: "none" | "sm" | "md" | "lg" | "full";
+  rounded?: "none" | "sm" | "md" | "lg" | "xl" | "full";
   shadow?: "none" | "sm" | "md" | "xl";
   tableLayout?: "fixed" | "auto";
   borderCollapse?: "collapse" | "separate";
   borderSpacing?: "none";
   verticalAlign?: "top" | "middle" | "bottom";
   objectFit?: "cover" | "contain" | "fill";
-  aspectRatio?: "video" | "photo" | "square";
+  aspectRatio?: "video" | "photo" | "square" | "card";
   select?: "none" | "auto";
   visibility?: "srOnly" | "visible" | "hidden";
   visibleFrom?: "sm" | "md" | "lg";
@@ -108,7 +115,8 @@ export type Sx = {
   focusRing?: "primary" | "light" | "dark" | "none";
   hoverScale?: "subtle";
   dropShadow?: boolean;
-  gridCols?: 1 | 2 | 3 | 4 | "featured" | "autoFillSpec";
+  gridCols?: 1 | 2 | 3 | 4 | "featured" | "autoFillSpec" | "autoFillGallery" | "taxonomy";
+  hoverLift?: boolean;
   absoluteFill?: boolean;
   /** Enables Tailwind `group` for child `group-hover:` / `opacity: hoverReveal`. */
   group?: boolean;
@@ -162,6 +170,8 @@ const spaceYMap = {
   sm: "space-y-2",
   md: "space-y-3",
   lg: "space-y-4",
+  xl: "space-y-8",
+  section: "space-y-12",
 } as const;
 
 const bgMap = {
@@ -177,6 +187,7 @@ const bgMap = {
   placeholder: "bg-neutral-200",
   success: "bg-emerald-600",
   danger: "bg-rose-600",
+  countPill: "bg-black/70",
 } as const;
 
 const zMap = {
@@ -242,6 +253,8 @@ export function sxToClassName(sx?: Sx | null): string | undefined {
     sx.width === "half" && "w-1/2",
     sx.width === "drawer" && "w-72 max-w-[85vw]",
     sx.width === "carouselSlide" && "w-[260px] sm:w-[300px] lg:w-[340px]",
+    sx.width === "rowThumb" && "w-44",
+    sx.width === "iconCircle" && "h-14 w-14",
     sx.maxWidth === "full" && "max-w-full",
     sx.maxWidth === "prose" && "max-w-none",
     sx.maxWidth === "page" && "max-w-page",
@@ -250,17 +263,24 @@ export function sxToClassName(sx?: Sx | null): string | undefined {
     sx.maxWidth === "md" && "max-w-md",
     sx.maxWidth === "card" && "max-w-[300px]",
     sx.maxWidth === "brand" && "max-w-none",
+    sx.maxWidth === "specs" && "max-w-3xl",
     sx.minWidth === 0 && "min-w-0",
     sx.minWidth === "menu" && "min-w-56",
     sx.height === "full" && "h-full",
     sx.height === "auto" && "h-auto",
     sx.height === "header" && "h-12",
     sx.height === "logo" && "h-8",
+    sx.height === "logoLg" && "h-14",
+    sx.height === "logoSm" && "h-6",
+    sx.height === "thumb" && "h-20 w-32",
+    sx.height === "rowThumb" && "h-28",
+    sx.height === "gallery" && "h-40 sm:h-44 lg:h-48",
     sx.height === "placeholder" && "h-16 w-24",
     sx.minHeight === "screen" && "min-h-screen",
     sx.minHeight === "carousel" && "min-h-0",
     sx.maxHeight === "viewport95" && "max-h-[95vh]",
     sx.maxHeight === "menu" && "max-h-[60vh]",
+    sx.maxHeight === "thumbPct" && "max-h-[78%]",
     sx.flex === 1 && "flex-1",
     sx.flex === "none" && "flex-none",
     sx.flexDirection === "row" && "flex-row",
@@ -277,6 +297,11 @@ export function sxToClassName(sx?: Sx | null): string | undefined {
     sx.justifyContent === "end" && "justify-end",
     sx.gap && gapMap[sx.gap],
     sx.spaceY && spaceYMap[sx.spaceY],
+    sx.colSpan === "lg2" && "lg:col-span-2",
+    sx.itemsStretch && "items-stretch",
+    sx.breakWords && "break-all",
+    sx.lineClamp === 2 && "line-clamp-2",
+    sx.lineClamp === 3 && "line-clamp-3",
     sx.p && `p-${spaceMap[sx.p]}`,
     sx.px && `px-${spaceMap[sx.px]}`,
     sx.py && `py-${spaceMap[sx.py]}`,
@@ -292,6 +317,8 @@ export function sxToClassName(sx?: Sx | null): string | undefined {
     sx.mt === "section" && "mt-10",
     sx.mt && sx.mt !== "section" && `mt-${spaceMap[sx.mt]}`,
     sx.mb && `mb-${spaceMap[sx.mb]}`,
+    sx.ml && `ml-${spaceMap[sx.ml]}`,
+    sx.mr && `mr-${spaceMap[sx.mr]}`,
     sx.textAlign === "left" && "text-left",
     sx.textAlign === "center" && "text-center",
     sx.textAlign === "right" && "text-right",
@@ -314,6 +341,7 @@ export function sxToClassName(sx?: Sx | null): string | undefined {
     sx.rounded === "sm" && "rounded-sm",
     sx.rounded === "md" && "rounded-md",
     sx.rounded === "lg" && "rounded-lg",
+    sx.rounded === "xl" && "rounded-2xl",
     sx.rounded === "full" && "rounded-full",
     sx.rounded === "none" && "rounded-none",
     sx.shadow === "sm" && "shadow-[var(--shadow-sm)]",
@@ -333,6 +361,7 @@ export function sxToClassName(sx?: Sx | null): string | undefined {
     sx.aspectRatio === "video" && "aspect-video",
     sx.aspectRatio === "photo" && "aspect-[3/2]",
     sx.aspectRatio === "square" && "aspect-square",
+    sx.aspectRatio === "card" && "aspect-[4/3]",
     sx.select === "none" && "select-none",
     sx.visibility === "srOnly" && "sr-only",
     sx.visibility === "hidden" && "invisible opacity-0 pointer-events-none",
@@ -397,14 +426,19 @@ export function sxToClassName(sx?: Sx | null): string | undefined {
     sx.focusRing === "dark" && "focus-visible:ring-2 focus-visible:ring-black/20",
     sx.hoverScale === "subtle" &&
       "transition-transform duration-200 ease-out hover:scale-[1.01]",
+    sx.hoverLift &&
+      "transition-transform hover:shadow-md hover:-translate-y-0.5",
     sx.dropShadow && "drop-shadow",
     sx.gridCols === 1 && "grid-cols-1",
     sx.gridCols === 2 && "grid-cols-1 sm:grid-cols-2",
     sx.gridCols === 3 && "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
     sx.gridCols === 4 && "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4",
     sx.gridCols === "featured" && "grid-cols-1 sm:grid-cols-3",
+    sx.gridCols === "taxonomy" && "grid-cols-2 gap-4 sm:grid-cols-2 md:grid-cols-3",
     sx.gridCols === "autoFillSpec" &&
       "grid-cols-[repeat(auto-fill,minmax(140px,1fr))]",
+    sx.gridCols === "autoFillGallery" &&
+      "grid-cols-[repeat(auto-fill,minmax(220px,1fr))]",
     sx.group && "group",
   );
 }

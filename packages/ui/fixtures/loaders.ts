@@ -1,4 +1,10 @@
-import type { Article, Company, Moto } from "@moto125/domain-types";
+import type {
+  Article,
+  Company,
+  Moto,
+  MotoClass,
+  MotoType,
+} from "@moto125/domain-types";
 import mirrorJson from "@moto125/ui-fixtures-mirror";
 
 /**
@@ -50,6 +56,47 @@ export const mirror = mirrorJson as FixturesMirror;
 export const mirrorArticles = mirror.data.articles;
 export const mirrorMotos = mirror.data.motos;
 export const mirrorCompanies = mirror.data.companies;
+export const mirrorMotoClasses = (mirror.data.taxonomies?.motoClasses ??
+  []) as MotoClass[];
+export const mirrorMotoTypes = (mirror.data.taxonomies?.motoTypes ??
+  []) as MotoType[];
+
+export function listMotoClasses(): MotoClass[] {
+  return mirrorMotoClasses;
+}
+
+export function listMotoTypes(opts?: { className?: string }): MotoType[] {
+  let list = mirrorMotoTypes;
+  if (opts?.className) {
+    const needle = opts.className.toLowerCase();
+    list = list.filter(
+      (t) => (t.motoClass?.name ?? "").toLowerCase() === needle,
+    );
+  }
+  return list;
+}
+
+/** Count motos per motoClass documentId. */
+export function countMotosByClass(): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const m of mirrorMotos) {
+    const id = m.motoType?.motoClass?.documentId;
+    if (!id) continue;
+    counts[id] = (counts[id] ?? 0) + 1;
+  }
+  return counts;
+}
+
+/** Count motos per motoType documentId. */
+export function countMotosByType(): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const m of mirrorMotos) {
+    const id = m.motoType?.documentId;
+    if (!id) continue;
+    counts[id] = (counts[id] ?? 0) + 1;
+  }
+  return counts;
+}
 
 function requireEntity<T>(
   hit: T | undefined,

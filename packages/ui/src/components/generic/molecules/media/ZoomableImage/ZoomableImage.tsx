@@ -15,6 +15,7 @@ export function ZoomableImage({
   src,
   alt = "",
   className,
+  sx,
   onZoom,
 }: ZoomableImageProps) {
   const [open, setOpen] = React.useState(false);
@@ -73,7 +74,7 @@ export function ZoomableImage({
           loading="lazy"
           decoding="async"
           className={className}
-          sx={{ height: "auto", hoverScale: "subtle" }}
+          sx={{ height: "auto", hoverScale: "subtle", ...sx }}
         />
       </ButtonBase>
 

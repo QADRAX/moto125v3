@@ -133,6 +133,10 @@ export type {
   BreadcrumbItem,
 } from "./molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
 
+export { Pagination } from "./molecules/navigation/Pagination/Pagination.js";
+export type { PaginationProps } from "./molecules/navigation/Pagination/Pagination.type.js";
+export { pageHrefFromBase } from "./molecules/navigation/Pagination/Pagination.type.js";
+
 export { BadgeLink } from "./molecules/navigation/BadgeLink/BadgeLink.js";
 export type { BadgeLinkProps } from "./molecules/navigation/BadgeLink/BadgeLink.type.js";
 

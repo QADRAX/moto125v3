@@ -48,13 +48,18 @@ export function mapArticleToFeaturedItem(article: Article) {
 
 export function mapMotoToMediaCardItem(moto: Moto): MediaCardItem {
   const image = moto.images?.[0];
+  const normativa =
+    moto.normativa === "Euro 5plus"
+      ? "Euro 5+"
+      : (moto.normativa ?? undefined);
   return {
     href: `/moto/${moto.moto125Id}`,
     title: moto.fullName ?? moto.modelName,
     imageUrl: mediaUrl(image?.url),
     imageAlt: image?.alternativeText ?? moto.modelName,
-    meta: [moto.company?.name, moto.year].filter(Boolean).join(" · ") || undefined,
-    badgeLabel: moto.normativa ?? undefined,
+    meta:
+      [moto.company?.name, normativa].filter(Boolean).join(" · ") || undefined,
+    badgeLabel: moto.active ? "En tiendas" : undefined,
   };
 }
 

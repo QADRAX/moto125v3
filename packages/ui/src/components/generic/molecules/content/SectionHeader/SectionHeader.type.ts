@@ -9,12 +9,6 @@ export type SectionHeaderSlots = {
   action?: React.ElementType;
 };
 
-export type SectionHeaderClasses = {
-  root?: string;
-  title?: string;
-  action?: string;
-};
-
 /**
  * Props for {@link SectionHeader}: section title row with optional trailing action.
  */
@@ -25,7 +19,6 @@ export type SectionHeaderOwnProps = {
     title?: HeadingProps;
     action?: BoxProps;
   };
-  classes?: SectionHeaderClasses;
   /** Trailing control (e.g. “Ver más” link). */
   action?: React.ReactNode;
   /** Section title (rendered as heading). */
