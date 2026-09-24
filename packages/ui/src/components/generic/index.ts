@@ -169,8 +169,14 @@ export {
   SearchIcon,
   ChevronDownIcon,
   YouTubeIcon,
+  PowertrainCombustionIcon,
+  PowertrainElectricIcon,
+  PowertrainHybridIcon,
+  PowertrainIcon,
+  powertrainIconKind,
+  powertrainEuroBadge,
 } from "./atoms/icons/index.js";
-export type { IconProps } from "./atoms/icons/index.js";
+export type { IconProps, PowertrainIconKind } from "./atoms/icons/index.js";
 
 export { SectionHeader } from "./molecules/content/SectionHeader/SectionHeader.js";
 export type {
@@ -196,6 +202,36 @@ export type { BadgeLinkProps } from "./molecules/navigation/BadgeLink/BadgeLink.
 
 export { ActiveFilterToggle } from "./molecules/forms/ActiveFilterToggle/ActiveFilterToggle.js";
 export type { ActiveFilterToggleProps } from "./molecules/forms/ActiveFilterToggle/ActiveFilterToggle.type.js";
+
+export { FilterChip } from "./molecules/forms/FilterChip/FilterChip.js";
+export type { FilterChipProps } from "./molecules/forms/FilterChip/FilterChip.type.js";
+
+export { FilterChipGroup } from "./molecules/forms/FilterChipGroup/FilterChipGroup.js";
+export type { FilterChipGroupProps } from "./molecules/forms/FilterChipGroup/FilterChipGroup.js";
+
+export { FacetSelect } from "./molecules/forms/FacetSelect/FacetSelect.js";
+export type { FacetSelectProps } from "./molecules/forms/FacetSelect/FacetSelect.js";
+
+export { ActiveFilterChips } from "./molecules/forms/ActiveFilterChips/ActiveFilterChips.js";
+export type {
+  ActiveFilterChipsProps,
+  ActiveFilterChipItem,
+} from "./molecules/forms/ActiveFilterChips/ActiveFilterChips.js";
+
+export { CatalogFilterBar } from "./molecules/forms/CatalogFilterBar/CatalogFilterBar.js";
+export type { CatalogFilterBarProps } from "./molecules/forms/CatalogFilterBar/CatalogFilterBar.js";
+
+export { FilterSearchField } from "./molecules/forms/FilterSearchField/FilterSearchField.js";
+export type {
+  FilterSearchFieldProps,
+  FilterSearchChip,
+} from "./molecules/forms/FilterSearchField/FilterSearchField.js";
+
+export { IconFacetMenu } from "./molecules/forms/IconFacetMenu/IconFacetMenu.js";
+export type { IconFacetMenuProps } from "./molecules/forms/IconFacetMenu/IconFacetMenu.js";
+
+export { FacetIcon } from "./molecules/forms/FacetIcon/FacetIcon.js";
+export type { FacetIconProps } from "./molecules/forms/FacetIcon/FacetIcon.js";
 
 export { Markdown } from "./organisms/content/Markdown/Markdown.js";
 export type { MarkdownProps } from "./organisms/content/Markdown/Markdown.type.js";

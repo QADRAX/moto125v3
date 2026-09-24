@@ -60,7 +60,11 @@ export function MotoMediaCard({ moto }: MotoMediaCardProps) {
                   En tiendas
                 </Stack>
               </Badge>
-            ) : null}
+            ) : (
+              <Badge variant="overlayChip" position="absolute" top="3" left="3">
+                Histórica
+              </Badge>
+            )}
           </CardMedia>
 
           <CardContent p="md">

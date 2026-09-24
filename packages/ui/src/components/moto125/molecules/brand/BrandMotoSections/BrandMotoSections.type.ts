@@ -1,15 +1,22 @@
 import type { Moto, MotoType } from "@moto125/domain-types";
-import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import type { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
-import type { ActiveFilterToggle } from "../../../../generic/molecules/forms/ActiveFilterToggle/ActiveFilterToggle.js";
-import type { SectionTypeHeader } from "../SectionTypeHeader/SectionTypeHeader.js";
-import type { MotoMediaCard } from "../../media/MotoMediaCard/MotoMediaCard.js";
+import type {
+  MotoCatalogQuery,
+  MotoFacetOptions,
+} from "../../../../../utils/catalog/types.js";
 
 export type BrandMotoSectionsOwnProps = {
   motos?: Moto[] | null;
   motoTypes?: MotoType[] | null;
   title?: string;
+  /** Default active-only for internal filter state. */
   defaultActiveOnly?: boolean;
+  /** Show catalog filter bar (default true). */
+  enableFilters?: boolean;
+  /** Controlled / URL mode */
+  pathname?: string;
+  query?: MotoCatalogQuery;
+  facets?: MotoFacetOptions;
+  onQueryChange?: (query: MotoCatalogQuery) => void;
 };
 
 export type BrandMotoSectionsProps = BrandMotoSectionsOwnProps;

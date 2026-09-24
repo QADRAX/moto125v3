@@ -6,11 +6,19 @@ import { MotosByTypeView } from "../../components/moto125/organisms/motos/MotosB
 import {
   countMotosByClass,
   countMotosByType,
+  listCompanies,
   listMotoClasses,
   listMotoTypes,
   listMotos,
+  mirrorMotos,
 } from "@moto125/ui-fixtures/loaders";
 import { slugify } from "../../utils/slugify";
+
+const iconCatalog = {
+  companies: listCompanies({ activeOnly: false }),
+  motoTypes: listMotoTypes(),
+  motoClasses: listMotoClasses(),
+};
 
 const meta: Meta = {
   title: "Pages/Motos",
@@ -24,6 +32,7 @@ export const Clases: StoryObj = {
     <PageShell>
       <MotosClassesView
         motoClasses={listMotoClasses()}
+        motos={mirrorMotos}
         counts={countMotosByClass()}
         breadcrumbs={[
           { label: "Inicio", href: "/" },
@@ -40,14 +49,22 @@ export const Tipos: StoryObj = {
     const classes = listMotoClasses();
     const clazz = classes[0];
     if (!clazz) {
-      return <PageShell><p>No hay clases en el mirror</p></PageShell>;
+      return (
+        <PageShell>
+          <p>No hay clases en el mirror</p>
+        </PageShell>
+      );
     }
     const types = listMotoTypes({ className: clazz.name });
+    const classMotos = mirrorMotos.filter(
+      (m) => m.motoType?.motoClass?.documentId === clazz.documentId,
+    );
     return (
       <PageShell>
         <MotosTypesView
           title={clazz.name}
           motoTypes={types.length ? types : listMotoTypes()}
+          motos={classMotos.length ? classMotos : mirrorMotos}
           counts={countMotosByType()}
           breadcrumbs={[
             { label: "Inicio", href: "/" },
@@ -60,19 +77,52 @@ export const Tipos: StoryObj = {
   },
 };
 
+/** Pick the motoType with the most models (incl. históricas) for a useful filter demo. */
+function pickRichestType() {
+  const counts = new Map<
+    string,
+    { id: string; name: string; fullName: string; className: string; n: number }
+  >();
+  for (const m of mirrorMotos) {
+    const id = m.motoType?.documentId;
+    if (!id) continue;
+    const prev = counts.get(id);
+    if (prev) {
+      prev.n += 1;
+    } else {
+      counts.set(id, {
+        id,
+        name: m.motoType?.name ?? "",
+        fullName: m.motoType?.fullName ?? m.motoType?.name ?? "Motos",
+        className: m.motoType?.motoClass?.name ?? "Motos",
+        n: 1,
+      });
+    }
+  }
+  return Array.from(counts.values()).sort((a, b) => b.n - a.n)[0];
+}
+
 export const PorTipo: StoryObj = {
   name: "Por tipo (/motos/[class]/[type])",
   render: () => {
-    const motos = listMotos({ limit: 24 });
-    const sample = motos[0];
+    const richest = pickRichestType();
+    const motos = richest
+      ? listMotos({ motoTypeId: richest.id, activeOnly: false })
+      : listMotos({ activeOnly: false, limit: 40 });
     const typeName =
-      sample?.motoType?.fullName ?? sample?.motoType?.name ?? "Motos";
-    const className = sample?.motoType?.motoClass?.name ?? "Motos";
+      richest?.fullName ??
+      motos[0]?.motoType?.fullName ??
+      motos[0]?.motoType?.name ??
+      "Motos";
+    const className =
+      richest?.className ?? motos[0]?.motoType?.motoClass?.name ?? "Motos";
+
     return (
       <PageShell>
         <MotosByTypeView
           title={typeName}
           motos={motos}
+          iconCatalog={iconCatalog}
           breadcrumbs={[
             { label: "Inicio", href: "/" },
             { label: "Motos", href: "/motos" },

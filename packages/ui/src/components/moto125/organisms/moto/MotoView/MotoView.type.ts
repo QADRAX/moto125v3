@@ -5,6 +5,14 @@ export type MotoViewOwnProps = {
   moto: Moto;
   breadcrumbs?: BreadcrumbItem[];
   relatedArticles?: Article[];
+  /** Sibling generations (same modelName + brand). */
+  generations?: Moto[];
+  /** Other motos of the same type. */
+  relatedByType?: Moto[];
+  relatedByTypeHref?: string;
+  /** Other motos of the same brand. */
+  relatedByBrand?: Moto[];
+  relatedByBrandHref?: string;
 };
 
 export type MotoViewProps = MotoViewOwnProps;

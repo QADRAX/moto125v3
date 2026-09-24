@@ -1,16 +1,20 @@
 ﻿@import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@source "../../../../packages/ui/src/**/*.{ts,tsx}";
 
 /* --- Tokens de color, tamaños, etc. --- */
 @theme {
   --color-bg: #fafafa;
   --color-surface: #ffffff;
+  --color-surface-2: #f3f3f3;
   --color-border: #e6e6e6;
   --color-text: #444444;
   --color-muted: #6b7280;
   --color-heading: #111111;
   --color-primary: #F39C12;
   --color-primary-dark: #d35400;
+  --color-success: #15803d;
+  --color-danger: #b91c1c;
 
   --max-width-page: 1200px;
   --max-w-content: 72ch;

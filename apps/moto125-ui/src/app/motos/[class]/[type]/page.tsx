@@ -2,15 +2,19 @@ import "server-only";
 import { notFound } from "next/navigation";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import type { MotoClass, MotoType, Moto } from "@moto125/api-client";
+import {
+  buildCatalogIconIndex,
+  buildMotoFacetOptions,
+  filterMotos,
+  parseMotoCatalogSearchParams,
+} from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import { slugify } from "@/utils/utils";
-import MotoList from "@/components/motos/MotoList";
-import Breadcrumbs from "@/components/common/Breadcrumbs";
-import { Container } from "@/components/common/Container";
+import MotosByTypeClient from "@/components/motos/MotosByTypeClient";
 
 function findClassBySlug(
   state: ContentCacheRootState,
-  classSlug: string
+  classSlug: string,
 ): MotoClass | null {
   const classes = state?.data?.taxonomies?.motoClasses ?? [];
   return classes.find((c) => slugify(c.name) === classSlug) ?? null;
@@ -18,7 +22,7 @@ function findClassBySlug(
 
 function findTypeBySlug(
   state: ContentCacheRootState,
-  typeSlug: string
+  typeSlug: string,
 ): MotoType | null {
   const types = state?.data?.taxonomies?.motoTypes ?? [];
   return types.find((t) => slugify(t.name ?? "") === typeSlug) ?? null;
@@ -27,15 +31,13 @@ function findTypeBySlug(
 function getMotosByType(state: ContentCacheRootState, type: MotoType): Moto[] {
   const motos = state?.data?.motos ?? [];
   return motos.filter(
-    (m) => m.motoType && m.motoType.documentId === type.documentId
+    (m) => m.motoType && m.motoType.documentId === type.documentId,
   );
 }
 
-export async function generateMetadata(
-  props: {
-    params: Promise<{ class: string; type: string }>;
-  }
-) {
+export async function generateMetadata(props: {
+  params: Promise<{ class: string; type: string }>;
+}) {
   const params = await props.params;
   const state = await getMirrorState();
   const mc = findClassBySlug(state, params.class);
@@ -44,34 +46,46 @@ export async function generateMetadata(
   return {
     title: `${mt.fullName ?? mt.name} — ${mc.name}`,
     description: `Listado de motos ${mt.name} (${mc.name}).`,
-    alternates: { canonical: "/motos/" + params.class + "/" + params.type }
+    alternates: {
+      canonical: "/motos/" + params.class + "/" + params.type,
+    },
   };
 }
 
-export default async function MotosByTypePage(
-  props: {
-    params: Promise<{ class: string; type: string }>;
-  }
-) {
+export default async function MotosByTypePage(props: {
+  params: Promise<{ class: string; type: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const params = await props.params;
+  const searchParams = await props.searchParams;
   const state: ContentCacheRootState = await getMirrorState();
   const mc = findClassBySlug(state, params.class);
   const mt = findTypeBySlug(state, params.type);
   if (!mc || !mt) notFound();
 
-  const motos = getMotosByType(state, mt);
+  const universe = getMotosByType(state, mt);
+  const pathname = `/motos/${params.class}/${params.type}`;
+  const query = parseMotoCatalogSearchParams(searchParams);
+  const icons = buildCatalogIconIndex({
+    companies: state.data?.companies,
+    motoTypes: state.data?.taxonomies?.motoTypes,
+    motoClasses: state.data?.taxonomies?.motoClasses,
+  });
+  const facets = buildMotoFacetOptions(universe, query, icons);
+  const motos = filterMotos(universe, query);
 
   return (
-    <Container>
-      <Breadcrumbs
-        items={[
-          { label: "Motos", href: "/motos" },
-          { label: mc.name, href: `/motos/${params.class}` },
-          { label: mt.fullName ?? mt.name },
-        ]}
-      />
-      <h1 className="mb-6 text-3xl font-semibold">{mt.fullName ?? mt.name}</h1>
-      <MotoList motos={motos} />
-    </Container>
+    <MotosByTypeClient
+      title={mt.fullName ?? mt.name ?? mt.documentId}
+      motos={motos}
+      pathname={pathname}
+      query={query}
+      facets={facets}
+      breadcrumbs={[
+        { label: "Motos", href: "/motos" },
+        { label: mc.name, href: `/motos/${params.class}` },
+        { label: mt.fullName ?? mt.name ?? "" },
+      ]}
+    />
   );
 }

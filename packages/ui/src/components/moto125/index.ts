@@ -113,6 +113,24 @@ export type { SectionTypeHeaderProps } from "./molecules/brand/SectionTypeHeader
 export { BrandMotoSections } from "./molecules/brand/BrandMotoSections/BrandMotoSections.js";
 export type { BrandMotoSectionsProps } from "./molecules/brand/BrandMotoSections/BrandMotoSections.type.js";
 
+export { MotoCatalogFilterBar } from "./molecules/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
+export type { MotoCatalogFilterBarProps } from "./molecules/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
+
+export { BrandCatalogFilterBar } from "./molecules/catalog/BrandCatalogFilterBar/BrandCatalogFilterBar.js";
+export type { BrandCatalogFilterBarProps } from "./molecules/catalog/BrandCatalogFilterBar/BrandCatalogFilterBar.js";
+
+export { TaxonomyNavFilterBar } from "./molecules/catalog/TaxonomyNavFilterBar/TaxonomyNavFilterBar.js";
+export type { TaxonomyNavFilterBarProps } from "./molecules/catalog/TaxonomyNavFilterBar/TaxonomyNavFilterBar.js";
+
+export { ArticleCatalogFilterBar } from "./molecules/catalog/ArticleCatalogFilterBar/ArticleCatalogFilterBar.js";
+export type { ArticleCatalogFilterBarProps } from "./molecules/catalog/ArticleCatalogFilterBar/ArticleCatalogFilterBar.js";
+
+export { MotoGenerationStrip } from "./molecules/catalog/MotoGenerationStrip/MotoGenerationStrip.js";
+export type { MotoGenerationStripProps } from "./molecules/catalog/MotoGenerationStrip/MotoGenerationStrip.js";
+
+export { RelatedCatalogRail } from "./molecules/catalog/RelatedCatalogRail/RelatedCatalogRail.js";
+export type { RelatedCatalogRailProps } from "./molecules/catalog/RelatedCatalogRail/RelatedCatalogRail.js";
+
 export { RelatedArticleRow } from "./molecules/article/RelatedArticleRow/RelatedArticleRow.js";
 export type { RelatedArticleRowProps } from "./molecules/article/RelatedArticleRow/RelatedArticleRow.type.js";
 
@@ -207,6 +225,9 @@ export type { MotoViewProps } from "./organisms/moto/MotoView/MotoView.type.js";
 export { SearchView } from "./organisms/search/SearchView/SearchView.js";
 export type {
   SearchViewProps,
+  SearchArticleResult,
+  SearchMotoResult,
+  SearchBrandResult,
   SearchResultItem,
 } from "./organisms/search/SearchView/SearchView.type.js";
 

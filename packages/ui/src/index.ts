@@ -35,10 +35,83 @@ export { cn } from "./utils/cn.js";
 export { sxToClassName } from "./utils/sx.js";
 export type { Sx } from "./utils/sx.js";
 export { mediaUrl } from "./utils/mediaUrl.js";
+export { slugify } from "./utils/slugify.js";
 export { normalizeYouTube } from "./utils/normalizeYouTube.js";
 export type { NormalizedYouTube } from "./utils/normalizeYouTube.js";
 export { isolateMarkdownBlockImages } from "./utils/isolateMarkdownBlockImages.js";
 export { createMarkdownComponents } from "./utils/createMarkdownComponents.js";
+
+export {
+  normalizeSearchText,
+  catalogSlug,
+  parseCsvParam,
+  joinCsvParam,
+  parseOptionalInt,
+  filterMotos,
+  findMotoGenerations,
+  findRelatedByType,
+  findRelatedByBrand,
+  isCombustionEngine,
+  resolveQueryPowertrain,
+  powertrainValueForMoto,
+  powertrainLabel,
+  matchesPowertrain,
+  comparePowertrainValues,
+  legacyToPowertrain,
+  buildCatalogIconIndex,
+  enrichFacetIcons,
+  hydrateMotoCatalogImages,
+  filterArticles,
+  makeArticleSnippet,
+  buildMotoFacetOptions,
+  buildArticleFacetOptions,
+  priceBucketToRange,
+  priceRangeToBucket,
+  buildBrandListItems,
+  filterBrandListItems,
+  buildBrandFacetOptions,
+  clearBrandCatalogQuery,
+  hasActiveBrandFilters,
+  filterMotosForTaxonomyNav,
+  filterMotoClasses,
+  filterMotoTypes,
+  buildTaxonomyNavFacets,
+  clearTaxonomyNavQuery,
+  hasActiveTaxonomyNavFilters,
+  parseMotoCatalogSearchParams,
+  parseArticleCatalogSearchParams,
+  parseSearchTab,
+  serializeMotoCatalogQuery,
+  serializeArticleCatalogQuery,
+  toSearchParamsString,
+  catalogHref,
+  motoCatalogHref,
+  articleCatalogHref,
+  toggleFacetValue,
+  hasActiveMotoFilters,
+  hasActiveArticleFilters,
+  clearMotoCatalogQuery,
+  clearArticleCatalogQuery,
+} from "./utils/catalog/index.js";
+export type {
+  MotoCatalogSort,
+  ArticleCatalogSort,
+  MotoCatalogQuery,
+  ArticleCatalogQuery,
+  BrandCatalogQuery,
+  TaxonomyNavQuery,
+  FacetOption,
+  MotoFacetOptions,
+  ArticleFacetOptions,
+  BrandFacetOptions,
+  TaxonomyNavFacetOptions,
+  BrandListItem,
+  CatalogIconIndex,
+  SearchTab,
+  SearchParamsLike,
+  SearchParamsRecord,
+  MotoAvailability,
+} from "./utils/catalog/index.js";
 export type { PolymorphicProps, OverrideProps } from "./types/polymorphic.js";
 export type { TypographyOwnProps } from "./types/typography.js";
 export type { ControlOwnProps } from "./types/control.js";

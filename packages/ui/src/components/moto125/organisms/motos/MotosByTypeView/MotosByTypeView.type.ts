@@ -1,16 +1,35 @@
-import type { Moto } from "@moto125/domain-types";
+import type { Company, Moto, MotoClass, MotoType } from "@moto125/domain-types";
 import type { BreadcrumbItem } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
-import type { Container } from "../../../../generic/atoms/layout/Container/Container.js";
-import type { Breadcrumbs } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
-import type { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
-import type { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
-import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import type { MotoMediaCard } from "../../../molecules/media/MotoMediaCard/MotoMediaCard.js";
+import type {
+  MotoCatalogQuery,
+  MotoFacetOptions,
+} from "../../../../../utils/catalog/types.js";
 
 export type MotosByTypeViewOwnProps = {
   title: string;
+  /**
+   * Moto universe for this page (usually all of one type).
+   * The view filters this list interactively unless `query`+`facets` are
+   * provided for controlled/URL mode.
+   */
   motos: Moto[];
   breadcrumbs?: BreadcrumbItem[];
+  /** Show catalog filter bar (default true). */
+  enableFilters?: boolean;
+  /** Default active-only when using internal filter state. */
+  defaultActiveOnly?: boolean;
+  /** Controlled / URL mode */
+  pathname?: string;
+  query?: MotoCatalogQuery;
+  facets?: MotoFacetOptions;
+  onQueryChange?: (query: MotoCatalogQuery) => void;
+  /** Strapi icon catalogs when nested moto media is missing. */
+  iconCatalog?: {
+    companies?: Company[];
+    motoTypes?: MotoType[];
+    motoClasses?: MotoClass[];
+  };
+  emptyMessage?: string;
 };
 
 export type MotosByTypeViewProps = MotosByTypeViewOwnProps;

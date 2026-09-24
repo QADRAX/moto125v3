@@ -1,0 +1,169 @@
+"use client";
+
+import * as React from "react";
+import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { Form } from "../../../atoms/layout/Form/Form.js";
+import { Stack } from "../../../atoms/layout/Stack/Stack.js";
+import { Box } from "../../../atoms/layout/Box/Box.js";
+import { Text } from "../../../atoms/typography/Text/Text.js";
+import { TextField } from "../../../atoms/forms/TextField/TextField.js";
+import { Button } from "../../../atoms/actions/Button/Button.js";
+import { ActiveFilterToggle } from "../ActiveFilterToggle/ActiveFilterToggle.js";
+import { ActiveFilterChips } from "../ActiveFilterChips/ActiveFilterChips.js";
+import type { ActiveFilterChipItem } from "../ActiveFilterChips/ActiveFilterChips.js";
+
+export type CatalogFilterBarProps = {
+  /** Form GET action (pathname). Ignored in interactive mode. */
+  action?: string;
+  searchName?: string;
+  searchDefaultValue?: string;
+  /** Controlled search value (interactive mode). */
+  searchValue?: string;
+  onSearchValueChange?: (value: string) => void;
+  /** Interactive search submit (takes precedence over GET form). */
+  onSearchSubmit?: (value: string) => void;
+  searchPlaceholder?: string;
+  searchAriaLabel?: string;
+  submitLabel?: string;
+  hiddenFields?: Record<string, string>;
+  activeToggle?: {
+    checked: boolean;
+    label: string;
+    href?: string;
+    onChange?: (checked: boolean) => void;
+  };
+  chips?: ActiveFilterChipItem[];
+  clearHref?: string;
+  onClear?: () => void;
+  clearLabel?: string;
+  resultSummary?: string;
+  children?: React.ReactNode;
+  className?: string;
+};
+
+/**
+ * Sticky filter shell: search + optional active toggle + facet children + chips.
+ * Supports GET/URL mode or interactive callbacks for Storybook / client state.
+ */
+export function CatalogFilterBar({
+  action = "#",
+  searchName = "q",
+  searchDefaultValue = "",
+  searchValue,
+  onSearchValueChange,
+  onSearchSubmit,
+  searchPlaceholder,
+  searchAriaLabel,
+  submitLabel = "Buscar",
+  hiddenFields,
+  activeToggle,
+  chips,
+  clearHref,
+  onClear,
+  clearLabel,
+  resultSummary,
+  children,
+  className,
+}: CatalogFilterBarProps) {
+  const { Link } = useUi();
+  const interactive = Boolean(onSearchSubmit || onSearchValueChange);
+  const [draft, setDraft] = React.useState(searchDefaultValue);
+
+  React.useEffect(() => {
+    if (searchValue !== undefined) setDraft(searchValue);
+  }, [searchValue]);
+
+  const value = searchValue !== undefined ? searchValue : draft;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    if (!onSearchSubmit) return;
+    e.preventDefault();
+    onSearchSubmit(value);
+  };
+
+  return (
+    <Box
+      className={className}
+      mb="lg"
+      position="sticky"
+      border="default"
+      rounded="lg"
+      bg="surface"
+      p="md"
+      style={{ top: "0.5rem", zIndex: 10 }}
+    >
+      <Stack gap="md">
+        <Form
+          action={interactive ? undefined : action}
+          method={interactive ? undefined : "get"}
+          role="search"
+          onSubmit={handleSubmit}
+        >
+          {!interactive && hiddenFields
+            ? Object.entries(hiddenFields).map(([k, v]) => (
+                <input key={k} type="hidden" name={k} value={v} />
+              ))
+            : null}
+          <Stack direction="row" gap="sm" align="center" wrap>
+            <TextField
+              type="search"
+              name={interactive ? undefined : searchName}
+              value={interactive || searchValue !== undefined ? value : undefined}
+              defaultValue={
+                interactive || searchValue !== undefined
+                  ? undefined
+                  : searchDefaultValue
+              }
+              onChange={(e) => {
+                const next = e.target.value;
+                setDraft(next);
+                onSearchValueChange?.(next);
+              }}
+              placeholder={searchPlaceholder}
+              aria-label={searchAriaLabel ?? searchPlaceholder}
+            />
+            <Button type="submit" variant="outlined" size="medium">
+              {submitLabel}
+            </Button>
+            {activeToggle ? (
+              activeToggle.onChange ? (
+                <ActiveFilterToggle
+                  checked={activeToggle.checked}
+                  onChange={activeToggle.onChange}
+                  label={activeToggle.label}
+                />
+              ) : activeToggle.href ? (
+                <Link href={activeToggle.href} className="shrink-0 no-underline">
+                  <span className="pointer-events-none inline-flex">
+                    <ActiveFilterToggle
+                      checked={activeToggle.checked}
+                      onChange={() => undefined}
+                      label={activeToggle.label}
+                    />
+                  </span>
+                </Link>
+              ) : null
+            ) : null}
+          </Stack>
+        </Form>
+
+        {children}
+
+        {chips?.length ? (
+          <ActiveFilterChips
+            items={chips}
+            clearHref={clearHref}
+            onClear={onClear}
+            clearLabel={clearLabel}
+          />
+        ) : null}
+
+        {resultSummary ? (
+          <Text component="p" variant="caption" opacity="muted" mb="none">
+            {resultSummary}
+          </Text>
+        ) : null}
+      </Stack>
+    </Box>
+  );
+}

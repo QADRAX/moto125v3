@@ -1,17 +1,19 @@
-import type { Company } from "@moto125/domain-types";
+import type { Company, Moto } from "@moto125/domain-types";
 import type { BreadcrumbItem } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
-import type { Container } from "../../../../generic/atoms/layout/Container/Container.js";
-import type { Breadcrumbs } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
-import type { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
-import type { TextField } from "../../../../generic/atoms/forms/TextField/TextField.js";
-import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import type { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
+import type { BrandCatalogQuery } from "../../../../../utils/catalog/types.js";
 
 /** Props for {@link BrandsListView}. */
 export type BrandsListViewOwnProps = {
   companies: Company[];
+  /** Full moto universe for counts / filters (defaults to empty). */
+  motos?: Moto[];
   breadcrumbs?: BreadcrumbItem[];
+  enableFilters?: boolean;
+  query?: BrandCatalogQuery;
+  onQueryChange?: (query: BrandCatalogQuery) => void;
+  /** @deprecated Prefer catalog query `q`. */
   searchQuery?: string;
+  /** @deprecated Prefer onQueryChange. */
   onSearchQueryChange?: (q: string) => void;
 };
 

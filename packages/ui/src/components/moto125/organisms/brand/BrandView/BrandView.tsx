@@ -14,6 +14,9 @@ export function BrandView({
   motos,
   motoTypes,
   defaultActiveOnly = true,
+  pathname,
+  query,
+  facets,
 }: BrandViewProps) {
   return (
     <Container>
@@ -26,6 +29,9 @@ export function BrandView({
           motoTypes={motoTypes}
           title={`Modelos 125 de ${company.name}`}
           defaultActiveOnly={defaultActiveOnly}
+          pathname={pathname}
+          query={query}
+          facets={facets}
         />
       </Box>
     </Container>

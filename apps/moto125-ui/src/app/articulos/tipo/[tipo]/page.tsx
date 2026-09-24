@@ -1,17 +1,27 @@
 import "server-only";
 import type { Metadata, ResolvingMetadata } from "next";
+import {
+  articleCatalogHref,
+  buildArticleFacetOptions,
+  filterArticles,
+  parseArticleCatalogSearchParams,
+} from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
-import ArticleGrid from "@/components/common/ArticleGrid";
-import Pagination from "@/components/common/Pagination";
 import { paginate } from "@/server/pagination";
-import { slugify, toUpperCamelCase } from "@/utils/utils";
-import { Container } from "@/components/common/Container";
+import { toUpperCamelCase } from "@/utils/utils";
 import { PAGE_SIZE } from "@/constants";
+import ArticlesListClient from "@/components/articles/ArticlesListClient";
 
-type Props = { params: Promise<{ tipo: string }> };
+type Props = {
+  params: Promise<{ tipo: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
-export async function generateMetadata(props: Props, _parent: ResolvingMetadata): Promise<Metadata> {
+export async function generateMetadata(
+  props: Props,
+  _parent: ResolvingMetadata,
+): Promise<Metadata> {
   const params = await props.params;
   const human = toUpperCamelCase(params.tipo);
   return {
@@ -22,28 +32,38 @@ export async function generateMetadata(props: Props, _parent: ResolvingMetadata)
 
 export default async function ArticulosTipoIndexPage(props: Props) {
   const params = await props.params;
+  const searchParams = await props.searchParams;
   const state: ContentCacheRootState = await getMirrorState();
-  const wanted = params.tipo.toLowerCase();
-
-  const all = (state.data.articles ?? []).filter((a) => {
-    const t = a.articleType?.name ?? "";
-    return slugify(t) === wanted;
-  });
-
-  const { slice, info } = paginate(all, 1, PAGE_SIZE);
+  const universe = state.data.articles ?? [];
+  const baseQuery = parseArticleCatalogSearchParams(searchParams);
+  const filterQuery = {
+    ...baseQuery,
+    tipos: [params.tipo.toLowerCase()],
+  };
+  const facets = buildArticleFacetOptions(universe, filterQuery);
+  const filtered = filterArticles(universe, filterQuery);
+  const { slice, info } = paginate(filtered, 1, PAGE_SIZE);
   const human = toUpperCamelCase(params.tipo);
+  const pathname = `/articulos/tipo/${params.tipo}`;
 
   return (
-    <Container>
-      <h1 className="mb-4 text-2xl font-heading font-bold uppercase">
-        {human}
-      </h1>
-      <ArticleGrid articles={slice} allEmphasis />
-      <Pagination
-        baseHref={`/articulos/tipo/${params.tipo}`}
-        page={info.page}
-        totalPages={info.totalPages}
-      />
-    </Container>
+    <ArticlesListClient
+      title={human}
+      articles={slice}
+      pathname={pathname}
+      query={baseQuery}
+      facets={facets}
+      showTipoFacet={false}
+      pagination={{
+        page: info.page,
+        totalPages: info.totalPages,
+        baseHref: pathname,
+        hrefForPage: (p) =>
+          articleCatalogHref(
+            p <= 1 ? pathname : `${pathname}/p/${p}`,
+            baseQuery,
+          ),
+      }}
+    />
   );
 }

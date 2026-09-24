@@ -1,8 +1,8 @@
 import type { Article } from "@moto125/domain-types";
-import type { Container } from "../../../../generic/atoms/layout/Container/Container.js";
-import type { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
-import type { ArticleEmphasisGrid } from "../../../molecules/media/ArticleEmphasisGrid/ArticleEmphasisGrid.js";
-import type { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
+import type {
+  ArticleCatalogQuery,
+  ArticleFacetOptions,
+} from "../../../../../utils/catalog/types.js";
 import type { PaginationProps } from "../../../../generic/molecules/navigation/Pagination/Pagination.type.js";
 
 /** Props for {@link ArticlesListView}. */
@@ -15,6 +15,13 @@ export type ArticlesListViewOwnProps = {
   >;
   allEmphasis?: boolean;
   titleVisuallyHidden?: boolean;
+  enableFilters?: boolean;
+  pathname?: string;
+  query?: ArticleCatalogQuery;
+  facets?: ArticleFacetOptions;
+  onQueryChange?: (query: ArticleCatalogQuery) => void;
+  showTipoFacet?: boolean;
+  emptyMessage?: string;
 };
 
 export type ArticlesListViewProps = ArticlesListViewOwnProps;

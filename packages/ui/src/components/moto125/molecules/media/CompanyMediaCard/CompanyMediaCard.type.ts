@@ -4,7 +4,10 @@ import type { MediaCardProps } from "../MediaCard/MediaCard.type.js";
 /** Props for {@link CompanyMediaCard}: {@link MediaCard} bound to a `Company`. */
 export type CompanyMediaCardOwnProps = {
   company: Company;
+  /** Override card meta line (e.g. model counts). */
+  meta?: string;
+  badgeLabel?: string;
 };
 
 export type CompanyMediaCardProps = CompanyMediaCardOwnProps &
-  Omit<MediaCardProps, "item" | "slots" | "slotProps">;
+  Omit<MediaCardProps, "item">;

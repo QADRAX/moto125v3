@@ -2,17 +2,27 @@ import "server-only";
 
 import { notFound } from "next/navigation";
 import type { Metadata, ResolvingMetadata } from "next";
+import {
+  articleCatalogHref,
+  buildArticleFacetOptions,
+  filterArticles,
+  parseArticleCatalogSearchParams,
+} from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
-import ArticleGrid from "@/components/common/ArticleGrid";
-import Pagination from "@/components/common/Pagination";
 import { paginate } from "@/server/pagination";
-import { Container } from "@/components/common/Container";
 import { PAGE_SIZE } from "@/constants";
+import ArticlesListClient from "@/components/articles/ArticlesListClient";
 
-type Props = { params: Promise<{ page: string }> };
+type Props = {
+  params: Promise<{ page: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+};
 
-export async function generateMetadata(props: Props, _parent: ResolvingMetadata): Promise<Metadata> {
+export async function generateMetadata(
+  props: Props,
+  _parent: ResolvingMetadata,
+): Promise<Metadata> {
   const params = await props.params;
   const pageNum = Number(params.page);
   const title = pageNum > 1 ? `Artículos (Página ${pageNum})` : "Artículos";
@@ -27,24 +37,40 @@ export async function generateMetadata(props: Props, _parent: ResolvingMetadata)
 
 export default async function ArticulosPagedPage(props: Props) {
   const params = await props.params;
+  const searchParams = await props.searchParams;
   const pageNum = Number(params.page);
   if (!Number.isFinite(pageNum) || pageNum < 1) notFound();
 
   const state: ContentCacheRootState = await getMirrorState();
-  const all = state.data.articles ?? [];
-  const { slice, info } = paginate(all, pageNum, PAGE_SIZE);
+  const universe = state.data.articles ?? [];
+  const query = parseArticleCatalogSearchParams(searchParams);
+  const facets = buildArticleFacetOptions(universe, query);
+  const filtered = filterArticles(universe, query);
+  const { slice, info } = paginate(filtered, pageNum, PAGE_SIZE);
 
   if (slice.length === 0 && pageNum > 1) notFound();
 
+  const pathname = "/articulos";
+
   return (
-    <Container>
-      <h1 className="sr-only">Artículos — Página {info.page}</h1>
-      <ArticleGrid articles={slice} allEmphasis />
-      <Pagination
-        baseHref="/articulos"
-        page={info.page}
-        totalPages={info.totalPages}
-      />
-    </Container>
+    <ArticlesListClient
+      title={`Artículos — Página ${info.page}`}
+      titleVisuallyHidden
+      articles={slice}
+      pathname={pathname}
+      query={query}
+      facets={facets}
+      showTipoFacet
+      pagination={{
+        page: info.page,
+        totalPages: info.totalPages,
+        baseHref: pathname,
+        hrefForPage: (p) =>
+          articleCatalogHref(
+            p <= 1 ? pathname : `${pathname}/p/${p}`,
+            query,
+          ),
+      }}
+    />
   );
 }

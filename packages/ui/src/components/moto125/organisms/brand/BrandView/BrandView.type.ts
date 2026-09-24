@@ -1,11 +1,9 @@
 import type { Article, Company, Moto, MotoType } from "@moto125/domain-types";
 import type { BreadcrumbItem } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
-import type { Container } from "../../../../generic/atoms/layout/Container/Container.js";
-import type { Breadcrumbs } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
-import type { BrandHeader } from "../../../molecules/brand/BrandHeader/BrandHeader.js";
-import type { RelatedArticlesList } from "../../../molecules/article/RelatedArticlesList/RelatedArticlesList.js";
-import type { BrandMotoSections } from "../../../molecules/brand/BrandMotoSections/BrandMotoSections.js";
-import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import type {
+  MotoCatalogQuery,
+  MotoFacetOptions,
+} from "../../../../../utils/catalog/types.js";
 
 export type BrandViewOwnProps = {
   company: Company;
@@ -14,6 +12,9 @@ export type BrandViewOwnProps = {
   motos?: Moto[];
   motoTypes?: MotoType[];
   defaultActiveOnly?: boolean;
+  pathname?: string;
+  query?: MotoCatalogQuery;
+  facets?: MotoFacetOptions;
 };
 
 export type BrandViewProps = BrandViewOwnProps;

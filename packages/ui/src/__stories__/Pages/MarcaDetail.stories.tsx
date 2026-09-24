@@ -4,6 +4,7 @@ import { BrandView } from "../../components/moto125/organisms/brand/BrandView/Br
 import {
   brandDetailFull,
   listArticles,
+  listMotoTypes,
   listMotos,
   requireCompanyByName,
 } from "@moto125/ui-fixtures/loaders";
@@ -30,7 +31,11 @@ export const Detalle: StoryObj<StoryArgs> = {
       <PageShell>
         <BrandView
           company={company}
-          motos={listMotos({ companyName: company.name })}
+          motos={listMotos({
+            companyName: company.name,
+            activeOnly: false,
+          })}
+          motoTypes={listMotoTypes()}
           relatedArticles={listArticles({ withCover: true, limit: 8 })}
           breadcrumbs={[
             { label: "Inicio", href: "/" },

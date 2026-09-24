@@ -1,0 +1,274 @@
+import type { Article, Moto } from "@moto125/domain-types";
+import type {
+  ArticleFacetOptions,
+  FacetOption,
+  MotoCatalogQuery,
+  MotoFacetOptions,
+  ArticleCatalogQuery,
+} from "./types.js";
+import { catalogSlug } from "./normalize.js";
+import { filterMotos } from "./filterMotos.js";
+import { filterArticles } from "./filterArticles.js";
+import { mediaUrl } from "../mediaUrl.js";
+import {
+  comparePowertrainValues,
+  powertrainLabel,
+  powertrainValueForMoto,
+} from "./powertrain.js";
+import {
+  enrichFacetIcons,
+  type CatalogIconIndex,
+} from "./catalogIcons.js";
+
+function bump(
+  map: Map<string, FacetOption>,
+  value: string,
+  label: string,
+  iconUrl?: string | null,
+  meta?: string,
+): void {
+  if (!value) return;
+  const existing = map.get(value);
+  if (existing) {
+    existing.count += 1;
+    if (!existing.iconUrl && iconUrl) existing.iconUrl = iconUrl;
+    if (!existing.meta && meta) existing.meta = meta;
+  } else {
+    map.set(value, {
+      value,
+      label,
+      count: 1,
+      iconUrl: iconUrl || undefined,
+      meta,
+    });
+  }
+}
+
+function toSortedOptions(map: Map<string, FacetOption>): FacetOption[] {
+  return Array.from(map.values()).sort((a, b) =>
+    a.label.localeCompare(b.label, "es", { sensitivity: "base" }),
+  );
+}
+
+function resolveIcon(url?: string | null): string | undefined {
+  return mediaUrl(url) ?? undefined;
+}
+
+/** Fixed price buckets in EUR for facet UI. */
+const PRICE_BUCKETS: Array<{ value: string; label: string; min?: number; max?: number }> = [
+  { value: "0-2000", label: "Hasta 2.000 €", min: 0, max: 2000 },
+  { value: "2000-3000", label: "2.000 – 3.000 €", min: 2000, max: 3000 },
+  { value: "3000-4000", label: "3.000 – 4.000 €", min: 3000, max: 4000 },
+  { value: "4000+", label: "Más de 4.000 €", min: 4000 },
+];
+
+export function priceBucketToRange(
+  value: string,
+): { priceMin?: number; priceMax?: number } {
+  const b = PRICE_BUCKETS.find((x) => x.value === value);
+  if (!b) return {};
+  return { priceMin: b.min, priceMax: b.max };
+}
+
+export function priceRangeToBucket(
+  priceMin?: number,
+  priceMax?: number,
+): string | undefined {
+  if (priceMin == null && priceMax == null) return undefined;
+  const hit = PRICE_BUCKETS.find(
+    (b) => b.min === priceMin && b.max === priceMax,
+  );
+  return hit?.value;
+}
+
+/**
+ * Facet options + counts from the **universe** (pre-context list).
+ * Pass `icons` when nested moto media is missing (common in mirror snapshots).
+ */
+export function buildMotoFacetOptions(
+  universe: readonly Moto[] | null | undefined,
+  query: MotoCatalogQuery,
+  icons?: CatalogIconIndex,
+): MotoFacetOptions {
+  const list = (universe ?? []).filter(Boolean);
+  const activeCount = list.filter((m) => m.active).length;
+  const inactiveCount = list.length - activeCount;
+  const results = filterMotos(list, query);
+
+  const baseWithout = (omit: keyof MotoCatalogQuery): MotoCatalogQuery => {
+    const next: MotoCatalogQuery = { ...query };
+    if (omit === "marcas") next.marcas = undefined;
+    if (omit === "tipos") next.tipos = undefined;
+    if (omit === "clases") next.clases = undefined;
+    if (omit === "powertrain") {
+      next.powertrain = undefined;
+      next.normativa = undefined;
+      next.engineType = undefined;
+    }
+    if (omit === "priceMin") {
+      next.priceMin = undefined;
+      next.priceMax = undefined;
+    }
+    return next;
+  };
+
+  const marcas = new Map<string, FacetOption>();
+  const tipos = new Map<string, FacetOption>();
+  const clases = new Map<string, FacetOption>();
+  const powertrain = new Map<string, FacetOption>();
+  const years = new Map<string, FacetOption>();
+  const prices = new Map<string, FacetOption>();
+
+  for (const m of filterMotos(list, baseWithout("marcas"))) {
+    const name = m.company?.name;
+    if (name) {
+      bump(
+        marcas,
+        catalogSlug(name),
+        name,
+        resolveIcon(m.company?.image?.url),
+      );
+    }
+  }
+  for (const m of filterMotos(list, baseWithout("tipos"))) {
+    const label = m.motoType?.fullName ?? m.motoType?.name;
+    const name = m.motoType?.name ?? m.motoType?.fullName;
+    if (name && label) {
+      bump(
+        tipos,
+        catalogSlug(name),
+        label,
+        resolveIcon(m.motoType?.image?.url),
+      );
+    }
+  }
+  for (const m of filterMotos(list, baseWithout("clases"))) {
+    const name = m.motoType?.motoClass?.name;
+    if (name) {
+      bump(
+        clases,
+        catalogSlug(name),
+        name,
+        resolveIcon(m.motoType?.motoClass?.image?.url),
+      );
+    }
+  }
+  for (const m of filterMotos(list, baseWithout("powertrain"))) {
+    const value = powertrainValueForMoto(m);
+    if (value) bump(powertrain, value, powertrainLabel(value));
+  }
+  const withoutYears: MotoCatalogQuery = {
+    ...query,
+    yearMin: undefined,
+    yearMax: undefined,
+  };
+  for (const m of filterMotos(list, withoutYears)) {
+    if (m.year != null) {
+      const y = String(m.year);
+      bump(years, y, y);
+    }
+  }
+
+  const withoutPrice = baseWithout("priceMin");
+  for (const m of filterMotos(list, withoutPrice)) {
+    if (m.priece == null) continue;
+    for (const b of PRICE_BUCKETS) {
+      const inBucket =
+        b.max == null
+          ? m.priece >= (b.min ?? 0)
+          : m.priece >= (b.min ?? 0) && m.priece < b.max;
+      if (inBucket) bump(prices, b.value, b.label);
+    }
+  }
+
+  const powertrainOpts = Array.from(powertrain.values()).sort((a, b) =>
+    comparePowertrainValues(a.value, b.value),
+  );
+
+  const result: MotoFacetOptions = {
+    marcas: toSortedOptions(marcas),
+    tipos: toSortedOptions(tipos),
+    clases: toSortedOptions(clases),
+    powertrain: powertrainOpts,
+    normativa: [],
+    engineType: [],
+    years: toSortedOptions(years).sort(
+      (a, b) => Number(b.value) - Number(a.value),
+    ),
+    prices: PRICE_BUCKETS.map((b) => prices.get(b.value)).filter(
+      Boolean,
+    ) as FacetOption[],
+    activeCount,
+    inactiveCount,
+    resultCount: results.length,
+  };
+
+  if (icons) enrichFacetIcons(result, icons);
+  return result;
+}
+
+export function buildArticleFacetOptions(
+  universe: readonly Article[] | null | undefined,
+  query: ArticleCatalogQuery,
+): ArticleFacetOptions {
+  const list = (universe ?? []).filter((a) => a && a.visible !== false);
+  const results = filterArticles(list, query);
+
+  const baseWithout = (omit: keyof ArticleCatalogQuery): ArticleCatalogQuery => {
+    const next = { ...query };
+    if (omit === "tipos") next.tipos = undefined;
+    if (omit === "marcas") next.marcas = undefined;
+    if (omit === "motos") next.motos = undefined;
+    if (omit === "tags") next.tags = undefined;
+    return next;
+  };
+
+  const tipos = new Map<string, FacetOption>();
+  const marcas = new Map<string, FacetOption>();
+  const motos = new Map<string, FacetOption>();
+  const tags = new Map<string, FacetOption>();
+
+  for (const a of filterArticles(list, baseWithout("tipos"))) {
+    const name = a.articleType?.name;
+    if (name) bump(tipos, catalogSlug(name), name);
+  }
+  for (const a of filterArticles(list, baseWithout("marcas"))) {
+    for (const c of a.relatedCompanies ?? []) {
+      if (c?.name) {
+        bump(
+          marcas,
+          catalogSlug(c.name),
+          c.name,
+          resolveIcon(c.image?.url),
+        );
+      }
+    }
+  }
+  for (const a of filterArticles(list, baseWithout("motos"))) {
+    for (const m of a.relatedMotos ?? []) {
+      if (m?.moto125Id) {
+        const label = m.fullName ?? m.modelName ?? m.moto125Id;
+        bump(
+          motos,
+          m.moto125Id,
+          label,
+          resolveIcon(m.images?.[0]?.url),
+        );
+      }
+    }
+  }
+  for (const a of filterArticles(list, baseWithout("tags"))) {
+    for (const t of a.tags ?? []) {
+      const v = t?.Value?.trim();
+      if (v) bump(tags, v.toLowerCase(), v);
+    }
+  }
+
+  return {
+    tipos: toSortedOptions(tipos),
+    marcas: toSortedOptions(marcas),
+    motos: toSortedOptions(motos),
+    tags: toSortedOptions(tags),
+    resultCount: results.length,
+  };
+}

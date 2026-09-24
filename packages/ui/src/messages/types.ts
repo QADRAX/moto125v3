@@ -103,6 +103,48 @@ export type UiMessages = {
   forms: {
     activeFilterDefault: string;
   };
+  catalog: {
+    activeOnly: string;
+    historicalFilter: string;
+    clearFilters: string;
+    searchMotos: string;
+    searchArticles: string;
+    searchPlaceholder: string;
+    searchBrands: string;
+    searchTaxonomy: string;
+    resultCount: string;
+    resultCountActive: string;
+    resultCountBrands: string;
+    resultCountTaxonomy: string;
+    emptyFiltered: string;
+    facetMarca: string;
+    facetTipo: string;
+    facetClase: string;
+    facetNormativa: string;
+    facetEngine: string;
+    facetYear: string;
+    facetPrice: string;
+    facetArticleType: string;
+    facetMoto: string;
+    facetTag: string;
+    yearFrom: string;
+    yearTo: string;
+    searchModelsBrands: string;
+    filtersAria: string;
+    openFacet: string;
+    selectedCount: string;
+    clearAll: string;
+    generations: string;
+    relatedByType: string;
+    relatedByBrand: string;
+    viewAllFiltered: string;
+    historical: string;
+    inStores: string;
+    brandModelsMeta: string;
+    tabArticles: string;
+    tabMotos: string;
+    tabBrands: string;
+  };
   nav: {
     motos: string;
     marcas: string;

@@ -2,29 +2,29 @@ import "server-only";
 import { notFound } from "next/navigation";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import type { Moto } from "@moto125/api-client";
+import {
+  catalogSlug,
+  findMotoGenerations,
+  findRelatedByBrand,
+  findRelatedByType,
+  motoCatalogHref,
+} from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import { getThumbnailUrl, slugify } from "@/utils/utils";
-import MotoHeader from "@/components/motos/MotoHeader";
-import MotoSpecs from "@/components/motos/MotoSpecs";
-import Breadcrumbs from "@/components/common/Breadcrumbs";
-import { Container } from "@/components/common/Container";
 import { MotoProductJsonLdFromMoto } from "@/components/seo/MotoProductJsonLd";
-import MotoImageGallery from "@/components/motos/MotoImageGallery";
-import RelatedArticles from "@/components/articles/RelatedArticles";
+import MotoDetailClient from "@/components/motos/MotoDetailClient";
 
 function findMotoByParam(
   state: ContentCacheRootState,
-  param: string
+  param: string,
 ): Moto | null {
   const motos = state?.data?.motos ?? [];
   return motos.find((m) => m.moto125Id === param) ?? null;
 }
 
-export async function generateMetadata(
-  props: {
-    params: Promise<{ moto: string }>;
-  }
-) {
+export async function generateMetadata(props: {
+  params: Promise<{ moto: string }>;
+}) {
   const params = await props.params;
   const state = await getMirrorState();
   const moto = findMotoByParam(state, params.moto);
@@ -49,17 +49,16 @@ export async function generateMetadata(
   };
 }
 
-export default async function MotoDetailPage(
-  props: {
-    params: Promise<{ moto: string }>;
-  }
-) {
+export default async function MotoDetailPage(props: {
+  params: Promise<{ moto: string }>;
+}) {
   const params = await props.params;
   const state: ContentCacheRootState = await getMirrorState();
   const moto = findMotoByParam(state, params.moto);
 
   if (!moto) notFound();
 
+  const allMotos = state?.data?.motos ?? [];
   const mc = moto.motoType?.motoClass ?? null;
   const mt = moto.motoType ?? null;
 
@@ -67,6 +66,7 @@ export default async function MotoDetailPage(
     { label: "Motos", href: "/motos" },
   ];
 
+  let typeListPath: string | undefined;
   if (mc?.name) {
     const classSlug = slugify(mc.name);
     crumbs.push({ label: mc.name, href: `/motos/${classSlug}` });
@@ -77,25 +77,59 @@ export default async function MotoDetailPage(
     const typeSlug = slugify(mt?.name ?? mt?.fullName ?? "");
     const baseSegments = ["", "motos"];
     if (mc?.name) baseSegments.push(slugify(mc.name));
-    const typeHref = baseSegments.concat(typeSlug).join("/");
-    crumbs.push({ label: typeLabel, href: typeHref });
+    typeListPath = baseSegments.concat(typeSlug).join("/");
+    crumbs.push({ label: typeLabel, href: typeListPath });
   }
 
+  let brandPath: string | undefined;
   if (moto.company) {
     const companyNameSlug = slugify(moto.company.name);
-    crumbs.push({ label: moto.company.name, href: `/marcas/${companyNameSlug}` });
+    brandPath = `/marcas/${companyNameSlug}`;
+    crumbs.push({ label: moto.company.name, href: brandPath });
   }
 
   crumbs.push({ label: moto.fullName ?? moto.modelName });
 
+  const generations = findMotoGenerations(allMotos, moto);
+  const relatedByType = findRelatedByType(allMotos, moto, {
+    activeOnly: true,
+    limit: 8,
+  });
+  const relatedByBrand = findRelatedByBrand(allMotos, moto, {
+    activeOnly: true,
+    limit: 8,
+  });
+
+  const relatedByTypeHref = typeListPath
+    ? motoCatalogHref(typeListPath, {
+        activeOnly: true,
+        marcas: moto.company?.name
+          ? [catalogSlug(moto.company.name)]
+          : undefined,
+      })
+    : undefined;
+
+  const relatedByBrandHref =
+    brandPath && mt?.name
+      ? motoCatalogHref(brandPath, {
+          activeOnly: true,
+          tipos: [catalogSlug(mt.name)],
+        })
+      : brandPath;
+
   return (
-    <Container>
+    <>
       <MotoProductJsonLdFromMoto moto={moto} />
-      <Breadcrumbs items={crumbs} />
-      <MotoHeader moto={moto} />
-      <MotoSpecs ficha={moto.fichaTecnica ?? {}} />
-      {moto.articles && <RelatedArticles articles={moto.articles} />}
-      <MotoImageGallery moto={moto} />
-    </Container>
+      <MotoDetailClient
+        moto={moto}
+        breadcrumbs={crumbs}
+        relatedArticles={moto.articles}
+        generations={generations}
+        relatedByType={relatedByType}
+        relatedByTypeHref={relatedByTypeHref}
+        relatedByBrand={relatedByBrand}
+        relatedByBrandHref={relatedByBrandHref}
+      />
+    </>
   );
 }

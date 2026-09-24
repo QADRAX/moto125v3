@@ -4,11 +4,9 @@ import { BrandsListView } from "./BrandsListView.js";
 import { listCompanies } from "@moto125/ui-fixtures/loaders.js";
 
 describe("BrandsListView", () => {
-  it("renders brands and filters by search", () => {
+  it("renders brands", () => {
     const companies = listCompanies({ withImage: true, limit: 8 });
-    renderWithUi(
-      <BrandsListView companies={companies} searchQuery={companies[0]?.name ?? ""} />,
-    );
+    renderWithUi(<BrandsListView companies={companies} />);
     expect(screen.getByRole("heading", { level: 1, name: "Marcas" })).toBeTruthy();
     expect(screen.getAllByRole("link").length).toBeGreaterThan(0);
   });

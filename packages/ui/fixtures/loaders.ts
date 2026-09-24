@@ -42,6 +42,10 @@ export type ListArticlesOpts = {
 export type ListMotosOpts = {
   activeOnly?: boolean;
   companyName?: string;
+  /** Match `motoType.name` or `motoType.fullName` (case-insensitive). */
+  typeName?: string;
+  /** Match `motoType.documentId`. */
+  motoTypeId?: string;
   limit?: number;
 };
 
@@ -54,13 +58,79 @@ export type ListCompaniesOpts = {
 export const mirror = mirrorJson as FixturesMirror;
 
 export const mirrorArticles = mirror.data.articles;
-export const mirrorMotos = mirror.data.motos;
 export const mirrorCompanies = mirror.data.companies;
 export const mirrorMotoClasses = (mirror.data.taxonomies?.motoClasses ??
   []) as MotoClass[];
 export const mirrorMotoTypes = (mirror.data.taxonomies?.motoTypes ??
   []) as MotoType[];
 
+/** Raw motos from mirror (nested media often empty). */
+const mirrorMotosRaw = mirror.data.motos;
+
+function hydrateMotos(list: Moto[]): Moto[] {
+  const companyById = new Map(
+    mirrorCompanies.map((c) => [c.documentId, c] as const),
+  );
+  const typeById = new Map(
+    mirrorMotoTypes.map((t) => [t.documentId, t] as const),
+  );
+  const classById = new Map(
+    mirrorMotoClasses.map((c) => [c.documentId, c] as const),
+  );
+
+  return list.map((m) => {
+    const companyFull = m.company
+      ? companyById.get(m.company.documentId)
+      : undefined;
+    const typeFull = m.motoType
+      ? typeById.get(m.motoType.documentId)
+      : undefined;
+    const classFull = m.motoType?.motoClass
+      ? classById.get(m.motoType.motoClass.documentId) ??
+        typeFull?.motoClass
+      : typeFull?.motoClass;
+
+    return {
+      ...m,
+      company: m.company
+        ? {
+            ...m.company,
+            ...(companyFull ?? null),
+            image: m.company.image?.url
+              ? m.company.image
+              : companyFull?.image ?? m.company.image,
+          }
+        : m.company,
+      motoType: m.motoType
+        ? {
+            ...m.motoType,
+            ...(typeFull
+              ? {
+                  name: m.motoType.name ?? typeFull.name,
+                  fullName: m.motoType.fullName ?? typeFull.fullName,
+                }
+              : null),
+            image: m.motoType.image?.url
+              ? m.motoType.image
+              : typeFull?.image ?? m.motoType.image,
+            motoClass: m.motoType.motoClass
+              ? {
+                  ...m.motoType.motoClass,
+                  image: m.motoType.motoClass.image?.url
+                    ? m.motoType.motoClass.image
+                    : classFull?.image ?? m.motoType.motoClass.image,
+                }
+              : classFull
+                ? { ...classFull }
+                : m.motoType.motoClass,
+          }
+        : m.motoType,
+    };
+  });
+}
+
+/** Motos with company / type / class images joined from taxonomies. */
+export const mirrorMotos = hydrateMotos(mirrorMotosRaw);
 export function listMotoClasses(): MotoClass[] {
   return mirrorMotoClasses;
 }
@@ -240,6 +310,17 @@ export function listMotos(opts: ListMotosOpts = {}): Moto[] {
   }
   if (opts.companyName) {
     list = list.filter((m) => m.company?.name === opts.companyName);
+  }
+  if (opts.motoTypeId) {
+    list = list.filter((m) => m.motoType?.documentId === opts.motoTypeId);
+  }
+  if (opts.typeName) {
+    const needle = opts.typeName.toLowerCase();
+    list = list.filter((m) => {
+      const n = (m.motoType?.name ?? "").toLowerCase();
+      const f = (m.motoType?.fullName ?? "").toLowerCase();
+      return n === needle || f === needle;
+    });
   }
   if (opts.limit != null) list = list.slice(0, opts.limit);
   return list;

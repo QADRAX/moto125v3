@@ -1,24 +1,41 @@
-import type { Article } from "@moto125/domain-types";
-import type { Container } from "../../../../generic/atoms/layout/Container/Container.js";
-import type { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
-import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import type { TextField } from "../../../../generic/atoms/forms/TextField/TextField.js";
-import type { Button } from "../../../../generic/atoms/actions/Button/Button.js";
-import type { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import type { SearchResultRow } from "../../../molecules/search/SearchResultRow/SearchResultRow.js";
-import type { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
+import type { Article, Company, Moto } from "@moto125/domain-types";
+import type {
+  MotoCatalogQuery,
+  MotoFacetOptions,
+  SearchTab,
+} from "../../../../../utils/catalog/types.js";
 
-export type SearchResultItem = {
+export type SearchArticleResult = {
   article: Article;
   snippetHtml?: string;
 };
 
+export type SearchMotoResult = {
+  moto: Moto;
+};
+
+export type SearchBrandResult = {
+  company: Company;
+  activeMotoCount: number;
+};
+
 export type SearchViewOwnProps = {
   query: string;
-  results: SearchResultItem[];
-  total: number;
-  rangeStart: number;
+  tab: SearchTab;
   formAction?: string;
+  /** Article tab */
+  articleResults?: SearchArticleResult[];
+  articleTotal?: number;
+  articleRangeStart?: number;
+  /** Moto tab */
+  motoResults?: SearchMotoResult[];
+  motoTotal?: number;
+  motoQuery?: MotoCatalogQuery;
+  motoFacets?: MotoFacetOptions;
+  motoPathname?: string;
+  /** Brand tab */
+  brandResults?: SearchBrandResult[];
+  brandTotal?: number;
   pagination?: {
     page: number;
     totalPages: number;
@@ -27,3 +44,6 @@ export type SearchViewOwnProps = {
 };
 
 export type SearchViewProps = SearchViewOwnProps;
+
+/** @deprecated Use SearchArticleResult */
+export type SearchResultItem = SearchArticleResult;

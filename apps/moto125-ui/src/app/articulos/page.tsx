@@ -1,31 +1,53 @@
 import "server-only";
 import type { Metadata } from "next";
+import {
+  articleCatalogHref,
+  buildArticleFacetOptions,
+  filterArticles,
+  parseArticleCatalogSearchParams,
+} from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
-import ArticleGrid from "@/components/common/ArticleGrid";
-import Pagination from "@/components/common/Pagination";
 import { paginate } from "@/server/pagination";
-import { Container } from "@/components/common/Container";
 import { PAGE_SIZE } from "@/constants";
+import ArticlesListClient from "@/components/articles/ArticlesListClient";
 
 export const metadata: Metadata = {
   title: "Artículos",
   description: "Listado de artículos de moto125.cc",
-  alternates: { canonical: "/articulos" }
+  alternates: { canonical: "/articulos" },
 };
 
-export default async function ArticulosIndexPage() {
+export default async function ArticulosIndexPage(props: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const searchParams = await props.searchParams;
   const state: ContentCacheRootState = await getMirrorState();
-  const all = state.data.articles ?? [];
-  const { slice, info } = paginate(all, 1, PAGE_SIZE);
+  const universe = state.data.articles ?? [];
+  const query = parseArticleCatalogSearchParams(searchParams);
+  const facets = buildArticleFacetOptions(universe, query);
+  const filtered = filterArticles(universe, query);
+  const { slice, info } = paginate(filtered, 1, PAGE_SIZE);
+  const pathname = "/articulos";
 
   return (
-    <Container>
-      <h1 className="mb-4 text-2xl font-heading font-bold uppercase">
-        Artículos
-      </h1>
-      <ArticleGrid articles={slice} allEmphasis />
-      <Pagination baseHref="/articulos" page={info.page} totalPages={info.totalPages} />
-    </Container>
+    <ArticlesListClient
+      title="Artículos"
+      articles={slice}
+      pathname={pathname}
+      query={query}
+      facets={facets}
+      showTipoFacet
+      pagination={{
+        page: info.page,
+        totalPages: info.totalPages,
+        baseHref: pathname,
+        hrefForPage: (p) =>
+          articleCatalogHref(
+            p <= 1 ? pathname : `${pathname}/p/${p}`,
+            query,
+          ),
+      }}
+    />
   );
 }

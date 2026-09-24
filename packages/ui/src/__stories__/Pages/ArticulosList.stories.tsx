@@ -12,7 +12,6 @@ import { slugify } from "../../utils/slugify";
 type StoryArgs = {
   articleType: string;
   limit: number;
-  page: number;
 };
 
 const meta: Meta<StoryArgs> = {
@@ -20,39 +19,55 @@ const meta: Meta<StoryArgs> = {
   parameters: { layout: "fullscreen" },
   args: {
     articleType: "",
-    limit: Math.min(12, fixtureMirrorStats.articles),
-    page: 1,
+    limit: Math.min(48, fixtureMirrorStats.articles),
   },
   argTypes: {
     articleType: articleTypeControl(),
     limit: fixtureLimitControl(fixtureMirrorStats.articles),
-    page: { control: { type: "number", min: 1, max: 20 } },
   },
 };
 export default meta;
 
 export const Listado: StoryObj<StoryArgs> = {
   name: "Listado (/articulos)",
-  render: ({ articleType, limit, page }) => {
+  render: ({ articleType, limit }) => {
     const all = listArticles({
       withCover: true,
       type: articleType || undefined,
+      limit,
     });
-    const pageSize = Math.max(1, limit);
-    const totalPages = Math.max(1, Math.ceil(all.length / pageSize));
-    const safePage = Math.min(page, totalPages);
-    const start = (safePage - 1) * pageSize;
-    const articles = all.slice(start, start + pageSize);
-    const baseHref = articleType
-      ? `/articulos/tipo/${slugify(articleType)}`
-      : "/articulos";
     const title = articleType || "Artículos";
     return (
       <PageShell>
         <ArticlesListView
           title={title}
-          articles={articles}
-          pagination={{ baseHref, page: safePage, totalPages }}
+          articles={all}
+          enableFilters
+          showTipoFacet={!articleType}
+        />
+      </PageShell>
+    );
+  },
+};
+
+export const PorTipo: StoryObj<StoryArgs> = {
+  name: "Por tipo (/articulos/tipo/[tipo])",
+  args: { articleType: "Pruebas" },
+  render: ({ articleType, limit }) => {
+    const all = listArticles({
+      withCover: true,
+      type: articleType || undefined,
+      limit,
+    });
+    const title = articleType || "Artículos";
+    return (
+      <PageShell>
+        <ArticlesListView
+          title={title}
+          articles={all}
+          enableFilters
+          showTipoFacet={false}
+          pathname={`/articulos/tipo/${slugify(articleType || "tipo")}`}
         />
       </PageShell>
     );
