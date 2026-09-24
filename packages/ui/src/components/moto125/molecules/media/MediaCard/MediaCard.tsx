@@ -1,15 +1,9 @@
-import * as React from "react";
-import { cn } from "../../../../../utils/cn.js";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Image } from "../../../../generic/atoms/media/Image/Image.js";
-import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
-import { Card } from "../../../../generic/atoms/surfaces/Card/Card.js";
-import { CardActionArea } from "../../../../generic/atoms/surfaces/CardActionArea/CardActionArea.js";
 import { CardMedia } from "../../../../generic/atoms/surfaces/CardMedia/CardMedia.js";
 import { CardContent } from "../../../../generic/atoms/surfaces/CardContent/CardContent.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { MediaCardProps } from "./MediaCard.type.js";
+import { mediaCardStyles } from "./MediaCard.styles.js";
 
 const mediaHeightBySize = {
   small: "clamp(140px, 18vw, 200px)",
@@ -27,40 +21,60 @@ export function MediaCard({
   className,
   sx,
 }: MediaCardProps) {
-  const Root = slots?.root ?? Card;
-  const Link = slots?.link ?? CardActionArea;
   const mediaSize = size ?? "medium";
   const isLogo = layout === "logo";
-  const cardVariant =
-    isLogo
-      ? "elevation"
-      : variant === "outlined"
-        ? "outlined"
-        : variant === "elevation"
-          ? "elevation"
-          : "flat";
+  const cardVariant = isLogo
+    ? "elevation"
+    : variant === "outlined"
+      ? "outlined"
+      : variant === "elevation"
+        ? "elevation"
+        : "flat";
+
+  const slot = useSlots(mediaCardStyles, {
+    slots,
+    slotProps,
+    className,
+    sx,
+    extras: {
+      root: {
+        variant: cardVariant,
+        sx: {
+          display: "flex",
+          flexDirection: "column",
+          height: "full",
+          group: true,
+          ...(isLogo ? { rounded: "lg" as const } : {}),
+        },
+      },
+      link: {
+        href: item.href,
+        "aria-label": item.title,
+      },
+      media: {
+        src: item.imageUrl ?? "",
+        alt: item.imageAlt ?? item.title,
+        loading: mediaSize === "large" ? ("eager" as const) : ("lazy" as const),
+        fit: isLogo ? ("contain" as const) : ("cover" as const),
+        fullWidth: !isLogo,
+        sx: isLogo
+          ? { height: "auto", hoverScale: "subtle" }
+          : {
+              height: "full",
+              hoverScale: "subtle",
+              transition: "transform",
+            },
+        style: isLogo ? { maxHeight: "70%" } : undefined,
+      },
+      badge: item.badgeLabel ? { children: item.badgeLabel } : undefined,
+      meta: item.meta ? { children: item.meta } : undefined,
+      title: { children: item.title },
+    },
+  });
 
   return (
-    <Root
-      variant={cardVariant}
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        height: "full",
-        group: true,
-        ...(isLogo ? { rounded: "lg" } : {}),
-        ...sx,
-      }}
-      {...slotProps?.root}
-      className={cn(className, slotProps?.root?.className)}
-    >
-      <Link
-        href={item.href}
-        aria-label={item.title}
-        sx={{ display: "flex", flexDirection: "column", height: "full" }}
-        {...slotProps?.link}
-        className={slotProps?.link?.className}
-      >
+    <slot.root.Component {...slot.root.props}>
+      <slot.link.Component {...slot.link.props}>
         <CardMedia
           sx={{
             bg: "placeholder",
@@ -77,37 +91,15 @@ export function MediaCard({
           }
         >
           {item.imageUrl ? (
-            <Image
-              src={item.imageUrl}
-              alt={item.imageAlt ?? item.title}
-              loading={mediaSize === "large" ? "eager" : "lazy"}
-              fit={isLogo ? "contain" : "cover"}
-              fullWidth={!isLogo}
-              sx={
-                isLogo
-                  ? { height: "auto", hoverScale: "subtle" }
-                  : {
-                      height: "full",
-                      hoverScale: "subtle",
-                      transition: "transform",
-                    }
-              }
-              style={isLogo ? { maxHeight: "70%" } : undefined}
-              {...slotProps?.media}
-              className={slotProps?.media?.className}
-            />
+            <slot.media.Component {...slot.media.props} />
           ) : isLogo ? (
-            <Box sx={{ height: "placeholder", bg: "placeholder" }} />
+            <Box sx={{ height: "md", width: "sm", bg: "placeholder" }} />
           ) : null}
           {item.badgeLabel ? (
-            <Badge
-              sx={{ position: "absolute" }}
-              style={{ top: 8, left: 8 }}
-              {...slotProps?.badge}
-              className={slotProps?.badge?.className}
-            >
-              {item.badgeLabel}
-            </Badge>
+            <slot.badge.Component
+              {...slot.badge.props}
+              style={{ top: 8, left: 8, ...slot.badge.props.style }}
+            />
           ) : null}
         </CardMedia>
 
@@ -119,17 +111,15 @@ export function MediaCard({
           }
         >
           {!isLogo && item.meta ? (
-            <Text
+            <slot.meta.Component
+              {...slot.meta.props}
               component="p"
               variant="caption"
               sx={{ m: "none", fontSize: "xs", color: "muted" }}
-              {...slotProps?.meta}
-              className={slotProps?.meta?.className}
-            >
-              {item.meta}
-            </Text>
+            />
           ) : null}
-          <Heading
+          <slot.title.Component
+            {...slot.title.props}
             level={3}
             sx={
               isLogo
@@ -150,24 +140,17 @@ export function MediaCard({
                     color: "heading",
                   }
             }
-            {...slotProps?.title}
-            className={slotProps?.title?.className}
-          >
-            {item.title}
-          </Heading>
+          />
           {isLogo && item.meta ? (
-            <Text
+            <slot.meta.Component
+              {...slot.meta.props}
               component="p"
               variant="caption"
               sx={{ mt: "xs", fontSize: "sm", opacity: "muted" }}
-              {...slotProps?.meta}
-              className={slotProps?.meta?.className}
-            >
-              {item.meta}
-            </Text>
+            />
           ) : null}
         </CardContent>
-      </Link>
-    </Root>
+      </slot.link.Component>
+    </slot.root.Component>
   );
 }

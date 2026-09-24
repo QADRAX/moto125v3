@@ -30,7 +30,7 @@ export const WithCaption: Story = {
 
 export const Default: Story = {
   render: () => (
-    <Figure sx={{ maxWidth: "card" }}>
+    <Figure sx={{ maxWidth: "sm" }}>
       <Image src={sampleSrc} alt="Sin pie" fullWidth aspectRatio="photo" />
     </Figure>
   ),

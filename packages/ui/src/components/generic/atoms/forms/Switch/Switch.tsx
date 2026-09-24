@@ -22,8 +22,8 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
       size = "medium",
       disabled,
       className,
-      classes,
       sx,
+      slotProps,
       ...rest
     },
     ref,
@@ -38,18 +38,14 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
         aria-checked={checked}
         disabled={disabled}
         focusRing="primary"
-        className={cn(
-          switchVariants({ checked }),
-          classes?.root,
-          className,
-        )}
+        className={cn(switchVariants({ checked }), className)}
         sx={sx}
         style={{ width: dims.trackW, height: dims.trackH }}
         onClick={() => onChange(!checked)}
         {...rest}
       >
         <Box
-          className={classes?.thumb}
+          className={slotProps?.thumb?.className}
           sx={{
             position: "absolute",
             rounded: "full",

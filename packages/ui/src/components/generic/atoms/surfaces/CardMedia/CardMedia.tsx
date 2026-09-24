@@ -7,7 +7,6 @@ import type { CardMediaProps } from "./CardMedia.type.js";
 export function CardMedia({
   component: Component = "div",
   className,
-  classes,
   sx,
   children,
   ...rest
@@ -21,7 +20,6 @@ export function CardMedia({
           overflow: "hidden",
           ...sx,
         }),
-        classes?.root,
         className,
       )}
       {...rest}

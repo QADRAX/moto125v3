@@ -1,10 +1,12 @@
 import type { NavMenuItem } from "../../../../../moto125/nav/navModel.js";
+import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { MainHeaderSlotMap } from "./MainHeader.styles.js";
 
 /**
  * Props for {@link MainHeader}: fixed/static header bar (desktop nav + mobile bar).
  * Pair with {@link MobileDrawer} via {@link SiteHeader}, or use alone when the host owns menu state.
  */
-export type MainHeaderProps = {
+export type MainHeaderOwnProps = {
   /** Site display name (brand / logo alt fallback). */
   siteName: string;
   /** Logo image URL. */
@@ -27,3 +29,6 @@ export type MainHeaderProps = {
   /** DOM id for scroll observers (default `main-header`). */
   id?: string;
 };
+
+export type MainHeaderProps = MainHeaderOwnProps &
+  CreateSlotsAndSlotProps<MainHeaderSlotMap>;

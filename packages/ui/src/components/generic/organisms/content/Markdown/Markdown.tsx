@@ -6,26 +6,41 @@ import remarkGfm from "remark-gfm";
 import remarkSmartypants from "remark-smartypants";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import { Box } from "../../../atoms/layout/Box/Box.js";
 import { createMarkdownComponents } from "../../../../../utils/createMarkdownComponents.js";
 import { defaultMarkdownComponents } from "../../../molecules/content/DefaultMarkdownComponents/defaultMarkdownComponents.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { MarkdownProps } from "./Markdown.type.js";
+import { markdownStyles } from "./Markdown.styles.js";
 
 /**
- * Generic GFM markdown organism — plugins + pluggable tag→React map.
+ * Generic GFM markdown organism — plugins + pluggable tag→component map.
  * Pass `components` to override {@link defaultMarkdownComponents}
  * (see moto125 `articleMarkdownComponents`).
  */
-export function Markdown({ source, className, components }: MarkdownProps) {
-  if (!source) return null;
-
+export function Markdown({
+  source,
+  className,
+  sx,
+  components,
+  slots,
+  slotProps,
+}: MarkdownProps) {
   const resolved = React.useMemo(
     () => createMarkdownComponents(defaultMarkdownComponents, components),
     [components],
   );
 
+  const slot = useSlots(markdownStyles, {
+    slots,
+    slotProps,
+    className,
+    sx,
+  });
+
+  if (!source) return null;
+
   return (
-    <Box component="section" sx={{ maxWidth: "prose" }} className={className}>
+    <slot.root.Component {...slot.root.props}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkSmartypants]}
         rehypePlugins={[
@@ -36,6 +51,6 @@ export function Markdown({ source, className, components }: MarkdownProps) {
       >
         {source}
       </ReactMarkdown>
-    </Box>
+    </slot.root.Component>
   );
 }

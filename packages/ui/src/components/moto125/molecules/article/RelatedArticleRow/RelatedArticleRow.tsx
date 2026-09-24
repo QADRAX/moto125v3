@@ -1,21 +1,25 @@
+"use client";
+
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
-import { Image } from "../../../../generic/atoms/media/Image/Image.js";
-import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { RelatedArticleRowProps } from "./RelatedArticleRow.type.js";
+import { relatedArticleRowStyles } from "./RelatedArticleRow.styles.js";
 
 /** Horizontal related-article row (thumbnail + title + type + date). */
 export function RelatedArticleRow({
   article,
   className,
   sx,
+  slots,
+  slotProps,
 }: RelatedArticleRowProps) {
+  const m = useUiMessages();
   const href = `/${article.slug}`;
   const cover = mediaUrl(article.coverImage?.url);
-  const title = article.title ?? "Artículo";
+  const title = article.title ?? m.related.articleFallback;
   const rawDate = article.publicationDate ?? article.createdAt;
   const dateLabel = rawDate
     ? new Intl.DateTimeFormat("es-ES", { dateStyle: "long" }).format(
@@ -23,74 +27,52 @@ export function RelatedArticleRow({
       )
     : null;
 
+  const slot = useSlots(relatedArticleRowStyles, {
+    slots,
+    slotProps,
+    className,
+    sx,
+    extras: {
+      root: { href },
+      media: { src: cover ?? "", alt: title },
+      date: rawDate
+        ? {
+            dateTime: new Date(rawDate).toISOString(),
+            children: dateLabel,
+          }
+        : undefined,
+    },
+  });
+
   return (
-    <Anchor
-      href={href}
-      className={className}
-      sx={{
-        display: "block",
-        group: true,
-        hoverBg: "subtle",
-        transition: "colors",
-        ...sx,
-      }}
-    >
+    <slot.root.Component {...slot.root.props}>
       <Box sx={{ display: "flex", alignItems: "stretch", gap: "sm" }}>
-        <Box sx={{ shrink: 0, position: "relative" }}>
+        <slot.mediaWrap.Component {...slot.mediaWrap.props}>
           {cover ? (
-            <Image
-              src={cover}
-              alt={title}
-              loading="lazy"
-              fit="cover"
-              sx={{ width: "rowThumb", height: "rowThumb" }}
-            />
+            <slot.media.Component {...slot.media.props} />
           ) : (
             <Box
               aria-hidden
-              sx={{ width: "rowThumb", height: "rowThumb", bg: "surface2" }}
+              sx={{ width: "lg", height: "xl", bg: "surface2" }}
             />
           )}
-        </Box>
-        <Box sx={{ minWidth: 0, flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-          <Heading
-            level={3}
-            sx={{
-              m: "none",
-              fontSize: "base",
-              fontWeight: "semibold",
-              leading: "tight",
-              lineClamp: 2,
-            }}
-          >
+        </slot.mediaWrap.Component>
+        <slot.content.Component {...slot.content.props}>
+          <slot.title.Component {...slot.title.props}>
             <Text component="span" sx={{ underline: true }}>
               {title}
             </Text>
             {article.articleType?.name ? (
-              <Badge
-                sx={{
-                  display: "inlineBlock",
-                  fontSize: "xs",
-                  fontWeight: "bold",
-                  textTransform: "uppercase",
-                  ml: "sm",
-                }}
-              >
+              <slot.badge.Component {...slot.badge.props}>
                 {article.articleType.name}
-              </Badge>
+              </slot.badge.Component>
             ) : null}
-          </Heading>
+          </slot.title.Component>
           {dateLabel && rawDate ? (
-            <Text
-              component="time"
-              dateTime={new Date(rawDate).toISOString()}
-              sx={{ mt: "xs", display: "block", fontSize: "xs", color: "muted" }}
-            >
-              {dateLabel}
-            </Text>
+            <slot.date.Component {...slot.date.props} />
           ) : null}
-        </Box>
+        </slot.content.Component>
       </Box>
-    </Anchor>
+    </slot.root.Component>
   );
 }

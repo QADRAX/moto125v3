@@ -5,8 +5,6 @@ import type { PolymorphicProps } from "../../../../../types/polymorphic.js";
 export type StackOwnProps = {
   /** Additional CSS class names on the flex container. */
   className?: string;
-  /** Slot class names keyed by part. */
-  classes?: { root?: string };
   /** Main-axis direction of flex items. */
   direction?: "row" | "column";
   /** Spacing between items using design-system gap tokens. */

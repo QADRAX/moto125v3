@@ -7,7 +7,6 @@ import type { CardContentProps } from "./CardContent.type.js";
 export function CardContent({
   component: Component = "div",
   className,
-  classes,
   sx,
   overlay = false,
   children,
@@ -27,7 +26,6 @@ export function CardContent({
               }
             : { p: "sm", ...sx },
         ),
-        classes?.root,
         className,
       )}
       {...rest}

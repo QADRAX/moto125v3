@@ -9,8 +9,6 @@ export type OverlayOwnProps = {
   variant?: OverlayVariantProps["variant"];
   /** Additional CSS class names on the overlay root. */
   className?: string;
-  /** Slot class names keyed by part. */
-  classes?: { root?: string };
   /** Theme-aware layout and color overrides. */
   sx?: Sx;
   /** When false, nothing is rendered. */

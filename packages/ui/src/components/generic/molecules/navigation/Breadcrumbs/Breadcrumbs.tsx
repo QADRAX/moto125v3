@@ -1,38 +1,28 @@
-import * as React from "react";
+"use client";
+
 import { Box } from "../../../atoms/layout/Box/Box.js";
-import { Anchor } from "../../../atoms/actions/Anchor/Anchor.js";
-import { Text } from "../../../atoms/typography/Text/Text.js";
-import { cn } from "../../../../../utils/cn.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { BreadcrumbsProps } from "./Breadcrumbs.type.js";
+import { breadcrumbsStyles } from "./Breadcrumbs.styles.js";
 
 export function Breadcrumbs({
   items,
   className,
-  classes,
   slots,
   slotProps,
 }: BreadcrumbsProps) {
-  const Link = slots?.link ?? Anchor;
+  const m = useUiMessages();
+  const slot = useSlots(breadcrumbsStyles, {
+    slots,
+    slotProps,
+    className,
+    extras: { root: { "aria-label": m.nav.breadcrumbAria } },
+  });
 
   return (
-    <Text
-      component="nav"
-      variant="caption"
-      aria-label="Breadcrumb"
-      className={cn(classes?.root, className)}
-    >
-      <Box
-        component="ol"
-        sx={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          gap: "sm",
-          listStyle: "none",
-          m: "none",
-          p: "none",
-        }}
-      >
+    <slot.root.Component component="nav" {...slot.root.props}>
+      <slot.list.Component component="ol" {...slot.list.props}>
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
@@ -40,30 +30,28 @@ export function Breadcrumbs({
               component="li"
               key={`${item.label}-${index}`}
               sx={{ display: "flex", alignItems: "center", gap: "sm" }}
-              className={classes?.item}
             >
               {index > 0 ? (
                 <Box
                   component="span"
                   sx={{ select: "none", color: "muted" }}
-                  className={classes?.separator}
                 >
                   /
                 </Box>
               ) : null}
               {item.href && !isLast ? (
-                <Link href={item.href} {...slotProps?.link}>
+                <slot.link.Component href={item.href} {...slot.link.props}>
                   {item.label}
-                </Link>
+                </slot.link.Component>
               ) : (
-                <Box component="span" sx={{ color: "heading" }}>
+                <slot.current.Component component="span" {...slot.current.props}>
                   {item.label}
-                </Box>
+                </slot.current.Component>
               )}
             </Box>
           );
         })}
-      </Box>
-    </Text>
+      </slot.list.Component>
+    </slot.root.Component>
   );
 }

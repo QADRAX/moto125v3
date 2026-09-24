@@ -213,7 +213,7 @@ export const defaultMarkdownComponents: Components = {
       >
         <Box
           component="code"
-          classes={{ root: lang ? `language-${lang}` : undefined }}
+          className={lang ? `language-${lang}` : undefined}
         >
           {txt}
         </Box>

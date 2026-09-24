@@ -1,11 +1,11 @@
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
-import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
-import { Breadcrumbs } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
-import { TaxonomyCard } from "../../../molecules/motos/TaxonomyCard/TaxonomyCard.js";
+"use client";
+
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
 import { slugify } from "../../../../../utils/slugify.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { MotosTypesViewProps } from "./MotosTypesView.type.js";
+import { motosTypesViewStyles } from "./MotosTypesView.styles.js";
 
 /** `/motos/[class]` type picker view. */
 export function MotosTypesView({
@@ -15,21 +15,34 @@ export function MotosTypesView({
   breadcrumbs,
   className,
   sx,
+  slots,
+  slotProps,
 }: MotosTypesViewProps) {
+  const m = useUiMessages();
+
+  const slot = useSlots(motosTypesViewStyles, {
+    slots,
+    slotProps,
+    className,
+    sx,
+    extras: { title: { children: title } },
+  });
+
   return (
-    <Container className={className} sx={sx}>
-      {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
-      <Heading level={1} sx={{ mb: "md", fontSize: "2xl", fontWeight: "bold" }}>
-        {title}
-      </Heading>
-      <Box sx={{ display: "grid", gridCols: "taxonomy" }}>
+    <slot.root.Component {...slot.root.props}>
+      {breadcrumbs?.length ? (
+        <slot.breadcrumbs.Component {...slot.breadcrumbs.props} items={breadcrumbs} />
+      ) : null}
+      <slot.title.Component {...slot.title.props} />
+      <slot.grid.Component columns={2} columnsMd={3} {...slot.grid.props}>
         {motoTypes.map((type) => {
-          const label = type.fullName ?? type.name ?? "Tipo";
+          const label = type.fullName ?? type.name ?? m.motos.typeFallback;
           const classSlug = slugify(type.motoClass?.name ?? title);
           const typeSlug = slugify(type.name ?? type.fullName ?? label);
           return (
-            <TaxonomyCard
+            <slot.card.Component
               key={type.documentId}
+              {...slot.card.props}
               variant="type"
               name={label}
               href={`/motos/${classSlug}/${typeSlug}`}
@@ -38,7 +51,7 @@ export function MotosTypesView({
             />
           );
         })}
-      </Box>
-    </Container>
+      </slot.grid.Component>
+    </slot.root.Component>
   );
 }

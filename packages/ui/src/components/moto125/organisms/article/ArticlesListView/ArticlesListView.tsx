@@ -1,9 +1,7 @@
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
-import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
-import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
-import { ArticleEmphasisGrid } from "../../../molecules/media/ArticleEmphasisGrid/ArticleEmphasisGrid.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { ArticlesListViewProps } from "./ArticlesListView.type.js";
+import { articlesListViewStyles } from "./ArticlesListView.styles.js";
 
 /** Articles index / type / paginated list view. */
 export function ArticlesListView({
@@ -14,24 +12,33 @@ export function ArticlesListView({
   titleVisuallyHidden = false,
   className,
   sx,
+  slots,
+  slotProps,
 }: ArticlesListViewProps) {
+  const slot = useSlots(articlesListViewStyles, {
+    slots,
+    slotProps,
+    className,
+    sx,
+    extras: {
+      title: {
+        children: title,
+        sx: {
+          ...(titleVisuallyHidden ? { visibility: "srOnly" as const } : {}),
+        },
+      },
+      grid: { articles, allEmphasis },
+    },
+  });
+
   return (
-    <Container className={className} sx={sx}>
-      <Heading
-        level={1}
-        sx={{
-          mb: "md",
-          fontSize: "2xl",
-          fontWeight: "bold",
-          ...(titleVisuallyHidden ? { visibility: "srOnly" } : {}),
-        }}
-      >
-        {title}
-      </Heading>
-      <ArticleEmphasisGrid articles={articles} allEmphasis={allEmphasis} />
+    <slot.root.Component {...slot.root.props}>
+      <slot.title.Component {...slot.title.props} />
+      <slot.grid.Component {...slot.grid.props} />
       {pagination ? (
         <Box sx={{ mt: "lg" }}>
-          <Pagination
+          <slot.pagination.Component
+            {...slot.pagination.props}
             page={pagination.page}
             totalPages={pagination.totalPages}
             baseHref={pagination.baseHref}
@@ -39,6 +46,6 @@ export function ArticlesListView({
           />
         </Box>
       ) : null}
-    </Container>
+    </slot.root.Component>
   );
 }

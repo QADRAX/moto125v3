@@ -1,17 +1,22 @@
 import type * as React from "react";
-import type { BoxProps } from "../../../atoms/layout/Box/Box.type.js";
+import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { Sx } from "../../../../../utils/sx.js";
+import type { EntityGridSlotMap } from "./EntityGrid.styles.js";
 
 /**
  * Props for {@link EntityGrid}: responsive grid wrapper for cards/tiles.
  */
 export type EntityGridOwnProps = {
   children: React.ReactNode;
-  /** Column count at the widest breakpoint (default 3). */
+  /** Base column count (default 1). */
   columns?: 1 | 2 | 3 | 4;
+  columnsSm?: 1 | 2 | 3 | 4;
+  columnsMd?: 1 | 2 | 3 | 4;
+  columnsLg?: 1 | 2 | 3 | 4;
+  gap?: Sx["gap"];
   className?: string;
-  classes?: { root?: string };
-  slots?: { root?: React.ElementType };
-  slotProps?: { root?: BoxProps };
+  sx?: Sx;
 };
 
-export type EntityGridProps = EntityGridOwnProps;
+export type EntityGridProps = EntityGridOwnProps &
+  CreateSlotsAndSlotProps<EntityGridSlotMap>;

@@ -1,14 +1,15 @@
 "use client";
 
-import * as React from "react";
 import { useMemo, useRef, useState, useCallback } from "react";
-import { Box } from "../../../atoms/layout/Box/Box.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import { CarouselList } from "./CarouselList.js";
-import { getOffsets, scrollToIndex, handleCardClick } from "./utils.js";
+import { getOffsets, scrollToIndex } from "./utils.js";
 import { useAutoRotation } from "./hooks/useAutoRotation.js";
 import { useHoverPause } from "./hooks/useHoverPause.js";
 import { useMouseDragInertia } from "./hooks/useMouseDragInertia.js";
 import type { AutoCarouselProps } from "./AutoCarousel.type.js";
+import { autoCarouselStyles } from "./AutoCarousel.styles.js";
 
 /**
  * Auto-rotating horizontal carousel with optional mouse drag, inertia, and snap.
@@ -19,13 +20,23 @@ export function AutoCarousel({
   pauseOnHover = true,
   pauseOnTouchDrag = true,
   snap = true,
-  ariaLabel = "Carrusel",
+  ariaLabel,
   className,
+  slots,
+  slotProps,
 }: AutoCarouselProps) {
+  const m = useUiMessages();
   const listRef = useRef<HTMLUListElement | null>(null);
   const [paused, setPaused] = useState(false);
   const [draggingMouse, setDraggingMouse] = useState(false);
   const [inertiaRunning, setInertiaRunning] = useState(false);
+
+  const slot = useSlots(autoCarouselStyles, {
+    slots,
+    slotProps,
+    className,
+    extras: { root: { "aria-label": ariaLabel ?? m.media.carouselAria } },
+  });
 
   const items = useMemo(
     () => (Array.isArray(children) ? children : [children]),
@@ -59,28 +70,23 @@ export function AutoCarousel({
   });
 
   return (
-    <Box
-      sx={{ position: "relative", mx: "bleed" }}
-      className={className}
-      aria-label={ariaLabel}
-    >
+    <slot.root.Component {...slot.root.props}>
       <CarouselList
         ref={listRef}
         snapping={snap && !draggingMouse && !inertiaRunning}
         draggingMouse={draggingMouse}
       >
         {items.map((child, i) => (
-          <Box
+          <slot.item.Component
             component="li"
             key={i}
             data-index={i}
-            sx={{ snap: "start", flexNone: true, width: "carouselSlide" }}
-            onClick={handleCardClick}
+            {...slot.item.props}
           >
             {child}
-          </Box>
+          </slot.item.Component>
         ))}
       </CarouselList>
-    </Box>
+    </slot.root.Component>
   );
 }

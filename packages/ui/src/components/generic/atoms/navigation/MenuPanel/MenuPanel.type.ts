@@ -9,8 +9,6 @@ export type MenuPanelOwnProps = {
   open?: MenuPanelVariantProps["open"];
   /** Additional CSS class names on the panel. */
   className?: string;
-  /** Slot class names keyed by part. */
-  classes?: { root?: string };
   /** Theme-aware layout overrides. */
   sx?: Sx;
 };

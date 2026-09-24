@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
+import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { AutoCarouselSlotMap } from "./AutoCarousel.styles.js";
 
 /**
  * Props for {@link AutoCarousel}: horizontal carousel with auto-rotation and mouse drag.
  */
-export type AutoCarouselProps = {
+export type AutoCarouselOwnProps = {
   /** Slide nodes (one per `<li>`). */
   children: ReactNode[] | ReactNode;
   intervalMs?: number;
@@ -14,3 +16,6 @@ export type AutoCarouselProps = {
   ariaLabel?: string;
   className?: string;
 };
+
+export type AutoCarouselProps = AutoCarouselOwnProps &
+  CreateSlotsAndSlotProps<AutoCarouselSlotMap>;

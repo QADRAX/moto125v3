@@ -6,8 +6,32 @@ export { normalizeYouTube } from "./utils/normalizeYouTube.js";
 export type { NormalizedYouTube } from "./utils/normalizeYouTube.js";
 export { createMarkdownComponents } from "./utils/createMarkdownComponents.js";
 export type { PolymorphicProps, OverrideProps } from "./types/polymorphic.js";
+export type { TypographyOwnProps } from "./types/typography.js";
+export type { ControlOwnProps } from "./types/control.js";
+export type {
+  SlotMap,
+  PropsOfSlot,
+  SlotComponentOf,
+  SlotPropsOf,
+  CreateSlotsAndSlotProps,
+} from "./types/slots.js";
+export { mergeSlotProps, mergeRootSlotProps } from "./types/slots.js";
+export { resolveSlots, useSlots } from "./types/useSlots.js";
+export type {
+  SlotStyleConfig,
+  ResolvedSlot,
+  ResolvedSlots,
+  UseSlotsOptions,
+} from "./types/useSlots.js";
 
-export { UiProvider, useUi } from "./contexts/UiProvider/index.js";
+export {
+  esMessages,
+  formatMessage,
+  mergeMessages,
+} from "./messages/index.js";
+export type { DeepPartial, UiMessages } from "./messages/index.js";
+
+export { UiProvider, useUi, useUiMessages } from "./contexts/UiProvider/index.js";
 export type {
   UiLinkProps,
   UiContextValue,

@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { MainHeader } from "../../../molecules/chrome/MainHeader/MainHeader.js";
-import { MobileDrawer } from "../../../molecules/chrome/MobileDrawer/MobileDrawer.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { SiteHeaderProps } from "./SiteHeader.type.js";
+import { siteHeaderStyles } from "./SiteHeader.styles.js";
 
 /**
  * Site header for every moto125 page: sticky {@link MainHeader} + shared {@link MobileDrawer}.
@@ -20,6 +20,8 @@ export function SiteHeader({
   showSearch = true,
   sticky = true,
   className,
+  slots,
+  slotProps,
 }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = React.useState(false);
 
@@ -31,28 +33,37 @@ export function SiteHeader({
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
+  const slot = useSlots(siteHeaderStyles, {
+    slots,
+    slotProps,
+    extras: {
+      mainHeader: {
+        siteName,
+        logoUrl,
+        logoAlt,
+        navItems,
+        menuOpen,
+        onOpenMenu: () => setMenuOpen(true),
+        onSearch,
+        showSearch,
+        sticky,
+        className,
+      },
+      mobileDrawer: {
+        open: menuOpen,
+        onClose: () => setMenuOpen(false),
+        siteName,
+        logoUrl,
+        logoAlt,
+        items: navItems,
+      },
+    },
+  });
+
   return (
-    <>
-      <MainHeader
-        siteName={siteName}
-        logoUrl={logoUrl}
-        logoAlt={logoAlt}
-        navItems={navItems}
-        menuOpen={menuOpen}
-        onOpenMenu={() => setMenuOpen(true)}
-        onSearch={onSearch}
-        showSearch={showSearch}
-        sticky={sticky}
-        className={className}
-      />
-      <MobileDrawer
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        siteName={siteName}
-        logoUrl={logoUrl}
-        logoAlt={logoAlt}
-        items={navItems}
-      />
-    </>
+    <slot.root.Component {...slot.root.props}>
+      <slot.mainHeader.Component {...slot.mainHeader.props} />
+      <slot.mobileDrawer.Component {...slot.mobileDrawer.props} />
+    </slot.root.Component>
   );
 }

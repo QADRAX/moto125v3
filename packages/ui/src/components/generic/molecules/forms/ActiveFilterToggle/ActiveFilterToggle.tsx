@@ -1,11 +1,9 @@
 "use client";
 
-import * as React from "react";
-import { Box } from "../../../atoms/layout/Box/Box.js";
-import { Text } from "../../../atoms/typography/Text/Text.js";
-import { Switch } from "../../../atoms/forms/Switch/Switch.js";
-import { cn } from "../../../../../utils/cn.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { ActiveFilterToggleProps } from "./ActiveFilterToggle.type.js";
+import { activeFilterToggleStyles } from "./ActiveFilterToggle.styles.js";
 
 /**
  * Labeled filter switch — composes {@link Switch} + caption text.
@@ -13,31 +11,29 @@ import type { ActiveFilterToggleProps } from "./ActiveFilterToggle.type.js";
 export function ActiveFilterToggle({
   checked,
   onChange,
-  label = "Filtro",
+  label,
   className,
-  classes,
+  slots,
+  slotProps,
 }: ActiveFilterToggleProps) {
+  const m = useUiMessages();
+  const slot = useSlots(activeFilterToggleStyles, {
+    slots,
+    slotProps,
+    className,
+    extras: {
+      label: { children: label ?? m.forms.activeFilterDefault },
+    },
+  });
+
   return (
-    <Box
-      component="label"
-      sx={{
-        display: "inlineFlex",
-        alignItems: "center",
-        gap: "sm",
-        cursor: "pointer",
-        select: "none",
-      }}
-      className={cn(classes?.root, className)}
-    >
-      <Switch
+    <slot.root.Component {...slot.root.props}>
+      <slot.switch.Component
+        {...slot.switch.props}
         checked={checked}
         onChange={onChange}
-        className={classes?.track}
-        classes={{ thumb: classes?.thumb }}
       />
-      <Text component="span" variant="caption" className={classes?.label}>
-        {label}
-      </Text>
-    </Box>
+      <slot.label.Component {...slot.label.props} />
+    </slot.root.Component>
   );
 }

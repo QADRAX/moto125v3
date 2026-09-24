@@ -1,8 +1,10 @@
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+"use client";
+
 import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
-import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
-import { ArticleEmphasisGrid } from "../../media/ArticleEmphasisGrid/ArticleEmphasisGrid.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { ArticleCategorySectionProps } from "./ArticleCategorySection.type.js";
+import { articleCategorySectionStyles } from "./ArticleCategorySection.styles.js";
 
 /**
  * Home category block: section header + “Ver más” + emphasis article grid.
@@ -11,26 +13,24 @@ export function ArticleCategorySection({
   title,
   moreHref,
   articles,
-  moreLabel = "Ver más",
+  moreLabel,
   className,
   sx,
+  slots,
+  slotProps,
 }: ArticleCategorySectionProps) {
-  return (
-    <Box
-      component="section"
-      aria-label={title}
-      sx={{
-        mx: "auto",
-        maxWidth: "pageWide",
-        px: "md",
-        py: "lg",
-        mb: "md",
-        ...sx,
-      }}
-      className={className}
-    >
-      <SectionHeader
-        action={
+  const m = useUiMessages();
+  const resolvedMore = moreLabel ?? m.common.more;
+
+  const slot = useSlots(articleCategorySectionStyles, {
+    slots,
+    slotProps,
+    className,
+    sx,
+    extras: {
+      root: { "aria-label": title },
+      header: {
+        action: (
           <Anchor
             href={moreHref}
             sx={{
@@ -42,13 +42,19 @@ export function ArticleCategorySection({
               underline: true,
             }}
           >
-            {moreLabel}
+            {resolvedMore}
           </Anchor>
-        }
-      >
-        {title}
-      </SectionHeader>
-      <ArticleEmphasisGrid articles={articles} />
-    </Box>
+        ),
+        children: title,
+      },
+      grid: { articles },
+    },
+  });
+
+  return (
+    <slot.root.Component {...slot.root.props}>
+      <slot.header.Component {...slot.header.props} />
+      <slot.grid.Component {...slot.grid.props} />
+    </slot.root.Component>
   );
 }

@@ -1,10 +1,6 @@
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
-import { Breadcrumbs } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
-import { BrandHeader } from "../../../molecules/brand/BrandHeader/BrandHeader.js";
-import { BrandMotoSections } from "../../../molecules/brand/BrandMotoSections/BrandMotoSections.js";
-import { RelatedArticlesList } from "../../../molecules/article/RelatedArticlesList/RelatedArticlesList.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { BrandViewProps } from "./BrandView.type.js";
+import { brandViewStyles } from "./BrandView.styles.js";
 
 /** Brand detail page: header → related articles → moto sections. */
 export function BrandView({
@@ -16,19 +12,31 @@ export function BrandView({
   defaultActiveOnly = true,
   className,
   sx,
+  slots,
+  slotProps,
 }: BrandViewProps) {
+  const slot = useSlots(brandViewStyles, {
+    slots,
+    slotProps,
+    className,
+    sx,
+    extras: {
+      brandHeader: { company },
+      relatedList: { articles: relatedArticles },
+      motoSections: { motos, motoTypes, defaultActiveOnly },
+    },
+  });
+
   return (
-    <Container className={className} sx={sx}>
-      {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
-      <BrandHeader company={company} />
-      <RelatedArticlesList articles={relatedArticles} />
-      <Box sx={{ mt: "xl" }}>
-        <BrandMotoSections
-          motos={motos}
-          motoTypes={motoTypes}
-          defaultActiveOnly={defaultActiveOnly}
-        />
-      </Box>
-    </Container>
+    <slot.root.Component {...slot.root.props}>
+      {breadcrumbs?.length ? (
+        <slot.breadcrumbs.Component {...slot.breadcrumbs.props} items={breadcrumbs} />
+      ) : null}
+      <slot.brandHeader.Component {...slot.brandHeader.props} />
+      <slot.relatedList.Component {...slot.relatedList.props} />
+      <slot.motoSectionsWrap.Component {...slot.motoSectionsWrap.props}>
+        <slot.motoSections.Component {...slot.motoSections.props} />
+      </slot.motoSectionsWrap.Component>
+    </slot.root.Component>
   );
 }

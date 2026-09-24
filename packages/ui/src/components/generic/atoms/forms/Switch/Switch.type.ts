@@ -1,11 +1,11 @@
 import type * as React from "react";
-import type { Sx } from "../../../../../utils/sx.js";
+import type { ControlOwnProps } from "../../../../../types/control.js";
 
 /**
  * Props for a binary on/off switch (`role="switch"`).
  * Prefer this over a raw checkbox when the control toggles a setting.
  */
-export type SwitchOwnProps = {
+export type SwitchOwnProps = Omit<ControlOwnProps, "size"> & {
   /** Whether the switch is on. */
   checked: boolean;
   /** Called with the next checked value when the user activates the control. */
@@ -16,12 +16,10 @@ export type SwitchOwnProps = {
   "aria-label"?: string;
   /** Prevents interaction and dims the control. */
   disabled?: boolean;
-  /** Additional CSS class names on the track button. */
-  className?: string;
-  /** Slot class names for track and thumb. */
-  classes?: { root?: string; thumb?: string };
-  /** Theme-aware layout overrides on the track. */
-  sx?: Sx;
+  /** Class names for inner parts (e.g. thumb). */
+  slotProps?: {
+    thumb?: { className?: string };
+  };
 };
 
 export type SwitchProps = SwitchOwnProps &

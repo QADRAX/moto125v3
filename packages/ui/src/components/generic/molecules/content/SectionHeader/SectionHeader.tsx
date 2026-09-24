@@ -1,7 +1,7 @@
-import * as React from "react";
 import { Box } from "../../../atoms/layout/Box/Box.js";
-import { Heading } from "../../../atoms/typography/Heading/Heading.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { SectionHeaderProps } from "./SectionHeader.type.js";
+import { sectionHeaderStyles } from "./SectionHeader.styles.js";
 
 export function SectionHeader({
   slots,
@@ -9,16 +9,10 @@ export function SectionHeader({
   action,
   children,
 }: SectionHeaderProps) {
-  const Root = slots?.root ?? Box;
-  const Title = slots?.title ?? Heading;
-  const Action = slots?.action ?? Box;
+  const slot = useSlots(sectionHeaderStyles, { slots, slotProps });
 
   return (
-    <Root
-      sx={{ border: "default", bg: "surface", mb: "md" }}
-      {...slotProps?.root}
-      className={slotProps?.root?.className}
-    >
+    <slot.root.Component {...slot.root.props}>
       <Box
         sx={{
           display: "flex",
@@ -27,17 +21,7 @@ export function SectionHeader({
           gap: "sm",
         }}
       >
-        <Title
-          level={2}
-          sx={{
-            m: "none",
-            fontSize: "lg",
-            fontWeight: "bold",
-            textTransform: "uppercase",
-          }}
-          {...slotProps?.title}
-          className={slotProps?.title?.className}
-        >
+        <slot.title.Component {...slot.title.props}>
           <Box
             component="span"
             sx={{
@@ -50,23 +34,13 @@ export function SectionHeader({
           >
             {children}
           </Box>
-        </Title>
+        </slot.title.Component>
         {action ? (
-          <Action
-            sx={{
-              shrink: 0,
-              fontSize: "xs",
-              font: "heading",
-              textTransform: "uppercase",
-            }}
-            style={{ marginRight: 12 }}
-            {...slotProps?.action}
-            className={slotProps?.action?.className}
-          >
+          <slot.action.Component {...slot.action.props}>
             {action}
-          </Action>
+          </slot.action.Component>
         ) : null}
       </Box>
-    </Root>
+    </slot.root.Component>
   );
 }

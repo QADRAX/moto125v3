@@ -1,13 +1,10 @@
 "use client";
 
-import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { NavDropdown } from "../NavDropdown/NavDropdown.js";
-import { HeaderSearch } from "../HeaderSearch/HeaderSearch.js";
-import { cn } from "../../../../../utils/cn.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { HeaderNavProps } from "./HeaderNav.type.js";
+import { headerNavStyles } from "./HeaderNav.styles.js";
 
 export function HeaderNav({
   items,
@@ -15,64 +12,49 @@ export function HeaderNav({
   showSearch = true,
   onSearch,
   className,
+  slots,
+  slotProps,
 }: HeaderNavProps) {
   const { Link } = useUi();
 
-  return (
-    <Box
-      component="nav"
-      sx={{
-        font: "heading",
-        fontWeight: "bold",
-        fontSize: "lg",
-        textTransform: "uppercase",
-        leading: "none",
-        tracking: "wide",
-        color: "heading",
-      }}
-      className={cn(className)}
-    >
-      <Box
-        component="ul"
-        sx={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          gap: "md",
-          m: "none",
-          p: "none",
-          listStyle: "none",
+  const slot = useSlots(headerNavStyles, {
+    slots,
+    slotProps,
+    className,
+    extras: {
+      list: {
+        sx: {
           justifyContent: align === "center" ? "center" : "start",
-        }}
-      >
+        },
+      },
+      link: { component: Link },
+      search: showSearch ? { onSearch } : undefined,
+    },
+  });
+
+  return (
+    <slot.root.Component {...slot.root.props}>
+      <slot.list.Component {...slot.list.props}>
         {items.map((item) =>
           item.children?.length ? (
-            <NavDropdown key={item.key} label={item.label} items={item.children} />
+            <slot.dropdown.Component
+              key={item.key}
+              {...slot.dropdown.props}
+              label={item.label}
+              items={item.children}
+            />
           ) : (
             <Box component="li" key={item.key}>
-              <Anchor
-                component={Link}
-                href={item.href!}
-                variant="inherit"
-                sx={{
-                  px: "md",
-                  py: "xs",
-                  hoverBg: "subtle",
-                  transition: "colors",
-                  noUnderline: true,
-                  color: "inherit",
-                  display: "inlineFlex",
-                  alignItems: "center",
-                  leading: "none",
-                }}
-              >
+              <slot.link.Component href={item.href!} {...slot.link.props}>
                 {item.label}
-              </Anchor>
+              </slot.link.Component>
             </Box>
           ),
         )}
-        {showSearch ? <HeaderSearch onSearch={onSearch} /> : null}
-      </Box>
-    </Box>
+        {showSearch ? (
+          <slot.search.Component {...slot.search.props} />
+        ) : null}
+      </slot.list.Component>
+    </slot.root.Component>
   );
 }

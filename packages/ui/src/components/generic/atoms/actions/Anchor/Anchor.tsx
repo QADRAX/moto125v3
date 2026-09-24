@@ -12,7 +12,6 @@ export const Anchor = React.forwardRef(function Anchor(
   const {
     component: Component = "a",
     className,
-    classes,
     sx,
     variant = "default",
     underline = "none",
@@ -26,7 +25,6 @@ export const Anchor = React.forwardRef(function Anchor(
       className={cn(
         anchorVariants({ variant, underline }),
         sxToClassName(sx),
-        classes?.root,
         className,
       )}
       {...rest}

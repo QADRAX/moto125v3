@@ -1,20 +1,25 @@
 "use client";
 
 import * as React from "react";
-import { Box } from "../../../atoms/layout/Box/Box.js";
-import { YouTubeIcon } from "../../../atoms/icons/YouTubeIcon.js";
 import { normalizeYouTube } from "../../../../../utils/normalizeYouTube.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { YouTubeLinkProps } from "./YouTubeLink.type.js";
+import { youTubeLinkStyles } from "./YouTubeLink.styles.js";
 
 /** Compact YouTube icon control that opens the watch URL in a new tab. */
 export function YouTubeLink({
   href,
-  ariaLabel = "Ver vídeo en YouTube (se abre en una pestaña nueva)",
+  ariaLabel,
   className,
   size = 36,
   as = "button",
   onOpen,
+  slots,
+  slotProps,
 }: YouTubeLinkProps) {
+  const m = useUiMessages();
+  const resolvedAria = ariaLabel ?? m.media.youtubeLinkAria;
   const { watchUrl } = normalizeYouTube(href);
   const url = watchUrl ?? href;
 
@@ -26,48 +31,42 @@ export function YouTubeLink({
     }
   };
 
-  const sx = {
-    display: "inlineFlex" as const,
-    alignItems: "center" as const,
-    justifyContent: "center" as const,
-    color: "white" as const,
-    cursor: "pointer" as const,
-    bg: "transparent" as const,
-    border: "none" as const,
-    p: "none" as const,
-  };
+  const slot = useSlots(youTubeLinkStyles, {
+    slots,
+    slotProps,
+    className,
+    extras: {
+      root: {
+        style: { width: size, height: size },
+        "aria-label": resolvedAria,
+        onClick: handleClick,
+      },
+    },
+  });
 
   if (as === "a") {
     return (
-      <Box
+      <slot.root.Component
         component="a"
         href={url}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={ariaLabel}
-        sx={sx}
-        className={className}
-        onClick={handleClick}
-        style={{ width: size, height: size }}
+        {...slot.root.props}
       >
-        <YouTubeIcon size={20} />
-      </Box>
+        <slot.icon.Component size={20} {...slot.icon.props} />
+      </slot.root.Component>
     );
   }
 
   return (
-    <Box
+    <slot.root.Component
       component="button"
       type="button"
-      aria-label={ariaLabel}
-      sx={sx}
-      className={className}
-      onClick={handleClick}
       onMouseDown={(e: React.MouseEvent) => e.stopPropagation()}
       onKeyDown={(e: React.KeyboardEvent) => e.stopPropagation()}
-      style={{ width: size, height: size }}
+      {...slot.root.props}
     >
-      <YouTubeIcon size={20} />
-    </Box>
+      <slot.icon.Component size={20} {...slot.icon.props} />
+    </slot.root.Component>
   );
 }

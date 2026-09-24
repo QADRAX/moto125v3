@@ -12,7 +12,6 @@ export const Image = React.forwardRef(function Image(
   const {
     component: Component = "img",
     className,
-    classes,
     sx,
     alt = "",
     fit,
@@ -29,7 +28,6 @@ export const Image = React.forwardRef(function Image(
         imageVariants({ fit, aspectRatio }),
         fullWidth && "w-full",
         sxToClassName(sx),
-        classes?.root,
         className,
       )}
       {...rest}

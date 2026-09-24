@@ -9,7 +9,6 @@ import type { MenuProps } from "./Menu.type.js";
 export function Menu({
   component: Component = "div",
   className,
-  classes,
   sx,
   children,
   ...rest
@@ -22,7 +21,6 @@ export function Menu({
           display: "inlineBlock",
           ...sx,
         }),
-        classes?.root,
         className,
       )}
       {...rest}

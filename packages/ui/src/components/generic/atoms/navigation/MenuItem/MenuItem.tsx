@@ -11,7 +11,6 @@ export function MenuItem({
   href,
   children,
   className,
-  classes,
   sx,
 }: MenuItemProps) {
   const { Link } = useUi();
@@ -19,7 +18,7 @@ export function MenuItem({
     <Box
       component={Link}
       href={href}
-      className={cn(classes?.root, className)}
+      className={cn(className)}
       sx={{
         display: "block",
         px: "sm",

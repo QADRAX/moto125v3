@@ -1,6 +1,8 @@
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { ArticleMediaCard } from "../ArticleMediaCard/ArticleMediaCard.js";
+import { mergeSlotProps } from "../../../../../types/slots.js";
+import { useSlots } from "../../../../../types/useSlots.js";
+import type { BoxProps } from "../../../../generic/atoms/layout/Box/Box.type.js";
 import type { ArticleEmphasisGridProps } from "./ArticleEmphasisGrid.type.js";
+import { articleEmphasisGridStyles } from "./ArticleEmphasisGrid.styles.js";
 
 /**
  * Article card grid matching moto125-ui ArticleGrid:
@@ -11,36 +13,42 @@ export function ArticleEmphasisGrid({
   allEmphasis = false,
   className,
   sx,
+  slots,
+  slotProps,
 }: ArticleEmphasisGridProps) {
+  const slot = useSlots(articleEmphasisGridStyles, {
+    slots,
+    slotProps,
+    className,
+    sx,
+  });
+
   return (
-    <Box
-      sx={{
-        display: "grid",
-        gridCols: 4,
-        gap: "lg",
-        itemsStretch: true,
-        ...sx,
-      }}
-      className={className}
-    >
+    <slot.root.Component {...slot.root.props}>
       {articles.map((article, i) => {
         const emphasis = allEmphasis || i < 2;
+        const itemProps = mergeSlotProps<BoxProps>(
+          slot.item.props as BoxProps,
+          {
+            sx: {
+              ...(emphasis || allEmphasis ? { colSpanLg: 2 } : {}),
+            },
+          },
+        );
         return (
-          <Box
+          <slot.item.Component
             key={article.documentId ?? article.id}
-            sx={{
-              height: "full",
-              ...(emphasis || allEmphasis ? { colSpan: "lg2" } : {}),
-            }}
+            {...itemProps}
           >
-            <ArticleMediaCard
+            <slot.card.Component
+              {...slot.card.props}
               article={article}
               emphasis={emphasis}
               size={emphasis ? "large" : "medium"}
             />
-          </Box>
+          </slot.item.Component>
         );
       })}
-    </Box>
+    </slot.root.Component>
   );
 }

@@ -12,7 +12,6 @@ export const Text = React.forwardRef(function Text(
   const {
     component: Component = "p",
     className,
-    classes,
     sx,
     variant,
     children,
@@ -25,7 +24,6 @@ export const Text = React.forwardRef(function Text(
       className={cn(
         textVariants({ variant }),
         sxToClassName(sx),
-        classes?.root,
         className,
       )}
       {...rest}

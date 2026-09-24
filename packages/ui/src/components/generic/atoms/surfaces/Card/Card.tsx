@@ -12,7 +12,6 @@ export const Card = React.forwardRef(function Card(
   const {
     component: Component = "article",
     className,
-    classes,
     sx,
     variant = "flat",
     children,
@@ -25,7 +24,6 @@ export const Card = React.forwardRef(function Card(
       className={cn(
         cardVariants({ variant }),
         sxToClassName({ width: "full", ...sx }),
-        classes?.root,
         className,
       )}
       {...rest}

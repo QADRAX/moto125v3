@@ -1,19 +1,17 @@
-import { Box } from "../../../atoms/layout/Box/Box.js";
-import { Anchor } from "../../../atoms/actions/Anchor/Anchor.js";
-import { Text } from "../../../atoms/typography/Text/Text.js";
+"use client";
+
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { mergeSlotProps } from "../../../../../types/slots.js";
+import { useSlots } from "../../../../../types/useSlots.js";
+import type { AnchorProps } from "../../../atoms/actions/Anchor/Anchor.type.js";
 import {
   pageHrefFromBase,
   type PaginationProps,
 } from "./Pagination.type.js";
-
-const linkSx = {
-  px: "sm" as const,
-  py: "xs" as const,
-  border: "default" as const,
-  rounded: "md" as const,
-  hoverBg: "subtle" as const,
-  transition: "colors" as const,
-};
+import {
+  paginationLinkSx,
+  paginationStyles,
+} from "./Pagination.styles.js";
 
 /**
  * Windowed pagination nav (moto125-ui Pagination parity).
@@ -25,8 +23,19 @@ export function Pagination({
   baseHref = "",
   className,
   sx,
+  slots,
+  slotProps,
 }: PaginationProps) {
+  const m = useUiMessages();
   if (totalPages <= 1) return null;
+
+  const slot = useSlots(paginationStyles, {
+    slots,
+    slotProps,
+    className,
+    sx,
+    extras: { root: { "aria-label": m.pagination.ariaLabel } },
+  });
 
   const href = (p: number) =>
     hrefForPage ? hrefForPage(p) : pageHrefFromBase(baseHref, p);
@@ -36,73 +45,77 @@ export function Pagination({
   const end = Math.min(totalPages, start + windowSize - 1);
   const pages = Array.from({ length: end - start + 1 }, (_, i) => start + i);
 
+  const pageLinkProps = (extra?: Partial<AnchorProps>) =>
+    mergeSlotProps(
+      slot.pageLink.props as AnchorProps,
+      extra ?? {},
+    );
+
   return (
-    <Box
-      component="nav"
-      aria-label="Paginación"
-      sx={{
-        mt: "lg",
-        display: "flex",
-        alignItems: "center",
-        gap: "sm",
-        flexWrap: "wrap",
-        ...sx,
-      }}
-      className={className}
-    >
+    <slot.root.Component component="nav" {...slot.root.props}>
       {page > 1 ? (
-        <Anchor href={href(page - 1)} rel="prev" sx={linkSx}>
-          Anterior
-        </Anchor>
+        <slot.pageLink.Component
+          href={href(page - 1)}
+          rel="prev"
+          {...pageLinkProps()}
+        >
+          {m.pagination.previous}
+        </slot.pageLink.Component>
       ) : null}
 
       {start > 1 ? (
         <>
-          <Anchor href={href(1)} sx={linkSx}>
+          <slot.pageLink.Component href={href(1)} {...pageLinkProps()}>
             1
-          </Anchor>
+          </slot.pageLink.Component>
           {start > 2 ? (
-            <Text component="span" sx={{ px: "sm" }}>
+            <slot.ellipsis.Component component="span" {...slot.ellipsis.props}>
               …
-            </Text>
+            </slot.ellipsis.Component>
           ) : null}
         </>
       ) : null}
 
       {pages.map((p) => (
-        <Anchor
+        <slot.pageLink.Component
           key={p}
           href={href(p)}
           aria-current={p === page ? "page" : undefined}
-          sx={{
-            ...linkSx,
-            ...(p === page
-              ? { bg: "overlaySoft", fontWeight: "medium" }
-              : {}),
-          }}
+          {...pageLinkProps(
+            p === page
+              ? { sx: { ...paginationLinkSx, bg: "overlaySoft", fontWeight: "medium" } }
+              : undefined,
+          )}
         >
           {p}
-        </Anchor>
+        </slot.pageLink.Component>
       ))}
 
       {end < totalPages ? (
         <>
           {end < totalPages - 1 ? (
-            <Text component="span" sx={{ px: "sm" }}>
+            <slot.ellipsis.Component component="span" {...slot.ellipsis.props}>
               …
-            </Text>
+            </slot.ellipsis.Component>
           ) : null}
-          <Anchor href={href(totalPages)} sx={linkSx}>
+          <slot.pageLink.Component
+            href={href(totalPages)}
+            {...pageLinkProps()}
+          >
             {totalPages}
-          </Anchor>
+          </slot.pageLink.Component>
         </>
       ) : null}
 
       {page < totalPages ? (
-        <Anchor href={href(page + 1)} rel="next" sx={linkSx}>
-          Siguiente
-        </Anchor>
+        <slot.pageLink.Component
+          href={href(page + 1)}
+          rel="next"
+          {...pageLinkProps()}
+        >
+          {m.pagination.next}
+        </slot.pageLink.Component>
       ) : null}
-    </Box>
+    </slot.root.Component>
   );
 }

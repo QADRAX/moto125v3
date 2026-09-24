@@ -1,11 +1,9 @@
 "use client";
 
-import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { HeaderBrand } from "../HeaderBrand/HeaderBrand.js";
-import { HeaderNav } from "../HeaderNav/HeaderNav.js";
-import { MobileHeaderBar } from "../MobileHeaderBar/MobileHeaderBar.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { HeaderBarProps } from "./HeaderBar.type.js";
+import { headerBarStyles } from "./HeaderBar.styles.js";
 
 /**
  * Shared header bar content: mobile hamburger row + desktop brand/nav.
@@ -20,44 +18,46 @@ export function HeaderBar({
   onOpenMenu,
   onSearch,
   showSearch = true,
+  className,
+  slots,
+  slotProps,
 }: HeaderBarProps) {
-  return (
-    <Box sx={{ pageGutter: true }}>
-      <Box sx={{ visibleUntil: "md" }}>
-        <MobileHeaderBar
-          siteName={siteName}
-          logoUrl={logoUrl}
-          logoAlt={logoAlt}
-          menuOpen={menuOpen}
-          onOpenMenu={onOpenMenu ?? (() => undefined)}
-        />
-      </Box>
+  const slot = useSlots(headerBarStyles, {
+    slots,
+    slotProps,
+    className,
+    extras: {
+      mobileBar: {
+        siteName,
+        logoUrl,
+        logoAlt,
+        menuOpen,
+        onOpenMenu: onOpenMenu ?? (() => undefined),
+      },
+      brand: { siteName, logoUrl, logoAlt, size: "bar" as const },
+      nav: {
+        items: navItems,
+        align: "center" as const,
+        showSearch,
+        onSearch,
+      },
+    },
+  });
 
-      <Box sx={{ visibleFrom: "md", width: "full" }}>
-        <Box
-          sx={{
-            height: "header",
-            display: "flex",
-            alignItems: "center",
-            gap: "md",
-          }}
-        >
-          <HeaderBrand
-            siteName={siteName}
-            logoUrl={logoUrl}
-            logoAlt={logoAlt}
-            size="bar"
-          />
+  return (
+    <slot.root.Component {...slot.root.props}>
+      <slot.mobileShell.Component {...slot.mobileShell.props}>
+        <slot.mobileBar.Component {...slot.mobileBar.props} />
+      </slot.mobileShell.Component>
+
+      <slot.desktopShell.Component {...slot.desktopShell.props}>
+        <slot.desktopRow.Component {...slot.desktopRow.props}>
+          <slot.brand.Component {...slot.brand.props} />
           <Box sx={{ flex: 1, minWidth: 0 }}>
-            <HeaderNav
-              items={navItems}
-              align="center"
-              showSearch={showSearch}
-              onSearch={onSearch}
-            />
+            <slot.nav.Component {...slot.nav.props} />
           </Box>
-        </Box>
-      </Box>
-    </Box>
+        </slot.desktopRow.Component>
+      </slot.desktopShell.Component>
+    </slot.root.Component>
   );
 }

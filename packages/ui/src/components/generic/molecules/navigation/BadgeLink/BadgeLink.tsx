@@ -1,8 +1,7 @@
-import * as React from "react";
-import { Anchor } from "../../../atoms/actions/Anchor/Anchor.js";
 import { Badge } from "../../../atoms/feedback/Badge/Badge.js";
-import { cn } from "../../../../../utils/cn.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { BadgeLinkProps } from "./BadgeLink.type.js";
+import { badgeLinkStyles } from "./BadgeLink.styles.js";
 
 export function BadgeLink({
   href,
@@ -10,23 +9,20 @@ export function BadgeLink({
   variant,
   color,
   className,
-  classes,
   slots,
   slotProps,
 }: BadgeLinkProps) {
-  const Link = slots?.link ?? Anchor;
+  const slot = useSlots(badgeLinkStyles, {
+    slots,
+    slotProps,
+    extras: { link: { className } },
+  });
 
   return (
-    <Link
-      href={href}
-      variant="inherit"
-      sx={{ noUnderline: true, display: "inlineFlex" }}
-      {...slotProps?.link}
-      className={cn(classes?.root, className, slotProps?.link?.className)}
-    >
+    <slot.link.Component href={href} {...slot.link.props}>
       <Badge variant={variant} color={color}>
         {children}
       </Badge>
-    </Link>
+    </slot.link.Component>
   );
 }

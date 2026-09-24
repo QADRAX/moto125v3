@@ -158,6 +158,8 @@ export type { YouTubeLinkProps } from "./molecules/media/YouTubeLink/YouTubeLink
 
 export { EntityGrid } from "./molecules/layout/EntityGrid/EntityGrid.js";
 export type { EntityGridProps } from "./molecules/layout/EntityGrid/EntityGrid.type.js";
+export { AutoFillGrid } from "./molecules/layout/AutoFillGrid/AutoFillGrid.js";
+export type { AutoFillGridProps } from "./molecules/layout/AutoFillGrid/AutoFillGrid.type.js";
 
 export { AutoCarousel } from "./organisms/media/AutoCarousel/AutoCarousel.js";
 export type { AutoCarouselProps } from "./organisms/media/AutoCarousel/AutoCarousel.type.js";

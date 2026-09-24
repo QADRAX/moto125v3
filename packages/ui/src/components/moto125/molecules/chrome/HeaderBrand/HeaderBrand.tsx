@@ -1,12 +1,9 @@
 "use client";
 
-import * as React from "react";
 import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
-import { Image } from "../../../../generic/atoms/media/Image/Image.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { cn } from "../../../../../utils/cn.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { HeaderBrandProps } from "./HeaderBrand.type.js";
+import { headerBrandStyles } from "./HeaderBrand.styles.js";
 
 /** Pixel heights kept in sync with class map — fixed sizes avoid reflow flicker. */
 const SIZE_PX = {
@@ -26,53 +23,46 @@ export function HeaderBrand({
   href = "/",
   className,
   onNavigate,
+  slots,
+  slotProps,
 }: HeaderBrandProps) {
   const { Link } = useUi();
   const px = SIZE_PX[size];
 
+  const slot = useSlots(headerBrandStyles, {
+    slots,
+    slotProps,
+    className,
+    extras: {
+      root: {
+        component: Link,
+        href,
+        "aria-label": siteName,
+        onClick: onNavigate,
+      },
+      logo: {
+        src: logoUrl ?? "",
+        alt: logoAlt ?? siteName,
+        style: { height: px, width: "auto" },
+        width: Math.round(px * 4),
+        height: px,
+      },
+      title: {
+        sx: {
+          fontSize: size === "bar" ? "lg" : "base",
+        },
+        children: siteName,
+      },
+    },
+  });
+
   return (
-    <Anchor
-      component={Link}
-      href={href}
-      variant="inherit"
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        gap: "md",
-        noUnderline: true,
-        color: "inherit",
-      }}
-      className={cn(className)}
-      aria-label={siteName}
-      onClick={onNavigate}
-    >
+    <slot.root.Component {...slot.root.props}>
       {logoUrl ? (
-        <Image
-          src={logoUrl}
-          alt={logoAlt ?? siteName}
-          sx={{ display: "block", width: "auto", maxWidth: "brand" }}
-          style={{ height: px, width: "auto" }}
-          width={Math.round(px * 4)}
-          height={px}
-          loading="eager"
-          decoding="async"
-          fetchPriority="high"
-          draggable={false}
-        />
+        <slot.logo.Component {...slot.logo.props} />
       ) : (
-        <Text
-          component="span"
-          variant="body"
-          sx={{
-            font: "heading",
-            fontWeight: "bold",
-            color: "heading",
-            fontSize: size === "bar" ? "lg" : "base",
-          }}
-        >
-          {siteName}
-        </Text>
+        <slot.title.Component {...slot.title.props} />
       )}
-    </Anchor>
+    </slot.root.Component>
   );
 }

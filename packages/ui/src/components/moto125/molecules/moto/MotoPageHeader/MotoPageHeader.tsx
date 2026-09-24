@@ -1,63 +1,69 @@
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Image } from "../../../../generic/atoms/media/Image/Image.js";
-import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
 import { slugify } from "../../../../../utils/slugify.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { MotoPageHeaderProps } from "./MotoPageHeader.type.js";
+import { motoPageHeaderStyles } from "./MotoPageHeader.styles.js";
 
 /** Moto detail header (MotoHeader parity). */
-export function MotoPageHeader({ moto, className, sx }: MotoPageHeaderProps) {
+export function MotoPageHeader({
+  moto,
+  className,
+  sx,
+  slots,
+  slotProps,
+}: MotoPageHeaderProps) {
   const title = moto.fullName ?? moto.modelName;
   const img = mediaUrl(moto.images?.[0]?.url);
   const company = moto.company;
 
+  const slot = useSlots(motoPageHeaderStyles, {
+    slots,
+    slotProps,
+    className,
+    sx,
+    extras: {
+      title: { children: title },
+      companyLogoLink: company?.image?.url
+        ? { href: `/marcas/${slugify(company.name)}` }
+        : undefined,
+      companyLogo: company?.image?.url
+        ? {
+            src: mediaUrl(company.image.url) ?? "",
+            alt: company.name,
+          }
+        : undefined,
+      companyLink: company
+        ? {
+            href: `/marcas/${slugify(company.name)}`,
+            children: company.name,
+          }
+        : undefined,
+      heroImage: img
+        ? { src: img, alt: title }
+        : undefined,
+      description: moto.description
+        ? { children: moto.description }
+        : undefined,
+    },
+  });
+
   return (
-    <Box component="header" sx={{ mb: "lg", ...sx }} className={className}>
-      <Heading
-        level={1}
-        sx={{ m: "none", fontSize: "3xl", fontWeight: "semibold", leading: "tight" }}
-      >
-        {title}
-      </Heading>
+    <slot.root.Component {...slot.root.props}>
+      <slot.title.Component {...slot.title.props} />
       {company ? (
-        <Box sx={{ mt: "sm", display: "flex", alignItems: "center", gap: "sm" }}>
+        <slot.companyRow.Component {...slot.companyRow.props}>
           {company.image?.url ? (
-            <Anchor
-              href={`/marcas/${slugify(company.name)}`}
-              sx={{ shrink: 0 }}
-            >
-              <Image
-                src={mediaUrl(company.image.url) ?? ""}
-                alt={company.name}
-                fit="contain"
-                sx={{ height: "logoSm", width: "auto" }}
-              />
-            </Anchor>
+            <slot.companyLogoLink.Component {...slot.companyLogoLink.props}>
+              <slot.companyLogo.Component {...slot.companyLogo.props} />
+            </slot.companyLogoLink.Component>
           ) : null}
-          <Anchor
-            href={`/marcas/${slugify(company.name)}`}
-            sx={{ fontSize: "sm", opacity: "muted", underline: true }}
-          >
-            {company.name}
-          </Anchor>
-        </Box>
+          <slot.companyLink.Component {...slot.companyLink.props} />
+        </slot.companyRow.Component>
       ) : null}
-      {img ? (
-        <Image
-          src={img}
-          alt={title}
-          fit="cover"
-          fullWidth
-          sx={{ mt: "md", width: "full", objectFit: "cover" }}
-        />
-      ) : null}
+      {img ? <slot.heroImage.Component {...slot.heroImage.props} /> : null}
       {moto.description ? (
-        <Text component="p" sx={{ mt: "md", leading: "relaxed" }}>
-          {moto.description}
-        </Text>
+        <slot.description.Component {...slot.description.props} />
       ) : null}
-    </Box>
+    </slot.root.Component>
   );
 }

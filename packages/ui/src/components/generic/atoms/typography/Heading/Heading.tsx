@@ -12,7 +12,6 @@ export const Heading = React.forwardRef(function Heading(
   const {
     component,
     className,
-    classes,
     sx,
     level = 2,
     children,
@@ -28,7 +27,6 @@ export const Heading = React.forwardRef(function Heading(
       className={cn(
         headingVariants({ level: tagLevel }),
         sxToClassName(sx),
-        classes?.root,
         className,
       )}
       {...rest}

@@ -26,7 +26,7 @@ const swatch = (label: string, sx: React.ComponentProps<typeof Box>["sx"]) => (
 
 export const Column: Story = {
   render: () => (
-    <Box sx={{ p: "lg", maxWidth: "card" }}>
+    <Box sx={{ p: "lg", maxWidth: "sm" }}>
       <Stack gap="md">
         {swatch("A", { bg: "primary", color: "white", p: "sm" })}
         {swatch("B", { bg: "surface2", p: "sm" })}

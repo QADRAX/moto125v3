@@ -6,8 +6,6 @@ import type { Sx } from "../../../../../utils/sx.js";
 export type CardMediaOwnProps = {
   /** Additional CSS class names on the media wrapper. */
   className?: string;
-  /** Slot class names keyed by part. */
-  classes?: { root?: string };
   /** Theme-aware layout and color overrides. */
   sx?: Sx;
 };

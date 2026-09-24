@@ -1,5 +1,5 @@
-import type * as React from "react";
-import type { AnchorProps } from "../../../atoms/actions/Anchor/Anchor.type.js";
+import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { BreadcrumbsSlotMap } from "./Breadcrumbs.styles.js";
 
 /** Single crumb in a trail; last item may omit `href` (current page). */
 export type BreadcrumbItem = {
@@ -13,13 +13,7 @@ export type BreadcrumbItem = {
 export type BreadcrumbsOwnProps = {
   items: BreadcrumbItem[];
   className?: string;
-  classes?: { root?: string; item?: string; separator?: string };
-  slots?: {
-    link?: React.ElementType;
-  };
-  slotProps?: {
-    link?: AnchorProps;
-  };
 };
 
-export type BreadcrumbsProps = BreadcrumbsOwnProps;
+export type BreadcrumbsProps = BreadcrumbsOwnProps &
+  CreateSlotsAndSlotProps<BreadcrumbsSlotMap>;

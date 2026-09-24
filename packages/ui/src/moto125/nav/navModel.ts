@@ -1,3 +1,5 @@
+import { esMessages } from "../../messages/es.js";
+
 export type NavMenuLink = {
   key: string;
   label: string;
@@ -38,7 +40,7 @@ export function buildNavFromArticleTypes(
   types: ArticleTypeNavInput[] = [],
 ): NavMenuItem[] {
   const articles: NavMenuLink[] = [
-    { key: "all", label: "Todos los artículos", href: "/articulos" },
+    { key: "all", label: esMessages.nav.allArticles, href: "/articulos" },
     ...types.map((t) => {
       const name = t.name ?? "";
       return {
@@ -50,8 +52,8 @@ export function buildNavFromArticleTypes(
   ];
 
   return [
-    { key: "motos", label: "Motos", href: "/motos" },
-    { key: "marcas", label: "Marcas", href: "/marcas" },
-    { key: "articulos", label: "Artículos", children: articles },
+    { key: "motos", label: esMessages.nav.motos, href: "/motos" },
+    { key: "marcas", label: esMessages.nav.marcas, href: "/marcas" },
+    { key: "articulos", label: esMessages.nav.articulos, children: articles },
   ];
 }

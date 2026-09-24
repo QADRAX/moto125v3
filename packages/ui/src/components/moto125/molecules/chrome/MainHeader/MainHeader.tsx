@@ -1,10 +1,8 @@
 "use client";
 
-import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { HeaderBar } from "../HeaderBar/HeaderBar.js";
-import { cn } from "../../../../../utils/cn.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { MainHeaderProps } from "./MainHeader.type.js";
+import { mainHeaderStyles } from "./MainHeader.styles.js";
 
 /**
  * Main site header bar (logo + desktop nav / mobile bar).
@@ -23,13 +21,17 @@ export function MainHeader({
   sticky = true,
   className,
   id = "main-header",
+  slots,
+  slotProps,
 }: MainHeaderProps) {
-  const bar = (
-    <Box
-      component="header"
-      id={id}
-      sx={
-        sticky
+  const slot = useSlots(mainHeaderStyles, {
+    slots,
+    slotProps,
+    className,
+    extras: {
+      root: {
+        id,
+        sx: sticky
           ? {
               position: "fixed",
               inset: "x0",
@@ -42,21 +44,25 @@ export function MainHeader({
               zIndex: "header",
               bg: "white",
               border: "primaryThick",
-            }
-      }
-      className={cn(className)}
-    >
-      <HeaderBar
-        siteName={siteName}
-        logoUrl={logoUrl}
-        logoAlt={logoAlt}
-        navItems={navItems}
-        menuOpen={menuOpen}
-        onOpenMenu={onOpenMenu}
-        onSearch={onSearch}
-        showSearch={showSearch}
-      />
-    </Box>
+            },
+      },
+      bar: {
+        siteName,
+        logoUrl,
+        logoAlt,
+        navItems,
+        menuOpen,
+        onOpenMenu,
+        onSearch,
+        showSearch,
+      },
+    },
+  });
+
+  const bar = (
+    <slot.root.Component {...slot.root.props}>
+      <slot.bar.Component {...slot.bar.props} />
+    </slot.root.Component>
   );
 
   if (!sticky) return bar;
@@ -64,7 +70,7 @@ export function MainHeader({
   return (
     <>
       {bar}
-      <Box aria-hidden sx={{ height: "header" }} />
+      <slot.spacer.Component {...slot.spacer.props} />
     </>
   );
 }

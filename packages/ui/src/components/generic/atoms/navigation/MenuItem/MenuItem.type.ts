@@ -9,8 +9,6 @@ export type MenuItemOwnProps = {
   children: React.ReactNode;
   /** Additional CSS class names on the link row. */
   className?: string;
-  /** Slot class names keyed by part. */
-  classes?: { root?: string };
   /** Theme-aware layout overrides. */
   sx?: Sx;
 };

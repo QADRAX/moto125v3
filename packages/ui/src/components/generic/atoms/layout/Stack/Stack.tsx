@@ -31,7 +31,6 @@ export const Stack = React.forwardRef(function Stack(
   const {
     component: Component = "div",
     className,
-    classes,
     direction = "column",
     gap = "md",
     wrap = false,
@@ -51,7 +50,6 @@ export const Stack = React.forwardRef(function Stack(
         wrap && "flex-wrap",
         justify && justifyClass[justify],
         align && alignClass[align],
-        classes?.root,
         className,
       )}
       {...rest}

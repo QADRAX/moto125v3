@@ -6,8 +6,6 @@ import type { Sx } from "../../../../../utils/sx.js";
 export type VisuallyHiddenOwnProps = {
   /** Additional CSS class names on the hidden element. */
   className?: string;
-  /** Slot class names keyed by part. */
-  classes?: { root?: string };
   /** Theme-aware overrides (rare; element is visually clipped). */
   sx?: Sx;
 };

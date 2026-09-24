@@ -1,23 +1,40 @@
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { FeaturedMediaCard } from "../FeaturedMediaCard/FeaturedMediaCard.js";
-import type { HomeFeaturedGridProps } from "./HomeFeaturedGrid.type.js";
+"use client";
 
-export function HomeFeaturedGrid({ hero, items, className }: HomeFeaturedGridProps) {
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { useSlots } from "../../../../../types/useSlots.js";
+import type { HomeFeaturedGridProps } from "./HomeFeaturedGrid.type.js";
+import { homeFeaturedGridStyles } from "./HomeFeaturedGrid.styles.js";
+
+export function HomeFeaturedGrid({
+  hero,
+  items,
+  className,
+  slots,
+  slotProps,
+}: HomeFeaturedGridProps) {
+  const m = useUiMessages();
+  const slot = useSlots(homeFeaturedGridStyles, {
+    slots,
+    slotProps,
+    className,
+    extras: { root: { "aria-label": m.home.featuredAria } },
+  });
+
   return (
-    <Box
-      component="section"
-      aria-label="Destacados"
-      sx={{ mx: "auto", maxWidth: "pageWide" }}
-      className={className}
-    >
-      <FeaturedMediaCard item={hero} size="hero" />
+    <slot.root.Component {...slot.root.props}>
+      <slot.hero.Component {...slot.hero.props} item={hero} size="hero" />
       {items.length > 0 ? (
-        <Box sx={{ mt: "xs", display: "grid", gridCols: "featured", gap: "xs" }}>
+        <slot.grid.Component {...slot.grid.props}>
           {items.map((item) => (
-            <FeaturedMediaCard key={item.href} item={item} size="small" />
+            <slot.tile.Component
+              key={item.href}
+              {...slot.tile.props}
+              item={item}
+              size="small"
+            />
           ))}
-        </Box>
+        </slot.grid.Component>
       ) : null}
-    </Box>
+    </slot.root.Component>
   );
 }

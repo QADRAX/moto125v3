@@ -10,8 +10,8 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
   function TextField(
     {
       className,
-      classes,
       sx,
+      slotProps,
       endAdornment,
       adornment,
       ...rest
@@ -23,7 +23,7 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
     return (
       <Box
         sx={{ position: "relative", flex: 1, width: "full" }}
-        className={cn(classes?.root, className)}
+        className={cn(className)}
       >
         <Box
           component="input"
@@ -31,14 +31,14 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
           className={cn(
             textFieldVariants({ adornment: hasEnd ? "end" : "none" }),
             sxToClassName(sx),
-            classes?.input,
+            slotProps?.input?.className,
           )}
           {...rest}
         />
         {endAdornment ? (
           <Box
             component="span"
-            className={classes?.adornment}
+            className={slotProps?.adornment?.className}
             sx={{
               pointerEvents: "none",
               position: "absolute",

@@ -10,7 +10,6 @@ import type { MenuPanelProps } from "./MenuPanel.type.js";
 export function MenuPanel({
   component: Component = "div",
   className,
-  classes,
   sx,
   open = false,
   children,
@@ -22,7 +21,6 @@ export function MenuPanel({
       className={cn(
         menuPanelVariants({ open }),
         sxToClassName(sx),
-        classes?.root,
         className,
       )}
       {...rest}

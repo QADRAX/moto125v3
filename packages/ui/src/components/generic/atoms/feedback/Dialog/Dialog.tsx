@@ -13,7 +13,6 @@ import type { DialogProps } from "./Dialog.type.js";
 export function Dialog({
   component: Component = "div",
   className,
-  classes,
   sx,
   placement = "topCenter",
   open = true,
@@ -30,7 +29,6 @@ export function Dialog({
         className={cn(
           dialogVariants({ placement }),
           sxToClassName(sx),
-          classes?.root,
           className,
         )}
         {...rest}

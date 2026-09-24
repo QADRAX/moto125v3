@@ -1,25 +1,34 @@
-import * as React from "react";
-import { Box } from "../../../atoms/layout/Box/Box.js";
-import { cn } from "../../../../../utils/cn.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { EntityGridProps } from "./EntityGrid.type.js";
+import { entityGridStyles } from "./EntityGrid.styles.js";
 
 export function EntityGrid({
   children,
-  columns = 3,
+  columns = 1,
+  columnsSm,
+  columnsMd,
+  columnsLg,
+  gap = "md",
   className,
-  classes,
+  sx,
   slots,
   slotProps,
 }: EntityGridProps) {
-  const Root = slots?.root ?? Box;
+  const slot = useSlots(entityGridStyles, {
+    slots,
+    slotProps,
+    className,
+    sx: {
+      gap,
+      gridCols: columns,
+      ...(columnsSm ? { gridColsSm: columnsSm } : {}),
+      ...(columnsMd ? { gridColsMd: columnsMd } : {}),
+      ...(columnsLg ? { gridColsLg: columnsLg } : {}),
+      ...sx,
+    },
+  });
 
   return (
-    <Root
-      {...slotProps?.root}
-      sx={{ display: "grid", gap: "md", gridCols: columns, ...slotProps?.root?.sx }}
-      className={cn(classes?.root, className, slotProps?.root?.className)}
-    >
-      {children}
-    </Root>
+    <slot.root.Component {...slot.root.props}>{children}</slot.root.Component>
   );
 }

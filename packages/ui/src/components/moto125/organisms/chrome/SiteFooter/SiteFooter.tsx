@@ -1,11 +1,13 @@
-import * as React from "react";
+"use client";
+
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { Image } from "../../../../generic/atoms/media/Image/Image.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { cn } from "../../../../../utils/cn.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { SiteFooterProps } from "./SiteFooter.type.js";
+import { siteFooterStyles } from "./SiteFooter.styles.js";
 
 export function SiteFooter({
   siteName,
@@ -17,30 +19,21 @@ export function SiteFooter({
   bottom,
   extraNavSlot,
   className,
-  classes,
   slots,
   slotProps,
 }: SiteFooterProps) {
-  const Root = slots?.root ?? Box;
-  const Link = slots?.link ?? Anchor;
+  const m = useUiMessages();
   const year = bottom?.year ?? new Date().getFullYear();
 
+  const slot = useSlots(siteFooterStyles, { slots, slotProps, className });
+
   return (
-    <Root
-      component="footer"
-      sx={{
-        border: "primaryTop",
-        mt: "section",
-        bg: "surface",
-      }}
-      {...slotProps?.root}
-      className={cn(classes?.root, className, slotProps?.root?.className)}
-    >
-      <Box sx={{ pageGutterY: true }}>
+    <slot.root.Component {...slot.root.props}>
+      <slot.container.Component {...slot.container.props}>
         <Stack direction="row" gap="lg" wrap justify="between">
           <Box sx={{ maxWidth: "md" }}>
             <Stack gap="sm">
-              <Link
+              <slot.link.Component
                 href="/"
                 variant="inherit"
                 sx={{
@@ -50,12 +43,13 @@ export function SiteFooter({
                   noUnderline: true,
                   color: "inherit",
                 }}
+                {...slot.link.props}
               >
                 {logoUrl ? (
                   <Image
                     src={logoUrl}
                     alt={logoAlt ?? siteName}
-                    sx={{ height: "logo", width: "auto" }}
+                    sx={{ height: "sm", width: "auto" }}
                   />
                 ) : null}
                 <Text
@@ -69,7 +63,7 @@ export function SiteFooter({
                 >
                   {siteName}
                 </Text>
-              </Link>
+              </slot.link.Component>
               {siteDescription ? (
                 <Text variant="caption">{siteDescription}</Text>
               ) : null}
@@ -77,29 +71,23 @@ export function SiteFooter({
           </Box>
           <Stack gap="sm">
             {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                variant="default"
-                sx={{ fontSize: "sm" }}
-              >
+              <slot.link.Component key={link.href} href={link.href} {...slot.link.props}>
                 {link.label}
-              </Link>
+              </slot.link.Component>
             ))}
             {extraNavSlot}
           </Stack>
           <Stack gap="sm">
             {socialLinks.map((link) => (
-              <Link
+              <slot.link.Component
                 key={link.href}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="default"
-                sx={{ fontSize: "sm" }}
+                {...slot.link.props}
               >
                 {link.label}
-              </Link>
+              </slot.link.Component>
             ))}
           </Stack>
         </Stack>
@@ -125,21 +113,20 @@ export function SiteFooter({
               {bottom.repoUrl ? (
                 <>
                   {" · "}
-                  <Link
+                  <slot.link.Component
                     href={bottom.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    variant="default"
-                    sx={{ fontSize: "sm" }}
+                    {...slot.link.props}
                   >
-                    GitHub
-                  </Link>
+                    {m.footer.github}
+                  </slot.link.Component>
                 </>
               ) : null}
             </Text>
           ) : null}
         </Box>
-      </Box>
-    </Root>
+      </slot.container.Component>
+    </slot.root.Component>
   );
 }

@@ -27,7 +27,7 @@ const sampleSrc =
 
 export const FeaturedMedia: Story = {
   render: () => (
-    <Card variant="elevation" sx={{ maxWidth: "card", overflow: "hidden" }}>
+    <Card variant="elevation" sx={{ maxWidth: "sm", overflow: "hidden" }}>
       <CardActionArea href="/moto/ejemplo">
         <CardMedia>
           <Image src={sampleSrc} alt="Moto de ejemplo" fullWidth aspectRatio="video" fit="cover" />
@@ -48,7 +48,7 @@ export const FeaturedMedia: Story = {
 
 export const Default: Story = {
   render: () => (
-    <Card variant="outlined" sx={{ maxWidth: "card", p: "md" }}>
+    <Card variant="outlined" sx={{ maxWidth: "sm", p: "md" }}>
       <Text>Flat card with padding via sx.</Text>
     </Card>
   ),

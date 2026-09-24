@@ -1,3 +1,6 @@
+import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { ActiveFilterToggleSlotMap } from "./ActiveFilterToggle.styles.js";
+
 /**
  * Props for {@link ActiveFilterToggle}: labeled switch for “active only” style filters.
  */
@@ -7,7 +10,7 @@ export type ActiveFilterToggleOwnProps = {
   /** Visible label beside the switch. */
   label?: string;
   className?: string;
-  classes?: { root?: string; track?: string; thumb?: string; label?: string };
 };
 
-export type ActiveFilterToggleProps = ActiveFilterToggleOwnProps;
+export type ActiveFilterToggleProps = ActiveFilterToggleOwnProps &
+  CreateSlotsAndSlotProps<ActiveFilterToggleSlotMap>;

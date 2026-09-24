@@ -1,7 +1,10 @@
+import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { YouTubeLinkSlotMap } from "./YouTubeLink.styles.js";
+
 /**
  * Props for {@link YouTubeLink}: compact control that opens a normalized YouTube watch URL.
  */
-export type YouTubeLinkProps = {
+export type YouTubeLinkOwnProps = {
   /** Raw YouTube URL (watch, youtu.be, embed, etc.). */
   href: string;
   /** Accessible name for the icon control. */
@@ -14,3 +17,6 @@ export type YouTubeLinkProps = {
   /** Called with the resolved watch URL before navigation. */
   onOpen?: (url: string) => void;
 };
+
+export type YouTubeLinkProps = YouTubeLinkOwnProps &
+  CreateSlotsAndSlotProps<YouTubeLinkSlotMap>;

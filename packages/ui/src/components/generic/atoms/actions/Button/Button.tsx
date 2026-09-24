@@ -11,7 +11,6 @@ export const Button = React.forwardRef(function Button(
 ) {
   const {
     className,
-    classes,
     sx,
     variant,
     size,
@@ -25,7 +24,6 @@ export const Button = React.forwardRef(function Button(
     <ButtonBase
       ref={ref as never}
       focusRing={focusRing}
-      classes={classes}
       sx={sx}
       className={cn(buttonVariants({ variant, size, color }), className)}
       {...rest}

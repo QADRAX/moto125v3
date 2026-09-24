@@ -11,7 +11,6 @@ export const Box = React.forwardRef(function Box(
   const {
     component: Component = "div",
     className,
-    classes,
     sx,
     children,
     ...rest
@@ -20,7 +19,7 @@ export const Box = React.forwardRef(function Box(
   return (
     <Component
       ref={ref as never}
-      className={cn(sxToClassName(sx), classes?.root, className)}
+      className={cn(sxToClassName(sx), className)}
       {...rest}
     >
       {children}

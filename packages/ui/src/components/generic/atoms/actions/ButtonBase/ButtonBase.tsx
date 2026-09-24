@@ -12,7 +12,6 @@ export const ButtonBase = React.forwardRef(function ButtonBase(
   const {
     component: Component = "button",
     className,
-    classes,
     sx,
     focusRing = "dark",
     disabled,
@@ -28,7 +27,6 @@ export const ButtonBase = React.forwardRef(function ButtonBase(
       className={cn(
         buttonBaseVariants({ focusRing }),
         sxToClassName(sx),
-        classes?.root,
         className,
       )}
       disabled={Component === "button" ? disabled : undefined}

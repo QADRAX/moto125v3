@@ -9,7 +9,6 @@ import type { MenuListProps } from "./MenuList.type.js";
 export function MenuList({
   component: Component = "ul",
   className,
-  classes,
   sx,
   children,
   ...rest
@@ -18,14 +17,13 @@ export function MenuList({
     <Component
       className={cn(
         sxToClassName({
-          maxHeight: "menu",
+          maxHeight: "sm",
           overflow: "auto",
           m: "none",
           p: "none",
           listStyle: "none",
           ...sx,
         }),
-        classes?.root,
         className,
       )}
       {...rest}

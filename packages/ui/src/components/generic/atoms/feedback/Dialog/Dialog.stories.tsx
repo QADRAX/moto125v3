@@ -28,7 +28,7 @@ export const WithOverlay: Story = {
   render: () => (
     <>
       <Overlay open />
-      <Dialog open placement="topCenter" sx={{ p: "lg", maxWidth: "card" }}>
+      <Dialog open placement="topCenter" sx={{ p: "lg", maxWidth: "sm" }}>
         <Stack gap="md">
           <Text>Dialog surface paired with Overlay backdrop.</Text>
           <Button variant="contained">Aceptar</Button>
@@ -47,7 +47,7 @@ export const Default: Story = {
       border: "default",
       bg: "white",
       shadow: "md",
-      maxWidth: "card",
+      maxWidth: "sm",
     },
   },
 };

@@ -9,8 +9,6 @@ export type DialogOwnProps = {
   placement?: DialogVariantProps["placement"];
   /** Additional CSS class names on the dialog panel. */
   className?: string;
-  /** Slot class names keyed by part. */
-  classes?: { root?: string };
   /** Theme-aware layout and color overrides. */
   sx?: Sx;
   /** When false, nothing is rendered. */

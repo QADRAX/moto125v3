@@ -12,7 +12,6 @@ export const Badge = React.forwardRef(function Badge(
   const {
     component: Component = "span",
     className,
-    classes,
     sx,
     variant,
     color,
@@ -26,7 +25,6 @@ export const Badge = React.forwardRef(function Badge(
       className={cn(
         badgeVariants({ variant, color }),
         sxToClassName(sx),
-        classes?.root,
         className,
       )}
       {...rest}

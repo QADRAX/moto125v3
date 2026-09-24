@@ -3,13 +3,13 @@
 import * as React from "react";
 import type { Moto, MotoType } from "@moto125/domain-types";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
-import { ActiveFilterToggle } from "../../../../generic/molecules/forms/ActiveFilterToggle/ActiveFilterToggle.js";
-import { MotoMediaCard } from "../../media/MotoMediaCard/MotoMediaCard.js";
-import { SectionTypeHeader } from "../SectionTypeHeader/SectionTypeHeader.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
 import { slugify } from "../../../../../utils/slugify.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { mergeSlotProps } from "../../../../../types/slots.js";
+import { useSlots } from "../../../../../types/useSlots.js";
 import type { BrandMotoSectionsProps } from "./BrandMotoSections.type.js";
+import { brandMotoSectionsStyles } from "./BrandMotoSections.styles.js";
 
 type Section = {
   label: string;
@@ -18,9 +18,9 @@ type Section = {
   items: Moto[];
 };
 
-function getTypeLabel(m: Moto): string {
+function getTypeLabel(m: Moto, otherLabel: string): string {
   const mt = m.motoType ?? null;
-  return (mt?.fullName ?? mt?.name ?? "Otros").trim();
+  return (mt?.fullName ?? mt?.name ?? otherLabel).trim();
 }
 
 function buildMotoTypeIndex(motoTypes?: MotoType[] | null) {
@@ -44,6 +44,7 @@ function useBrandMotoSections(
   motos: Moto[] | null | undefined,
   motoTypes: MotoType[] | null | undefined,
   defaultActiveOnly: boolean,
+  otherLabel: string,
 ) {
   const list = React.useMemo(() => (motos ?? []).filter(Boolean), [motos]);
   const [activeOnly, setActiveOnly] = React.useState(defaultActiveOnly);
@@ -61,7 +62,7 @@ function useBrandMotoSections(
     const groupsMap = new Map<string, Section>();
     for (const m of filtered) {
       const typeId = m.motoType?.documentId ?? "__otros__";
-      const label = getTypeLabel(m);
+      const label = getTypeLabel(m, otherLabel);
       const t = typeIndex.get(typeId);
       const cls =
         t?.motoClass?.name ?? m.motoType?.motoClass?.name;
@@ -88,7 +89,7 @@ function useBrandMotoSections(
       .sort((a, b) =>
         a.label.localeCompare(b.label, "es", { sensitivity: "base" }),
       );
-  }, [activeOnly, anyActive, list, typeIndex]);
+  }, [activeOnly, anyActive, list, typeIndex, otherLabel]);
 
   return { sections, activeOnly, setActiveOnly, anyActive, hasData: sections.length > 0 };
 }
@@ -97,40 +98,53 @@ function useBrandMotoSections(
 export function BrandMotoSections({
   motos,
   motoTypes,
-  title = "Modelos",
+  title,
   defaultActiveOnly = true,
   className,
   sx,
+  slots,
+  slotProps,
 }: BrandMotoSectionsProps) {
+  const m = useUiMessages();
+  const resolvedTitle = title ?? m.brands.models;
   const { sections, activeOnly, setActiveOnly, anyActive, hasData } =
-    useBrandMotoSections(motos, motoTypes, defaultActiveOnly);
+    useBrandMotoSections(motos, motoTypes, defaultActiveOnly, m.brands.other);
+
+  const slot = useSlots(brandMotoSectionsStyles, {
+    slots,
+    slotProps,
+    className,
+    sx,
+    extras: {
+      section: { style: { scrollMarginTop: 96 } },
+    },
+  });
 
   if (!hasData) return null;
 
+  const headerProps = mergeSlotProps(
+    {
+      children: resolvedTitle,
+      action: anyActive ? (
+        <slot.filter.Component
+          {...slot.filter.props}
+          checked={activeOnly}
+          onChange={setActiveOnly}
+        />
+      ) : undefined,
+    },
+    slot.header.props as Record<string, unknown>,
+  );
+
   return (
-    <Box sx={{ spaceY: "section", ...sx }} className={className}>
-      <SectionHeader
-        action={
-          anyActive ? (
-            <ActiveFilterToggle
-              checked={activeOnly}
-              onChange={setActiveOnly}
-            />
-          ) : undefined
-        }
-      >
-        {title}
-      </SectionHeader>
-      <Box sx={{ spaceY: "xl", mt: "xl", p: "sm" }}>
+    <slot.root.Component {...slot.root.props}>
+      <slot.header.Component {...headerProps} />
+      <slot.sections.Component {...slot.sections.props}>
         {sections.map((section) => (
-          <Box
-            component="section"
-            key={section.href}
-            sx={{ mt: "none" }}
-            style={{ scrollMarginTop: 96 }}
-          >
+          <slot.section.Component key={section.href} {...slot.section.props}>
             <Box sx={{ mb: "xl" }}>
-              <SectionTypeHeader
+              <slot.sectionHeader.Component
+                {...slot.sectionHeader.props}
                 icon={section.icon}
                 label={section.label}
                 count={section.items.length}
@@ -144,15 +158,15 @@ export function BrandMotoSections({
                 gap: "lg",
               }}
             >
-              {section.items.map((m) => (
-                <Box key={m.documentId} sx={{ hoverScale: "subtle" }}>
-                  <MotoMediaCard moto={m} />
+              {section.items.map((moto) => (
+                <Box key={moto.documentId} sx={{ hoverScale: "subtle" }}>
+                  <slot.card.Component {...slot.card.props} moto={moto} />
                 </Box>
               ))}
             </Box>
-          </Box>
+          </slot.section.Component>
         ))}
-      </Box>
-    </Box>
+      </slot.sections.Component>
+    </slot.root.Component>
   );
 }

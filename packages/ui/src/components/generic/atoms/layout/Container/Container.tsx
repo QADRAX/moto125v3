@@ -12,7 +12,6 @@ export const Container = React.forwardRef(function Container(
   const {
     component: Component = "div",
     className,
-    classes,
     sx,
     variant = "default",
     children,
@@ -25,7 +24,6 @@ export const Container = React.forwardRef(function Container(
       className={cn(
         containerVariants({ variant }),
         sxToClassName(sx),
-        classes?.root,
         className,
       )}
       {...rest}

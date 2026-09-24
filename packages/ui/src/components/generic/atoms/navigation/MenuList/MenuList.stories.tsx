@@ -12,7 +12,7 @@ type Story = StoryObj<typeof MenuList>;
 
 export const Default: Story = {
   render: () => (
-    <MenuList sx={{ border: "default", maxWidth: "card" }}>
+    <MenuList sx={{ border: "default", maxWidth: "sm" }}>
       <MenuItemText>Lista de opciones</MenuItemText>
     </MenuList>
   ),

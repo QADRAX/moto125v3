@@ -1,9 +1,11 @@
 import type { NavMenuItem } from "../../../../../moto125/nav/navModel.js";
+import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { SiteHeaderSlotMap } from "./SiteHeader.styles.js";
 
 /**
  * Props for {@link SiteHeader}: main header bar + mobile drawer (shared menu state).
  */
-export type SiteHeaderProps = {
+export type SiteHeaderOwnProps = {
   /** Site display name (brand / logo alt fallback). */
   siteName: string;
   /** Logo image URL. */
@@ -20,3 +22,6 @@ export type SiteHeaderProps = {
   sticky?: boolean;
   className?: string;
 };
+
+export type SiteHeaderProps = SiteHeaderOwnProps &
+  CreateSlotsAndSlotProps<SiteHeaderSlotMap>;

@@ -1,12 +1,12 @@
 import type * as React from "react";
-import type { Sx } from "../../../../../utils/sx.js";
+import type { ControlOwnProps } from "../../../../../types/control.js";
 import type { CheckboxVariantProps } from "./Checkbox.variants.js";
 
 /**
  * Props for a native checkbox input styled as a design-system control.
  * Prefer {@link Switch} for settings toggles; use Checkbox for multi-select lists.
  */
-export type CheckboxOwnProps = {
+export type CheckboxOwnProps = Omit<ControlOwnProps, "size"> & {
   /** Control dimensions. */
   size?: CheckboxVariantProps["size"];
   /** Controlled checked state. */
@@ -19,12 +19,6 @@ export type CheckboxOwnProps = {
   disabled?: boolean;
   /** Accessible name when no visible label is associated. */
   "aria-label"?: string;
-  /** Additional CSS class names on the input. */
-  className?: string;
-  /** Slot class names keyed by part. */
-  classes?: { root?: string };
-  /** Theme-aware layout overrides. */
-  sx?: Sx;
 };
 
 export type CheckboxProps = CheckboxOwnProps &

@@ -1,7 +1,10 @@
+import type { CreateSlotsAndSlotProps } from "../../../../../types/slots.js";
+import type { YouTubeEmbedSlotMap } from "./YouTubeEmbed.styles.js";
+
 /**
  * Props for {@link YouTubeEmbed}: responsive 16:9 iframe embed.
  */
-export type YouTubeEmbedProps = {
+export type YouTubeEmbedOwnProps = {
   /** YouTube URL or video id; normalized to an embed URL. */
   src: string;
   /** `title` on the iframe for accessibility. */
@@ -12,3 +15,6 @@ export type YouTubeEmbedProps = {
   /** Optional hook when the user activates play (before load). */
   onPlayClick?: (payload: { src: string; embedUrl: string }) => void;
 };
+
+export type YouTubeEmbedProps = YouTubeEmbedOwnProps &
+  CreateSlotsAndSlotProps<YouTubeEmbedSlotMap>;

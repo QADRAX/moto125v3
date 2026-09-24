@@ -12,10 +12,10 @@ export const Figure = React.forwardRef(function Figure(
   const {
     component: Component = "figure",
     className,
-    classes,
     sx,
     caption,
     captionSx,
+    slotProps,
     children,
     ...rest
   } = props;
@@ -30,7 +30,6 @@ export const Figure = React.forwardRef(function Figure(
           m: "none",
           ...sx,
         }),
-        classes?.root,
         className,
       )}
       {...rest}
@@ -40,7 +39,7 @@ export const Figure = React.forwardRef(function Figure(
         <Text
           component="figcaption"
           variant="caption"
-          className={classes?.caption}
+          className={slotProps?.caption?.className}
           sx={{ mt: "sm", textAlign: "center", ...captionSx }}
         >
           {caption}

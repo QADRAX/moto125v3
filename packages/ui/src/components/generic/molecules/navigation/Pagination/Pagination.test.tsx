@@ -11,6 +11,18 @@ describe("Pagination", () => {
     expect(screen.getByRole("link", { name: "Anterior" })).toBeTruthy();
   });
 
+  it("merges slotProps on root", () => {
+    renderWithUi(
+      <Pagination
+        baseHref="/articulos"
+        page={2}
+        totalPages={5}
+        slotProps={{ root: { "data-testid": "pagination-root" } }}
+      />,
+    );
+    expect(screen.getByTestId("pagination-root")).toBeTruthy();
+  });
+
   it("hides when single page", () => {
     const { container } = renderWithUi(
       <Pagination baseHref="/articulos" page={1} totalPages={1} />,

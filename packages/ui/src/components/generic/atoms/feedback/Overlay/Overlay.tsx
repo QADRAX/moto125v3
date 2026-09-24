@@ -11,7 +11,6 @@ import type { OverlayProps } from "./Overlay.type.js";
 export function Overlay({
   component: Component = "div",
   className,
-  classes,
   sx,
   variant = "scrim",
   open = true,
@@ -28,7 +27,6 @@ export function Overlay({
         className={cn(
           overlayVariants({ variant }),
           sxToClassName(sx),
-          classes?.root,
           className,
         )}
         onClick={onClose}
