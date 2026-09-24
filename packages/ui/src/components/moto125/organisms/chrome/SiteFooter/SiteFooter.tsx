@@ -36,6 +36,7 @@ export function SiteFooter({
                       alt={logoAlt ?? siteName}
                       boxHeight="sm"
                       boxWidth="auto"
+                      reveal={false}
                     />
                   ) : null}
                   <Text component="span" variant="subtitle">

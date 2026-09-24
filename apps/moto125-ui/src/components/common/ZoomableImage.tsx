@@ -1,6 +1,7 @@
 "use client";
 
 import { useGAEvent } from "@/hooks/useGAEvent";
+import { useMediaBoxReveal } from "@moto125/ui/useMediaBoxReveal";
 import * as React from "react";
 import * as ReactDOM from "react-dom";
 
@@ -9,16 +10,30 @@ export interface ZoomableImageProps
   src: string;
   alt: string;
   className?: string;
+  /** Load immediately (skip IntersectionObserver). */
+  priority?: boolean;
 }
 
+/**
+ * App ZoomableImage: shared morph/crossfade hook + local lightbox + GA.
+ */
 export default function ZoomableImage({
   src,
   alt,
   className = "",
+  onLoad,
+  priority = false,
   ...rest
 }: ZoomableImageProps) {
   const [open, setOpen] = React.useState(false);
+  const hostRef = React.useRef<HTMLElement | null>(null);
   const { trackEvent } = useGAEvent();
+
+  const { displaySrc, frameStyle, imageStyle, skeletonStyle } = useMediaBoxReveal(
+    src,
+    hostRef,
+    { priority },
+  );
 
   const openLightbox = React.useCallback(() => {
     setOpen(true);
@@ -27,61 +42,67 @@ export default function ZoomableImage({
       image_alt: alt || "",
     });
   }, [src, alt, trackEvent]);
-  
-  const closeLightbox = React.useCallback(() => setOpen(false), []);
 
-  const onKeyDownGlobal = React.useCallback(
-    (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeLightbox();
-    },
-    [closeLightbox]
-  );
+  const closeLightbox = React.useCallback(() => setOpen(false), []);
 
   React.useEffect(() => {
     if (!open) return;
+    const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKeyDownGlobal);
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKeyDownGlobal);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeLightbox();
     };
-  }, [open, onKeyDownGlobal]);
-
-  const onKeyDownLocal = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      e.stopPropagation();
-      openLightbox();
-    }
-  };
-
-  const onClickCapture = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    openLightbox();
-  };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, closeLightbox]);
 
   return (
     <>
-      <span
-        role="button"
-        tabIndex={0}
-        onKeyDown={onKeyDownLocal}
-        onClickCapture={onClickCapture}
-        className="relative inline-block my-4 cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-        onDragStart={(e) => e.preventDefault()}
-      >
-        <img
-          src={src}
-          alt={alt}
+      <span ref={hostRef} className="block w-full">
+        <span
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              e.stopPropagation();
+              openLightbox();
+            }
+          }}
+          onClickCapture={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openLightbox();
+          }}
           className={[
-            "transition-transform duration-200 ease-out hover:scale-[1.01]",
+            "ui-media-box relative my-4 mx-auto block cursor-zoom-in overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-white/70",
             className,
-          ].join(" ")}
-          loading="lazy"
-          decoding="async"
-          {...rest}
-        />
+          ]
+            .filter(Boolean)
+            .join(" ")}
+          style={frameStyle}
+          onDragStart={(e) => e.preventDefault()}
+        >
+          <span
+            aria-hidden
+            className="ui-media-skeleton ui-media-fade pointer-events-none absolute inset-0"
+            style={skeletonStyle}
+          />
+          <img
+            src={displaySrc}
+            alt={alt}
+            className="ui-media-fade absolute inset-0 h-full w-full object-cover"
+            style={imageStyle}
+            loading={priority ? "eager" : "lazy"}
+            decoding="async"
+            onLoad={onLoad}
+            draggable={false}
+            {...rest}
+          />
+        </span>
       </span>
 
       {open && typeof window !== "undefined"
@@ -117,7 +138,7 @@ export default function ZoomableImage({
                 )}
               </figure>
             </div>,
-            document.body
+            document.body,
           )
         : null}
     </>

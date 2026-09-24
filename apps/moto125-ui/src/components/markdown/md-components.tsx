@@ -98,7 +98,8 @@ export const mdComponents: Components = {
       <ZoomableImage
         src={url}
         alt={alt ?? ""}
-        className="my-2 w-full max-w-full"
+        className="my-2"
+        priority
         {...(props as any)}
       />
     );

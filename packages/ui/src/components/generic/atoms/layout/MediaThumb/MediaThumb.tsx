@@ -26,20 +26,30 @@ export function MediaThumb({
     return (
       <Box
         aria-hidden
-        className={className}
-        sx={{ ...dim, ...roundedSx, bg: "placeholder", shrink: 0 }}
+        className={cn("ui-media-skeleton", className)}
+        sx={{ ...dim, ...roundedSx, shrink: 0 }}
       />
     );
   }
 
   return (
-    <Image
-      src={src}
-      alt={alt}
-      loading={loading}
-      fit="cover"
-      className={cn(className)}
-      sx={{ ...dim, ...roundedSx, shrink: 0 }}
-    />
+    <Box
+      className={cn("ui-media-skeleton", className)}
+      sx={{
+        ...dim,
+        ...roundedSx,
+        shrink: 0,
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
+      <Image
+        src={src}
+        alt={alt}
+        loading={loading}
+        fit="cover"
+        sx={{ absoluteFill: true }}
+      />
+    </Box>
   );
 }

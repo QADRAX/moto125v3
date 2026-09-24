@@ -33,7 +33,7 @@ export function MotoMediaCard({ moto }: MotoMediaCardProps) {
     <Card variant="elevation" group rounded="xl">
       <CardActionArea href={href} aria-label={ariaLabel}>
         <Stack direction="column">
-          <CardMedia bg="placeholder" aspectRatio="video">
+          <CardMedia aspectRatio="video">
             {imageUrl ? (
               <Image
                 src={imageUrl}

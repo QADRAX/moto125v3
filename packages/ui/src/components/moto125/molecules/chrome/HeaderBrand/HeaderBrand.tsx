@@ -53,6 +53,7 @@ export function HeaderBrand({
             loading="eager"
             decoding="async"
             fetchPriority="high"
+            reveal={false}
             draggable={false}
           />
         ) : (

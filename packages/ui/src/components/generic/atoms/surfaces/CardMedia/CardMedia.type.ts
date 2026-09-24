@@ -13,6 +13,11 @@ export type CardMediaOwnProps = {
   bg?: ColorSx["bg"];
   aspectRatio?: LayoutSx["aspectRatio"];
   width?: LayoutSx["width"];
+  /**
+   * Shimmer skeleton behind the image while it reveals (default `true`).
+   * Pair with {@link Image} `reveal` so progressive paint stays hidden.
+   */
+  skeleton?: boolean;
 };
 
 export type CardMediaProps<C extends React.ElementType = "div"> =

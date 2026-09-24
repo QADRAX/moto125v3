@@ -181,6 +181,58 @@ export function listArticles(opts: ListArticlesOpts = {}): Article[] {
   return list;
 }
 
+export type ArticleBodyImage = {
+  src: string;
+  alt: string;
+  articleSlug: string;
+  articleTitle: string;
+};
+
+const MD_IMAGE_RE = /!\[([^\]]*)\]\((https?:[^)\s]+)\)/g;
+
+/**
+ * Collect markdown images from article text-content blocks (body), not covers.
+ * Useful for reveal demos with varied intrinsic sizes.
+ */
+export function listArticleBodyImages(
+  opts: { limit?: number } = {},
+): ArticleBodyImage[] {
+  const out: ArticleBodyImage[] = [];
+  const seen = new Set<string>();
+
+  for (const article of listArticles({ withContent: true })) {
+    for (const block of article.content ?? []) {
+      if (block.__component !== "article-content.text-content") continue;
+      const text = block.Text ?? "";
+      MD_IMAGE_RE.lastIndex = 0;
+      let match: RegExpExecArray | null;
+      while ((match = MD_IMAGE_RE.exec(text)) !== null) {
+        const src = match[2]!;
+        if (seen.has(src)) continue;
+        seen.add(src);
+        out.push({
+          src,
+          alt: match[1] || article.title || article.slug,
+          articleSlug: article.slug,
+          articleTitle: article.title ?? article.slug,
+        });
+        if (opts.limit != null && out.length >= opts.limit) return out;
+      }
+    }
+  }
+
+  return out;
+}
+
+/** Pick a random body image, optionally different from `exceptSrc`. */
+export function pickRandomArticleBodyImage(
+  exceptSrc?: string,
+): ArticleBodyImage | null {
+  const pool = listArticleBodyImages().filter((img) => img.src !== exceptSrc);
+  if (pool.length === 0) return listArticleBodyImages()[0] ?? null;
+  return pool[Math.floor(Math.random() * pool.length)] ?? null;
+}
+
 export function listMotos(opts: ListMotosOpts = {}): Moto[] {
   let list = mirrorMotos;
   if (opts.activeOnly !== false) {

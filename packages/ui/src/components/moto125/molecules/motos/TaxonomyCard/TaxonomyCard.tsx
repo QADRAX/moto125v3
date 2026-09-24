@@ -40,7 +40,7 @@ export function TaxonomyCard({
         position="relative"
         width="full"
         aspectRatio="wide"
-        bg="placeholder"
+        className="ui-media-skeleton"
       >
         <Badge variant="overlayChip" position="absolute" top="3" left="3">
           {countLabel}

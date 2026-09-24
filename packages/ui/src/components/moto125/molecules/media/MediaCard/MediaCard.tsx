@@ -49,7 +49,6 @@ export function MediaCard({
       <CardActionArea href={item.href} aria-label={item.title}>
         <Stack direction="column" height="full">
           <CardMedia
-            bg="placeholder"
             style={
               isLogo ? { height: 128 } : { height: mediaHeightBySize[mediaSize] }
             }

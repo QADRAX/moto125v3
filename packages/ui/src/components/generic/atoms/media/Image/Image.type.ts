@@ -21,6 +21,17 @@ export type ImageOwnProps = {
   /** Subtle hover scale when inside a `group` container. */
   interactive?: boolean;
   display?: LayoutSx["display"];
+  /**
+   * Hide until fully decoded, then ease-in fade (blocks progressive top-to-bottom paint).
+   * Preloads ~800px before the viewport so the reveal can play while scrolling.
+   * Default `true`. Set `false` for logos / LCP marks that must paint immediately.
+   */
+  reveal?: boolean;
+  /**
+   * Minimum ms to keep the image hidden (skeleton visible) before fade-in.
+   * Applies on first load and between src changes (even when cached). Default 500.
+   */
+  revealMinMs?: number;
   /** Additional CSS class names on the root element. */
   className?: string;
   /** Theme-aware layout and color overrides. */

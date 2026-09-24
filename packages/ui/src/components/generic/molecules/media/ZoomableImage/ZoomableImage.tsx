@@ -3,23 +3,34 @@
 import * as React from "react";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { useSlots } from "../../../../../types/useSlots.js";
+import { cn } from "../../../../../utils/cn.js";
+import { useMediaBoxReveal } from "../../../../../utils/useMediaBoxReveal.js";
 import type { ZoomableImageProps } from "./ZoomableImage.type.js";
 import { zoomableImageStyles } from "./ZoomableImage.styles.js";
 
 /**
- * Inline image with lightbox zoom — composes Figure, Overlay, IconButton, Image.
+ * Morphing zoomable image: crossfade ↔ skeleton, one box resize, lightbox via slots.
+ * Frame markup is owned here (raw img) so Image's lazy-reveal does not nest.
+ * Lightbox slots only.
  */
 export function ZoomableImage({
   src,
   alt = "",
   className,
-  sx,
   onZoom,
+  priority = false,
   slots,
   slotProps,
 }: ZoomableImageProps) {
   const m = useUiMessages();
   const [open, setOpen] = React.useState(false);
+  const hostRef = React.useRef<HTMLElement | null>(null);
+
+  const { displaySrc, frameStyle, imageStyle, skeletonStyle } = useMediaBoxReveal(
+    src,
+    hostRef,
+    { priority },
+  );
 
   const openLightbox = React.useCallback(() => {
     setOpen(true);
@@ -46,21 +57,6 @@ export function ZoomableImage({
     slots,
     slotProps,
     extras: {
-      trigger: {
-        onKeyDown: (e: React.KeyboardEvent) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openLightbox();
-          }
-        },
-        onClickCapture: (e: React.MouseEvent) => {
-          e.preventDefault();
-          e.stopPropagation();
-          openLightbox();
-        },
-        onDragStart: (e: React.DragEvent) => e.preventDefault(),
-      },
-      thumbnail: { src, alt, className, sx },
       overlay: {
         open,
         onClose: closeLightbox,
@@ -70,7 +66,7 @@ export function ZoomableImage({
         caption: alt || undefined,
         onClick: (e: React.MouseEvent) => e.stopPropagation(),
       },
-      lightboxImage: { src, alt },
+      lightboxImage: { src, alt, reveal: false },
       closeButton: {
         onClick: closeLightbox,
         "aria-label": m.media.zoomCloseAria,
@@ -80,9 +76,45 @@ export function ZoomableImage({
 
   return (
     <>
-      <slot.trigger.Component {...slot.trigger.props}>
-        <slot.thumbnail.Component {...slot.thumbnail.props} />
-      </slot.trigger.Component>
+      {/* span (not div): valid inside markdown <p>; display:block for layout */}
+      <span ref={hostRef} className="block w-full">
+        <span
+          role="button"
+          tabIndex={0}
+          className={cn(
+            "ui-media-box relative mx-auto my-4 block cursor-zoom-in overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-white/70",
+            className,
+          )}
+          style={frameStyle}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openLightbox();
+            }
+          }}
+          onClickCapture={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            openLightbox();
+          }}
+          onDragStart={(e) => e.preventDefault()}
+        >
+          <span
+            aria-hidden
+            className="ui-media-skeleton ui-media-fade pointer-events-none absolute inset-0"
+            style={skeletonStyle}
+          />
+          <img
+            src={displaySrc}
+            alt={alt}
+            className="ui-media-fade absolute inset-0 h-full w-full object-cover"
+            style={imageStyle}
+            loading={priority ? "eager" : "lazy"}
+            decoding="async"
+            draggable={false}
+          />
+        </span>
+      </span>
 
       <slot.overlay.Component {...slot.overlay.props}>
         <slot.figure.Component {...slot.figure.props}>

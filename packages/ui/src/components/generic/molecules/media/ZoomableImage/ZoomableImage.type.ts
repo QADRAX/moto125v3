@@ -10,6 +10,11 @@ export type ZoomableImageOwnProps = {
   alt?: string;
   className?: string;
   sx?: Sx;
+  /**
+   * Load immediately (skip IntersectionObserver preload gate).
+   * Use for above-the-fold heroes; default false for article body images.
+   */
+  priority?: boolean;
   /** Invoked when the user requests zoom; host app opens overlay. */
   onZoom?: (payload: { src: string; alt: string }) => void;
 };

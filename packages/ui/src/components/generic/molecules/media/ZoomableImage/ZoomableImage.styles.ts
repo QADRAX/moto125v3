@@ -2,13 +2,14 @@ import { Image } from "../../../atoms/media/Image/Image.js";
 import { Figure } from "../../../atoms/layout/Figure/Figure.js";
 import { IconButton } from "../../../atoms/actions/IconButton/IconButton.js";
 import { Overlay } from "../../../atoms/feedback/Overlay/Overlay.js";
-import { ButtonBase } from "../../../atoms/actions/ButtonBase/ButtonBase.js";
 import type { SlotPropsOf } from "../../../../../types/slots.js";
 import type { SlotStyleConfig } from "../../../../../types/useSlots.js";
 
+/**
+ * Lightbox-only slots. The thumbnail frame is owned by ZoomableImage markup
+ * (raw img + skeleton) so Image's reveal pipeline does not nest.
+ */
 export const zoomableImageSlotComponents = {
-  trigger: ButtonBase,
-  thumbnail: Image,
   overlay: Overlay,
   figure: Figure,
   lightboxImage: Image,
@@ -18,32 +19,6 @@ export const zoomableImageSlotComponents = {
 export type ZoomableImageSlotMap = typeof zoomableImageSlotComponents;
 
 export const zoomableImageSlotPropsDefaults = {
-  trigger: {
-    component: "span" as const,
-    role: "button" as const,
-    tabIndex: 0,
-    focusRing: "light" as const,
-    sx: {
-      position: "relative",
-      display: "block",
-      width: "full",
-      maxWidth: "full",
-      mx: "auto",
-      my: "md",
-      cursor: "zoomIn",
-    },
-  },
-  thumbnail: {
-    loading: "lazy" as const,
-    decoding: "async" as const,
-    sx: {
-      width: "full",
-      maxWidth: "full",
-      height: "auto",
-      mx: "auto",
-      hoverScale: "subtle",
-    },
-  },
   overlay: {
     role: "dialog" as const,
     "aria-modal": true,
@@ -57,6 +32,7 @@ export const zoomableImageSlotPropsDefaults = {
   },
   lightboxImage: {
     fit: "contain" as const,
+    reveal: false as const,
     sx: {
       maxHeight: "viewport",
       maxWidthViewport: "viewport",

@@ -11,6 +11,7 @@ export function CardMedia({
   bg,
   aspectRatio,
   width,
+  skeleton = true,
   children,
   ...rest
 }: CardMediaProps) {
@@ -25,6 +26,7 @@ export function CardMedia({
           aspectRatio,
           ...sx,
         }),
+        skeleton && "ui-media-skeleton",
         className,
       )}
       {...rest}

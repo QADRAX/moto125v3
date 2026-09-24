@@ -1,3 +1,36 @@
+export {
+  MEDIA_PRELOAD_ROOT_MARGIN,
+  MEDIA_REVEAL_MIN_MS,
+  MEDIA_REVEAL_DURATION_MS,
+  MEDIA_REVEAL_EASE_OUT,
+  MEDIA_REVEAL_EASE_IN,
+  MEDIA_BOX_FALLBACK_MAX_WIDTH,
+  prefersReducedMotion,
+  provisionalMediaBox,
+  computeMediaDisplaySize,
+  mediaBoxEquals,
+  getMediaCrossfadeStyle,
+  getMediaRevealStyle,
+  getMediaBoxStyle,
+  sleep,
+  scheduleAfterPaint,
+  preloadImage,
+  prepareMediaReveal,
+} from "./utils/mediaReveal.js";
+export type {
+  PrepareMediaRevealOptions,
+  MediaBoxSize,
+  MediaRevealStyle,
+  MediaBoxStyle,
+} from "./utils/mediaReveal.js";
+export {
+  useMediaBoxReveal,
+} from "./utils/useMediaBoxReveal.js";
+export type {
+  UseMediaBoxRevealOptions,
+  UseMediaBoxRevealResult,
+} from "./utils/useMediaBoxReveal.js";
+
 export { cn } from "./utils/cn.js";
 export { sxToClassName } from "./utils/sx.js";
 export type { Sx } from "./utils/sx.js";

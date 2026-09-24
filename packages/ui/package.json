@@ -17,11 +17,16 @@
       "import": "./dist/components/moto125/index.js",
       "default": "./dist/components/moto125/index.js"
     },
-    "./styles.css": "./src/styles/theme.css"
+    "./styles.css": "./src/styles/theme.css",
+    "./mediaReveal.css": "./src/styles/mediaReveal.css",
+    "./mediaReveal": "./src/utils/mediaReveal.ts",
+    "./useMediaBoxReveal": "./src/utils/useMediaBoxReveal.ts"
   },
   "files": [
     "dist",
-    "src/styles"
+    "src/styles",
+    "src/utils/mediaReveal.ts",
+    "src/utils/useMediaBoxReveal.ts"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
