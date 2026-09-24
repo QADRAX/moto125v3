@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "../../../../utils/cn.js";
-import { containerVariants } from "./Container.util.js";
+import { sxToClassName } from "../../../../utils/sx.js";
+import { containerVariants } from "./Container.variants.js";
 import type { ContainerProps } from "./Container.type.js";
 
 export const Container = React.forwardRef(function Container(
@@ -11,6 +12,7 @@ export const Container = React.forwardRef(function Container(
     component: Component = "div",
     className,
     classes,
+    sx,
     variant = "default",
     children,
     ...rest
@@ -19,7 +21,12 @@ export const Container = React.forwardRef(function Container(
   return (
     <Component
       ref={ref as never}
-      className={cn(containerVariants({ variant }), classes?.root, className)}
+      className={cn(
+        containerVariants({ variant }),
+        sxToClassName(sx),
+        classes?.root,
+        className,
+      )}
       {...rest}
     >
       {children}

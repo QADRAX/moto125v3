@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "../../../../utils/cn.js";
-import { headingVariants, levelToTag } from "./Heading.util.js";
+import { sxToClassName } from "../../../../utils/sx.js";
+import { headingVariants, levelToTag } from "./Heading.variants.js";
 import type { HeadingProps } from "./Heading.type.js";
 
 export const Heading = React.forwardRef(function Heading(
@@ -11,8 +12,8 @@ export const Heading = React.forwardRef(function Heading(
     component,
     className,
     classes,
+    sx,
     level = 2,
-    context = "default",
     children,
     ...rest
   } = props;
@@ -24,7 +25,8 @@ export const Heading = React.forwardRef(function Heading(
     <Component
       ref={ref as never}
       className={cn(
-        headingVariants({ level: tagLevel, context }),
+        headingVariants({ level: tagLevel }),
+        sxToClassName(sx),
         classes?.root,
         className,
       )}

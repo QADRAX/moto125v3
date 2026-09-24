@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "../../../../utils/cn.js";
-import { badgeVariants } from "./Badge.util.js";
+import { sxToClassName } from "../../../../utils/sx.js";
+import { badgeVariants } from "./Badge.variants.js";
 import type { BadgeProps } from "./Badge.type.js";
 
 export const Badge = React.forwardRef(function Badge(
@@ -11,6 +12,7 @@ export const Badge = React.forwardRef(function Badge(
     component: Component = "span",
     className,
     classes,
+    sx,
     variant,
     color,
     children,
@@ -20,7 +22,12 @@ export const Badge = React.forwardRef(function Badge(
   return (
     <Component
       ref={ref as never}
-      className={cn(badgeVariants({ variant, color }), classes?.root, className)}
+      className={cn(
+        badgeVariants({ variant, color }),
+        sxToClassName(sx),
+        classes?.root,
+        className,
+      )}
       {...rest}
     >
       {children}

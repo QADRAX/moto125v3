@@ -1,11 +1,12 @@
 import type * as React from "react";
-import type { VariantProps } from "class-variance-authority";
 import type { PolymorphicProps } from "../../../../types/polymorphic.js";
-import type { buttonVariants } from "./Button.util.js";
+import type { Sx } from "../../../../utils/sx.js";
+import type { ButtonVariantProps } from "./Button.variants.js";
 
-export type ButtonOwnProps = VariantProps<typeof buttonVariants> & {
+export type ButtonOwnProps = ButtonVariantProps & {
   className?: string;
   classes?: { root?: string };
+  sx?: Sx;
   disabled?: boolean;
 };
 

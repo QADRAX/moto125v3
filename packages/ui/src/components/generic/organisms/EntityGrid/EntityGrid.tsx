@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Box } from "../../atoms/Box/Box.js";
 import { cn } from "../../../../utils/cn.js";
-import { entityGridVariants } from "./EntityGrid.util.js";
+import { entityGridVariants } from "./EntityGrid.variants.js";
 import type { EntityGridProps } from "./EntityGrid.type.js";
 
 export function EntityGrid({

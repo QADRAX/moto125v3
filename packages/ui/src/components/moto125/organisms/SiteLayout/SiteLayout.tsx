@@ -27,7 +27,15 @@ export function SiteLayout({
   mainClassName,
 }: SiteLayoutProps) {
   return (
-    <Box variant="pageShell" className={cn(className)}>
+    <Box
+      sx={{
+        minHeight: "screen",
+        display: "flex",
+        flexDirection: "column",
+        bg: "bg",
+      }}
+      className={cn(className)}
+    >
       <SiteChrome
         siteName={siteName}
         logoUrl={logoUrl}
@@ -37,7 +45,7 @@ export function SiteLayout({
         showSearch={showSearch}
         sticky={stickyHeader}
       />
-      <Box component="main" variant="pageMain" className={cn(mainClassName)}>
+      <Box component="main" sx={{ flex: 1 }} className={cn(mainClassName)}>
         {children}
       </Box>
       <SiteFooter

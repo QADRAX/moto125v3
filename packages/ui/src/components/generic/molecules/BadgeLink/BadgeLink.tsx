@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Anchor } from "../../atoms/Anchor/Anchor.js";
-import { badgeVariants } from "../../atoms/Badge/Badge.util.js";
+import { Badge } from "../../atoms/Badge/Badge.js";
 import { cn } from "../../../../utils/cn.js";
 import type { BadgeLinkProps } from "./BadgeLink.type.js";
 
@@ -19,15 +19,14 @@ export function BadgeLink({
   return (
     <Link
       href={href}
+      variant="inherit"
+      sx={{ noUnderline: true, display: "inlineFlex" }}
       {...slotProps?.link}
-      className={cn(
-        badgeVariants({ variant, color }),
-        classes?.root,
-        className,
-        slotProps?.link?.className,
-      )}
+      className={cn(classes?.root, className, slotProps?.link?.className)}
     >
-      {children}
+      <Badge variant={variant} color={color}>
+        {children}
+      </Badge>
     </Link>
   );
 }

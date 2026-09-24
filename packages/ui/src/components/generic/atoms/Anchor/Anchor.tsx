@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "../../../../utils/cn.js";
-import { anchorVariants } from "./Anchor.util.js";
+import { sxToClassName } from "../../../../utils/sx.js";
+import { anchorVariants } from "./Anchor.variants.js";
 import type { AnchorProps } from "./Anchor.type.js";
 
 export const Anchor = React.forwardRef(function Anchor(
@@ -11,7 +12,9 @@ export const Anchor = React.forwardRef(function Anchor(
     component: Component = "a",
     className,
     classes,
+    sx,
     variant = "default",
+    underline = "none",
     children,
     ...rest
   } = props;
@@ -19,7 +22,12 @@ export const Anchor = React.forwardRef(function Anchor(
   return (
     <Component
       ref={ref as never}
-      className={cn(anchorVariants({ variant }), classes?.root, className)}
+      className={cn(
+        anchorVariants({ variant, underline }),
+        sxToClassName(sx),
+        classes?.root,
+        className,
+      )}
       {...rest}
     >
       {children}

@@ -34,33 +34,86 @@ export function PrestacionesBlock({
   if (!rows.length) return null;
 
   return (
-    <Box component="section" variant="section" className={className}>
+    <Box component="section" sx={{ mt: "lg" }} className={className}>
       <SectionHeader>Prestaciones</SectionHeader>
 
-      <Text variant="italicNote">
+      <Text
+        variant="caption"
+        sx={{ my: "sm", italic: true, color: "muted" }}
+      >
         Los datos de esta prueba han sido medidos en{" "}
-        <Text component="strong" variant="emphasis">
+        <Text
+          component="strong"
+          variant="body"
+          sx={{ m: "none", fontWeight: "semibold", color: "heading" }}
+        >
           moto125.cc
         </Text>{" "}
         con nuestro propio equipo de telemetría y no proceden de terceros.
       </Text>
 
-      <Box variant="specMobile">
-        <Box component="ul" role="list" variant="specGrid">
+      <Box sx={{ visibleUntil: "md", py: "md" }}>
+        <Box
+          component="ul"
+          role="list"
+          sx={{
+            display: "grid",
+            gap: "sm",
+            gridCols: "autoFillSpec",
+            m: "none",
+            p: "none",
+            listStyle: "none",
+          }}
+        >
           {rows.map(([k, v]) => {
             const label = LABELS[k] ?? k;
             return (
-              <Box component="li" key={k} variant="specCard">
-                <Text variant="specLabel">{label}</Text>
-                <Text variant="specValue">{String(v)}</Text>
+              <Box
+                component="li"
+                key={k}
+                sx={{
+                  border: "default",
+                  bg: "surface",
+                  p: "sm",
+                  textAlign: "center",
+                  shadow: "sm",
+                }}
+              >
+                <Text
+                  variant="caption"
+                  sx={{
+                    m: "none",
+                    fontSize: "xs",
+                    textTransform: "uppercase",
+                    tracking: "wide",
+                  }}
+                >
+                  {label}
+                </Text>
+                <Text
+                  variant="body"
+                  sx={{ mt: "xs", mb: "none", fontWeight: "semibold" }}
+                >
+                  {String(v)}
+                </Text>
               </Box>
             );
           })}
         </Box>
       </Box>
 
-      <Box variant="specDesktop">
-        <Box component="table" variant="specTable">
+      <Box sx={{ visibleFrom: "md", overflow: "xAuto", py: "md" }}>
+        <Box
+          component="table"
+          sx={{
+            width: "full",
+            textAlign: "center",
+            borderCollapse: "separate",
+            borderSpacing: "none",
+            overflow: "hidden",
+            shadow: "sm",
+          }}
+        >
           <Box component="tbody">
             {rows.map(([k, v], i) => {
               const label =
@@ -71,10 +124,28 @@ export function PrestacionesBlock({
                   key={k}
                   sx={{ bg: i % 2 === 0 ? "surface" : "surface2" }}
                 >
-                  <Box component="th" scope="row" variant="specTh">
+                  <Box
+                    component="th"
+                    scope="row"
+                    sx={{
+                      width: "half",
+                      py: "sm",
+                      px: "md",
+                      fontWeight: "medium",
+                      border: "bDefault",
+                    }}
+                  >
                     {label}
                   </Box>
-                  <Box component="td" variant="specTd">
+                  <Box
+                    component="td"
+                    sx={{
+                      py: "sm",
+                      px: "md",
+                      fontWeight: "semibold",
+                      border: "bDefault",
+                    }}
+                  >
                     {String(v)}
                   </Box>
                 </Box>

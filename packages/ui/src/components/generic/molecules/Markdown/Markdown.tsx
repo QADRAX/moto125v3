@@ -17,7 +17,7 @@ export function Markdown({ source, className }: MarkdownProps) {
   if (!source) return null;
 
   return (
-    <Box component="section" variant="prose" className={className}>
+    <Box component="section" sx={{ maxWidth: "prose" }} className={className}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkSmartypants]}
         rehypePlugins={[

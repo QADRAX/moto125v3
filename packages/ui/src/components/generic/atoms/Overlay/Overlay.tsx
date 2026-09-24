@@ -4,12 +4,9 @@ import * as React from "react";
 import { Portal } from "../Portal/Portal.js";
 import { cn } from "../../../../utils/cn.js";
 import { sxToClassName } from "../../../../utils/sx.js";
-import { overlayVariants } from "./Overlay.util.js";
+import { overlayVariants } from "./Overlay.variants.js";
 import type { OverlayProps } from "./Overlay.type.js";
 
-/**
- * Full-viewport overlay (lightbox / modal scrim). Tailwind stays in the atom.
- */
 export function Overlay({
   component: Component = "div",
   className,

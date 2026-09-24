@@ -4,6 +4,7 @@ import * as React from "react";
 import { Box } from "../../../generic/atoms/Box/Box.js";
 import { Button } from "../../../generic/atoms/Button/Button.js";
 import { Anchor } from "../../../generic/atoms/Anchor/Anchor.js";
+import { Overlay } from "../../../generic/atoms/Overlay/Overlay.js";
 import { useUi } from "../../../../contexts/UiProvider/UiProvider.js";
 import { Portal } from "../../../generic/atoms/Portal/Portal.js";
 import { HeaderBrand } from "../../molecules/HeaderBrand/HeaderBrand.js";
@@ -44,25 +45,51 @@ export function MobileDrawer({
   return (
     <Portal>
       {open ? (
-        <Button
-          type="button"
-          variant="drawerScrim"
+        <Overlay
+          variant="backdrop"
+          open
+          onClose={onClose}
           aria-hidden="true"
-          onClick={onClose}
+          sx={{ zIndex: "drawer", visibleUntil: "md" }}
         />
       ) : null}
 
       <Box
         component="aside"
         id="mobile-drawer"
-        variant={open ? "drawerPanel" : "drawerPanelClosed"}
+        sx={{
+          visibleUntil: "md",
+          position: "fixed",
+          zIndex: "overlay",
+          inset: "y0",
+          left: "0",
+          width: "drawer",
+          display: "flex",
+          flexDirection: "column",
+          bg: "white",
+          shadow: "md",
+          border: "rDefault",
+          transition: "transform",
+          ...(open
+            ? {}
+            : { translate: "nFullX" as const, pointerEvents: "none" as const }),
+        }}
         className={cn(className)}
         role="dialog"
         aria-modal="true"
         aria-label="Menú principal"
         aria-hidden={!open}
       >
-        <Box variant="drawerHeader">
+        <Box
+          sx={{
+            height: "header",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "between",
+            px: "md",
+            border: "bDefault",
+          }}
+        >
           <HeaderBrand
             siteName={siteName}
             logoUrl={logoUrl}
@@ -81,13 +108,40 @@ export function MobileDrawer({
           </Button>
         </Box>
 
-        <Box component="nav" variant="drawerNav">
-          <Box component="ul" variant="drawerList">
+        <Box
+          component="nav"
+          sx={{
+            p: "sm",
+            overflow: "yAuto",
+            font: "heading",
+            textTransform: "uppercase",
+          }}
+        >
+          <Box
+            component="ul"
+            sx={{
+              spaceY: "xs",
+              m: "none",
+              p: "none",
+              listStyle: "none",
+            }}
+          >
             <Box component="li">
               <Anchor
                 component={Link}
                 href={searchHref}
-                variant="drawerItem"
+                variant="inherit"
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "sm",
+                  px: "md",
+                  py: "sm",
+                  hoverBg: "subtle",
+                  transition: "colors",
+                  noUnderline: true,
+                  color: "inherit",
+                }}
                 onClick={onClose}
               >
                 <SearchIcon />
@@ -97,14 +151,40 @@ export function MobileDrawer({
             {items.map((item) =>
               item.children?.length ? (
                 <Box component="li" key={item.key}>
-                  <Box variant="drawerSectionLabel">{item.label}</Box>
-                  <Box component="ul" variant="unstyledList">
+                  <Box
+                    sx={{
+                      pt: "sm",
+                      pb: "xs",
+                      px: "md",
+                      fontSize: "xs",
+                      fontWeight: "semibold",
+                      textTransform: "uppercase",
+                      tracking: "wide",
+                    }}
+                  >
+                    {item.label}
+                  </Box>
+                  <Box
+                    component="ul"
+                    sx={{ m: "none", p: "none", listStyle: "none" }}
+                  >
                     {item.children.map((c) => (
                       <Box component="li" key={c.key}>
                         <Anchor
                           component={Link}
                           href={c.href}
-                          variant="drawerItem"
+                          variant="inherit"
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "sm",
+                            px: "md",
+                            py: "sm",
+                            hoverBg: "subtle",
+                            transition: "colors",
+                            noUnderline: true,
+                            color: "inherit",
+                          }}
                           onClick={onClose}
                         >
                           {c.label}
@@ -118,7 +198,18 @@ export function MobileDrawer({
                   <Anchor
                     component={Link}
                     href={item.href!}
-                    variant="drawerItem"
+                    variant="inherit"
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "sm",
+                      px: "md",
+                      py: "sm",
+                      hoverBg: "subtle",
+                      transition: "colors",
+                      noUnderline: true,
+                      color: "inherit",
+                    }}
                     onClick={onClose}
                   >
                     {item.label}

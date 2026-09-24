@@ -1,0 +1,31 @@
+import * as React from "react";
+import { cn } from "../../../../utils/cn.js";
+import { sxToClassName } from "../../../../utils/sx.js";
+import type { CardMediaProps } from "./CardMedia.type.js";
+
+export function CardMedia({
+  component: Component = "div",
+  className,
+  classes,
+  sx,
+  children,
+  ...rest
+}: CardMediaProps) {
+  return (
+    <Component
+      className={cn(
+        sxToClassName({
+          position: "relative",
+          width: "full",
+          overflow: "hidden",
+          ...sx,
+        }),
+        classes?.root,
+        className,
+      )}
+      {...rest}
+    >
+      {children}
+    </Component>
+  );
+}

@@ -25,19 +25,30 @@ export function CompactHeader({
 }: CompactHeaderProps) {
   return (
     <Box
-      variant="siteHeader"
+      sx={{
+        zIndex: "header",
+        bg: "white",
+        border: "primaryThick",
+      }}
       className={cn("compact-header", className)}
       aria-hidden="true"
     >
-      <Box variant="pageGutter">
-        <Box variant="desktopFlex">
+      <Box sx={{ pageGutter: true }}>
+        <Box
+          sx={{
+            height: "header",
+            flexFrom: "md",
+            alignItems: "center",
+            gap: "md",
+          }}
+        >
           <HeaderBrand
             siteName={siteName}
             logoUrl={logoUrl}
             logoAlt={logoAlt}
             size="bar"
           />
-          <Box variant="headerFill">
+          <Box sx={{ flex: 1, minWidth: 0 }}>
             <HeaderNav
               items={navItems}
               align="center"
@@ -46,7 +57,7 @@ export function CompactHeader({
             />
           </Box>
         </Box>
-        <Box variant="mobileOnly">
+        <Box sx={{ visibleUntil: "md" }}>
           <MobileHeaderBar
             siteName={siteName}
             logoUrl={logoUrl}

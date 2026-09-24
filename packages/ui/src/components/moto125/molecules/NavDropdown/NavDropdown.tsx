@@ -2,51 +2,56 @@
 
 import * as React from "react";
 import { Box } from "../../../generic/atoms/Box/Box.js";
-import { Button } from "../../../generic/atoms/Button/Button.js";
-import { Anchor } from "../../../generic/atoms/Anchor/Anchor.js";
-import { useUi } from "../../../../contexts/UiProvider/UiProvider.js";
 import { ChevronDownIcon } from "../../../generic/atoms/icons/icons.js";
-import { cn } from "../../../../utils/cn.js";
+import { Menu } from "../../../generic/atoms/Menu/Menu.js";
+import { MenuButton } from "../../../generic/atoms/MenuButton/MenuButton.js";
+import { MenuPanel } from "../../../generic/atoms/MenuPanel/MenuPanel.js";
+import { MenuList } from "../../../generic/atoms/MenuList/MenuList.js";
+import { MenuItem } from "../../../generic/atoms/MenuItem/MenuItem.js";
+import { MenuItemText } from "../../../generic/atoms/MenuItemText/MenuItemText.js";
 import type { NavDropdownProps } from "./NavDropdown.type.js";
 
 /**
- * Nav dropdown — parity with moto125-ui HeaderNav/NavDropdown.
- * Trigger inherits font-heading / bold / uppercase from HeaderNav.
- * Panel keeps the same inherited type; only chrome (border/shadow) is local.
+ * Nav dropdown — composes generic Menu atoms.
  */
-export function NavDropdown({
-  label,
-  items,
-  className,
-}: NavDropdownProps) {
-  const { Link } = useUi();
+export function NavDropdown({ label, items, className }: NavDropdownProps) {
+  const [open, setOpen] = React.useState(false);
 
   return (
-    <Box component="li" variant="navItem" className={cn(className)}>
-      <Box variant="navDropdown">
-        <Button type="button" variant="navChrome">
+    <Box
+      component="li"
+      className={className}
+      sx={{ position: "relative", textTransform: "uppercase" }}
+    >
+      <Menu
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+        onFocus={() => setOpen(true)}
+        onBlur={(e: React.FocusEvent) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+            setOpen(false);
+          }
+        }}
+      >
+        <MenuButton aria-expanded={open} aria-haspopup="menu">
           {(label ?? "Artículos").toUpperCase()}
-          <ChevronDownIcon variant="navDropdown" />
-        </Button>
+          <ChevronDownIcon />
+        </MenuButton>
 
-        <Box variant="navDropdownPanel" tabIndex={-1}>
-          <Box component="ul" variant="navDropdownList">
+        <MenuPanel open={open}>
+          <MenuList>
             {items.length > 0 ? (
               items.map((link) => (
                 <Box component="li" key={link.key}>
-                  <Anchor component={Link} href={link.href} variant="navMenuItem">
-                    {link.label}
-                  </Anchor>
+                  <MenuItem href={link.href}>{link.label}</MenuItem>
                 </Box>
               ))
             ) : (
-              <Box component="li" variant="navDropdownEmpty">
-                Sin tipos disponibles
-              </Box>
+              <MenuItemText>Sin tipos disponibles</MenuItemText>
             )}
-          </Box>
-        </Box>
-      </Box>
+          </MenuList>
+        </MenuPanel>
+      </Menu>
     </Box>
   );
 }

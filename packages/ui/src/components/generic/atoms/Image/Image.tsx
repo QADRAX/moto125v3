@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "../../../../utils/cn.js";
 import { sxToClassName } from "../../../../utils/sx.js";
-import { imageVariants } from "./Image.util.js";
+import { imageVariants } from "./Image.variants.js";
 import type { ImageProps } from "./Image.type.js";
 
 export const Image = React.forwardRef(function Image(
@@ -14,7 +14,6 @@ export const Image = React.forwardRef(function Image(
     classes,
     sx,
     alt = "",
-    variant = "default",
     fit,
     aspectRatio,
     fullWidth,
@@ -26,7 +25,7 @@ export const Image = React.forwardRef(function Image(
       ref={ref as never}
       alt={alt}
       className={cn(
-        imageVariants({ variant, fit, aspectRatio, fullWidth }),
+        imageVariants({ fit, aspectRatio, fullWidth }),
         sxToClassName(sx),
         classes?.root,
         className,

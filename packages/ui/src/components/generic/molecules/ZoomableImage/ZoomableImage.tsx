@@ -1,16 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { Box } from "../../atoms/Box/Box.js";
 import { Image } from "../../atoms/Image/Image.js";
-import { Text } from "../../atoms/Text/Text.js";
-import { Button } from "../../atoms/Button/Button.js";
+import { Figure } from "../../atoms/Figure/Figure.js";
+import { IconButton } from "../../atoms/IconButton/IconButton.js";
 import { Overlay } from "../../atoms/Overlay/Overlay.js";
+import { ButtonBase } from "../../atoms/ButtonBase/ButtonBase.js";
 import type { ZoomableImageProps } from "./ZoomableImage.type.js";
 
 /**
- * Inline image with lightbox zoom (parity with moto125-ui ZoomableImage).
- * Look & feel via atom `variant` / `size` — no Tailwind or `classes` wiring here.
+ * Inline image with lightbox zoom — composes Figure, Overlay, IconButton, Image.
  */
 export function ZoomableImage({
   src,
@@ -43,11 +42,18 @@ export function ZoomableImage({
 
   return (
     <>
-      <Box
+      <ButtonBase
         component="span"
-        variant="zoomTrigger"
         role="button"
         tabIndex={0}
+        focusRing="light"
+        sx={{
+          position: "relative",
+          display: "inlineBlock",
+          maxWidth: "full",
+          my: "md",
+          cursor: "zoomIn",
+        }}
         onKeyDown={(e: React.KeyboardEvent) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
@@ -64,12 +70,12 @@ export function ZoomableImage({
         <Image
           src={src}
           alt={alt}
-          variant="zoomThumb"
           loading="lazy"
           decoding="async"
           className={className}
+          sx={{ height: "auto", hoverScale: "subtle" }}
         />
-      </Box>
+      </ButtonBase>
 
       <Overlay
         open={open}
@@ -78,27 +84,37 @@ export function ZoomableImage({
         aria-modal="true"
         aria-label="Imagen a pantalla completa"
       >
-        <Box
-          component="figure"
-          variant="zoomFigure"
+        <Figure
+          sx={{
+            maxHeight: "viewport95",
+            maxWidthViewport: "viewport95",
+          }}
+          caption={alt || undefined}
+          captionSx={{ color: "whiteSoft" }}
           onClick={(e: React.MouseEvent) => e.stopPropagation()}
         >
-          <Image src={src} alt={alt} variant="lightbox" draggable={false} />
-          <Button
+          <Image
+            src={src}
+            alt={alt}
+            draggable={false}
+            fit="contain"
+            sx={{
+              maxHeight: "viewport95",
+              maxWidthViewport: "viewport95",
+              shadow: "xl",
+            }}
+          />
+          <IconButton
             type="button"
-            size="lightboxClose"
-            variant="text"
+            variant="overlay"
+            size="medium"
             onClick={closeLightbox}
             aria-label="Cerrar imagen"
+            sx={{ position: "absolute", top: "0", right: "0" }}
           >
             ✕
-          </Button>
-          {alt ? (
-            <Text component="figcaption" variant="lightboxCaption">
-              {alt}
-            </Text>
-          ) : null}
-        </Box>
+          </IconButton>
+        </Figure>
       </Overlay>
     </>
   );

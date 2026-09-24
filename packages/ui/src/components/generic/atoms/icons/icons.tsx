@@ -3,8 +3,6 @@ import { cn } from "../../../../utils/cn.js";
 
 type IconProps = React.SVGProps<SVGSVGElement> & {
   size?: number;
-  /** Rotates on parent `group/dropdown` hover/focus. */
-  variant?: "default" | "navDropdown";
 };
 
 export function MenuIcon({ size = 20, ...props }: IconProps) {
@@ -28,7 +26,7 @@ export function CloseIcon({ size = 20, className, ...props }: IconProps) {
       height={size}
       viewBox="0 0 24 24"
       aria-hidden="true"
-      className={cn("mx-auto", className)}
+      className={cn(className)}
       {...props}
     >
       <path
@@ -53,23 +51,14 @@ export function SearchIcon({ size = 18, ...props }: IconProps) {
   );
 }
 
-export function ChevronDownIcon({
-  size = 16,
-  variant = "default",
-  className,
-  ...props
-}: IconProps) {
+export function ChevronDownIcon({ size = 16, className, ...props }: IconProps) {
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 20 20"
       aria-hidden="true"
-      className={cn(
-        variant === "navDropdown" &&
-          "shrink-0 transition-transform group-hover/dropdown:rotate-180 group-focus-within/dropdown:rotate-180",
-        className,
-      )}
+      className={cn("shrink-0", className)}
       {...props}
     >
       <path

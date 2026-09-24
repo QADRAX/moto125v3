@@ -1,7 +1,6 @@
 import * as React from "react";
 import { cn } from "../../../../utils/cn.js";
 import { sxToClassName } from "../../../../utils/sx.js";
-import { boxVariants } from "./Box.util.js";
 import type { BoxProps } from "./Box.type.js";
 
 export const Box = React.forwardRef(function Box(
@@ -13,7 +12,6 @@ export const Box = React.forwardRef(function Box(
     className,
     classes,
     sx,
-    variant = "plain",
     children,
     ...rest
   } = props;
@@ -21,12 +19,7 @@ export const Box = React.forwardRef(function Box(
   return (
     <Component
       ref={ref as never}
-      className={cn(
-        boxVariants({ variant }),
-        sxToClassName(sx),
-        classes?.root,
-        className,
-      )}
+      className={cn(sxToClassName(sx), classes?.root, className)}
       {...rest}
     >
       {children}

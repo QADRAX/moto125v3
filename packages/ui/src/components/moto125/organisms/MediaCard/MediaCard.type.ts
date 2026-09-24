@@ -1,11 +1,10 @@
 import type * as React from "react";
-import type { VariantProps } from "class-variance-authority";
-import type { BoxProps } from "../../../generic/atoms/Box/Box.type.js";
+import type { CardProps } from "../../../generic/atoms/Card/Card.type.js";
 import type { ImageProps } from "../../../generic/atoms/Image/Image.type.js";
 import type { HeadingProps } from "../../../generic/atoms/Heading/Heading.type.js";
 import type { TextProps } from "../../../generic/atoms/Text/Text.type.js";
 import type { AnchorProps } from "../../../generic/atoms/Anchor/Anchor.type.js";
-import type { mediaCardVariants } from "./MediaCard.util.js";
+import type { BadgeProps } from "../../../generic/atoms/Badge/Badge.type.js";
 
 export type MediaCardItem = {
   href: string;
@@ -34,16 +33,19 @@ export type MediaCardClasses = {
   badge?: string;
 };
 
-export type MediaCardOwnProps = VariantProps<typeof mediaCardVariants> & {
+export type MediaCardOwnProps = {
   item: MediaCardItem;
+  variant?: "elevation" | "outlined" | "flat";
+  layout?: "media" | "logo";
+  size?: "small" | "medium" | "large";
   slots?: MediaCardSlots;
   slotProps?: {
-    root?: BoxProps;
+    root?: Partial<CardProps>;
     link?: AnchorProps;
     media?: ImageProps;
     title?: HeadingProps;
     meta?: TextProps;
-    badge?: BoxProps;
+    badge?: BadgeProps;
   };
   classes?: MediaCardClasses;
   className?: string;

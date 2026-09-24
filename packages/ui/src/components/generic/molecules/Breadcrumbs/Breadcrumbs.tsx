@@ -17,18 +17,29 @@ export function Breadcrumbs({
   return (
     <Text
       component="nav"
-      variant="breadcrumbs"
+      variant="caption"
       aria-label="Breadcrumb"
       className={cn(classes?.root, className)}
     >
-      <Box component="ol" variant="breadcrumbsList">
+      <Box
+        component="ol"
+        sx={{
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          gap: "sm",
+          listStyle: "none",
+          m: "none",
+          p: "none",
+        }}
+      >
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
             <Box
               component="li"
               key={`${item.label}-${index}`}
-              variant="breadcrumbItem"
+              sx={{ display: "flex", alignItems: "center", gap: "sm" }}
               className={classes?.item}
             >
               {index > 0 ? (

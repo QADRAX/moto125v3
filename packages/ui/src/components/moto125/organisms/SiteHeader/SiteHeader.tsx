@@ -30,11 +30,26 @@ export function SiteHeader({
     <Box
       component="header"
       id={id}
-      variant={sticky ? "siteHeaderFixed" : "siteHeader"}
+      sx={
+        sticky
+          ? {
+              position: "fixed",
+              inset: "x0",
+              top: "0",
+              zIndex: "header",
+              bg: "white",
+              border: "primaryThick",
+            }
+          : {
+              zIndex: "header",
+              bg: "white",
+              border: "primaryThick",
+            }
+      }
       className={cn(className)}
     >
-      <Box variant="pageGutter">
-        <Box variant="mobileOnly">
+      <Box sx={{ pageGutter: true }}>
+        <Box sx={{ visibleUntil: "md" }}>
           <MobileHeaderBar
             siteName={siteName}
             logoUrl={logoUrl}
@@ -44,15 +59,22 @@ export function SiteHeader({
           />
         </Box>
 
-        <Box variant="desktopOnly">
-          <Box variant="headerBar">
+        <Box sx={{ visibleFrom: "md", width: "full" }}>
+          <Box
+            sx={{
+              height: "header",
+              display: "flex",
+              alignItems: "center",
+              gap: "md",
+            }}
+          >
             <HeaderBrand
               siteName={siteName}
               logoUrl={logoUrl}
               logoAlt={logoAlt}
               size="bar"
             />
-            <Box variant="headerFill">
+            <Box sx={{ flex: 1, minWidth: 0 }}>
               <HeaderNav
                 items={navItems}
                 align="center"
@@ -72,7 +94,7 @@ export function SiteHeader({
     <>
       {bar}
       {/* Reserve space so content is not hidden under the fixed bar */}
-      <Box aria-hidden variant="headerSpacer" />
+      <Box aria-hidden sx={{ height: "header" }} />
     </>
   );
 }

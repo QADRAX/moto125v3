@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "../../../../utils/cn.js";
-import { textVariants } from "./Text.util.js";
+import { sxToClassName } from "../../../../utils/sx.js";
+import { textVariants } from "./Text.variants.js";
 import type { TextProps } from "./Text.type.js";
 
 export const Text = React.forwardRef(function Text(
@@ -11,6 +12,7 @@ export const Text = React.forwardRef(function Text(
     component: Component = "p",
     className,
     classes,
+    sx,
     variant,
     children,
     ...rest
@@ -19,7 +21,12 @@ export const Text = React.forwardRef(function Text(
   return (
     <Component
       ref={ref as never}
-      className={cn(textVariants({ variant }), classes?.root, className)}
+      className={cn(
+        textVariants({ variant }),
+        sxToClassName(sx),
+        classes?.root,
+        className,
+      )}
       {...rest}
     >
       {children}

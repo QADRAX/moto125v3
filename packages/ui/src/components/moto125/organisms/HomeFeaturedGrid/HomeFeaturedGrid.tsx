@@ -7,12 +7,12 @@ export function HomeFeaturedGrid({ hero, items, className }: HomeFeaturedGridPro
     <Box
       component="section"
       aria-label="Destacados"
-      variant="pageWide"
+      sx={{ mx: "auto", maxWidth: "pageWide" }}
       className={className}
     >
       <FeaturedMediaCard item={hero} size="hero" />
       {items.length > 0 ? (
-        <Box variant="homeFeaturedGrid">
+        <Box sx={{ mt: "xs", display: "grid", gridCols: "featured", gap: "xs" }}>
           {items.map((item) => (
             <FeaturedMediaCard key={item.href} item={item} size="small" />
           ))}

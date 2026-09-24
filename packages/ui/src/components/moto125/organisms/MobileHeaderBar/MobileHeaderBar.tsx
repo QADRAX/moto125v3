@@ -17,7 +17,17 @@ export function MobileHeaderBar({
   className,
 }: MobileHeaderBarProps) {
   return (
-    <Box variant="headerBarMobile" className={cn(className)}>
+    <Box
+      sx={{
+        height: "header",
+        px: "md",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "between",
+        bg: "white",
+      }}
+      className={cn(className)}
+    >
       <HeaderBrand
         siteName={siteName}
         logoUrl={logoUrl}
@@ -27,7 +37,13 @@ export function MobileHeaderBar({
       <Button
         type="button"
         variant="text"
-        size="iconGhost"
+        size="icon"
+        sx={{
+          bg: "white",
+          hoverBg: "subtle",
+          border: "none",
+          cursor: "pointer",
+        }}
         aria-label="Abrir menú"
         aria-controls="mobile-drawer"
         aria-expanded={menuOpen}

@@ -28,23 +28,45 @@ export function SiteFooter({
   return (
     <Root
       component="footer"
-      variant="siteFooter"
+      sx={{
+        border: "primaryTop",
+        mt: "section",
+        bg: "surface",
+      }}
       {...slotProps?.root}
       className={cn(classes?.root, className, slotProps?.root?.className)}
     >
-      <Box variant="pageGutterY">
+      <Box sx={{ pageGutterY: true }}>
         <Stack direction="row" gap="lg" wrap justify="between">
-          <Box variant="footerBrandStack">
+          <Box sx={{ maxWidth: "md" }}>
             <Stack gap="sm">
-              <Link href="/" variant="brand">
+              <Link
+                href="/"
+                variant="inherit"
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "md",
+                  noUnderline: true,
+                  color: "inherit",
+                }}
+              >
                 {logoUrl ? (
                   <Image
                     src={logoUrl}
                     alt={logoAlt ?? siteName}
-                    variant="footerLogo"
+                    sx={{ height: "logo", width: "auto" }}
                   />
                 ) : null}
-                <Text component="span" variant="brand">
+                <Text
+                  component="span"
+                  variant="body"
+                  sx={{
+                    font: "heading",
+                    fontWeight: "bold",
+                    color: "heading",
+                  }}
+                >
                   {siteName}
                 </Text>
               </Link>
@@ -55,7 +77,12 @@ export function SiteFooter({
           </Box>
           <Stack gap="sm">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} variant="footer">
+              <Link
+                key={link.href}
+                href={link.href}
+                variant="default"
+                sx={{ fontSize: "sm" }}
+              >
                 {link.label}
               </Link>
             ))}
@@ -68,14 +95,27 @@ export function SiteFooter({
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="footer"
+                variant="default"
+                sx={{ fontSize: "sm" }}
               >
                 {link.label}
               </Link>
             ))}
           </Stack>
         </Stack>
-        <Box variant="siteFooterBottom">
+        <Box
+          sx={{
+            mt: "xl",
+            pt: "md",
+            border: "bDefault",
+            fontSize: "sm",
+            color: "muted",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "md",
+            justifyContent: "between",
+          }}
+        >
           <Text component="span" variant="caption">
             © {year} {siteName}
           </Text>
@@ -89,7 +129,8 @@ export function SiteFooter({
                     href={bottom.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    variant="footer"
+                    variant="default"
+                    sx={{ fontSize: "sm" }}
                   >
                     GitHub
                   </Link>

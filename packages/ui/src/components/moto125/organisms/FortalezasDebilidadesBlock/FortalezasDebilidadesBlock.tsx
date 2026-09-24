@@ -21,37 +21,100 @@ export function FortalezasDebilidadesBlock({
   if (maxRows === 0) return null;
 
   return (
-    <Box component="section" variant="section" className={className}>
+    <Box component="section" sx={{ mt: "lg" }} className={className}>
       <SectionHeader>{title}</SectionHeader>
 
-      <Box variant="tableScroll">
-        <Box component="table" variant="prosConsTable">
+      <Box sx={{ overflow: "xAuto", maxWidth: "md", mx: "auto" }}>
+        <Box
+          component="table"
+          sx={{ width: "full", borderCollapse: "collapse", shadow: "sm" }}
+        >
           <Box component="thead">
-            <Box component="tr" variant="prosConsHead">
-              <Box component="th" variant="prosConsTh">
-                <Box variant="prosConsIconRow">
+            <Box component="tr" sx={{ bg: "surface" }}>
+              <Box
+                component="th"
+                sx={{
+                  width: "half",
+                  py: "sm",
+                  px: "md",
+                  textAlign: "left",
+                  fontWeight: "semibold",
+                  border: "bDefault",
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "inlineFlex",
+                    alignItems: "center",
+                    gap: "sm",
+                  }}
+                >
                   <Box
                     component="span"
                     aria-hidden
-                    variant="statusChipOk"
+                    sx={{
+                      display: "inlineFlex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      rounded: "full",
+                      bg: "success",
+                      color: "white",
+                      fontSize: "xs",
+                      fontWeight: "bold",
+                    }}
+                    style={{ width: 20, height: 20 }}
                   >
                     ✓
                   </Box>
-                  <Text component="span" variant="emphasis">
+                  <Text
+                    component="span"
+                    variant="body"
+                    sx={{ m: "none", fontWeight: "semibold", color: "heading" }}
+                  >
                     Pros
                   </Text>
                 </Box>
               </Box>
-              <Box component="th" variant="prosConsTh">
-                <Box variant="prosConsIconRow">
+              <Box
+                component="th"
+                sx={{
+                  width: "half",
+                  py: "sm",
+                  px: "md",
+                  textAlign: "left",
+                  fontWeight: "semibold",
+                  border: "bDefault",
+                }}
+              >
+                <Box
+                  sx={{
+                    display: "inlineFlex",
+                    alignItems: "center",
+                    gap: "sm",
+                  }}
+                >
                   <Box
                     component="span"
                     aria-hidden
-                    variant="statusChipBad"
+                    sx={{
+                      display: "inlineFlex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      rounded: "full",
+                      bg: "danger",
+                      color: "white",
+                      fontSize: "xs",
+                      fontWeight: "bold",
+                    }}
+                    style={{ width: 20, height: 20 }}
                   >
                     ✕
                   </Box>
-                  <Text component="span" variant="emphasis">
+                  <Text
+                    component="span"
+                    variant="body"
+                    sx={{ m: "none", fontWeight: "semibold", color: "heading" }}
+                  >
                     Contras
                   </Text>
                 </Box>
@@ -65,10 +128,16 @@ export function FortalezasDebilidadesBlock({
                 key={i}
                 sx={{ bg: i % 2 === 0 ? "surface" : "surface2" }}
               >
-                <Box component="td" variant="prosConsTd">
+                <Box
+                  component="td"
+                  sx={{ py: "sm", px: "md", border: "bDefault", verticalAlign: "top" }}
+                >
                   {pros[i]?.value ?? ""}
                 </Box>
-                <Box component="td" variant="prosConsTd">
+                <Box
+                  component="td"
+                  sx={{ py: "sm", px: "md", border: "bDefault", verticalAlign: "top" }}
+                >
                   {cons[i]?.value ?? ""}
                 </Box>
               </Box>

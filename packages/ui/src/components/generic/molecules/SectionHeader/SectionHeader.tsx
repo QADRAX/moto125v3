@@ -17,24 +17,46 @@ export function SectionHeader({
 
   return (
     <Root
-      variant="sectionHeaderRoot"
+      sx={{ border: "default", bg: "surface", mb: "md" }}
       {...slotProps?.root}
       className={cn(classes?.root, slotProps?.root?.className)}
     >
-      <Box variant="sectionHeaderRow">
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "between",
+          gap: "sm",
+        }}
+      >
         <Title
           level={2}
-          context="sectionHeader"
+          sx={{ m: "none", fontSize: "lg", fontWeight: "bold", textTransform: "uppercase" }}
           {...slotProps?.title}
           className={cn(classes?.title, slotProps?.title?.className)}
         >
-          <Box component="span" variant="sectionHeaderTitle">
+          <Box
+            component="span"
+            sx={{
+              display: "inlineBlock",
+              bg: "primary",
+              color: "white",
+              px: "sm",
+              py: "sm",
+            }}
+          >
             {children}
           </Box>
         </Title>
         {action ? (
           <Action
-            variant="sectionHeaderAction"
+            sx={{
+              shrink: 0,
+              fontSize: "xs",
+              font: "heading",
+              textTransform: "uppercase",
+            }}
+            style={{ marginRight: 12 }}
             {...slotProps?.action}
             className={cn(classes?.action, slotProps?.action?.className)}
           >

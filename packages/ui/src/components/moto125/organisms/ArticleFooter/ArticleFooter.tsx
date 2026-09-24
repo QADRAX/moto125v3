@@ -13,10 +13,10 @@ export function ArticleFooter({ article, className }: ArticleFooterProps) {
   return (
     <Box
       component="footer"
-      variant="sectionSpaced"
+      sx={{ mt: "section", spaceY: "md" }}
       className={className}
     >
-      <Box variant="badgeRow">
+      <Box sx={{ display: "flex", flexWrap: "wrap", gap: "sm" }}>
         {article.tags.map((t) => (
           <Badge key={t.id} variant="outlined" color="default">
             {t.Value ?? "#tag"}

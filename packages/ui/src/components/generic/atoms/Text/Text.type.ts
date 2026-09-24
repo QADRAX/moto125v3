@@ -1,11 +1,12 @@
 import type * as React from "react";
-import type { VariantProps } from "class-variance-authority";
 import type { PolymorphicProps } from "../../../../types/polymorphic.js";
-import type { textVariants } from "./Text.util.js";
+import type { Sx } from "../../../../utils/sx.js";
+import type { TextVariantProps } from "./Text.variants.js";
 
-export type TextOwnProps = VariantProps<typeof textVariants> & {
+export type TextOwnProps = TextVariantProps & {
   className?: string;
   classes?: { root?: string };
+  sx?: Sx;
 };
 
 export type TextProps<C extends React.ElementType = "p"> = PolymorphicProps<

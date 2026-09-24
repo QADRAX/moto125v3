@@ -22,12 +22,19 @@ export function YouTubeEmbed({
   return (
     <Box className={className}>
       <Box
-        variant="videoFrame"
+        sx={{ position: "relative", width: "full", aspectRatio: "video" }}
         onClick={() => onPlayClick?.({ src, embedUrl })}
       >
         <Box
           component="iframe"
-          variant="videoIframe"
+          sx={{
+            position: "absolute",
+            left: "0",
+            top: "0",
+            height: "full",
+            width: "full",
+            border: "none",
+          }}
           src={embedUrl}
           title={title}
           loading="lazy"

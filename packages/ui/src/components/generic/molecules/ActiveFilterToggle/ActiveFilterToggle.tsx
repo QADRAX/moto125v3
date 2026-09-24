@@ -16,7 +16,13 @@ export function ActiveFilterToggle({
   return (
     <Box
       component="label"
-      variant="filterRoot"
+      sx={{
+        display: "inlineFlex",
+        alignItems: "center",
+        gap: "sm",
+        cursor: "pointer",
+        select: "none",
+      }}
       className={cn(classes?.root, className)}
     >
       <Box
@@ -25,15 +31,37 @@ export function ActiveFilterToggle({
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        variant="switchTrack"
+        sx={{
+          position: "relative",
+          rounded: "full",
+          transition: "colors",
+          bg: checked ? "primary" : "surface2",
+          border: "none",
+          p: "none",
+          cursor: "pointer",
+        }}
+        style={{ width: 40, height: 24 }}
         className={classes?.track}
       >
         <Box
-          variant={checked ? "switchThumbOn" : "switchThumb"}
+          sx={{
+            position: "absolute",
+            rounded: "full",
+            bg: "white",
+            shadow: "sm",
+            transition: "transform",
+          }}
+          style={{
+            top: 2,
+            left: 2,
+            width: 20,
+            height: 20,
+            transform: checked ? "translateX(16px)" : undefined,
+          }}
           className={classes?.thumb}
         />
       </Box>
-      <Text component="span" variant="filterLabel" className={classes?.label}>
+      <Text component="span" variant="caption" className={classes?.label}>
         {label}
       </Text>
     </Box>

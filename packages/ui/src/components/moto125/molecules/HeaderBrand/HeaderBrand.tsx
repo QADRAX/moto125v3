@@ -34,7 +34,14 @@ export function HeaderBrand({
     <Anchor
       component={Link}
       href={href}
-      variant="brand"
+      variant="inherit"
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        gap: "md",
+        noUnderline: true,
+        color: "inherit",
+      }}
       className={cn(className)}
       aria-label={siteName}
       onClick={onNavigate}
@@ -43,7 +50,7 @@ export function HeaderBrand({
         <Image
           src={logoUrl}
           alt={logoAlt ?? siteName}
-          variant="brandLogo"
+          sx={{ display: "block", width: "auto", maxWidth: "brand" }}
           style={{ height: px, width: "auto" }}
           width={Math.round(px * 4)}
           height={px}
@@ -53,7 +60,16 @@ export function HeaderBrand({
           draggable={false}
         />
       ) : (
-        <Text component="span" variant={size === "bar" ? "brandBar" : "brand"}>
+        <Text
+          component="span"
+          variant="body"
+          sx={{
+            font: "heading",
+            fontWeight: "bold",
+            color: "heading",
+            fontSize: size === "bar" ? "lg" : "base",
+          }}
+        >
           {siteName}
         </Text>
       )}

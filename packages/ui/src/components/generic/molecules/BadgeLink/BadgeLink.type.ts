@@ -1,7 +1,7 @@
 import type * as React from "react";
 import type { VariantProps } from "class-variance-authority";
 import type { AnchorProps } from "../../atoms/Anchor/Anchor.type.js";
-import type { badgeVariants } from "../../atoms/Badge/Badge.util.js";
+import type { badgeVariants } from "../../atoms/Badge/Badge.variants.js";
 
 export type BadgeLinkOwnProps = VariantProps<typeof badgeVariants> & {
   href: string;

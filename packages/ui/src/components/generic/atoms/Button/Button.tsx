@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "../../../../utils/cn.js";
-import { buttonVariants } from "./Button.util.js";
+import { sxToClassName } from "../../../../utils/sx.js";
+import { buttonVariants } from "./Button.variants.js";
 import type { ButtonProps } from "./Button.type.js";
 
 export const Button = React.forwardRef(function Button(
@@ -11,6 +12,7 @@ export const Button = React.forwardRef(function Button(
     component: Component = "button",
     className,
     classes,
+    sx,
     variant,
     size,
     color,
@@ -22,7 +24,12 @@ export const Button = React.forwardRef(function Button(
   return (
     <Component
       ref={ref as never}
-      className={cn(buttonVariants({ variant, size, color }), classes?.root, className)}
+      className={cn(
+        buttonVariants({ variant, size, color }),
+        sxToClassName(sx),
+        classes?.root,
+        className,
+      )}
       disabled={Component === "button" ? disabled : undefined}
       aria-disabled={disabled || undefined}
       {...rest}

@@ -61,7 +61,7 @@ export function ArticleContent({
       })}
 
       {youtubeLink ? (
-        <Box component="section" variant="articleSection">
+        <Box component="section" sx={{ mb: "lg", spaceY: "md" }}>
           <SectionHeader>Vídeo de Youtube</SectionHeader>
           <YouTubeEmbed src={youtubeLink} title={youtubeTitle ?? "Vídeo"} />
         </Box>
@@ -70,9 +70,16 @@ export function ArticleContent({
       {motos?.length ? (
         <Box component="section">
           <SectionHeader>Motos de este artículo</SectionHeader>
-          <Box variant="articleMediaRow">
+          <Box
+            sx={{
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "center",
+              gap: "md",
+            }}
+          >
             {motos.map((m) => (
-              <Box key={m.documentId ?? m.id} variant="articleMediaItem">
+              <Box key={m.documentId ?? m.id} sx={{ width: "full", maxWidth: "card" }}>
                 <MotoMediaCard moto={m} />
               </Box>
             ))}
@@ -83,9 +90,16 @@ export function ArticleContent({
       {companies?.length ? (
         <Box component="section">
           <SectionHeader>Marcas de este artículo</SectionHeader>
-          <Box variant="articleMediaRow">
+          <Box
+            sx={{
+              display: "flex",
+              flexWrap: "wrap",
+              justifyContent: "center",
+              gap: "md",
+            }}
+          >
             {companies.map((c) => (
-              <Box key={c.documentId ?? c.id} variant="articleMediaItem">
+              <Box key={c.documentId ?? c.id} sx={{ width: "full", maxWidth: "card" }}>
                 <CompanyMediaCard company={c} />
               </Box>
             ))}

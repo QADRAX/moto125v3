@@ -3,12 +3,29 @@ import { Heading } from "../../atoms/Heading/Heading.js";
 import { Text } from "../../atoms/Text/Text.js";
 import { Box } from "../../atoms/Box/Box.js";
 import { Anchor } from "../../atoms/Anchor/Anchor.js";
-import { anchorVariants } from "../../atoms/Anchor/Anchor.util.js";
 import { ZoomableImage } from "../ZoomableImage/ZoomableImage.js";
 import { mediaUrl } from "../../../../utils/mediaUrl.js";
-import { cn } from "../../../../utils/cn.js";
 import { useUi } from "../../../../contexts/UiProvider/index.js";
 import * as React from "react";
+import type { Sx } from "../../../../utils/sx.js";
+
+const proseLinkSx: Sx = {
+  color: "primary",
+  underline: true,
+  opacity: "soft",
+};
+
+const proseHeadingLinkSx: Sx = {
+  color: "heading",
+  underline: true,
+};
+
+const proseHeadingSx = {
+  1: { mt: "lg", fontSize: "3xl", fontWeight: "bold" },
+  2: { mt: "lg", fontSize: "2xl", fontWeight: "bold" },
+  3: { mt: "lg", fontSize: "xl", fontWeight: "bold" },
+  4: { mt: "md", fontSize: "lg", fontWeight: "semibold" },
+} as const satisfies Record<1 | 2 | 3 | 4, Sx>;
 
 function MdLink({
   href,
@@ -22,8 +39,7 @@ function MdLink({
   }
 
   const isHeadingAnchor = href.startsWith("#");
-  const variant = isHeadingAnchor ? ("proseHeading" as const) : ("prose" as const);
-  const linkClass = cn(anchorVariants({ variant }), className);
+  const sx = isHeadingAnchor ? proseHeadingLinkSx : proseLinkSx;
 
   let external = false;
   try {
@@ -40,7 +56,9 @@ function MdLink({
     return (
       <Anchor
         href={href}
-        variant={variant}
+        variant="default"
+        underline="always"
+        sx={sx}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
         className={className}
@@ -52,36 +70,49 @@ function MdLink({
   }
 
   return (
-    <Link href={href} className={linkClass} {...rest}>
+    <Anchor
+      component={Link as React.ElementType}
+      href={href}
+      variant="default"
+      underline="always"
+      sx={sx}
+      className={className}
+      {...rest}
+    >
       {children}
-    </Link>
+    </Anchor>
   );
 }
 
-/** react-markdown component map — semantic atom APIs only (no Tailwind utilities). */
+/** react-markdown component map — atom + sx only (no domain CVA). */
 export const mdComponents: Components = {
   h1: ({ children, ...props }) => (
-    <Heading level={1} context="prose" {...(props as object)}>
+    <Heading level={1} sx={proseHeadingSx[1]} {...(props as object)}>
       {children}
     </Heading>
   ),
   h2: ({ children, ...props }) => (
-    <Heading level={2} context="prose" {...(props as object)}>
+    <Heading level={2} sx={proseHeadingSx[2]} {...(props as object)}>
       {children}
     </Heading>
   ),
   h3: ({ children, ...props }) => (
-    <Heading level={3} context="prose" {...(props as object)}>
+    <Heading level={3} sx={proseHeadingSx[3]} {...(props as object)}>
       {children}
     </Heading>
   ),
   h4: ({ children, ...props }) => (
-    <Heading level={4} context="prose" {...(props as object)}>
+    <Heading level={4} sx={proseHeadingSx[4]} {...(props as object)}>
       {children}
     </Heading>
   ),
   p: ({ children, ...props }) => (
-    <Text component="p" variant="prose" {...(props as object)}>
+    <Text
+      component="p"
+      variant="body"
+      sx={{ my: "md", leading: "relaxed" }}
+      {...(props as object)}
+    >
       {children}
     </Text>
   ),
@@ -160,7 +191,10 @@ export const mdComponents: Components = {
     const txt = String(children).replace(/\n$/, "");
     const lang = /language-([\w-]+)/.exec(className || "")?.[1];
     return (
-      <Box component="pre" sx={{ my: "md", overflow: "xAuto", bgCode: true, p: "md", color: "code" }}>
+      <Box
+        component="pre"
+        sx={{ my: "md", overflow: "xAuto", bg: "code", p: "md", color: "code" }}
+      >
         <Box component="code" classes={{ root: lang ? `language-${lang}` : undefined }}>
           {txt}
         </Box>

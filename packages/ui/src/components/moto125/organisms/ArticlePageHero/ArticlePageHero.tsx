@@ -25,7 +25,7 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
     metaParts.push({
       key: "date",
       node: (
-        <Text component="span" variant="onDarkFaint">
+        <Text component="span" variant="caption" sx={{ color: "whiteFaint", fontSize: "sm" }}>
           {date}
         </Text>
       ),
@@ -35,8 +35,8 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
     metaParts.push({
       key: "author",
       node: (
-        <Text component="span" variant="onDarkMuted">
-          <Text component="strong" variant="onDarkMuted">
+        <Text component="span" variant="caption" sx={{ color: "whiteMuted", fontSize: "sm" }}>
+          <Text component="strong" variant="caption" sx={{ color: "whiteMuted", fontWeight: "semibold" }}>
             Autor del texto:
           </Text>{" "}
           {article.authorText}
@@ -48,8 +48,8 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
     metaParts.push({
       key: "photos",
       node: (
-        <Text component="span" variant="onDarkMuted">
-          <Text component="strong" variant="onDarkMuted">
+        <Text component="span" variant="caption" sx={{ color: "whiteMuted", fontSize: "sm" }}>
+          <Text component="strong" variant="caption" sx={{ color: "whiteMuted", fontWeight: "semibold" }}>
             Fotos:
           </Text>{" "}
           {article.authorPhotos}
@@ -61,8 +61,8 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
     metaParts.push({
       key: "action",
       node: (
-        <Text component="span" variant="onDarkMuted">
-          <Text component="strong" variant="onDarkMuted">
+        <Text component="span" variant="caption" sx={{ color: "whiteMuted", fontSize: "sm" }}>
+          <Text component="strong" variant="caption" sx={{ color: "whiteMuted", fontWeight: "semibold" }}>
             Acción:
           </Text>{" "}
           {article.authorAction}
@@ -86,11 +86,11 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
   return (
     <Box
       component="header"
-      variant="pageWide"
+      sx={{ mx: "auto", maxWidth: "pageWide" }}
       className={className}
     >
       <Box
-        variant="heroMedia"
+        sx={{ position: "relative", display: "block" }}
         aria-label={title}
         style={{
           height: "clamp(260px, 45vw, 700px)",
@@ -104,18 +104,50 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
       >
         <Box
           aria-hidden
-          variant="heroOverlay"
+          sx={{ absoluteFill: true, pointerEvents: "none", opacity: "soft" }}
           style={{
             background:
               "linear-gradient(180deg, rgba(0,0,0,0.00) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.75) 100%)",
           }}
         />
-        <Box variant="heroCaption">
-          <Text component="h1" variant="heroTitle">
+        <Box
+          sx={{
+            position: "absolute",
+            inset: "x0",
+            bottom: "0",
+            p: "md",
+          }}
+        >
+          <Text
+            component="h1"
+            variant="body"
+            sx={{
+              m: "none",
+              font: "heading",
+              fontWeight: "bold",
+              color: "white",
+              fontSize: "hero",
+              leading: "tight",
+              textTransform: "uppercase",
+              dropShadow: true,
+            }}
+          >
             {title}
           </Text>
           {metaParts.length > 0 ? (
-            <Text component="p" variant="heroMeta">
+            <Text
+              component="p"
+              variant="caption"
+              sx={{
+                mt: "sm",
+                mb: "none",
+                color: "whiteMuted",
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                gap: "sm",
+              }}
+            >
               {metaParts.map((part, i) => (
                 <React.Fragment key={part.key}>
                   {i > 0 ? (

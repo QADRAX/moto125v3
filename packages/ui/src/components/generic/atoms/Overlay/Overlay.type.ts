@@ -1,13 +1,12 @@
 import type * as React from "react";
 import type { PolymorphicProps } from "../../../../types/polymorphic.js";
 import type { Sx } from "../../../../utils/sx.js";
+import type { OverlayVariantProps } from "./Overlay.variants.js";
 
-export type OverlayOwnProps = {
+export type OverlayOwnProps = OverlayVariantProps & {
   className?: string;
   classes?: { root?: string };
   sx?: Sx;
-  /** Scrim + center content (lightbox). */
-  variant?: "scrim" | "backdrop";
   open?: boolean;
   onClose?: () => void;
   children?: React.ReactNode;

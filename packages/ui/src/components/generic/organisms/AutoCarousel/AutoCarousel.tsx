@@ -60,7 +60,11 @@ export function AutoCarousel({
   });
 
   return (
-    <Box variant="carouselBleed" className={className} aria-label={ariaLabel}>
+    <Box
+      sx={{ position: "relative", mx: "bleed" }}
+      className={className}
+      aria-label={ariaLabel}
+    >
       <CarouselList
         ref={listRef}
         snapping={snap && !draggingMouse && !inertiaRunning}
@@ -71,7 +75,7 @@ export function AutoCarousel({
             component="li"
             key={i}
             data-index={i}
-            variant="carouselSlide"
+            sx={{ snap: "start", flexNone: true, width: "carouselSlide" }}
             onClick={handleCardClick}
           >
             {child}

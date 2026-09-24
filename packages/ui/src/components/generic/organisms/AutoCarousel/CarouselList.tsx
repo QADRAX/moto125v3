@@ -20,8 +20,14 @@ export const CarouselList = forwardRef<
       ref={ref}
       role="list"
       tabIndex={0}
-      variant="carouselList"
-      sx={{ cursor: draggingMouse ? "grabbing" : "grab" }}
+      sx={{
+        display: "flex",
+        gap: "md",
+        overflow: "xAuto",
+        pb: "sm",
+        select: "none",
+        cursor: draggingMouse ? "grabbing" : "grab",
+      }}
       style={{
         touchAction: "pan-x",
         scrollSnapType: snapping ? "x mandatory" : "none",

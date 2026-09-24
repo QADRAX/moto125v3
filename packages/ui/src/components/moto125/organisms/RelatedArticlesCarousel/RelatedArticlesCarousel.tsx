@@ -25,11 +25,22 @@ export function RelatedArticlesCarousel({
 
   return (
     <Box className={className}>
-      <Box variant="sectionSpaced">
+      <Box sx={{ mt: "section", spaceY: "md" }}>
         <Container>
           <SectionHeader
             action={
-              <Anchor href={moreHref} variant="seeAll">
+              <Anchor
+                href={moreHref}
+                variant="default"
+                underline="hover"
+                sx={{
+                  inlineFrom: "sm",
+                  fontSize: "sm",
+                  font: "heading",
+                  textTransform: "uppercase",
+                  color: "primary",
+                }}
+              >
                 {moreLabel}
               </Anchor>
             }

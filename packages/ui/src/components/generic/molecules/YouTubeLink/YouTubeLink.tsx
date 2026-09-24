@@ -28,6 +28,17 @@ export function YouTubeLink({
     }
   };
 
+  const sx = {
+    display: "inlineFlex" as const,
+    alignItems: "center" as const,
+    justifyContent: "center" as const,
+    color: "white" as const,
+    cursor: "pointer" as const,
+    bg: "transparent" as const,
+    border: "none" as const,
+    p: "none" as const,
+  };
+
   if (as === "a") {
     return (
       <Box
@@ -36,7 +47,7 @@ export function YouTubeLink({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={ariaLabel}
-        variant="youtubeLink"
+        sx={sx}
         className={className}
         onClick={handleClick}
         style={{ width: size, height: size }}
@@ -51,7 +62,7 @@ export function YouTubeLink({
       component="button"
       type="button"
       aria-label={ariaLabel}
-      variant="youtubeLinkButton"
+      sx={sx}
       className={className}
       onClick={handleClick}
       onMouseDown={(e: React.MouseEvent) => e.stopPropagation()}

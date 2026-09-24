@@ -3,8 +3,12 @@
 import * as React from "react";
 import { Box } from "../../../generic/atoms/Box/Box.js";
 import { Button } from "../../../generic/atoms/Button/Button.js";
+import { IconButton } from "../../../generic/atoms/IconButton/IconButton.js";
+import { Overlay } from "../../../generic/atoms/Overlay/Overlay.js";
+import { Dialog } from "../../../generic/atoms/Dialog/Dialog.js";
+import { TextField } from "../../../generic/atoms/TextField/TextField.js";
+import { VisuallyHidden } from "../../../generic/atoms/VisuallyHidden/VisuallyHidden.js";
 import { SearchIcon } from "../../../generic/atoms/icons/icons.js";
-import { Portal } from "../../../generic/atoms/Portal/Portal.js";
 import { cn } from "../../../../utils/cn.js";
 import type { HeaderSearchProps } from "./HeaderSearch.type.js";
 
@@ -57,70 +61,85 @@ export function HeaderSearch({
   };
 
   return (
-    <Box component="li" variant="navSearchItem" className={cn(className)}>
-      <Button
+    <Box
+      component="li"
+      className={cn(className)}
+      sx={{ position: "relative", display: "flex", alignItems: "center" }}
+    >
+      <IconButton
         type="button"
-        variant="navSearch"
+        variant="ghost"
+        size="comfortable"
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls="header-search-dialog"
         onClick={() => setOpen(true)}
       >
         <SearchIcon />
-        <Box component="span" variant="srOnly">
-          Buscar
-        </Box>
-      </Button>
+        <VisuallyHidden>Buscar</VisuallyHidden>
+      </IconButton>
 
       {open ? (
-        <Portal>
-          <Button
-            type="button"
-            variant="scrim"
+        <>
+          <Overlay
+            variant="backdrop"
+            open
+            onClose={() => setOpen(false)}
             aria-hidden="true"
-            onClick={() => setOpen(false)}
           />
-          <Box
+          <Dialog
             id="header-search-dialog"
-            role="dialog"
-            aria-modal="true"
+            open
+            placement="topCenter"
             aria-label="Buscar"
-            variant="searchPanel"
           >
-            <Box component="form" onSubmit={submit} variant="searchForm">
-              <Box variant="searchFieldWrap">
-                <Box
-                  component="input"
-                  ref={inputRef as never}
-                  type="search"
-                  name="q"
-                  placeholder={placeholder}
-                  autoComplete="off"
-                  value={q}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                    setQ(e.target.value)
-                  }
-                  variant="searchInput"
-                  aria-label="Buscar"
-                />
-                <Box component="span" variant="searchIconSlot">
-                  <SearchIcon />
-                </Box>
-              </Box>
-              <Button type="submit" variant="dialog">
+            <Box
+              component="form"
+              onSubmit={submit}
+              sx={{ display: "flex", alignItems: "center", gap: "sm" }}
+            >
+              <TextField
+                ref={inputRef}
+                type="search"
+                name="q"
+                placeholder={placeholder}
+                autoComplete="off"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                aria-label="Buscar"
+                endAdornment={<SearchIcon />}
+              />
+              <Button
+                type="submit"
+                variant="outlined"
+                size="small"
+                sx={{
+                  font: "body",
+                  fontWeight: "normal",
+                  fontSize: "sm",
+                  textTransform: "normalCase",
+                }}
+              >
                 Buscar
               </Button>
               <Button
                 type="button"
-                variant="dialog"
+                variant="outlined"
+                size="small"
                 onClick={() => setOpen(false)}
                 aria-label="Cerrar"
+                sx={{
+                  font: "body",
+                  fontWeight: "normal",
+                  fontSize: "sm",
+                  textTransform: "normalCase",
+                }}
               >
                 Cerrar
               </Button>
             </Box>
-          </Box>
-        </Portal>
+          </Dialog>
+        </>
       ) : null}
     </Box>
   );
