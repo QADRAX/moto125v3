@@ -7,7 +7,6 @@ import remarkSmartypants from "remark-smartypants";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { Box } from "../../atoms/Box/Box.js";
-import { cn } from "../../../../utils/cn.js";
 import { mdComponents } from "./md-components.js";
 import type { MarkdownProps } from "./Markdown.type.js";
 
@@ -18,7 +17,7 @@ export function Markdown({ source, className }: MarkdownProps) {
   if (!source) return null;
 
   return (
-    <Box component="section" className={cn("prose max-w-none", className)}>
+    <Box component="section" variant="prose" className={className}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkSmartypants]}
         rehypePlugins={[

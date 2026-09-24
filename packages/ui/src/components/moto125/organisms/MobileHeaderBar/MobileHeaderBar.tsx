@@ -17,12 +17,7 @@ export function MobileHeaderBar({
   className,
 }: MobileHeaderBarProps) {
   return (
-    <Box
-      className={cn(
-        "h-12 px-3 flex items-center justify-between bg-white",
-        className,
-      )}
-    >
+    <Box variant="headerBarMobile" className={cn(className)}>
       <HeaderBrand
         siteName={siteName}
         logoUrl={logoUrl}
@@ -32,7 +27,7 @@ export function MobileHeaderBar({
       <Button
         type="button"
         variant="text"
-        className="inline-flex items-center justify-center w-10 h-10 !p-0 bg-white hover:bg-black/5"
+        size="iconGhost"
         aria-label="Abrir menú"
         aria-controls="mobile-drawer"
         aria-expanded={menuOpen}

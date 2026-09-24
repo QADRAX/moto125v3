@@ -1,6 +1,11 @@
 import * as React from "react";
+import { cn } from "../../../../utils/cn.js";
 
-type IconProps = React.SVGProps<SVGSVGElement> & { size?: number };
+type IconProps = React.SVGProps<SVGSVGElement> & {
+  size?: number;
+  /** Rotates on parent `group/dropdown` hover/focus. */
+  variant?: "default" | "navDropdown";
+};
 
 export function MenuIcon({ size = 20, ...props }: IconProps) {
   return (
@@ -16,9 +21,16 @@ export function MenuIcon({ size = 20, ...props }: IconProps) {
   );
 }
 
-export function CloseIcon({ size = 20, ...props }: IconProps) {
+export function CloseIcon({ size = 20, className, ...props }: IconProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" {...props}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className={cn("mx-auto", className)}
+      {...props}
+    >
       <path
         d="M6 6l12 12M18 6L6 18"
         stroke="currentColor"
@@ -41,9 +53,25 @@ export function SearchIcon({ size = 18, ...props }: IconProps) {
   );
 }
 
-export function ChevronDownIcon({ size = 16, ...props }: IconProps) {
+export function ChevronDownIcon({
+  size = 16,
+  variant = "default",
+  className,
+  ...props
+}: IconProps) {
   return (
-    <svg width={size} height={size} viewBox="0 0 20 20" aria-hidden="true" {...props}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      className={cn(
+        variant === "navDropdown" &&
+          "shrink-0 transition-transform group-hover/dropdown:rotate-180 group-focus-within/dropdown:rotate-180",
+        className,
+      )}
+      {...props}
+    >
       <path
         d="M5.5 7.5l4.5 4 4.5-4"
         stroke="currentColor"

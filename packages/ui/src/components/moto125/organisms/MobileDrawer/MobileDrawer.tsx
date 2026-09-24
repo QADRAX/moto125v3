@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Box } from "../../../generic/atoms/Box/Box.js";
 import { Button } from "../../../generic/atoms/Button/Button.js";
-import { Text } from "../../../generic/atoms/Text/Text.js";
+import { Anchor } from "../../../generic/atoms/Anchor/Anchor.js";
 import { useUi } from "../../../../contexts/UiProvider/UiProvider.js";
 import { Portal } from "../../../generic/atoms/Portal/Portal.js";
 import { HeaderBrand } from "../../molecules/HeaderBrand/HeaderBrand.js";
@@ -46,8 +46,7 @@ export function MobileDrawer({
       {open ? (
         <Button
           type="button"
-          variant="text"
-          className="md:hidden fixed inset-0 z-[990] !p-0 bg-black/30 rounded-none"
+          variant="drawerScrim"
           aria-hidden="true"
           onClick={onClose}
         />
@@ -56,17 +55,14 @@ export function MobileDrawer({
       <Box
         component="aside"
         id="mobile-drawer"
-        className={cn(
-          "md:hidden fixed z-[1000] inset-y-0 left-0 w-72 max-w-[85%] bg-white border-r border-[var(--color-border)] shadow-[var(--shadow-md)] flex flex-col transition-transform duration-200",
-          open ? "translate-x-0" : "-translate-x-full pointer-events-none",
-          className,
-        )}
+        variant={open ? "drawerPanel" : "drawerPanelClosed"}
+        className={cn(className)}
         role="dialog"
         aria-modal="true"
         aria-label="Menú principal"
         aria-hidden={!open}
       >
-        <Box className="h-12 flex items-center justify-between px-3 border-b border-[var(--color-border)]">
+        <Box variant="drawerHeader">
           <HeaderBrand
             siteName={siteName}
             logoUrl={logoUrl}
@@ -77,67 +73,56 @@ export function MobileDrawer({
           <Button
             type="button"
             variant="outlined"
-            className="w-10 h-10 !p-0"
+            size="icon"
             aria-label="Cerrar menú"
             onClick={onClose}
           >
-            <CloseIcon className="mx-auto" />
+            <CloseIcon />
           </Button>
         </Box>
 
-        <Box
-          component="nav"
-          className="p-2 overflow-y-auto font-heading uppercase"
-        >
-          <Box
-            component="ul"
-            className="space-y-1 m-0 p-0 list-none [&_a]:uppercase [&_button]:uppercase"
-          >
+        <Box component="nav" variant="drawerNav">
+          <Box component="ul" variant="drawerList">
             <Box component="li">
-              <Link
+              <Anchor
+                component={Link}
                 href={searchHref}
-                className="flex items-center gap-2 px-3 py-2 hover:bg-black/5 transition no-underline text-inherit"
+                variant="drawerItem"
                 onClick={onClose}
               >
                 <SearchIcon />
-                <Text component="span" className="m-0">
-                  Buscar
-                </Text>
-              </Link>
+                Buscar
+              </Anchor>
             </Box>
             {items.map((item) =>
               item.children?.length ? (
                 <Box component="li" key={item.key}>
-                  <Text
-                    component="div"
-                    variant="caption"
-                    className="pt-2 pb-1 px-3 text-xs font-semibold uppercase tracking-wide"
-                  >
-                    {item.label}
-                  </Text>
-                  <Box component="ul" className="m-0 p-0 list-none">
+                  <Box variant="drawerSectionLabel">{item.label}</Box>
+                  <Box component="ul" variant="unstyledList">
                     {item.children.map((c) => (
                       <Box component="li" key={c.key}>
-                        <Link
+                        <Anchor
+                          component={Link}
                           href={c.href}
-                          className="block px-3 py-2 hover:bg-black/5 transition no-underline text-inherit"
+                          variant="drawerItem"
                           onClick={onClose}
                         >
                           {c.label}
-                        </Link>
+                        </Anchor>
                       </Box>
                     ))}
                   </Box>
                 </Box>
               ) : (
                 <Box component="li" key={item.key}>
-                  <Link
+                  <Anchor
+                    component={Link}
                     href={item.href!}
-                    className="block px-3 py-2 hover:bg-black/5 transition no-underline text-inherit"
+                    variant="drawerItem"
                     onClick={onClose}
                   >
                     {item.label}
-                  </Link>
+                  </Anchor>
                 </Box>
               ),
             )}

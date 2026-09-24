@@ -5,12 +5,12 @@ import { Box } from "../../atoms/Box/Box.js";
 import { Image } from "../../atoms/Image/Image.js";
 import { Text } from "../../atoms/Text/Text.js";
 import { Button } from "../../atoms/Button/Button.js";
-import { Portal } from "../../atoms/Portal/Portal.js";
-import { cn } from "../../../../utils/cn.js";
+import { Overlay } from "../../atoms/Overlay/Overlay.js";
 import type { ZoomableImageProps } from "./ZoomableImage.type.js";
 
 /**
  * Inline image with lightbox zoom (parity with moto125-ui ZoomableImage).
+ * Look & feel via atom `variant` / `size` — no Tailwind or `classes` wiring here.
  */
 export function ZoomableImage({
   src,
@@ -45,6 +45,7 @@ export function ZoomableImage({
     <>
       <Box
         component="span"
+        variant="zoomTrigger"
         role="button"
         tabIndex={0}
         onKeyDown={(e: React.KeyboardEvent) => {
@@ -59,64 +60,46 @@ export function ZoomableImage({
           openLightbox();
         }}
         onDragStart={(e: React.DragEvent) => e.preventDefault()}
-        className={cn(
-          "relative inline-block max-w-full my-4 cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-white/70",
-        )}
       >
         <Image
           src={src}
           alt={alt}
+          variant="zoomThumb"
           loading="lazy"
           decoding="async"
-          className={cn(
-            "max-w-full h-auto transition-transform duration-200 ease-out hover:scale-[1.01]",
-            className,
-          )}
+          className={className}
         />
       </Box>
 
-      {open ? (
-        <Portal>
-          <Box
-            component="div"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Imagen a pantalla completa"
-            className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/90"
+      <Overlay
+        open={open}
+        onClose={closeLightbox}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Imagen a pantalla completa"
+      >
+        <Box
+          component="figure"
+          variant="zoomFigure"
+          onClick={(e: React.MouseEvent) => e.stopPropagation()}
+        >
+          <Image src={src} alt={alt} variant="lightbox" draggable={false} />
+          <Button
+            type="button"
+            size="lightboxClose"
+            variant="text"
             onClick={closeLightbox}
+            aria-label="Cerrar imagen"
           >
-            <Box
-              component="figure"
-              className="relative max-h-[95vh] max-w-[95vw] p-0 m-0"
-              onClick={(e: React.MouseEvent) => e.stopPropagation()}
-            >
-              <Image
-                src={src}
-                alt={alt}
-                draggable={false}
-                className="max-h-[95vh] max-w-[95vw] object-contain shadow-2xl"
-              />
-              <Button
-                type="button"
-                onClick={closeLightbox}
-                aria-label="Cerrar imagen"
-                className="absolute -top-3 -right-3 h-9 w-9 !p-0 rounded-full bg-white/95 text-black shadow-md hover:bg-white"
-              >
-                ✕
-              </Button>
-              {alt ? (
-                <Text
-                  component="figcaption"
-                  variant="caption"
-                  className="mt-3 text-center text-white/80"
-                >
-                  {alt}
-                </Text>
-              ) : null}
-            </Box>
-          </Box>
-        </Portal>
-      ) : null}
+            ✕
+          </Button>
+          {alt ? (
+            <Text component="figcaption" variant="lightboxCaption">
+              {alt}
+            </Text>
+          ) : null}
+        </Box>
+      </Overlay>
     </>
   );
 }

@@ -4,7 +4,15 @@ import { Anchor } from "../../../generic/atoms/Anchor/Anchor.js";
 import { Heading } from "../../../generic/atoms/Heading/Heading.js";
 import { Text } from "../../../generic/atoms/Text/Text.js";
 import { cn } from "../../../../utils/cn.js";
-import { darkenHoverGradient, featuredPresets } from "./FeaturedMediaCard.util.js";
+import {
+  darkenHoverGradient,
+  featuredMediaCardBadgeVariants,
+  featuredMediaCardCaptionVariants,
+  featuredMediaCardLinkVariants,
+  featuredMediaCardMetaVariants,
+  featuredMediaCardTitleVariants,
+  featuredSizeStyles,
+} from "./FeaturedMediaCard.util.js";
 import type { FeaturedMediaCardProps } from "./FeaturedMediaCard.type.js";
 
 export function FeaturedMediaCard({
@@ -13,28 +21,22 @@ export function FeaturedMediaCard({
   className,
   classes,
 }: FeaturedMediaCardProps) {
-  const P = featuredPresets[size];
+  const styles = featuredSizeStyles[size];
   const TitleTag = size === "hero" ? 2 : 3;
 
   return (
     <Box
       component="article"
-      className={cn(
-        "relative w-full overflow-hidden border border-[var(--color-border)]",
-        classes?.root,
-        className,
-      )}
+      variant="featuredRoot"
+      className={cn(classes?.root, className)}
     >
       <Anchor
         href={item.href}
         aria-label={item.title}
-        className={cn(
-          "group relative block hover-primary focus-primary",
-          classes?.link,
-        )}
+        className={cn(featuredMediaCardLinkVariants(), classes?.link)}
         style={{
-          height: P.height,
-          maxHeight: P.maxHeight,
+          height: styles.height,
+          maxHeight: styles.maxHeight,
           backgroundImage: item.imageUrl ? `url(${item.imageUrl})` : undefined,
           backgroundSize: "cover",
           backgroundPosition: "center",
@@ -44,37 +46,41 @@ export function FeaturedMediaCard({
       >
         <Box
           aria-hidden
-          className="absolute inset-0 pointer-events-none opacity-90"
-          style={{ background: P.gradient }}
+          variant="heroOverlay"
+          style={{ background: styles.gradient }}
         />
         <Box
           aria-hidden
-          className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          variant="heroOverlayHover"
           style={{ background: darkenHoverGradient }}
         />
 
-        <Box
-          className={cn(
-            "absolute inset-x-0 bottom-0 transform-gpu transition-transform duration-300 group-hover:translate-x-1 sm:group-hover:translate-x-2",
-            P.overlayPadding,
-          )}
-        >
+        <Box className={featuredMediaCardCaptionVariants({ size })}>
           <Heading
             level={TitleTag}
-            className={cn("m-0", P.titleClass, classes?.title)}
+            className={cn(
+              featuredMediaCardTitleVariants({ size }),
+              classes?.title,
+            )}
           >
             {item.title}
           </Heading>
           {(item.meta || item.badgeLabel) && (
             <Text
               component="p"
-              className={cn("mt-1 flex items-center m-0", P.dateClass, classes?.meta)}
+              className={cn(
+                featuredMediaCardMetaVariants({ size }),
+                classes?.meta,
+              )}
             >
               {item.meta}
               {item.badgeLabel ? (
                 <Text
                   component="span"
-                  className={cn(P.badgeClass, classes?.badge)}
+                  className={cn(
+                    featuredMediaCardBadgeVariants({ size }),
+                    classes?.badge,
+                  )}
                 >
                   {item.badgeLabel}
                 </Text>

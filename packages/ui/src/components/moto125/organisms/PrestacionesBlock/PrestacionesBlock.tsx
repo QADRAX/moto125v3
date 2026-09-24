@@ -5,7 +5,6 @@ import type { ArticlePrestaciones } from "@moto125/domain-types";
 import { Box } from "../../../generic/atoms/Box/Box.js";
 import { Text } from "../../../generic/atoms/Text/Text.js";
 import { SectionHeader } from "../../../generic/molecules/SectionHeader/SectionHeader.js";
-import { cn } from "../../../../utils/cn.js";
 import type { PrestacionesBlockProps } from "./PrestacionesBlock.type.js";
 
 const LABELS: Record<string, string> = {
@@ -35,51 +34,33 @@ export function PrestacionesBlock({
   if (!rows.length) return null;
 
   return (
-    <Box component="section" className={cn("mt-6", className)}>
+    <Box component="section" variant="section" className={className}>
       <SectionHeader>Prestaciones</SectionHeader>
 
-      <Text variant="muted" className="my-2 text-sm italic">
+      <Text variant="italicNote">
         Los datos de esta prueba han sido medidos en{" "}
-        <Text component="strong" className="m-0 font-semibold text-[var(--color-heading)]">
+        <Text component="strong" variant="emphasis">
           moto125.cc
         </Text>{" "}
         con nuestro propio equipo de telemetría y no proceden de terceros.
       </Text>
 
-      <Box className="md:hidden py-4">
-        <Box
-          component="ul"
-          role="list"
-          className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(140px,1fr))] m-0 p-0 list-none"
-        >
+      <Box variant="specMobile">
+        <Box component="ul" role="list" variant="specGrid">
           {rows.map(([k, v]) => {
             const label = LABELS[k] ?? k;
             return (
-              <Box
-                component="li"
-                key={k}
-                className="border border-[var(--color-border)] bg-[var(--color-surface)] p-3 text-center shadow-sm"
-              >
-                <Text
-                  variant="caption"
-                  className="m-0 text-[10px] uppercase tracking-wide"
-                >
-                  {label}
-                </Text>
-                <Text className="mt-1 mb-0 text-base font-semibold">
-                  {String(v)}
-                </Text>
+              <Box component="li" key={k} variant="specCard">
+                <Text variant="specLabel">{label}</Text>
+                <Text variant="specValue">{String(v)}</Text>
               </Box>
             );
           })}
         </Box>
       </Box>
 
-      <Box className="hidden md:block overflow-x-auto py-4">
-        <Box
-          component="table"
-          className="w-full text-center border-separate border-spacing-0 overflow-hidden shadow-sm"
-        >
+      <Box variant="specDesktop">
+        <Box component="table" variant="specTable">
           <Box component="tbody">
             {rows.map(([k, v], i) => {
               const label =
@@ -88,23 +69,12 @@ export function PrestacionesBlock({
                 <Box
                   component="tr"
                   key={k}
-                  className={
-                    i % 2 === 0
-                      ? "bg-[var(--color-surface)]"
-                      : "bg-[var(--color-surface-2,#fafafa)]"
-                  }
+                  sx={{ bg: i % 2 === 0 ? "surface" : "surface2" }}
                 >
-                  <Box
-                    component="th"
-                    scope="row"
-                    className="w-1/2 py-3 px-4 font-medium border-b border-[var(--color-border)]"
-                  >
+                  <Box component="th" scope="row" variant="specTh">
                     {label}
                   </Box>
-                  <Box
-                    component="td"
-                    className="py-3 px-4 font-semibold border-b border-[var(--color-border)]"
-                  >
+                  <Box component="td" variant="specTd">
                     {String(v)}
                   </Box>
                 </Box>

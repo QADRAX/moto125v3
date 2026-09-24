@@ -15,42 +15,44 @@ export function Breadcrumbs({
   const Link = slots?.link ?? Anchor;
 
   return (
-    <Box
+    <Text
       component="nav"
+      variant="breadcrumbs"
       aria-label="Breadcrumb"
-      className={cn("text-sm", classes?.root, className)}
+      className={cn(classes?.root, className)}
     >
-      <Box component="ol" className="flex flex-wrap items-center gap-2 list-none m-0 p-0">
+      <Box component="ol" variant="breadcrumbsList">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
           return (
             <Box
               component="li"
               key={`${item.label}-${index}`}
-              className={cn("flex items-center gap-2", classes?.item)}
+              variant="breadcrumbItem"
+              className={classes?.item}
             >
               {index > 0 ? (
-                <Text
+                <Box
                   component="span"
-                  variant="muted"
-                  className={cn("select-none", classes?.separator)}
+                  sx={{ select: "none", color: "muted" }}
+                  className={classes?.separator}
                 >
                   /
-                </Text>
+                </Box>
               ) : null}
               {item.href && !isLast ? (
                 <Link href={item.href} {...slotProps?.link}>
                   {item.label}
                 </Link>
               ) : (
-                <Text component="span" className="text-[var(--color-heading)]">
+                <Box component="span" sx={{ color: "heading" }}>
                   {item.label}
-                </Text>
+                </Box>
               )}
             </Box>
           );
         })}
       </Box>
-    </Box>
+    </Text>
   );
 }

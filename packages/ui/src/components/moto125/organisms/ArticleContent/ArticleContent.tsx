@@ -6,7 +6,6 @@ import { SectionHeader } from "../../../generic/molecules/SectionHeader/SectionH
 import { Markdown } from "../../../generic/molecules/Markdown/Markdown.js";
 import { YouTubeEmbed } from "../../../generic/molecules/YouTubeEmbed/YouTubeEmbed.js";
 import { Stack } from "../../../generic/atoms/Stack/Stack.js";
-import { cn } from "../../../../utils/cn.js";
 import { FortalezasDebilidadesBlock } from "../FortalezasDebilidadesBlock/FortalezasDebilidadesBlock.js";
 import { PrestacionesBlock } from "../PrestacionesBlock/PrestacionesBlock.js";
 import { MotoMediaCard } from "../MotoMediaCard/MotoMediaCard.js";
@@ -30,7 +29,7 @@ export function ArticleContent({
   }
 
   return (
-    <Stack gap="lg" className={cn("space-y-6", className)}>
+    <Stack gap="lg" className={className}>
       {(blocks ?? []).map((block) => {
         switch (block.__component) {
           case "article-content.text-content":
@@ -62,7 +61,7 @@ export function ArticleContent({
       })}
 
       {youtubeLink ? (
-        <Box component="section" className="mb-6 space-y-3">
+        <Box component="section" variant="articleSection">
           <SectionHeader>Vídeo de Youtube</SectionHeader>
           <YouTubeEmbed src={youtubeLink} title={youtubeTitle ?? "Vídeo"} />
         </Box>
@@ -71,12 +70,9 @@ export function ArticleContent({
       {motos?.length ? (
         <Box component="section">
           <SectionHeader>Motos de este artículo</SectionHeader>
-          <Box className="flex flex-wrap justify-center gap-4">
+          <Box variant="articleMediaRow">
             {motos.map((m) => (
-              <Box
-                key={m.documentId ?? m.id}
-                className="w-full max-w-[300px]"
-              >
+              <Box key={m.documentId ?? m.id} variant="articleMediaItem">
                 <MotoMediaCard moto={m} />
               </Box>
             ))}
@@ -87,12 +83,9 @@ export function ArticleContent({
       {companies?.length ? (
         <Box component="section">
           <SectionHeader>Marcas de este artículo</SectionHeader>
-          <Box className="flex flex-wrap justify-center gap-4">
+          <Box variant="articleMediaRow">
             {companies.map((c) => (
-              <Box
-                key={c.documentId ?? c.id}
-                className="w-full max-w-[300px]"
-              >
+              <Box key={c.documentId ?? c.id} variant="articleMediaItem">
                 <CompanyMediaCard company={c} />
               </Box>
             ))}

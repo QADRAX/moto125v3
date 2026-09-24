@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { Box } from "../../atoms/Box/Box.js";
-import { cn } from "../../../../utils/cn.js";
 import { normalizeYouTube } from "../../../../utils/normalizeYouTube.js";
 import type { YouTubeEmbedProps } from "./YouTubeEmbed.type.js";
 
@@ -21,14 +20,14 @@ export function YouTubeEmbed({
   if (!embedUrl) return null;
 
   return (
-    <Box className={cn(className)}>
+    <Box className={className}>
       <Box
-        className="relative w-full"
-        style={{ paddingBottom: "56.25%" }}
+        variant="videoFrame"
         onClick={() => onPlayClick?.({ src, embedUrl })}
       >
-        <iframe
-          className="absolute left-0 top-0 h-full w-full border-0"
+        <Box
+          component="iframe"
+          variant="videoIframe"
           src={embedUrl}
           title={title}
           loading="lazy"

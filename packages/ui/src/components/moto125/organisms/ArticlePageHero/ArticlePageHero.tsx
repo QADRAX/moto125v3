@@ -1,9 +1,8 @@
 import * as React from "react";
 import { Box } from "../../../generic/atoms/Box/Box.js";
-import { Heading } from "../../../generic/atoms/Heading/Heading.js";
+import { Text } from "../../../generic/atoms/Text/Text.js";
 import { Badge } from "../../../generic/atoms/Badge/Badge.js";
 import { YouTubeLink } from "../../../generic/molecules/YouTubeLink/YouTubeLink.js";
-import { cn } from "../../../../utils/cn.js";
 import type { ArticlePageHeroProps } from "./ArticlePageHero.type.js";
 
 function formatDate(iso?: string | null) {
@@ -26,9 +25,9 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
     metaParts.push({
       key: "date",
       node: (
-        <Box component="span" className="text-white/85">
+        <Text component="span" variant="onDarkFaint">
           {date}
-        </Box>
+        </Text>
       ),
     });
   }
@@ -36,12 +35,12 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
     metaParts.push({
       key: "author",
       node: (
-        <Box component="span" className="text-white/90">
-          <Box component="span" className="font-semibold">
+        <Text component="span" variant="onDarkMuted">
+          <Text component="strong" variant="onDarkMuted">
             Autor del texto:
-          </Box>{" "}
+          </Text>{" "}
           {article.authorText}
-        </Box>
+        </Text>
       ),
     });
   }
@@ -49,12 +48,12 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
     metaParts.push({
       key: "photos",
       node: (
-        <Box component="span" className="text-white/90">
-          <Box component="span" className="font-semibold">
+        <Text component="span" variant="onDarkMuted">
+          <Text component="strong" variant="onDarkMuted">
             Fotos:
-          </Box>{" "}
+          </Text>{" "}
           {article.authorPhotos}
-        </Box>
+        </Text>
       ),
     });
   }
@@ -62,12 +61,12 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
     metaParts.push({
       key: "action",
       node: (
-        <Box component="span" className="text-white/90">
-          <Box component="span" className="font-semibold">
+        <Text component="span" variant="onDarkMuted">
+          <Text component="strong" variant="onDarkMuted">
             Acción:
-          </Box>{" "}
+          </Text>{" "}
           {article.authorAction}
-        </Box>
+        </Text>
       ),
     });
   }
@@ -80,21 +79,18 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
   if (typeName) {
     metaParts.push({
       key: "type",
-      node: (
-        <Badge color="primary" className="uppercase text-xs">
-          {typeName}
-        </Badge>
-      ),
+      node: <Badge color="primary">{typeName}</Badge>,
     });
   }
 
   return (
     <Box
       component="header"
-      className={cn("mx-auto max-w-page max-w-screen-xl", className)}
+      variant="pageWide"
+      className={className}
     >
       <Box
-        className="relative block"
+        variant="heroMedia"
         aria-label={title}
         style={{
           height: "clamp(260px, 45vw, 700px)",
@@ -108,30 +104,24 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
       >
         <Box
           aria-hidden
-          className="absolute inset-0 pointer-events-none opacity-90"
+          variant="heroOverlay"
           style={{
             background:
               "linear-gradient(180deg, rgba(0,0,0,0.00) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.75) 100%)",
           }}
         />
-        <Box className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
-          <Heading
-            level={1}
-            className="m-0 font-heading font-bold text-white text-2xl sm:text-3xl md:text-4xl leading-tight uppercase drop-shadow"
-          >
+        <Box variant="heroCaption">
+          <Text component="h1" variant="heroTitle">
             {title}
-          </Heading>
+          </Text>
           {metaParts.length > 0 ? (
-            <Box
-              component="p"
-              className="mt-2 m-0 text-white/90 text-[13px] sm:text-sm flex flex-wrap items-center gap-2"
-            >
+            <Text component="p" variant="heroMeta">
               {metaParts.map((part, i) => (
                 <React.Fragment key={part.key}>
                   {i > 0 ? (
                     <Box
                       component="span"
-                      className="opacity-70 select-none"
+                      sx={{ opacity: "muted", select: "none" }}
                     >
                       |
                     </Box>
@@ -139,7 +129,7 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
                   {part.node}
                 </React.Fragment>
               ))}
-            </Box>
+            </Text>
           ) : null}
         </Box>
       </Box>

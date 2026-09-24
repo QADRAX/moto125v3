@@ -2,6 +2,7 @@
 
 import { forwardRef } from "react";
 import type { PropsWithChildren } from "react";
+import { Box } from "../../atoms/Box/Box.js";
 
 /**
  * Presentational list wrapper for the carousel.
@@ -14,15 +15,13 @@ export const CarouselList = forwardRef<
   }>
 >(function CarouselList({ children, snapping, draggingMouse }, ref) {
   return (
-    <ul
+    <Box
+      component="ul"
       ref={ref}
       role="list"
       tabIndex={0}
-      className={[
-        "flex gap-4 overflow-x-auto pb-2 select-none no-scrollbar",
-        draggingMouse ? "cursor-grabbing" : "cursor-grab",
-        "scroll-px-4",
-      ].join(" ")}
+      variant="carouselList"
+      sx={{ cursor: draggingMouse ? "grabbing" : "grab" }}
       style={{
         touchAction: "pan-x",
         scrollSnapType: snapping ? "x mandatory" : "none",
@@ -31,6 +30,6 @@ export const CarouselList = forwardRef<
       aria-live="polite"
     >
       {children}
-    </ul>
+    </Box>
   );
 });

@@ -1,4 +1,6 @@
 export { cn } from "./utils/cn.js";
+export { sxToClassName } from "./utils/sx.js";
+export type { Sx } from "./utils/sx.js";
 export { mediaUrl } from "./utils/mediaUrl.js";
 export { normalizeYouTube } from "./utils/normalizeYouTube.js";
 export type { NormalizedYouTube } from "./utils/normalizeYouTube.js";

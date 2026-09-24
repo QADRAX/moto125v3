@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { useMemo, useRef, useState, useCallback } from "react";
-import type { ReactNode } from "react";
 import { Box } from "../../atoms/Box/Box.js";
 import { CarouselList } from "./CarouselList.js";
 import { getOffsets, scrollToIndex, handleCardClick } from "./utils.js";
@@ -61,7 +60,7 @@ export function AutoCarousel({
   });
 
   return (
-    <Box className={["relative -mx-4 px-4", className].filter(Boolean).join(" ")} aria-label={ariaLabel}>
+    <Box variant="carouselBleed" className={className} aria-label={ariaLabel}>
       <CarouselList
         ref={listRef}
         snapping={snap && !draggingMouse && !inertiaRunning}
@@ -72,7 +71,7 @@ export function AutoCarousel({
             component="li"
             key={i}
             data-index={i}
-            className="snap-start flex-none w-[260px] sm:w-[300px] lg:w-[340px]"
+            variant="carouselSlide"
             onClick={handleCardClick}
           >
             {child}

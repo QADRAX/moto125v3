@@ -6,7 +6,17 @@ import { Text } from "../../../generic/atoms/Text/Text.js";
 import { Anchor } from "../../../generic/atoms/Anchor/Anchor.js";
 import { Badge } from "../../../generic/atoms/Badge/Badge.js";
 import { cn } from "../../../../utils/cn.js";
-import { mediaCardVariants, mediaHeightBySize } from "./MediaCard.util.js";
+import {
+  mediaCardBadgeVariants,
+  mediaCardBodyVariants,
+  mediaCardImageVariants,
+  mediaCardLinkVariants,
+  mediaCardMediaWrapVariants,
+  mediaCardMetaVariants,
+  mediaCardTitleVariants,
+  mediaCardVariants,
+  mediaHeightBySize,
+} from "./MediaCard.util.js";
 import type { MediaCardProps } from "./MediaCard.type.js";
 
 export function MediaCard({
@@ -27,6 +37,7 @@ export function MediaCard({
   const BadgeSlot = slots?.badge ?? Badge;
   const mediaSize = size ?? "medium";
   const isLogo = layout === "logo";
+  const layoutKey = isLogo ? "logo" : "media";
 
   return (
     <Root
@@ -44,18 +55,13 @@ export function MediaCard({
         aria-label={item.title}
         {...slotProps?.link}
         className={cn(
-          "flex flex-col h-full no-underline text-inherit",
+          mediaCardLinkVariants(),
           classes?.link,
           slotProps?.link?.className,
         )}
       >
         <Box
-          className={cn(
-            "relative w-full overflow-hidden",
-            isLogo
-              ? "flex h-32 items-center justify-center bg-neutral-100"
-              : "bg-[#eee]",
-          )}
+          className={mediaCardMediaWrapVariants({ layout: layoutKey })}
           style={isLogo ? undefined : { height: mediaHeightBySize[mediaSize] }}
         >
           {item.imageUrl ? (
@@ -65,21 +71,19 @@ export function MediaCard({
               loading={mediaSize === "large" ? "eager" : "lazy"}
               {...slotProps?.media}
               className={cn(
-                isLogo
-                  ? "max-h-[70%] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.05]"
-                  : "h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]",
+                mediaCardImageVariants({ layout: layoutKey }),
                 classes?.media,
                 slotProps?.media?.className,
               )}
             />
           ) : isLogo ? (
-            <Box className="h-16 w-24 bg-neutral-200" />
+            <Box variant="mediaPlaceholder" />
           ) : null}
           {item.badgeLabel ? (
             <BadgeSlot
               {...slotProps?.badge}
               className={cn(
-                "absolute top-2 left-2",
+                mediaCardBadgeVariants(),
                 classes?.badge,
                 slotProps?.badge?.className,
               )}
@@ -89,13 +93,13 @@ export function MediaCard({
           ) : null}
         </Box>
 
-        <Box className={cn(isLogo ? "p-4 text-center" : "p-1 flex flex-col flex-1")}>
+        <Box className={mediaCardBodyVariants({ layout: layoutKey })}>
           {!isLogo && item.meta ? (
             <Meta
               component="p"
               {...slotProps?.meta}
               className={cn(
-                "m-0 text-xs text-[#666]",
+                mediaCardMetaVariants({ layout: "media" }),
                 classes?.meta,
                 slotProps?.meta?.className,
               )}
@@ -107,13 +111,7 @@ export function MediaCard({
             level={3}
             {...slotProps?.title}
             className={cn(
-              isLogo
-                ? "m-0 text-base font-semibold tracking-tight"
-                : cn(
-                    "mt-1 mb-2 font-heading font-bold uppercase leading-tight line-clamp-2",
-                    mediaSize === "large" ? "text-2xl" : "text-lg",
-                    "group-hover:text-[var(--color-primary)] transition-colors",
-                  ),
+              mediaCardTitleVariants({ layout: layoutKey, size: mediaSize }),
               classes?.title,
               slotProps?.title?.className,
             )}
@@ -125,7 +123,7 @@ export function MediaCard({
               component="p"
               {...slotProps?.meta}
               className={cn(
-                "mt-1 text-sm opacity-70 line-clamp-2",
+                mediaCardMetaVariants({ layout: "logo" }),
                 classes?.meta,
                 slotProps?.meta?.className,
               )}

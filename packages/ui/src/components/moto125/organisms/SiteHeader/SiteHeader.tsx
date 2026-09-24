@@ -8,9 +8,6 @@ import { MobileHeaderBar } from "../MobileHeaderBar/MobileHeaderBar.js";
 import { cn } from "../../../../utils/cn.js";
 import type { SiteHeaderProps } from "./SiteHeader.type.js";
 
-/** Matches bar height (MobileHeaderBar + desktop row). */
-const HEADER_BAR_H = "h-12";
-
 /**
  * Site header (logo-only, no hero/ad).
  * When sticky, uses fixed positioning so it stays visible while the page scrolls
@@ -33,14 +30,11 @@ export function SiteHeader({
     <Box
       component="header"
       id={id}
-      className={cn(
-        "z-50 bg-white border-b-[3px] border-[var(--color-primary)]",
-        sticky && "fixed inset-x-0 top-0",
-        className,
-      )}
+      variant={sticky ? "siteHeaderFixed" : "siteHeader"}
+      className={cn(className)}
     >
-      <Box className="mx-auto max-w-page px-4 sm:px-6">
-        <Box className="md:hidden">
+      <Box variant="pageGutter">
+        <Box variant="mobileOnly">
           <MobileHeaderBar
             siteName={siteName}
             logoUrl={logoUrl}
@@ -50,15 +44,15 @@ export function SiteHeader({
           />
         </Box>
 
-        <Box className="hidden md:block w-full">
-          <Box className={cn(HEADER_BAR_H, "flex items-center gap-4")}>
+        <Box variant="desktopOnly">
+          <Box variant="headerBar">
             <HeaderBrand
               siteName={siteName}
               logoUrl={logoUrl}
               logoAlt={logoAlt}
               size="bar"
             />
-            <Box className="flex-1 min-w-0">
+            <Box variant="headerFill">
               <HeaderNav
                 items={navItems}
                 align="center"
@@ -78,7 +72,7 @@ export function SiteHeader({
     <>
       {bar}
       {/* Reserve space so content is not hidden under the fixed bar */}
-      <Box aria-hidden className={HEADER_BAR_H} />
+      <Box aria-hidden variant="headerSpacer" />
     </>
   );
 }

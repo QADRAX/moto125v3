@@ -7,7 +7,6 @@ import { Anchor } from "../../../generic/atoms/Anchor/Anchor.js";
 import { SectionHeader } from "../../../generic/molecules/SectionHeader/SectionHeader.js";
 import { AutoCarousel } from "../../../generic/organisms/AutoCarousel/AutoCarousel.js";
 import { ArticleMediaCard } from "../ArticleMediaCard/ArticleMediaCard.js";
-import { cn } from "../../../../utils/cn.js";
 import type { RelatedArticlesCarouselProps } from "./RelatedArticlesCarousel.type.js";
 
 /**
@@ -25,22 +24,21 @@ export function RelatedArticlesCarousel({
   if (!articles.length) return null;
 
   return (
-    <Box className={cn(className)}>
-      <Container className="mt-10">
-        <SectionHeader
-          action={
-            <Anchor
-              href={moreHref}
-              className="hidden sm:inline-block text-sm font-heading uppercase text-[var(--color-primary)] hover:underline"
-            >
-              {moreLabel}
-            </Anchor>
-          }
-        >
-          {title}
-        </SectionHeader>
-      </Container>
-      <Container className="max-w-screen-xl">
+    <Box className={className}>
+      <Box variant="sectionSpaced">
+        <Container>
+          <SectionHeader
+            action={
+              <Anchor href={moreHref} variant="seeAll">
+                {moreLabel}
+              </Anchor>
+            }
+          >
+            {title}
+          </SectionHeader>
+        </Container>
+      </Box>
+      <Container variant="wide">
         <AutoCarousel
           ariaLabel="Artículos relacionados"
           intervalMs={intervalMs}

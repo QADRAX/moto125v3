@@ -3,17 +3,12 @@ import { Heading } from "../../atoms/Heading/Heading.js";
 import { Text } from "../../atoms/Text/Text.js";
 import { Box } from "../../atoms/Box/Box.js";
 import { Anchor } from "../../atoms/Anchor/Anchor.js";
+import { anchorVariants } from "../../atoms/Anchor/Anchor.util.js";
 import { ZoomableImage } from "../ZoomableImage/ZoomableImage.js";
 import { mediaUrl } from "../../../../utils/mediaUrl.js";
+import { cn } from "../../../../utils/cn.js";
 import { useUi } from "../../../../contexts/UiProvider/index.js";
 import * as React from "react";
-
-/** Autolink headings (rehype-autolink-headings wrap) → black + underline, orange on hover. */
-const HEADING_ANCHOR_CLASS =
-  "text-[var(--color-heading)] underline underline-offset-2 hover:text-[var(--color-primary)] transition-colors";
-
-const BODY_LINK_CLASS =
-  "text-[var(--color-primary)] underline underline-offset-2 hover:opacity-90 transition-colors";
 
 function MdLink({
   href,
@@ -27,7 +22,8 @@ function MdLink({
   }
 
   const isHeadingAnchor = href.startsWith("#");
-  const linkClass = isHeadingAnchor ? HEADING_ANCHOR_CLASS : BODY_LINK_CLASS;
+  const variant = isHeadingAnchor ? ("proseHeading" as const) : ("prose" as const);
+  const linkClass = cn(anchorVariants({ variant }), className);
 
   let external = false;
   try {
@@ -44,9 +40,10 @@ function MdLink({
     return (
       <Anchor
         href={href}
+        variant={variant}
         target={external ? "_blank" : undefined}
         rel={external ? "noopener noreferrer" : undefined}
-        className={[linkClass, className].filter(Boolean).join(" ")}
+        className={className}
         {...rest}
       >
         {children}
@@ -55,72 +52,76 @@ function MdLink({
   }
 
   return (
-    <Link
-      href={href}
-      className={[linkClass, className].filter(Boolean).join(" ")}
-      {...rest}
-    >
+    <Link href={href} className={linkClass} {...rest}>
       {children}
     </Link>
   );
 }
 
-/** react-markdown component map — parity with moto125-ui md-components. */
+/** react-markdown component map — semantic atom APIs only (no Tailwind utilities). */
 export const mdComponents: Components = {
   h1: ({ children, ...props }) => (
-    <Heading level={1} className="mt-6 scroll-mt-24 text-3xl font-bold" {...(props as object)}>
+    <Heading level={1} context="prose" {...(props as object)}>
       {children}
     </Heading>
   ),
   h2: ({ children, ...props }) => (
-    <Heading level={2} className="mt-6 scroll-mt-24 text-2xl font-bold" {...(props as object)}>
+    <Heading level={2} context="prose" {...(props as object)}>
       {children}
     </Heading>
   ),
   h3: ({ children, ...props }) => (
-    <Heading level={3} className="mt-6 scroll-mt-24 text-xl font-bold" {...(props as object)}>
+    <Heading level={3} context="prose" {...(props as object)}>
       {children}
     </Heading>
   ),
   h4: ({ children, ...props }) => (
-    <Heading level={4} className="mt-4 scroll-mt-24 text-lg font-semibold" {...(props as object)}>
+    <Heading level={4} context="prose" {...(props as object)}>
       {children}
     </Heading>
   ),
   p: ({ children, ...props }) => (
-    <Text component="p" variant="body" className="my-4 leading-relaxed" {...(props as object)}>
+    <Text component="p" variant="prose" {...(props as object)}>
       {children}
     </Text>
   ),
   ul: ({ children, ...props }) => (
-    <Box component="ul" className="my-4 list-disc pl-6" {...(props as object)}>
+    <Box
+      component="ul"
+      sx={{ my: "md", listStyle: "disc", pl: "lg" }}
+      {...(props as object)}
+    >
       {children}
     </Box>
   ),
   ol: ({ children, ...props }) => (
-    <Box component="ol" className="my-4 list-decimal pl-6" {...(props as object)}>
+    <Box
+      component="ol"
+      sx={{ my: "md", listStyle: "decimal", pl: "lg" }}
+      {...(props as object)}
+    >
       {children}
     </Box>
   ),
   li: ({ children, ...props }) => (
-    <Box component="li" className="my-1" {...(props as object)}>
+    <Box component="li" sx={{ my: "xs" }} {...(props as object)}>
       {children}
     </Box>
   ),
   blockquote: ({ children, ...props }) => (
     <Box
       component="blockquote"
-      className="my-4 border-l-4 border-[var(--color-primary)] pl-4 italic opacity-80"
+      sx={{ my: "md", borderLeft: "primary", pl: "md", italic: true, opacity: "muted" }}
       {...(props as object)}
     >
       {children}
     </Box>
   ),
   table: ({ children, ...props }) => (
-    <Box className="my-4 overflow-x-auto">
+    <Box sx={{ my: "md", overflow: "xAuto" }}>
       <Box
         component="table"
-        className="w-full table-fixed border-collapse"
+        sx={{ width: "full", tableLayout: "fixed", borderCollapse: "collapse" }}
         {...(props as object)}
       >
         {children}
@@ -130,7 +131,7 @@ export const mdComponents: Components = {
   th: ({ children, ...props }) => (
     <Box
       component="th"
-      className="py-2 px-2 sm:px-3 align-top text-left font-medium"
+      sx={{ py: "sm", px: "sm", verticalAlign: "top", textAlign: "left", fontWeight: "medium" }}
       {...(props as object)}
     >
       {children}
@@ -139,7 +140,7 @@ export const mdComponents: Components = {
   td: ({ children, ...props }) => (
     <Box
       component="td"
-      className="py-2 px-2 sm:px-3 align-top"
+      sx={{ py: "sm", px: "sm", verticalAlign: "top" }}
       {...(props as object)}
     >
       {children}
@@ -153,26 +154,14 @@ export const mdComponents: Components = {
   img: ({ src, alt }) => {
     const url = src ? mediaUrl(String(src)) : null;
     if (!url) return null;
-    return (
-      <ZoomableImage
-        src={url}
-        alt={alt ?? ""}
-        className="my-2 w-full max-w-full"
-      />
-    );
+    return <ZoomableImage src={url} alt={alt ?? ""} />;
   },
   code: ({ className, children }) => {
     const txt = String(children).replace(/\n$/, "");
     const lang = /language-([\w-]+)/.exec(className || "")?.[1];
     return (
-      <Box
-        component="pre"
-        className="my-4 overflow-x-auto bg-neutral-950 p-4 text-neutral-100"
-      >
-        <Box
-          component="code"
-          className={lang ? `language-${lang}` : undefined}
-        >
+      <Box component="pre" sx={{ my: "md", overflow: "xAuto", bgCode: true, p: "md", color: "code" }}>
+        <Box component="code" classes={{ root: lang ? `language-${lang}` : undefined }}>
           {txt}
         </Box>
       </Box>

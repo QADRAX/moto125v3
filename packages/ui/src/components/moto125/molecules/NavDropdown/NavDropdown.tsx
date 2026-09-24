@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import { Box } from "../../../generic/atoms/Box/Box.js";
+import { Button } from "../../../generic/atoms/Button/Button.js";
+import { Anchor } from "../../../generic/atoms/Anchor/Anchor.js";
 import { useUi } from "../../../../contexts/UiProvider/UiProvider.js";
 import { ChevronDownIcon } from "../../../generic/atoms/icons/icons.js";
 import { cn } from "../../../../utils/cn.js";
@@ -20,51 +22,25 @@ export function NavDropdown({
   const { Link } = useUi();
 
   return (
-    <Box component="li" className={cn("relative uppercase", className)}>
-      <Box className="group/dropdown relative inline-block">
-        <Box
-          component="button"
-          type="button"
-          className="px-3 py-1.5 hover:bg-black/5 transition flex items-center gap-1 leading-none focus:outline-none focus-visible:ring-2 focus-visible:ring-black/20 bg-transparent border-0 cursor-pointer"
-        >
+    <Box component="li" variant="navItem" className={cn(className)}>
+      <Box variant="navDropdown">
+        <Button type="button" variant="navChrome">
           {(label ?? "Artículos").toUpperCase()}
-          <ChevronDownIcon className="size-4 shrink-0 transition-transform group-hover/dropdown:rotate-180 group-focus-within/dropdown:rotate-180" />
-        </Box>
+          <ChevronDownIcon variant="navDropdown" />
+        </Button>
 
-        <Box
-          className="
-            pointer-events-none opacity-0 translate-y-1
-            group-hover/dropdown:pointer-events-auto
-            group-hover/dropdown:opacity-100
-            group-hover/dropdown:translate-y-0
-            group-focus-within/dropdown:pointer-events-auto
-            group-focus-within/dropdown:opacity-100
-            group-focus-within/dropdown:translate-y-0
-            z-50 transition absolute left-0 top-full mt-2 min-w-56
-            border border-[var(--color-border)] bg-white shadow-[var(--shadow-md)] p-2
-          "
-          tabIndex={-1}
-        >
-          <Box
-            component="ul"
-            className="max-h-[60vh] overflow-auto m-0 p-0 list-none"
-          >
+        <Box variant="navDropdownPanel" tabIndex={-1}>
+          <Box component="ul" variant="navDropdownList">
             {items.length > 0 ? (
               items.map((link) => (
                 <Box component="li" key={link.key}>
-                  <Link
-                    href={link.href}
-                    className="block px-3 py-2 hover:bg-black/5 transition no-underline text-inherit"
-                  >
+                  <Anchor component={Link} href={link.href} variant="navMenuItem">
                     {link.label}
-                  </Link>
+                  </Anchor>
                 </Box>
               ))
             ) : (
-              <Box
-                component="li"
-                className="px-3 py-2 text-sm font-normal normal-case text-[#666]"
-              >
+              <Box component="li" variant="navDropdownEmpty">
                 Sin tipos disponibles
               </Box>
             )}

@@ -28,34 +28,34 @@ export function SiteFooter({
   return (
     <Root
       component="footer"
+      variant="siteFooter"
       {...slotProps?.root}
-      className={cn(
-        "border-t-2 border-[var(--color-primary)] bg-white text-neutral-900 mt-12",
-        classes?.root,
-        className,
-        slotProps?.root?.className,
-      )}
+      className={cn(classes?.root, className, slotProps?.root?.className)}
     >
-      <Box className="mx-auto max-w-page px-4 sm:px-6 py-8">
-        <Stack direction="row" gap="lg" className="flex-wrap justify-between">
-          <Stack gap="sm" className="max-w-md">
-            <Link href="/" className="flex items-center gap-3">
-              {logoUrl ? (
-                <Image src={logoUrl} alt={logoAlt ?? siteName} className="h-8 w-auto" />
+      <Box variant="pageGutterY">
+        <Stack direction="row" gap="lg" wrap justify="between">
+          <Box variant="footerBrandStack">
+            <Stack gap="sm">
+              <Link href="/" variant="brand">
+                {logoUrl ? (
+                  <Image
+                    src={logoUrl}
+                    alt={logoAlt ?? siteName}
+                    variant="footerLogo"
+                  />
+                ) : null}
+                <Text component="span" variant="brand">
+                  {siteName}
+                </Text>
+              </Link>
+              {siteDescription ? (
+                <Text variant="caption">{siteDescription}</Text>
               ) : null}
-              <Text component="span" className="font-heading font-bold text-[var(--color-heading)]">
-                {siteName}
-              </Text>
-            </Link>
-            {siteDescription ? (
-              <Text variant="muted" className="m-0 text-sm">
-                {siteDescription}
-              </Text>
-            ) : null}
-          </Stack>
+            </Stack>
+          </Box>
           <Stack gap="sm">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="text-sm">
+              <Link key={link.href} href={link.href} variant="footer">
                 {link.label}
               </Link>
             ))}
@@ -68,24 +68,29 @@ export function SiteFooter({
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm"
+                variant="footer"
               >
                 {link.label}
               </Link>
             ))}
           </Stack>
         </Stack>
-        <Box className="mt-8 pt-4 border-t border-[var(--color-border)] text-sm text-[var(--color-muted)] flex flex-wrap gap-3 justify-between">
-          <Text component="span" variant="muted" className="m-0 text-sm">
+        <Box variant="siteFooterBottom">
+          <Text component="span" variant="caption">
             © {year} {siteName}
           </Text>
           {bottom?.version ? (
-            <Text component="span" variant="muted" className="m-0 text-sm">
+            <Text component="span" variant="caption">
               v{bottom.version}
               {bottom.repoUrl ? (
                 <>
                   {" · "}
-                  <Link href={bottom.repoUrl} target="_blank" rel="noopener noreferrer">
+                  <Link
+                    href={bottom.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="footer"
+                  >
                     GitHub
                   </Link>
                 </>

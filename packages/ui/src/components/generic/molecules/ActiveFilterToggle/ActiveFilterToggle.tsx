@@ -16,7 +16,8 @@ export function ActiveFilterToggle({
   return (
     <Box
       component="label"
-      className={cn("inline-flex items-center gap-2 cursor-pointer select-none", classes?.root, className)}
+      variant="filterRoot"
+      className={cn(classes?.root, className)}
     >
       <Box
         component="button"
@@ -24,21 +25,15 @@ export function ActiveFilterToggle({
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={cn(
-          "relative w-10 h-6 rounded-full transition-colors",
-          checked ? "bg-[var(--color-primary)]" : "bg-[var(--color-border)]",
-          classes?.track,
-        )}
+        variant="switchTrack"
+        className={classes?.track}
       >
         <Box
-          className={cn(
-            "absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform",
-            checked && "translate-x-4",
-            classes?.thumb,
-          )}
+          variant={checked ? "switchThumbOn" : "switchThumb"}
+          className={classes?.thumb}
         />
       </Box>
-      <Text component="span" className={cn("text-sm", classes?.label)}>
+      <Text component="span" variant="filterLabel" className={classes?.label}>
         {label}
       </Text>
     </Box>

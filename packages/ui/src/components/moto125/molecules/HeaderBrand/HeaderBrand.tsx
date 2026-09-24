@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useUi } from "../../../../contexts/UiProvider/UiProvider.js";
+import { Anchor } from "../../../generic/atoms/Anchor/Anchor.js";
 import { Image } from "../../../generic/atoms/Image/Image.js";
 import { Text } from "../../../generic/atoms/Text/Text.js";
 import { cn } from "../../../../utils/cn.js";
@@ -17,14 +18,6 @@ const SIZE_PX = {
   bar: 32,
 } as const;
 
-const TEXT_SIZES = {
-  sm: "text-lg",
-  md: "text-xl",
-  lg: "text-2xl",
-  xl: "text-3xl",
-  bar: "text-xl",
-} as const;
-
 export function HeaderBrand({
   siteName,
   logoUrl,
@@ -38,9 +31,11 @@ export function HeaderBrand({
   const px = SIZE_PX[size];
 
   return (
-    <Link
+    <Anchor
+      component={Link}
       href={href}
-      className={cn("flex items-center gap-3 shrink-0", className)}
+      variant="brand"
+      className={cn(className)}
       aria-label={siteName}
       onClick={onNavigate}
     >
@@ -48,7 +43,7 @@ export function HeaderBrand({
         <Image
           src={logoUrl}
           alt={logoAlt ?? siteName}
-          className="block w-auto max-w-none"
+          variant="brandLogo"
           style={{ height: px, width: "auto" }}
           width={Math.round(px * 4)}
           height={px}
@@ -58,16 +53,10 @@ export function HeaderBrand({
           draggable={false}
         />
       ) : (
-        <Text
-          component="span"
-          className={cn(
-            TEXT_SIZES[size],
-            "font-heading font-bold text-[var(--color-heading)] leading-none",
-          )}
-        >
+        <Text component="span" variant={size === "bar" ? "brandBar" : "brand"}>
           {siteName}
         </Text>
       )}
-    </Link>
+    </Anchor>
   );
 }

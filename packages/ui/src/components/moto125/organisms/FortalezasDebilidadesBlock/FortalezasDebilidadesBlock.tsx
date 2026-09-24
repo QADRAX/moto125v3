@@ -4,7 +4,6 @@ import * as React from "react";
 import { Box } from "../../../generic/atoms/Box/Box.js";
 import { Text } from "../../../generic/atoms/Text/Text.js";
 import { SectionHeader } from "../../../generic/molecules/SectionHeader/SectionHeader.js";
-import { cn } from "../../../../utils/cn.js";
 import type { FortalezasDebilidadesBlockProps } from "./FortalezasDebilidadesBlock.type.js";
 
 /**
@@ -22,46 +21,37 @@ export function FortalezasDebilidadesBlock({
   if (maxRows === 0) return null;
 
   return (
-    <Box component="section" className={cn("mt-6", className)}>
+    <Box component="section" variant="section" className={className}>
       <SectionHeader>{title}</SectionHeader>
 
-      <Box className="overflow-x-auto max-w-3xl mx-auto">
-        <Box
-          component="table"
-          className="w-full border-collapse shadow-sm"
-        >
+      <Box variant="tableScroll">
+        <Box component="table" variant="prosConsTable">
           <Box component="thead">
-            <Box component="tr" className="bg-[var(--color-surface)]">
-              <Box
-                component="th"
-                className="w-1/2 py-3 px-4 text-left font-semibold border-b border-[var(--color-border)]"
-              >
-                <Box className="inline-flex items-center gap-2">
+            <Box component="tr" variant="prosConsHead">
+              <Box component="th" variant="prosConsTh">
+                <Box variant="prosConsIconRow">
                   <Box
                     component="span"
                     aria-hidden
-                    className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-600 text-white text-xs font-bold"
+                    variant="statusChipOk"
                   >
                     ✓
                   </Box>
-                  <Text component="span" className="m-0 font-semibold">
+                  <Text component="span" variant="emphasis">
                     Pros
                   </Text>
                 </Box>
               </Box>
-              <Box
-                component="th"
-                className="w-1/2 py-3 px-4 text-left font-semibold border-b border-[var(--color-border)]"
-              >
-                <Box className="inline-flex items-center gap-2">
+              <Box component="th" variant="prosConsTh">
+                <Box variant="prosConsIconRow">
                   <Box
                     component="span"
                     aria-hidden
-                    className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-rose-600 text-white text-xs font-bold"
+                    variant="statusChipBad"
                   >
                     ✕
                   </Box>
-                  <Text component="span" className="m-0 font-semibold">
+                  <Text component="span" variant="emphasis">
                     Contras
                   </Text>
                 </Box>
@@ -73,22 +63,12 @@ export function FortalezasDebilidadesBlock({
               <Box
                 component="tr"
                 key={i}
-                className={
-                  i % 2 === 0
-                    ? "bg-[var(--color-surface)]"
-                    : "bg-[var(--color-surface-2,#fafafa)]"
-                }
+                sx={{ bg: i % 2 === 0 ? "surface" : "surface2" }}
               >
-                <Box
-                  component="td"
-                  className="py-3 px-4 border-b border-[var(--color-border)] align-top"
-                >
+                <Box component="td" variant="prosConsTd">
                   {pros[i]?.value ?? ""}
                 </Box>
-                <Box
-                  component="td"
-                  className="py-3 px-4 border-b border-[var(--color-border)] align-top"
-                >
+                <Box component="td" variant="prosConsTd">
                   {cons[i]?.value ?? ""}
                 </Box>
               </Box>

@@ -25,21 +25,19 @@ export function CompactHeader({
 }: CompactHeaderProps) {
   return (
     <Box
-      className={cn(
-        "compact-header bg-white border-b-[3px] border-[var(--color-primary)]",
-        className,
-      )}
+      variant="siteHeader"
+      className={cn("compact-header", className)}
       aria-hidden="true"
     >
-      <Box className="mx-auto max-w-page px-4 sm:px-6">
-        <Box className="h-12 hidden md:flex items-center gap-4">
+      <Box variant="pageGutter">
+        <Box variant="desktopFlex">
           <HeaderBrand
             siteName={siteName}
             logoUrl={logoUrl}
             logoAlt={logoAlt}
             size="bar"
           />
-          <Box className="flex-1 min-w-0">
+          <Box variant="headerFill">
             <HeaderNav
               items={navItems}
               align="center"
@@ -48,7 +46,7 @@ export function CompactHeader({
             />
           </Box>
         </Box>
-        <Box className="md:hidden">
+        <Box variant="mobileOnly">
           <MobileHeaderBar
             siteName={siteName}
             logoUrl={logoUrl}

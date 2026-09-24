@@ -28,6 +28,9 @@ export type { ContainerProps, ContainerOwnProps } from "./atoms/Container/Contai
 export { Portal } from "./atoms/Portal/Portal.js";
 export type { PortalProps } from "./atoms/Portal/Portal.type.js";
 
+export { Overlay } from "./atoms/Overlay/Overlay.js";
+export type { OverlayProps, OverlayOwnProps } from "./atoms/Overlay/Overlay.type.js";
+
 export {
   MenuIcon,
   CloseIcon,

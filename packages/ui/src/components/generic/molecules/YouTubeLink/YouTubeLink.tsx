@@ -4,7 +4,6 @@ import * as React from "react";
 import { Box } from "../../atoms/Box/Box.js";
 import { YouTubeIcon } from "../../atoms/icons/YouTubeIcon.js";
 import { normalizeYouTube } from "../../../../utils/normalizeYouTube.js";
-import { cn } from "../../../../utils/cn.js";
 import type { YouTubeLinkProps } from "./YouTubeLink.type.js";
 
 /**
@@ -13,7 +12,7 @@ import type { YouTubeLinkProps } from "./YouTubeLink.type.js";
 export function YouTubeLink({
   href,
   ariaLabel = "Ver vídeo en YouTube (se abre en una pestaña nueva)",
-  className = "inline-flex items-center justify-center text-white cursor-pointer",
+  className,
   size = 36,
   as = "button",
   onOpen,
@@ -37,11 +36,12 @@ export function YouTubeLink({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={ariaLabel}
-        className={cn(className)}
+        variant="youtubeLink"
+        className={className}
         onClick={handleClick}
         style={{ width: size, height: size }}
       >
-        <YouTubeIcon className="w-5 h-5" />
+        <YouTubeIcon size={20} />
       </Box>
     );
   }
@@ -51,13 +51,14 @@ export function YouTubeLink({
       component="button"
       type="button"
       aria-label={ariaLabel}
-      className={cn(className, "bg-transparent border-0 p-0")}
+      variant="youtubeLinkButton"
+      className={className}
       onClick={handleClick}
       onMouseDown={(e: React.MouseEvent) => e.stopPropagation()}
       onKeyDown={(e: React.KeyboardEvent) => e.stopPropagation()}
       style={{ width: size, height: size }}
     >
-      <YouTubeIcon className="w-5 h-5" />
+      <YouTubeIcon size={20} />
     </Box>
   );
 }

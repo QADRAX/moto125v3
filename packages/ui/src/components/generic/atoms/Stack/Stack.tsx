@@ -9,6 +9,20 @@ const gapClass = {
   lg: "gap-6",
 } as const;
 
+const justifyClass = {
+  start: "justify-start",
+  center: "justify-center",
+  between: "justify-between",
+  end: "justify-end",
+} as const;
+
+const alignClass = {
+  start: "items-start",
+  center: "items-center",
+  end: "items-end",
+  stretch: "items-stretch",
+} as const;
+
 export const Stack = React.forwardRef(function Stack(
   props: StackProps,
   ref: React.Ref<Element>,
@@ -19,6 +33,9 @@ export const Stack = React.forwardRef(function Stack(
     classes,
     direction = "column",
     gap = "md",
+    wrap = false,
+    justify,
+    align,
     children,
     ...rest
   } = props;
@@ -30,6 +47,9 @@ export const Stack = React.forwardRef(function Stack(
         "flex",
         direction === "row" ? "flex-row" : "flex-col",
         gapClass[gap],
+        wrap && "flex-wrap",
+        justify && justifyClass[justify],
+        align && alignClass[align],
         classes?.root,
         className,
       )}

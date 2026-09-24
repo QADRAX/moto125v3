@@ -1,11 +1,14 @@
-export function YouTubeIcon({
-  className = "w-5 h-5",
-}: {
+type YouTubeIconProps = {
+  size?: number;
   className?: string;
-}) {
+};
+
+export function YouTubeIcon({ size = 20, className }: YouTubeIconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
+      width={size}
+      height={size}
       aria-hidden="true"
       className={className}
       fill="currentColor"

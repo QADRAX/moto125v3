@@ -12,6 +12,8 @@ export const badgeVariants = cva(
       color: {
         primary: "",
         default: "",
+        success: "bg-emerald-600 text-white",
+        danger: "bg-rose-600 text-white",
       },
     },
     defaultVariants: {
