@@ -12,25 +12,20 @@ export function ArticlesListView({
   pagination,
   allEmphasis = true,
   titleVisuallyHidden = false,
-  className,
-  sx,
 }: ArticlesListViewProps) {
   return (
-    <Container className={className} sx={sx}>
+    <Container>
       <Heading
         level={1}
-        sx={{
-          mb: "md",
-          fontSize: "2xl",
-          fontWeight: "bold",
-          ...(titleVisuallyHidden ? { visibility: "srOnly" } : {}),
-        }}
+        appearance="page"
+        mb="md"
+        visibility={titleVisuallyHidden ? "srOnly" : undefined}
       >
         {title}
       </Heading>
       <ArticleEmphasisGrid articles={articles} allEmphasis={allEmphasis} />
       {pagination ? (
-        <Box sx={{ mt: "lg" }}>
+        <Box mt="lg">
           <Pagination
             page={pagination.page}
             totalPages={pagination.totalPages}

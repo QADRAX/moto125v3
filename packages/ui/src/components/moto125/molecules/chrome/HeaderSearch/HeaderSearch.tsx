@@ -1,8 +1,9 @@
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-﻿"use client";
+"use client";
 
 import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { Form } from "../../../../generic/atoms/layout/Form/Form.js";
+import { ListItem } from "../../../../generic/atoms/layout/ListItem/ListItem.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
 import { IconButton } from "../../../../generic/atoms/actions/IconButton/IconButton.js";
@@ -11,13 +12,11 @@ import { Dialog } from "../../../../generic/atoms/feedback/Dialog/Dialog.js";
 import { TextField } from "../../../../generic/atoms/forms/TextField/TextField.js";
 import { VisuallyHidden } from "../../../../generic/atoms/typography/VisuallyHidden/VisuallyHidden.js";
 import { SearchIcon } from "../../../../generic/atoms/icons/SearchIcon.js";
-import { cn } from "../../../../../utils/cn.js";
 import type { HeaderSearchProps } from "./HeaderSearch.type.js";
 
 export function HeaderSearch({
   onSearch,
   placeholder = "Buscar artículos…",
-  className,
 }: HeaderSearchProps) {
   const m = useUiMessages();
   const [open, setOpen] = React.useState(false);
@@ -64,14 +63,8 @@ export function HeaderSearch({
   };
 
   return (
-    <Stack
-      component="li"
-      direction="row"
-      align="center"
-      gap="none"
-      className={cn(className)}
-      sx={{ position: "relative" }}
-    >
+    <ListItem position="relative">
+      <Stack direction="row" align="center" gap="none">
       <IconButton
         type="button"
         variant="ghost"
@@ -99,12 +92,11 @@ export function HeaderSearch({
             placement="topCenter"
             aria-label="Buscar"
           >
+            <Form onSubmit={submit}>
             <Stack
-              component="form"
               direction="row"
               align="center"
               gap="sm"
-              onSubmit={submit}
             >
               <TextField
                 ref={inputRef}
@@ -121,12 +113,10 @@ export function HeaderSearch({
                 type="submit"
                 variant="outlined"
                 size="small"
-                sx={{
-                  font: "body",
-                  fontWeight: "normal",
-                  fontSize: "sm",
-                  textTransform: "normalCase",
-                }}
+                font="body"
+                fontSize="sm"
+                fontWeight="normal"
+                textTransform="normalCase"
               >
                 Buscar
               </Button>
@@ -134,21 +124,21 @@ export function HeaderSearch({
                 type="button"
                 variant="outlined"
                 size="small"
+                font="body"
+                fontSize="sm"
+                fontWeight="normal"
+                textTransform="normalCase"
                 onClick={() => setOpen(false)}
                 aria-label="Cerrar"
-                sx={{
-                  font: "body",
-                  fontWeight: "normal",
-                  fontSize: "sm",
-                  textTransform: "normalCase",
-                }}
               >
                 Cerrar
               </Button>
             </Stack>
+            </Form>
           </Dialog>
         </>
       ) : null}
-    </Stack>
+      </Stack>
+    </ListItem>
   );
 }

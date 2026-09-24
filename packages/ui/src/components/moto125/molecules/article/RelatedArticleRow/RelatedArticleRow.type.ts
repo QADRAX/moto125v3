@@ -1,5 +1,4 @@
 import type { Article } from "@moto125/domain-types";
-import type { Sx } from "../../../../../utils/sx.js";
 import type { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import type { Image } from "../../../../generic/atoms/media/Image/Image.js";
@@ -9,8 +8,6 @@ import type { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
 
 export type RelatedArticleRowOwnProps = {
   article: Article;
-  className?: string;
-  sx?: Sx;
 };
 
 export type RelatedArticleRowProps = RelatedArticleRowOwnProps;

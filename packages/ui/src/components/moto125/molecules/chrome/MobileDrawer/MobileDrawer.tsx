@@ -1,20 +1,21 @@
 "use client";
 
 import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { List } from "../../../../generic/atoms/layout/List/List.js";
+import { ListItem } from "../../../../generic/atoms/layout/ListItem/ListItem.js";
+import { Show } from "../../../../generic/atoms/layout/Show/Show.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { Aside } from "../../../../generic/atoms/layout/Aside/Aside.js";
+import { Nav } from "../../../../generic/atoms/layout/Nav/Nav.js";
+import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
 import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { Overlay } from "../../../../generic/atoms/feedback/Overlay/Overlay.js";
-import {
-  useUi,
-  useUiMessages,
-} from "../../../../../contexts/UiProvider/UiProvider.js";
+import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { Portal } from "../../../../generic/atoms/feedback/Portal/Portal.js";
 import { HeaderBrand } from "../HeaderBrand/HeaderBrand.js";
 import { CloseIcon } from "../../../../generic/atoms/icons/CloseIcon.js";
 import { SearchIcon } from "../../../../generic/atoms/icons/SearchIcon.js";
-import { cn } from "../../../../../utils/cn.js";
 import type { MobileDrawerProps } from "./MobileDrawer.type.js";
 
 export function MobileDrawer({
@@ -25,9 +26,7 @@ export function MobileDrawer({
   logoAlt,
   items,
   searchHref = "/buscar",
-  className,
 }: MobileDrawerProps) {
-  const m = useUiMessages();
   const { Link } = useUi();
 
   React.useEffect(() => {
@@ -51,36 +50,21 @@ export function MobileDrawer({
   return (
     <Portal>
       {open ? (
-        <Overlay
-          variant="backdrop"
-          open
-          onClose={onClose}
-          aria-hidden="true"
-          sx={{ zIndex: "drawer", visibleUntil: "md" }}
-        />
+        <Show until="md">
+          <Overlay
+            variant="backdrop"
+            open
+            onClose={onClose}
+            zIndex="drawer"
+            aria-hidden="true"
+          />
+        </Show>
       ) : null}
 
-      <Stack
-        component="aside"
+      <Aside
         id="mobile-drawer"
-        direction="column"
-        gap="none"
-        sx={{
-          visibleUntil: "md",
-          position: "fixed",
-          zIndex: "overlay",
-          inset: "y0",
-          left: "0",
-          width: "md",
-          bg: "white",
-          shadow: "md",
-          border: "rDefault",
-          transition: "transform",
-          ...(open
-            ? {}
-            : { translate: "nFullX" as const, pointerEvents: "none" as const }),
-        }}
-        className={cn(className)}
+        variant="drawer"
+        open={open}
         role="dialog"
         aria-modal="true"
         aria-label="Menú principal"
@@ -91,11 +75,9 @@ export function MobileDrawer({
           align="center"
           justify="between"
           gap="none"
-          sx={{
-            height: "lg",
-            px: "md",
-            border: "bDefault",
-          }}
+          height="lg"
+          border="default"
+          px="md"
         >
           <HeaderBrand
             siteName={siteName}
@@ -115,37 +97,14 @@ export function MobileDrawer({
           </Button>
         </Stack>
 
-        <Box
-          component="nav"
-          sx={{
-            p: "sm",
-            overflow: "yAuto",
-            font: "heading",
-            textTransform: "uppercase",
-          }}
-        >
-          <Box
-            component="ul"
-            sx={{
-              spaceY: "xs",
-              m: "none",
-              p: "none",
-              listStyle: "none",
-            }}
-          >
-            <Box component="li">
+        <Nav variant="drawer">
+          <List gap="xs">
+            <ListItem>
               <Anchor
                 component={Link}
                 href={searchHref}
-                variant="inherit"
-                sx={{
-                  px: "md",
-                  py: "sm",
-                  hoverBg: "subtle",
-                  transition: "colors",
-                  noUnderline: true,
-                  color: "inherit",
-                }}
+                variant="menuItem"
+                tone="inherit"
                 onClick={onClose}
               >
                 <Stack direction="row" align="center" gap="sm">
@@ -153,77 +112,53 @@ export function MobileDrawer({
                   Buscar
                 </Stack>
               </Anchor>
-            </Box>
+            </ListItem>
             {items.map((item) =>
               item.children?.length ? (
-                <Box component="li" key={item.key}>
-                  <Box
-                    sx={{
-                      pt: "sm",
-                      pb: "xs",
-                      px: "md",
-                      fontSize: "xs",
-                      fontWeight: "semibold",
-                      textTransform: "uppercase",
-                      tracking: "wide",
-                    }}
+                <ListItem key={item.key}>
+                  <Text
+                    component="span"
+                    variant="meta"
+                    weight="semibold"
+                    px="md"
+                    pt="sm"
+                    pb="xs"
                   >
                     {item.label}
-                  </Box>
-                  <Box
-                    component="ul"
-                    sx={{ m: "none", p: "none", listStyle: "none" }}
-                  >
+                  </Text>
+                  <List gap="none">
                     {item.children.map((c) => (
-                      <Box component="li" key={c.key}>
+                      <ListItem key={c.key}>
                         <Anchor
                           component={Link}
                           href={c.href}
-                          variant="inherit"
-                          sx={{
-                            px: "md",
-                            py: "sm",
-                            hoverBg: "subtle",
-                            transition: "colors",
-                            noUnderline: true,
-                            color: "inherit",
-                          }}
+                          variant="menuItem"
+                          tone="inherit"
                           onClick={onClose}
                         >
-                          <Stack direction="row" align="center" gap="sm">
-                            {c.label}
-                          </Stack>
+                          {c.label}
                         </Anchor>
-                      </Box>
+                      </ListItem>
                     ))}
-                  </Box>
-                </Box>
+                  </List>
+                </ListItem>
               ) : (
-                <Box component="li" key={item.key}>
+                <ListItem key={item.key}>
                   <Anchor
                     component={Link}
                     href={item.href!}
-                    variant="inherit"
-                    sx={{
-                      px: "md",
-                      py: "sm",
-                      hoverBg: "subtle",
-                      transition: "colors",
-                      noUnderline: true,
-                      color: "inherit",
-                    }}
+                    variant="menuItem"
+                    tone="inherit"
                     onClick={onClose}
                   >
-                    <Stack direction="row" align="center" gap="sm">
-                      {item.label}
-                    </Stack>
+                    {item.label}
                   </Anchor>
-                </Box>
+                </ListItem>
               ),
             )}
-          </Box>
-        </Box>
-      </Stack>
+          </List>
+        </Nav>
+      </Aside>
     </Portal>
   );
 }

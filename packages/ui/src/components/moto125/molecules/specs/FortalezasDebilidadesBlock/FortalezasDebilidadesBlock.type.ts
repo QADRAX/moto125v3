@@ -15,7 +15,6 @@ export type FortalezasDebilidadesBlockOwnProps = {
   fortalezas?: FortalezaDebilidadItem[] | null;
   debilidades?: FortalezaDebilidadItem[] | null;
   title?: string;
-  className?: string;
 };
 
 export type FortalezasDebilidadesBlockProps = FortalezasDebilidadesBlockOwnProps;

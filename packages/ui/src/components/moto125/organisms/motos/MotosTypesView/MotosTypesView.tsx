@@ -16,14 +16,12 @@ export function MotosTypesView({
   motoTypes,
   counts,
   breadcrumbs,
-  className,
-  sx,
 }: MotosTypesViewProps) {
   const m = useUiMessages();
   return (
-    <Container variant="page" className={className} sx={sx}>
+    <Container variant="page">
       {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
-      <Heading level={1} sx={{ mb: "md", fontSize: "2xl", fontWeight: "bold" }}>
+      <Heading level={1} appearance="page" mb="md">
         {title}
       </Heading>
       <EntityGrid columns={1} columnsSm={2} columnsMd={3} gap="lg">

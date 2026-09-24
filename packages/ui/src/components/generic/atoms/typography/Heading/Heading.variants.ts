@@ -1,8 +1,8 @@
-import { cva } from "class-variance-authority";
+import { cva, type VariantProps } from "class-variance-authority";
 
 /** Level sizes use `--text-*` theme tokens via arbitrary `text-[length:…]`. */
 export const headingVariants = cva(
-  "font-heading text-[var(--color-heading)] tracking-[var(--tracking-wide-1)] font-bold",
+  "font-heading text-[var(--color-heading)] tracking-[var(--tracking-wide-1)]",
   {
     variants: {
       level: {
@@ -13,9 +13,26 @@ export const headingVariants = cva(
         5: "text-[length:var(--text-lg)]",
         6: "text-[length:var(--text-base)]",
       },
+      appearance: {
+        default: "font-bold",
+        page: "m-0 font-bold uppercase text-[length:var(--text-2xl)]",
+        card: "m-0 font-semibold tracking-normal",
+        cardEmphasis:
+          "m-0 font-bold uppercase leading-tight text-[length:var(--text-lg)] transition-colors text-[var(--color-heading)]",
+        cardEmphasisLarge:
+          "m-0 font-bold uppercase leading-tight text-[length:var(--text-2xl)] transition-colors text-[var(--color-heading)] mt-1 mb-2",
+        cardLogoTitle:
+          "m-0 font-semibold tracking-normal text-base transition-colors text-[var(--color-heading)]",
+        section: "m-0 font-bold leading-tight",
+        hero: "m-0 font-bold uppercase leading-tight text-white drop-shadow text-[length:var(--text-3xl)]",
+        heroCompact:
+          "m-0 font-bold uppercase leading-tight text-white drop-shadow text-xl",
+        brand: "m-0 font-semibold leading-tight text-[length:var(--text-3xl)]",
+      },
     },
     defaultVariants: {
       level: 2,
+      appearance: "default",
     },
   },
 );
@@ -28,3 +45,5 @@ export const levelToTag = {
   5: "h5",
   6: "h6",
 } as const;
+
+export type HeadingVariantProps = VariantProps<typeof headingVariants>;

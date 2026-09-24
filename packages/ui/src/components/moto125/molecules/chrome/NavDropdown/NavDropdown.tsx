@@ -1,8 +1,8 @@
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-﻿"use client";
+"use client";
 
 import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { ListItem } from "../../../../generic/atoms/layout/ListItem/ListItem.js";
 import { ChevronDownIcon } from "../../../../generic/atoms/icons/ChevronDownIcon.js";
 import { Menu } from "../../../../generic/atoms/navigation/Menu/Menu.js";
 import { MenuButton } from "../../../../generic/atoms/navigation/MenuButton/MenuButton.js";
@@ -15,16 +15,12 @@ import type { NavDropdownProps } from "./NavDropdown.type.js";
 /**
  * Nav dropdown — composes generic Menu atoms.
  */
-export function NavDropdown({ label, items, className }: NavDropdownProps) {
+export function NavDropdown({ label, items }: NavDropdownProps) {
   const m = useUiMessages();
   const [open, setOpen] = React.useState(false);
 
   return (
-    <Box
-      component="li"
-      className={className}
-      sx={{ position: "relative", textTransform: "uppercase" }}
-    >
+    <ListItem position="relative" textTransform="uppercase">
       <Menu
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
@@ -44,9 +40,9 @@ export function NavDropdown({ label, items, className }: NavDropdownProps) {
           <MenuList>
             {items.length > 0 ? (
               items.map((link) => (
-                <Box component="li" key={link.key}>
+                <ListItem key={link.key}>
                   <MenuItem href={link.href}>{link.label}</MenuItem>
-                </Box>
+                </ListItem>
               ))
             ) : (
               <MenuItemText>Sin tipos disponibles</MenuItemText>
@@ -54,6 +50,6 @@ export function NavDropdown({ label, items, className }: NavDropdownProps) {
           </MenuList>
         </MenuPanel>
       </Menu>
-    </Box>
+    </ListItem>
   );
 }

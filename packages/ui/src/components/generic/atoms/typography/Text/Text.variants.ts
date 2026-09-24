@@ -1,13 +1,23 @@
 import { cva, type VariantProps } from "class-variance-authority";
+import { typeColor, typeScale } from "../shared/typeScale.js";
 
-export const textVariants = cva("font-body", {
+/**
+ * Generic text presets. Domain looks (hero, nav, brand wordmark) belong in
+ * domain atoms — not here.
+ */
+export const textVariants = cva("", {
   variants: {
     variant: {
-      body: "text-base text-[var(--color-text)]",
-      muted: "text-base text-[var(--color-muted)]",
-      caption: "text-sm text-[var(--color-muted)]",
-      overline:
-        "text-xs uppercase tracking-[var(--tracking-wide-1)] text-[var(--color-muted)]",
+      body: `${typeScale({ scale: "body" })} ${typeColor({ color: "default" })}`,
+      muted: `${typeScale({ scale: "muted" })} ${typeColor({ color: "muted" })}`,
+      caption: `${typeScale({ scale: "caption" })} ${typeColor({ color: "muted" })}`,
+      overline: `${typeScale({ scale: "overline" })} ${typeColor({ color: "muted" })}`,
+      meta: `${typeScale({ scale: "meta" })} ${typeColor({ color: "muted" })}`,
+      label: `${typeScale({ scale: "label" })} ${typeColor({ color: "primary" })}`,
+      subtitle: `${typeScale({ scale: "subtitle" })} ${typeColor({ color: "heading" })}`,
+      brandWordmarkBar: "text-lg font-heading text-[var(--color-heading)]",
+      brandWordmarkCompact:
+        "text-base font-heading text-[var(--color-heading)]",
     },
   },
   defaultVariants: {
@@ -15,4 +25,21 @@ export const textVariants = cva("font-body", {
   },
 });
 
-export type TextVariantProps = VariantProps<typeof textVariants>;
+/** Optional tone override for Text / Anchor (applied after variant). */
+export const textColorOverride = typeColor;
+
+export const textWeightVariants = cva("", {
+  variants: {
+    weight: {
+      normal: "font-normal",
+      medium: "font-medium",
+      semibold: "font-semibold",
+      bold: "font-bold",
+    },
+  },
+});
+
+export type TextVariantProps = VariantProps<typeof textVariants> & {
+  color?: VariantProps<typeof typeColor>["color"];
+  weight?: VariantProps<typeof textWeightVariants>["weight"];
+};

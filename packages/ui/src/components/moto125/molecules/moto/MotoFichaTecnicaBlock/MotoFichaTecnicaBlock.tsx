@@ -6,10 +6,11 @@ import type {
   ElectricEngineSpec,
   MotoFichaTecnica,
 } from "@moto125/domain-types";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
+import { Table } from "../../../../generic/atoms/data/Table/Table.js";
+import { TableBody } from "../../../../generic/atoms/data/TableBody/TableBody.js";
+import { Section } from "../../../../generic/molecules/content/Section/Section.js";
+import { SpecKeyValueRow } from "../../../atoms/SpecKeyValueRow/SpecKeyValueRow.js";
 import type { MotoFichaTecnicaBlockProps } from "./MotoFichaTecnicaBlock.type.js";
 
 type RowDef = { label: string; value?: string };
@@ -29,59 +30,27 @@ function fmtText(value: unknown): string {
   return s ? s : "-";
 }
 
-function SpecTable({ rows }: { rows: RowDef[] }) {
+function SpecRowsTable({ rows }: { rows: RowDef[] }) {
   if (!rows.length) return null;
   return (
-    <Box sx={{ overflow: "xAuto", maxWidth: "lg", mx: "auto" }}>
-      <Box
-        component="table"
-        sx={{
-          width: "full",
-          textAlign: "center",
-          borderCollapse: "separate",
-          borderSpacing: "none",
-          shadow: "sm",
-        }}
-      >
-        <Box component="tbody">
-          {rows.map((r, i) => (
-            <Box
-              component="tr"
-              key={r.label}
-              sx={{ bg: i % 2 === 0 ? "surface" : "surface2" }}
-            >
-              <Box
-                component="th"
-                sx={{
-                  width: "half",
-                  py: "sm",
-                  px: "md",
-                  fontWeight: "medium",
-                  border: "bDefault",
-                }}
-              >
-                {r.label}
-              </Box>
-              <Box
-                component="td"
-                sx={{
-                  py: "sm",
-                  px: "md",
-                  fontWeight: "semibold",
-                  border: "bDefault",
-                }}
-              >
-                {r.value && r.value !== "" ? r.value : "Sin datos"}
-              </Box>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-    </Box>
+    <Table stickyScroll mx="auto" maxWidth="lg">
+      <TableBody>
+        {rows.map((r, i) => (
+          <SpecKeyValueRow
+            key={r.label}
+            label={r.label}
+            value={r.value}
+            index={i}
+          />
+        ))}
+      </TableBody>
+    </Table>
   );
 }
 
-function ChassisTable({ f }: { f: MotoFichaTecnica }) {
+function ChassisTable({ f, title }: { f: MotoFichaTecnica; title: string }) {
+  const m = useUiMessages();
+  const noData = m.common.noData;
   const rows: RowDef[] = [
     { label: "Ancho", value: fmtNum(f.width, "mm") },
     { label: "Alto", value: fmtNum(f.height, "mm") },
@@ -101,7 +70,7 @@ function ChassisTable({ f }: { f: MotoFichaTecnica }) {
       value:
         f.rearNumSuspensions != null && f.rearNumSuspensions !== 0
           ? String(f.rearNumSuspensions)
-          : "Sin datos",
+          : noData,
     },
     { label: "Recorrido suspensión delantera", value: fmtNum(f.frontSuspensionTravel, "mm") },
     { label: "Recorrido suspensión trasera", value: fmtNum(f.rearSuspensionTravel, "mm") },
@@ -110,45 +79,44 @@ function ChassisTable({ f }: { f: MotoFichaTecnica }) {
       value:
         f.frontTrainDistribution != null && f.frontTrainDistribution !== 0
           ? `${f.frontTrainDistribution} %`
-          : "Sin datos",
+          : noData,
     },
     {
       label: "Reparto tren trasero",
       value:
         f.rearTrainDistribution != null && f.rearTrainDistribution !== 0
           ? `${f.rearTrainDistribution} %`
-          : "Sin datos",
+          : noData,
     },
     { label: "Tipo de suspensión delantera", value: fmtText(f.frontSuspensionTypeName) },
     { label: "Tipo de chasis", value: fmtText(f.motorcycleFrameTypeName) },
     { label: "Material del chasis", value: fmtText(f.motorcycleFrameMaterialName) },
   ];
   return (
-    <Box component="section" sx={{ mt: "xl" }}>
-      <Heading level={3} sx={{ mb: "sm", fontSize: "lg", fontWeight: "semibold" }}>
-        Dimensiones y chasis
-      </Heading>
-      <SpecTable rows={rows} />
-    </Box>
+    <Section title={title} mt="xl">
+      <SpecRowsTable rows={rows} />
+    </Section>
   );
 }
 
-function CombustionTable({ e }: { e: CombustionEngineSpec }) {
+function CombustionTable({ e, title }: { e: CombustionEngineSpec; title: string }) {
+  const m = useUiMessages();
+  const noData = m.common.noData;
   const potenciaBase =
-    e.horsePower && e.horsePower !== 0 ? fmtNum(e.horsePower, "CV") : "Sin datos";
+    e.horsePower && e.horsePower !== 0 ? fmtNum(e.horsePower, "CV") : noData;
   const potenciaRpm =
     e.powerRPM && e.powerRPM !== 0 ? ` @ ${fmtNum(e.powerRPM, "rpm")}` : "";
   const potencia =
-    potenciaBase === "Sin datos" ? "Sin datos" : `${potenciaBase}${potenciaRpm}`;
+    potenciaBase === noData ? noData : `${potenciaBase}${potenciaRpm}`;
   const parBase =
     e.maxTorqueNP && e.maxTorqueNP !== 0
       ? fmtNum(e.maxTorqueNP, "N·m")
-      : "Sin datos";
+      : noData;
   const parRpm =
     e.maxTorqueRPM && e.maxTorqueRPM !== 0
       ? ` @ ${fmtNum(e.maxTorqueRPM, "rpm")}`
       : "";
-  const par = parBase === "Sin datos" ? "Sin datos" : `${parBase}${parRpm}`;
+  const par = parBase === noData ? noData : `${parBase}${parRpm}`;
 
   const rows: RowDef[] = [
     { label: "Cilindrada", value: fmtNum(e.engineDisplacement, "cc") },
@@ -159,7 +127,7 @@ function CombustionTable({ e }: { e: CombustionEngineSpec }) {
       value:
         e.numberOfCylinders != null && e.numberOfCylinders !== 0
           ? String(e.numberOfCylinders)
-          : "Sin datos",
+          : noData,
     },
     { label: "Diámetro del pistón", value: fmtNum(e.pistonDiameter, "mm") },
     { label: "Carrera del pistón", value: fmtNum(e.pistonStroke, "mm") },
@@ -168,7 +136,7 @@ function CombustionTable({ e }: { e: CombustionEngineSpec }) {
       value:
         e.compressionRatio && e.compressionRatio !== 0
           ? `${e.compressionRatio}:1`
-          : "Sin datos",
+          : noData,
     },
     { label: "Alimentación", value: fmtText(e.fuelFeedingName) },
     { label: "Distribución", value: fmtText(e.distributionName) },
@@ -177,16 +145,15 @@ function CombustionTable({ e }: { e: CombustionEngineSpec }) {
     { label: "Caja de cambios", value: fmtText(e.gearboxName) },
   ];
   return (
-    <Box component="section" sx={{ mt: "xl" }}>
-      <Heading level={3} sx={{ mb: "sm", fontSize: "lg", fontWeight: "semibold" }}>
-        Motor de combustión
-      </Heading>
-      <SpecTable rows={rows} />
-    </Box>
+    <Section title={title} mt="xl">
+      <SpecRowsTable rows={rows} />
+    </Section>
   );
 }
 
-function ElectricTable({ e }: { e: ElectricEngineSpec }) {
+function ElectricTable({ e, title }: { e: ElectricEngineSpec; title: string }) {
+  const m = useUiMessages();
+  const noData = m.common.noData;
   const rows: RowDef[] = [
     { label: "Potencia", value: fmtNum(e.powerKW, "kW") },
     { label: "Potencia pico", value: fmtNum(e.powerPM, "kW") },
@@ -197,27 +164,22 @@ function ElectricTable({ e }: { e: ElectricEngineSpec }) {
       value:
         e.numberOfMotors != null && e.numberOfMotors !== 0
           ? String(e.numberOfMotors)
-          : "Sin datos",
+          : noData,
     },
     { label: "Batería", value: fmtText(e.batteryName) },
     { label: "Voltaje de batería", value: fmtNum(e.batteryVolts, "V") },
     { label: "Capacidad de batería", value: fmtNum(e.batteryCapacity, "kWh") },
   ];
   return (
-    <Box component="section" sx={{ mt: "xl" }}>
-      <Heading level={3} sx={{ mb: "sm", fontSize: "lg", fontWeight: "semibold" }}>
-        Motor eléctrico
-      </Heading>
-      <SpecTable rows={rows} />
-    </Box>
+    <Section title={title} mt="xl">
+      <SpecRowsTable rows={rows} />
+    </Section>
   );
 }
 
 /** Ficha técnica tables (MotoSpecs parity). */
 export function MotoFichaTecnicaBlock({
   ficha,
-  className,
-  sx,
 }: MotoFichaTecnicaBlockProps) {
   const m = useUiMessages();
   const noData =
@@ -234,34 +196,32 @@ export function MotoFichaTecnicaBlock({
 
   if (noData) {
     return (
-      <Box component="section" sx={{ mt: "xl", ...sx }} className={className}>
-        <SectionHeader>Ficha técnica</SectionHeader>
+      <Section title={m.fichaTecnica.title} mt="xl">
         <Text
           component="p"
-          sx={{
-            mt: "sm",
-            textAlign: "center",
-            fontSize: "sm",
-            italic: true,
-            color: "muted",
-          }}
+          variant="caption"
+          mt="sm"
+          textAlign="center"
+          italic
         >
-          No hay datos disponibles para esta moto. Muy pronto los añadiremos.
+          {m.fichaTecnica.empty}
         </Text>
-      </Box>
+      </Section>
     );
   }
 
   return (
-    <Box component="section" sx={{ mt: "xl", ...sx }} className={className}>
-      <SectionHeader>Ficha técnica</SectionHeader>
-      <ChassisTable f={ficha!} />
+    <Section title={m.fichaTecnica.title} mt="xl">
+      <ChassisTable f={ficha!} title={m.fichaTecnica.sections.dimensions} />
       {ficha?.combustionEngine ? (
-        <CombustionTable e={ficha.combustionEngine} />
+        <CombustionTable
+          e={ficha.combustionEngine}
+          title={m.fichaTecnica.sections.combustion}
+        />
       ) : null}
       {ficha?.electricEngine ? (
-        <ElectricTable e={ficha.electricEngine} />
+        <ElectricTable e={ficha.electricEngine} title={m.fichaTecnica.sections.electric} />
       ) : null}
-    </Box>
+    </Section>
   );
 }

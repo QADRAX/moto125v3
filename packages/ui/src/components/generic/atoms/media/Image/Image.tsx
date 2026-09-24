@@ -17,6 +17,12 @@ export const Image = React.forwardRef(function Image(
     fit,
     aspectRatio,
     fullWidth,
+    boxHeight,
+    boxWidth,
+    boxMaxHeight,
+    boxMaxWidth,
+    interactive = false,
+    display,
     ...rest
   } = props;
 
@@ -25,9 +31,16 @@ export const Image = React.forwardRef(function Image(
       ref={ref as never}
       alt={alt}
       className={cn(
-        imageVariants({ fit, aspectRatio }),
+        imageVariants({ fit, aspectRatio, interactive }),
         fullWidth && "w-full",
-        sxToClassName(sx),
+        sxToClassName({
+          height: boxHeight,
+          width: boxWidth,
+          maxHeight: boxMaxHeight,
+          maxWidth: boxMaxWidth,
+          display,
+          ...sx,
+        }),
         className,
       )}
       {...rest}

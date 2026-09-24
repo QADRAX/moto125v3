@@ -6,6 +6,7 @@ export function AutoFillGrid({
   children,
   min = "md",
   gap = "md",
+  mt,
   className,
   sx,
   slots,
@@ -15,7 +16,7 @@ export function AutoFillGrid({
     slots,
     slotProps,
     className,
-    sx: { gap, gridAutoFill: min, ...sx },
+    sx: { gap, gridAutoFill: min, ...(mt ? { mt } : {}), ...sx },
   });
 
   return (

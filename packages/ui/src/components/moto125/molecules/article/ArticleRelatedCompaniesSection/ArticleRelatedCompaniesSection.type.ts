@@ -7,7 +7,6 @@ export type ArticleRelatedCompaniesSectionOwnProps = {
   companies: Company[];
   /** Section heading. */
   heading?: string;
-  className?: string;
 };
 
 export type ArticleRelatedCompaniesSectionProps = ArticleRelatedCompaniesSectionOwnProps;

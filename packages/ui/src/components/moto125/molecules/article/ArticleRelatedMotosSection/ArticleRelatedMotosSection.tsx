@@ -1,11 +1,9 @@
 "use client";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
-import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
 import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
-import { MotoMediaCard } from "../../media/MotoMediaCard/MotoMediaCard.js";
+import { Section } from "../../../../generic/molecules/content/Section/Section.js";
+import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
 import type { ArticleRelatedMotosSectionProps } from "./ArticleRelatedMotosSection.type.js";
 
 /**
@@ -13,22 +11,19 @@ import type { ArticleRelatedMotosSectionProps } from "./ArticleRelatedMotosSecti
  */
 export function ArticleRelatedMotosSection({
   motos,
-  heading = "Motos de este artículo",
-  className,
+  heading,
 }: ArticleRelatedMotosSectionProps) {
   const m = useUiMessages();
+  const sectionTitle = heading ?? m.article.relatedMotos;
   if (!motos.length) return null;
 
   return (
-    <Box component="section" className={className}>
-      <SectionHeader>{heading}</SectionHeader>
+    <Section title={sectionTitle} mt="none">
       <EntityGrid columns={3}>
-        {motos.map((m) => (
-          <Box key={m.documentId ?? m.id} sx={{ width: "full", maxWidth: "sm", mx: "auto" }}>
-            <MotoMediaCard moto={m} />
-          </Box>
+        {motos.map((moto) => (
+          <MotoMediaGridItem key={moto.documentId ?? moto.id} moto={moto} />
         ))}
       </EntityGrid>
-    </Box>
+    </Section>
   );
 }

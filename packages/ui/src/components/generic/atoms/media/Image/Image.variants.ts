@@ -2,6 +2,10 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 export const imageVariants = cva("max-w-full", {
   variants: {
+    interactive: {
+      true: "transition-transform group-hover:scale-[1.02]",
+      false: "",
+    },
     fit: {
       cover: "object-cover",
       contain: "object-contain",
@@ -17,6 +21,7 @@ export const imageVariants = cva("max-w-full", {
     },
   },
   defaultVariants: {
+    interactive: false,
     fit: "none",
     aspectRatio: "auto",
   },

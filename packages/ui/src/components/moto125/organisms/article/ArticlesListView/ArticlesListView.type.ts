@@ -1,5 +1,4 @@
 import type { Article } from "@moto125/domain-types";
-import type { Sx } from "../../../../../utils/sx.js";
 import type { Container } from "../../../../generic/atoms/layout/Container/Container.js";
 import type { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import type { ArticleEmphasisGrid } from "../../../molecules/media/ArticleEmphasisGrid/ArticleEmphasisGrid.js";
@@ -16,8 +15,6 @@ export type ArticlesListViewOwnProps = {
   >;
   allEmphasis?: boolean;
   titleVisuallyHidden?: boolean;
-  className?: string;
-  sx?: Sx;
 };
 
 export type ArticlesListViewProps = ArticlesListViewOwnProps;

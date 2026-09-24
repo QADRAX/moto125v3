@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { AppHeader } from "../../../../generic/atoms/layout/AppHeader/AppHeader.js";
 import { HeaderBar } from "../HeaderBar/HeaderBar.js";
-import { cn } from "../../../../../utils/cn.js";
 import type { MainHeaderProps } from "./MainHeader.type.js";
 
 /**
@@ -21,31 +21,10 @@ export function MainHeader({
   onSearch,
   showSearch = true,
   sticky = true,
-  className,
   id = "main-header",
 }: MainHeaderProps) {
   const bar = (
-    <Box
-      component="header"
-      id={id}
-      sx={
-        sticky
-          ? {
-              position: "fixed",
-              inset: "x0",
-              top: "0",
-              zIndex: "header",
-              bg: "white",
-              border: "primaryThick",
-            }
-          : {
-              zIndex: "header",
-              bg: "white",
-              border: "primaryThick",
-            }
-      }
-      className={cn(className)}
-    >
+    <AppHeader id={id} sticky={sticky}>
       <HeaderBar
         siteName={siteName}
         logoUrl={logoUrl}
@@ -56,7 +35,7 @@ export function MainHeader({
         onSearch={onSearch}
         showSearch={showSearch}
       />
-    </Box>
+    </AppHeader>
   );
 
   if (!sticky) return bar;
@@ -64,7 +43,7 @@ export function MainHeader({
   return (
     <>
       {bar}
-      <Box aria-hidden sx={{ height: "lg" }} />
+      <Box aria-hidden height="lg" />
     </>
   );
 }

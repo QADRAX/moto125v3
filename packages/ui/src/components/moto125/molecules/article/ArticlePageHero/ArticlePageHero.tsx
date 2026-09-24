@@ -2,11 +2,14 @@
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
 import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
+import { PageHeader } from "../../../../generic/atoms/layout/PageHeader/PageHeader.js";
 import { YouTubeLink } from "../../../../generic/molecules/media/YouTubeLink/YouTubeLink.js";
+import { HeroBackdrop } from "../../../atoms/HeroBackdrop/HeroBackdrop.js";
+import { HeroTitle } from "../../../atoms/HeroTitle/HeroTitle.js";
+import { HeroMeta } from "../../../atoms/HeroMeta/HeroMeta.js";
+import { HeroMetaItem } from "../../../atoms/HeroMetaItem/HeroMetaItem.js";
 import type { ArticlePageHeroProps } from "./ArticlePageHero.type.js";
 
 function formatDate(iso?: string | null) {
@@ -18,8 +21,8 @@ function formatDate(iso?: string | null) {
   });
 }
 
-export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
-  const m = useUiMessages();
+export function ArticlePageHero({ article }: ArticlePageHeroProps) {
+  useUiMessages();
   const title = article.title ?? article.slug;
   const imageUrl = article.coverImage?.url;
   const date = formatDate(article.publicationDate ?? article.publishedAt);
@@ -30,9 +33,11 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
     metaParts.push({
       key: "date",
       node: (
-        <Text component="span" variant="caption" sx={{ color: "whiteFaint", fontSize: "sm" }}>
-          {date}
-        </Text>
+        <HeroMetaItem>
+          <Text component="span" variant="caption" tone="whiteFaint">
+            {date}
+          </Text>
+        </HeroMetaItem>
       ),
     });
   }
@@ -40,12 +45,17 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
     metaParts.push({
       key: "author",
       node: (
-        <Text component="span" variant="caption" sx={{ color: "whiteMuted", fontSize: "sm" }}>
-          <Text component="strong" variant="caption" sx={{ color: "whiteMuted", fontWeight: "semibold" }}>
+        <HeroMetaItem>
+          <Text
+            component="strong"
+            variant="caption"
+            tone="whiteMuted"
+            weight="semibold"
+          >
             Autor del texto:
           </Text>{" "}
           {article.authorText}
-        </Text>
+        </HeroMetaItem>
       ),
     });
   }
@@ -53,12 +63,17 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
     metaParts.push({
       key: "photos",
       node: (
-        <Text component="span" variant="caption" sx={{ color: "whiteMuted", fontSize: "sm" }}>
-          <Text component="strong" variant="caption" sx={{ color: "whiteMuted", fontWeight: "semibold" }}>
+        <HeroMetaItem>
+          <Text
+            component="strong"
+            variant="caption"
+            tone="whiteMuted"
+            weight="semibold"
+          >
             Fotos:
           </Text>{" "}
           {article.authorPhotos}
-        </Text>
+        </HeroMetaItem>
       ),
     });
   }
@@ -66,110 +81,66 @@ export function ArticlePageHero({ article, className }: ArticlePageHeroProps) {
     metaParts.push({
       key: "action",
       node: (
-        <Text component="span" variant="caption" sx={{ color: "whiteMuted", fontSize: "sm" }}>
-          <Text component="strong" variant="caption" sx={{ color: "whiteMuted", fontWeight: "semibold" }}>
+        <HeroMetaItem>
+          <Text
+            component="strong"
+            variant="caption"
+            tone="whiteMuted"
+            weight="semibold"
+          >
             Acción:
           </Text>{" "}
           {article.authorAction}
-        </Text>
+        </HeroMetaItem>
       ),
     });
   }
   if (article.youtubeLink) {
     metaParts.push({
       key: "yt",
-      node: <YouTubeLink href={article.youtubeLink} />,
+      node: (
+        <HeroMetaItem>
+          <YouTubeLink href={article.youtubeLink} />
+        </HeroMetaItem>
+      ),
     });
   }
   if (typeName) {
     metaParts.push({
       key: "type",
-      node: <Badge color="primary">{typeName}</Badge>,
+      node: (
+        <HeroMetaItem>
+          <Badge color="primary">{typeName}</Badge>
+        </HeroMetaItem>
+      ),
     });
   }
 
   return (
-    <Box
-      component="header"
-      sx={{ mx: "auto", maxWidth: "full" }}
-      className={className}
-    >
-      <Box
-        sx={{ position: "relative", display: "block" }}
-        aria-label={title}
-        style={{
-          height: "clamp(260px, 45vw, 700px)",
-          maxHeight: "90vh",
-          backgroundImage: imageUrl ? `url(${imageUrl})` : undefined,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-          backgroundColor: imageUrl ? undefined : "#222",
-        }}
-      >
-        <Box
-          aria-hidden
-          sx={{ absoluteFill: true, pointerEvents: "none", opacity: "soft" }}
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(0,0,0,0.00) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.75) 100%)",
-          }}
-        />
-        <Box
-          sx={{
-            position: "absolute",
-            inset: "x0",
-            bottom: "0",
-            p: "md",
-          }}
-        >
-          <Text
-            component="h1"
-            variant="body"
-            sx={{
-              m: "none",
-              font: "heading",
-              fontWeight: "bold",
-              color: "white",
-              fontSize: "3xl",
-              leading: "tight",
-              textTransform: "uppercase",
-              dropShadow: true,
-            }}
-          >
-            {title}
-          </Text>
-          {metaParts.length > 0 ? (
-            <Stack
-              component="p"
-              direction="row"
-              align="center"
-              gap="sm"
-              wrap
-              sx={{
-                mt: "sm",
-                mb: "none",
-                color: "whiteMuted",
-                fontSize: "sm",
-              }}
-            >
-              {metaParts.map((part, i) => (
-                <React.Fragment key={part.key}>
-                  {i > 0 ? (
-                    <Box
-                      component="span"
-                      sx={{ opacity: "muted", select: "none" }}
-                    >
-                      |
-                    </Box>
-                  ) : null}
-                  {part.node}
-                </React.Fragment>
-              ))}
-            </Stack>
-          ) : null}
-        </Box>
-      </Box>
-    </Box>
+    <PageHeader>
+      <HeroBackdrop title={title} imageUrl={imageUrl}>
+        <HeroTitle>{title}</HeroTitle>
+        {metaParts.length > 0 ? (
+          <HeroMeta>
+            {metaParts.map((part, i) => (
+              <React.Fragment key={part.key}>
+                {i > 0 ? (
+                  <Text
+                    component="span"
+                    variant="caption"
+                    tone="whiteMuted"
+                    select="none"
+                    opacity="muted"
+                  >
+                    |
+                  </Text>
+                ) : null}
+                {part.node}
+              </React.Fragment>
+            ))}
+          </HeroMeta>
+        ) : null}
+      </HeroBackdrop>
+    </PageHeader>
   );
 }

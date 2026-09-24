@@ -1,4 +1,3 @@
-import type { Sx } from "../../../../../utils/sx.js";
 
 /** Normalized card payload for moto125 media tiles. */
 export type MediaCardItem = {
@@ -18,8 +17,6 @@ export type MediaCardOwnProps = {
   variant?: "elevation" | "outlined" | "flat";
   layout?: "media" | "logo";
   size?: "small" | "medium" | "large";
-  className?: string;
-  sx?: Sx;
 };
 
 export type MediaCardProps = MediaCardOwnProps;

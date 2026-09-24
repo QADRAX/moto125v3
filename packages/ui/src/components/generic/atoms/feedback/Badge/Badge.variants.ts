@@ -7,6 +7,8 @@ export const badgeVariants = cva(
       variant: {
         filled: "px-2 py-1",
         outlined: "border px-2 py-1 bg-transparent",
+        overlayChip:
+          "select-none rounded-full bg-black/90 px-2 py-1 normal-case tracking-normal font-medium text-white",
       },
       /**
        * Color axis — paint comes from `compoundVariants` (variant × color).

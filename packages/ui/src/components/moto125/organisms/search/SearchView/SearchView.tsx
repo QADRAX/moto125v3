@@ -1,9 +1,9 @@
 "use client";
-import { formatMessage } from "../../../../../messages/merge.js";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { Form } from "../../../../generic/atoms/layout/Form/Form.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { List } from "../../../../generic/atoms/layout/List/List.js";
 import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
 import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
@@ -21,75 +21,54 @@ export function SearchView({
   rangeStart,
   formAction = "/buscar",
   pagination,
-  className,
-  sx,
 }: SearchViewProps) {
-  const m = useUiMessages();
+  useUiMessages();
   const rangeEnd = rangeStart + results.length - 1;
 
   return (
-    <Container className={className} sx={sx}>
-      <Heading
-        level={1}
-        sx={{
-          mb: "md",
-          fontSize: "2xl",
-          font: "heading",
-          fontWeight: "bold",
-          textTransform: "uppercase",
-        }}
-      >
+    <Container>
+      <Heading level={1} appearance="page" mb="md">
         Buscar
       </Heading>
 
-      <Stack
-        component="form"
-        direction="row"
-        gap="sm"
-        action={formAction}
-        method="get"
-        role="search"
-        sx={{ mb: "lg" }}
-      >
-        <TextField
-          type="search"
-          name="q"
-          defaultValue={query}
-          placeholder="Buscar artículos…"
-          aria-label="Buscar"
-          sx={{ width: "full", rounded: "md", border: "default", px: "sm", py: "sm" }}
-        />
-        <Button type="submit" variant="outlined">
-          Buscar
-        </Button>
-      </Stack>
+      <Form action={formAction} method="get" role="search">
+        <Stack direction="row" gap="sm" mb="lg">
+          <TextField
+            type="search"
+            name="q"
+            defaultValue={query}
+            placeholder="Buscar artículos…"
+            aria-label="Buscar"
+          />
+          <Button type="submit" variant="outlined">
+            Buscar
+          </Button>
+        </Stack>
+      </Form>
 
       {!query ? null : total === 0 ? (
-        <Text component="p" sx={{ opacity: "muted" }}>
+        <Text component="p" variant="muted" opacity="muted">
           No hay resultados para “{query}”.
         </Text>
       ) : (
         <>
-          <Text component="p" sx={{ mb: "sm", fontSize: "sm", opacity: "muted" }}>
+          <Text component="p" variant="caption" mb="sm" opacity="muted">
             Mostrando{" "}
-            <Text component="strong" sx={{ fontWeight: "bold" }}>
+            <Text component="strong" weight="bold">
               {rangeStart}
             </Text>
             –
-            <Text component="strong" sx={{ fontWeight: "bold" }}>
+            <Text component="strong" weight="bold">
               {rangeEnd}
             </Text>{" "}
             de{" "}
-            <Text component="strong" sx={{ fontWeight: "bold" }}>
+            <Text component="strong" weight="bold">
               {total}
             </Text>{" "}
             resultados
           </Text>
 
-          <Box
-            component="ul"
-            sx={{ spaceY: "md", listStyle: "none", m: "none", p: "none" }}
-          >
+          <List gap="md">
             {results.map(({ article, snippetHtml }) => (
               <SearchResultRow
                 key={article.documentId}
@@ -97,7 +76,7 @@ export function SearchView({
                 snippetHtml={snippetHtml}
               />
             ))}
-          </Box>
+          </List>
 
           {pagination ? (
             <Pagination

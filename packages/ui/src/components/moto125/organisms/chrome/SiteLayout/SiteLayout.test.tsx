@@ -6,7 +6,7 @@ describe("SiteLayout", () => {
   it("renders page shell with children", () => {
     renderWithUi(
       <SiteLayout siteName="Moto125.cc" navItems={[{ key: "motos", label: "Motos", href: "/motos" }]}>
-        <main>Página demo</main>
+        <div>Página demo</div>
       </SiteLayout>,
     );
     expect(screen.getByText("Página demo")).toBeInTheDocument();

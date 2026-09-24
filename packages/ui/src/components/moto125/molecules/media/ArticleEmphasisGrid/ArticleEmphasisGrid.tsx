@@ -12,8 +12,6 @@ import type { ArticleEmphasisGridProps } from "./ArticleEmphasisGrid.type.js";
 export function ArticleEmphasisGrid({
   articles,
   allEmphasis = false,
-  className,
-  sx,
 }: ArticleEmphasisGridProps) {
   return (
     <EntityGrid
@@ -21,18 +19,14 @@ export function ArticleEmphasisGrid({
       columnsSm={2}
       columnsLg={4}
       gap="lg"
-      className={className}
-      sx={{ itemsStretch: true, ...sx }}
+      itemsStretch
     >
       {articles.map((article, i) => {
         const emphasis = allEmphasis || i < 2;
         return (
           <Box
             key={article.documentId ?? article.id}
-            sx={{
-              height: "full",
-              ...(emphasis ? { colSpan: 2 as const } : {}),
-            }}
+            height="full"
           >
             <ArticleMediaCard
               article={article}

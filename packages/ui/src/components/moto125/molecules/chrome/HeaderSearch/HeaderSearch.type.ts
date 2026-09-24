@@ -11,7 +11,6 @@ import type { Button } from "../../../../generic/atoms/actions/Button/Button.js"
 export type HeaderSearchOwnProps = {
   onSearch?: (query: string) => void;
   placeholder?: string;
-  className?: string;
 };
 
 export type HeaderSearchProps = HeaderSearchOwnProps;

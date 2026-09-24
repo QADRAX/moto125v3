@@ -16,7 +16,6 @@ export type RelatedArticlesCarouselOwnProps = {
   moreHref?: string;
   moreLabel?: string;
   intervalMs?: number;
-  className?: string;
 };
 
 export type RelatedArticlesCarouselProps = RelatedArticlesCarouselOwnProps;

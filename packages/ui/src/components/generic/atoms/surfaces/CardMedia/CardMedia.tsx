@@ -7,10 +7,11 @@ import type { CardMediaProps } from "./CardMedia.type.js";
 export function CardMedia({
   component: Component = "div",
   className,
-  sx,
-  children,
-  ...rest
-}: CardMediaProps) {
+    sx,
+    bg,
+    children,
+    ...rest
+  }: CardMediaProps) {
   return (
     <Component
       className={cn(
@@ -18,6 +19,7 @@ export function CardMedia({
           position: "relative",
           width: "full",
           overflow: "hidden",
+          bg,
           ...sx,
         }),
         className,

@@ -9,11 +9,9 @@ import type { HomeViewProps } from "./HomeView.type.js";
 export function HomeView({
   featured,
   categories,
-  className,
-  sx,
 }: HomeViewProps) {
   return (
-    <Box className={className} sx={sx}>
+    <Box>
       <HomeFeaturedGrid hero={featured.hero} items={featured.items} />
       {categories.map((category) => (
         <ArticleCategorySection

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { Footer } from "../../../../generic/atoms/layout/Footer/Footer.js";
 import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { Image } from "../../../../generic/atoms/media/Image/Image.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
@@ -18,46 +19,26 @@ export function SiteFooter({
   socialLinks = [],
   bottom,
   extraNavSlot,
-  className,
 }: SiteFooterProps) {
   const year = bottom?.year ?? new Date().getFullYear();
 
   return (
-    <Box
-      component="footer"
-      className={className}
-      sx={{
-        border: "primaryTop",
-        mt: "xl",
-        bg: "surface",
-      }}
-    >
-      <Container variant="page" sx={{ py: "lg" }}>
+    <Footer variant="site">
+      <Container variant="pageComfort">
         <Stack direction="row" gap="lg" wrap justify="between">
-          <Box sx={{ maxWidth: "md" }}>
+          <Box maxWidth="md">
             <Stack gap="sm">
-              <Anchor
-                href="/"
-                variant="inherit"
-                sx={{ noUnderline: true, color: "inherit" }}
-              >
+              <Anchor href="/" variant="inherit" tone="inherit">
                 <Stack direction="row" align="center" gap="md">
                   {logoUrl ? (
                     <Image
                       src={logoUrl}
                       alt={logoAlt ?? siteName}
-                      sx={{ height: "sm", width: "auto" }}
+                      boxHeight="sm"
+                      boxWidth="auto"
                     />
                   ) : null}
-                  <Text
-                    component="span"
-                    variant="body"
-                    sx={{
-                      font: "heading",
-                      fontWeight: "bold",
-                      color: "heading",
-                    }}
-                  >
+                  <Text component="span" variant="subtitle">
                     {siteName}
                   </Text>
                 </Stack>
@@ -72,8 +53,8 @@ export function SiteFooter({
               <Anchor
                 key={link.href}
                 href={link.href}
-                variant="default"
-                sx={{ fontSize: "sm" }}
+                typography="caption"
+                tone="heading"
               >
                 {link.label}
               </Anchor>
@@ -87,8 +68,8 @@ export function SiteFooter({
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                variant="default"
-                sx={{ fontSize: "sm" }}
+                typography="caption"
+                tone="heading"
               >
                 {link.label}
               </Anchor>
@@ -100,13 +81,9 @@ export function SiteFooter({
           gap="md"
           wrap
           justify="between"
-          sx={{
-            mt: "xl",
-            pt: "md",
-            border: "bDefault",
-            fontSize: "sm",
-            color: "muted",
-          }}
+          mt="xl"
+          pt="md"
+          border="bDefault"
         >
           <Text component="span" variant="caption">
             © {year} {siteName}
@@ -121,8 +98,8 @@ export function SiteFooter({
                     href={bottom.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    variant="default"
-                    sx={{ fontSize: "sm" }}
+                    typography="caption"
+                    tone="heading"
                   >
                     GitHub
                   </Anchor>
@@ -132,6 +109,6 @@ export function SiteFooter({
           ) : null}
         </Stack>
       </Container>
-    </Box>
+    </Footer>
   );
 }

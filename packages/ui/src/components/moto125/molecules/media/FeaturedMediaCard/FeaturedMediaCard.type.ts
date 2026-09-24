@@ -1,4 +1,3 @@
-import type { Sx } from "../../../../../utils/sx.js";
 
 /** Featured tile payload (hero or grid cell on home). */
 export type FeaturedMediaItem = {
@@ -14,8 +13,6 @@ export type FeaturedMediaItem = {
 export type FeaturedMediaCardOwnProps = {
   item: FeaturedMediaItem;
   size?: "hero" | "small";
-  className?: string;
-  sx?: Sx;
 };
 
 export type FeaturedMediaCardProps = FeaturedMediaCardOwnProps;

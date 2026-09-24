@@ -24,7 +24,6 @@ export type SiteFooterOwnProps = {
   socialLinks?: SocialLink[];
   bottom?: { year?: number; version?: string; repoUrl?: string };
   extraNavSlot?: React.ReactNode;
-  className?: string;
 };
 
 export type SiteFooterProps = SiteFooterOwnProps;

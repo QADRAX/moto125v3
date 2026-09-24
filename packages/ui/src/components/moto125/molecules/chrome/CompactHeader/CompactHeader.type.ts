@@ -14,7 +14,6 @@ export type CompactHeaderOwnProps = {
   onOpenMenu?: () => void;
   onSearch?: (query: string) => void;
   showSearch?: boolean;
-  className?: string;
 };
 
 export type CompactHeaderProps = CompactHeaderOwnProps;

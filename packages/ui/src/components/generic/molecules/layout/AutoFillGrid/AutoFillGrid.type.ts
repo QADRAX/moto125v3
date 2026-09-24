@@ -8,6 +8,7 @@ export type AutoFillGridOwnProps = {
   /** auto-fill min track: sm≈140, md≈220, lg≈280 */
   min?: NonNullable<Sx["gridAutoFill"]>;
   gap?: Sx["gap"];
+  mt?: NonNullable<Sx["mt"]>;
   className?: string;
   sx?: Sx;
 };

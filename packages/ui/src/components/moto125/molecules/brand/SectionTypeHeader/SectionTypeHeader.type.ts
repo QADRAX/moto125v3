@@ -1,12 +1,7 @@
-import type { Sx } from "../../../../../utils/sx.js";
-
-export type SectionTypeHeaderOwnProps = {
+/** Props for {@link SectionTypeHeader}. */
+export type SectionTypeHeaderProps = {
   icon?: string;
   label: string;
   count: number;
   href: string;
-  className?: string;
-  sx?: Sx;
 };
-
-export type SectionTypeHeaderProps = SectionTypeHeaderOwnProps;

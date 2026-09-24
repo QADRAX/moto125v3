@@ -1,9 +1,8 @@
 "use client";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
-import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
+import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { ArticleEmphasisGrid } from "../../media/ArticleEmphasisGrid/ArticleEmphasisGrid.js";
 import type { ArticleCategorySectionProps } from "./ArticleCategorySection.type.js";
 
@@ -14,45 +13,26 @@ export function ArticleCategorySection({
   title,
   moreHref,
   articles,
-  moreLabel = "Ver más",
-  className,
-  sx,
+  moreLabel,
 }: ArticleCategorySectionProps) {
   const m = useUiMessages();
+  const linkLabel = moreLabel ?? m.common.more;
+
   return (
-    <Box
-      component="section"
+    <Section
       aria-label={title}
-      sx={{
-        mx: "auto",
-        maxWidth: "full",
-        px: "md",
-        py: "lg",
-        mb: "md",
-        ...sx,
-      }}
-      className={className}
+      title={title}
+      mt="none"
+      mb="md"
+      pt="lg"
+      pb="lg"
+      action={
+        <Anchor href={moreHref} typography="label" underline="always">
+          {linkLabel}
+        </Anchor>
+      }
     >
-      <SectionHeader
-        action={
-          <Anchor
-            href={moreHref}
-            sx={{
-              inlineFrom: "sm",
-              fontSize: "sm",
-              font: "heading",
-              textTransform: "uppercase",
-              color: "primary",
-              underline: true,
-            }}
-          >
-            {moreLabel}
-          </Anchor>
-        }
-      >
-        {title}
-      </SectionHeader>
       <ArticleEmphasisGrid articles={articles} />
-    </Box>
+    </Section>
   );
 }

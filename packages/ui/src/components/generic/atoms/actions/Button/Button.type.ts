@@ -2,6 +2,7 @@ import type * as React from "react";
 import type { ButtonBaseOwnProps } from "../ButtonBase/ButtonBase.type.js";
 import type { PolymorphicProps } from "../../../../../types/polymorphic.js";
 import type { ButtonVariantProps } from "./Button.variants.js";
+import type { TypographySx } from "../../../../../sx/types/typography.js";
 
 /**
  * Props for primary themed actions (contained, outlined, text).
@@ -16,6 +17,10 @@ export type ButtonOwnProps = ButtonBaseOwnProps & {
   color?: ButtonVariantProps["color"];
   /** @default "primary" */
   focusRing?: ButtonBaseOwnProps["focusRing"];
+  font?: TypographySx["font"];
+  fontSize?: TypographySx["fontSize"];
+  fontWeight?: TypographySx["fontWeight"];
+  textTransform?: TypographySx["textTransform"];
 };
 
 export type ButtonProps<C extends React.ElementType = "button"> =

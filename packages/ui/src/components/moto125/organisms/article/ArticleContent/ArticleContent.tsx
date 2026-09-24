@@ -20,14 +20,13 @@ export function ArticleContent({
   youtubeTitle,
   motos,
   companies,
-  className,
 }: ArticleContentProps) {
   if (!blocks?.length && !youtubeLink && !motos?.length && !companies?.length) {
     return null;
   }
 
   return (
-    <Stack gap="lg" className={className}>
+    <Stack gap="lg">
       {(blocks ?? []).map((block) => {
         switch (block.__component) {
           case "article-content.text-content":

@@ -14,15 +14,13 @@ export function BrandView({
   motos,
   motoTypes,
   defaultActiveOnly = true,
-  className,
-  sx,
 }: BrandViewProps) {
   return (
-    <Container className={className} sx={sx}>
+    <Container>
       {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
       <BrandHeader company={company} />
       <RelatedArticlesList articles={relatedArticles} />
-      <Box sx={{ mt: "xl" }}>
+      <Box mt="xl">
         <BrandMotoSections
           motos={motos}
           motoTypes={motoTypes}

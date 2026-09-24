@@ -1,6 +1,7 @@
 import type * as React from "react";
 import type { PolymorphicProps } from "../../../../../types/polymorphic.js";
 import type { Sx } from "../../../../../utils/sx.js";
+import type { ColorSx } from "../../../../../sx/types/color.js";
 
 /** Props for the media slot (image, video) at the top of a card. */
 export type CardMediaOwnProps = {
@@ -8,6 +9,7 @@ export type CardMediaOwnProps = {
   className?: string;
   /** Theme-aware layout and color overrides. */
   sx?: Sx;
+  bg?: ColorSx["bg"];
 };
 
 export type CardMediaProps<C extends React.ElementType = "div"> =

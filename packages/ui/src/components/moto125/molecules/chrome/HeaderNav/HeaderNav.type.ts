@@ -11,7 +11,6 @@ export type HeaderNavOwnProps = {
   align?: "start" | "center";
   showSearch?: boolean;
   onSearch?: (query: string) => void;
-  className?: string;
 };
 
 export type HeaderNavProps = HeaderNavOwnProps;

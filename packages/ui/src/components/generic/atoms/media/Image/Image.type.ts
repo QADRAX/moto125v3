@@ -1,6 +1,7 @@
 import type * as React from "react";
 import type { PolymorphicProps } from "../../../../../types/polymorphic.js";
 import type { Sx } from "../../../../../utils/sx.js";
+import type { LayoutSx } from "../../../../../sx/types/layout.js";
 import type { ImageVariantProps } from "./Image.variants.js";
 
 /** Props for responsive images with fit and aspect-ratio helpers. */
@@ -11,6 +12,15 @@ export type ImageOwnProps = {
   aspectRatio?: ImageVariantProps["aspectRatio"];
   /** When true, applies `w-full` in addition to variant classes. */
   fullWidth?: boolean;
+  /** Token height (prefer over raw Tailwind / sx). Avoids clash with HTML `height`. */
+  boxHeight?: LayoutSx["height"];
+  /** Token width. Avoids clash with HTML `width`. */
+  boxWidth?: LayoutSx["width"];
+  boxMaxHeight?: LayoutSx["maxHeight"];
+  boxMaxWidth?: LayoutSx["maxWidth"];
+  /** Subtle hover scale when inside a `group` container. */
+  interactive?: boolean;
+  display?: LayoutSx["display"];
   /** Additional CSS class names on the root element. */
   className?: string;
   /** Theme-aware layout and color overrides. */

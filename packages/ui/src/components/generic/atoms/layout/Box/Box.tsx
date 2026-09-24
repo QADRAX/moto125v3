@@ -3,7 +3,7 @@ import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
 import type { BoxProps } from "./Box.type.js";
 
-/** Polymorphic layout box styled via `sx` design tokens. */
+/** Polymorphic layout box styled via design tokens. */
 export const Box = React.forwardRef(function Box(
   props: BoxProps,
   ref: React.Ref<Element>,
@@ -12,6 +12,46 @@ export const Box = React.forwardRef(function Box(
     component: Component = "div",
     className,
     sx,
+    mt,
+    mb,
+    pt,
+    pb,
+    pl,
+    pr,
+    px,
+    py,
+    p,
+    mx,
+    my,
+    ml,
+    mr,
+    spaceY,
+    maxWidth,
+    width,
+    height,
+    flex,
+    grow,
+    border,
+    bg,
+    opacity,
+    visibility,
+    position,
+    inset,
+    bottom,
+    overflow,
+    pointerEvents,
+    select,
+    objectFit,
+    shrink,
+    group,
+    zIndex,
+    rounded,
+    shadow,
+    aspectRatio,
+    display,
+    absoluteFill,
+    compactHeaderShell,
+    hoverScale,
     children,
     ...rest
   } = props;
@@ -19,7 +59,53 @@ export const Box = React.forwardRef(function Box(
   return (
     <Component
       ref={ref as never}
-      className={cn(sxToClassName(sx), className)}
+      className={cn(
+        compactHeaderShell &&
+          "compact-header z-50 border-b-[3px] border-[var(--color-primary)] bg-white",
+        sxToClassName({
+          mt,
+          mb,
+          pt,
+          pb,
+          pl,
+          pr,
+          px,
+          py,
+          p,
+          mx,
+          my,
+          ml,
+          mr,
+          spaceY,
+          maxWidth,
+          width,
+          height,
+          flex,
+          grow,
+          border,
+          bg,
+          opacity,
+          visibility,
+          position,
+          inset,
+          bottom,
+          overflow,
+          pointerEvents,
+          select,
+          objectFit,
+          shrink,
+          group,
+          zIndex,
+          rounded,
+          shadow,
+          aspectRatio,
+          display,
+          absoluteFill,
+          hoverScale,
+          ...sx,
+        }),
+        className,
+      )}
       {...rest}
     >
       {children}

@@ -1,32 +1,19 @@
 "use client";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
-import * as React from "react";
-import type { ArticlePrestaciones } from "@moto125/domain-types";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { Show } from "../../../../generic/atoms/layout/Show/Show.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { Table } from "../../../../generic/atoms/data/Table/Table.js";
+import { TableBody } from "../../../../generic/atoms/data/TableBody/TableBody.js";
 import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
-import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
+import { Section } from "../../../../generic/molecules/content/Section/Section.js";
+import { SpecKeyValueRow } from "../../../atoms/SpecKeyValueRow/SpecKeyValueRow.js";
+import { PrestacionesMetricCard } from "../../../atoms/PrestacionesMetricCard/PrestacionesMetricCard.js";
 import type { PrestacionesBlockProps } from "./PrestacionesBlock.type.js";
-
-const LABELS: Record<string, string> = {
-  acc50m: "Aceleración 50 m",
-  acc100m: "Aceleración 100 m",
-  acc400m: "Aceleración 400 m",
-  acc1000m: "Aceleración 1000 m",
-  acc100kmh: "Aceleración 0-100 km/h",
-  maxSpeed: "Velocidad máxima",
-  consumo: "Consumo",
-  autonomia: "Autonomía",
-  pesoTotal: "Peso total",
-  repartoTrasero: "Reparto trasero",
-  repartoFrontral: "Reparto frontal",
-};
 
 /** Bench-test metrics from moto125 telemetry, shown as cards (mobile) or table (desktop). */
 export function PrestacionesBlock({
   prestaciones,
-  className,
 }: PrestacionesBlockProps) {
   const m = useUiMessages();
   const rows = Object.entries(prestaciones).filter(
@@ -34,116 +21,41 @@ export function PrestacionesBlock({
   );
   if (!rows.length) return null;
 
-  return (
-    <Box component="section" sx={{ mt: "lg" }} className={className}>
-      <SectionHeader>Prestaciones</SectionHeader>
+  const labelFor = (k: string) =>
+    (m.prestaciones.labels as Record<string, string>)[k] ?? k;
 
-      <Text
-        variant="caption"
-        sx={{ my: "sm", italic: true, color: "muted" }}
-      >
+  return (
+    <Section title={m.prestaciones.title} mt="lg">
+      <Text variant="caption" my="sm" italic tone="muted">
         Los datos de esta prueba han sido medidos en{" "}
-        <Text
-          component="strong"
-          variant="body"
-          sx={{ m: "none", fontWeight: "semibold", color: "heading" }}
-        >
+        <Text component="strong" variant="body" tone="heading" mb="none" weight="semibold">
           moto125.cc
         </Text>{" "}
         con nuestro propio equipo de telemetría y no proceden de terceros.
       </Text>
 
-      <Box sx={{ visibleUntil: "md", py: "md" }}>
+      <Show until="md" py="md">
         <AutoFillGrid min="md" gap="sm">
-          {rows.map(([k, v]) => {
-            const label = LABELS[k] ?? k;
-            return (
-              <Box
-                component="li"
-                key={k}
-                sx={{
-                  border: "default",
-                  bg: "surface",
-                  p: "sm",
-                  textAlign: "center",
-                  shadow: "sm",
-                }}
-              >
-                <Text
-                  variant="caption"
-                  sx={{
-                    m: "none",
-                    fontSize: "xs",
-                    textTransform: "uppercase",
-                    tracking: "wide",
-                  }}
-                >
-                  {label}
-                </Text>
-                <Text
-                  variant="body"
-                  sx={{ mt: "xs", mb: "none", fontWeight: "semibold" }}
-                >
-                  {String(v)}
-                </Text>
-              </Box>
-            );
-          })}
+          {rows.map(([k, v]) => (
+            <PrestacionesMetricCard key={k} label={labelFor(k)} value={String(v)} />
+          ))}
         </AutoFillGrid>
-      </Box>
+      </Show>
 
-      <Box sx={{ visibleFrom: "md", overflow: "xAuto", py: "md" }}>
-        <Box
-          component="table"
-          sx={{
-            width: "full",
-            textAlign: "center",
-            borderCollapse: "separate",
-            borderSpacing: "none",
-            overflow: "hidden",
-            shadow: "sm",
-          }}
-        >
-          <Box component="tbody">
-            {rows.map(([k, v], i) => {
-              const label =
-                LABELS[k as keyof ArticlePrestaciones] ?? LABELS[k] ?? k;
-              return (
-                <Box
-                  component="tr"
-                  key={k}
-                  sx={{ bg: i % 2 === 0 ? "surface" : "surface2" }}
-                >
-                  <Box
-                    component="th"
-                    scope="row"
-                    sx={{
-                      width: "half",
-                      py: "sm",
-                      px: "md",
-                      fontWeight: "medium",
-                      border: "bDefault",
-                    }}
-                  >
-                    {label}
-                  </Box>
-                  <Box
-                    component="td"
-                    sx={{
-                      py: "sm",
-                      px: "md",
-                      fontWeight: "semibold",
-                      border: "bDefault",
-                    }}
-                  >
-                    {String(v)}
-                  </Box>
-                </Box>
-              );
-            })}
-          </Box>
-        </Box>
-      </Box>
-    </Box>
+      <Show from="md" py="md">
+        <Table stickyScroll>
+          <TableBody>
+            {rows.map(([k, v], i) => (
+              <SpecKeyValueRow
+                key={k}
+                label={labelFor(k)}
+                value={String(v)}
+                index={i}
+              />
+            ))}
+          </TableBody>
+        </Table>
+      </Show>
+    </Section>
   );
 }

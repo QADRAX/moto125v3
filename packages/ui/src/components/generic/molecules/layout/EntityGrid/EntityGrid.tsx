@@ -9,6 +9,7 @@ export function EntityGrid({
   columnsMd,
   columnsLg,
   gap = "md",
+  itemsStretch,
   className,
   sx,
   slots,
@@ -20,6 +21,7 @@ export function EntityGrid({
     className,
     sx: {
       gap,
+      ...(itemsStretch ? { itemsStretch: true } : {}),
       gridCols: columns,
       ...(columnsSm ? { gridColsSm: columnsSm } : {}),
       ...(columnsMd ? { gridColsMd: columnsMd } : {}),

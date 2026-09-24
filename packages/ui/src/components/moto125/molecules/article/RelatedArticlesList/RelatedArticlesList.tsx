@@ -5,8 +5,10 @@ import * as React from "react";
 import type { Article } from "@moto125/domain-types";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { List } from "../../../../generic/atoms/layout/List/List.js";
+import { ListItem } from "../../../../generic/atoms/layout/ListItem/ListItem.js";
 import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
-import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
+import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { RelatedArticleRow } from "../RelatedArticleRow/RelatedArticleRow.js";
 import type { RelatedArticlesListProps } from "./RelatedArticlesList.type.js";
 
@@ -28,13 +30,12 @@ function sortKey(a: Article): number {
 /** Related articles list with “Cargar más” (RelatedArticles parity). */
 export function RelatedArticlesList({
   articles,
-  title = "Artículos relacionados",
+  title,
   limit = 10,
   batchSize = 5,
-  className,
-  sx,
 }: RelatedArticlesListProps) {
   const m = useUiMessages();
+  const sectionTitle = title ?? m.related.listTitle;
   const list = React.useMemo(
     () =>
       (articles ?? [])
@@ -58,24 +59,17 @@ export function RelatedArticlesList({
   const hasMore = visibleCount < list.length;
 
   return (
-    <Box component="section" sx={{ mt: "xl", ...sx }} className={className}>
-      <SectionHeader>{title}</SectionHeader>
-      <Box sx={{ mx: "auto", p: "sm" }}>
-        <Stack
-          component="ul"
-          role="list"
-          direction="column"
-          gap="sm"
-          sx={{ listStyle: "none", m: "none", p: "none" }}
-        >
+    <Section title={sectionTitle} mt="xl">
+      <Box mx="auto" p="sm">
+        <List gap="sm">
           {visibleItems.map((a) => (
-            <Box component="li" key={a.documentId ?? a.id}>
+            <ListItem key={a.documentId ?? a.id}>
               <RelatedArticleRow article={a} />
-            </Box>
+            </ListItem>
           ))}
-        </Stack>
+        </List>
         {hasMore ? (
-          <Stack direction="row" justify="center" gap="none" sx={{ mt: "md" }}>
+          <Stack direction="row" justify="center" gap="none" mt="md">
             <Button
               type="button"
               variant="outlined"
@@ -84,13 +78,13 @@ export function RelatedArticlesList({
                   Math.min(prev + safeBatch, list.length),
                 )
               }
-              aria-label="Cargar más artículos"
+              aria-label={m.common.loadMoreAria}
             >
-              Cargar más
+              {m.common.loadMore}
             </Button>
           </Stack>
         ) : null}
       </Box>
-    </Box>
+    </Section>
   );
 }

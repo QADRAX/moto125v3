@@ -23,7 +23,6 @@ export type MainHeaderOwnProps = {
   showSearch?: boolean;
   /** Stick to top while scrolling (default true). */
   sticky?: boolean;
-  className?: string;
   /** DOM id for scroll observers (default `main-header`). */
   id?: string;
 };

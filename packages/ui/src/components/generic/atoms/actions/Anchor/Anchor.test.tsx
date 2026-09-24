@@ -25,4 +25,15 @@ describe("Anchor", () => {
     );
     expect(screen.getByRole("link").className).toContain("text-inherit");
   });
+
+  it("applies typography and tone presets", () => {
+    renderWithUi(
+      <Anchor href="/test" typography="label" tone="primary">
+        More
+      </Anchor>,
+    );
+    const cls = screen.getByRole("link").className;
+    expect(cls).toContain("uppercase");
+    expect(cls).toContain("font-heading");
+  });
 });

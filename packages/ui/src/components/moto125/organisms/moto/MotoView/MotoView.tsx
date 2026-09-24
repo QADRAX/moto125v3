@@ -11,11 +11,9 @@ export function MotoView({
   moto,
   breadcrumbs,
   relatedArticles,
-  className,
-  sx,
 }: MotoViewProps) {
   return (
-    <Container className={className} sx={sx}>
+    <Container>
       {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
       <MotoPageHeader moto={moto} />
       <MotoFichaTecnicaBlock ficha={moto.fichaTecnica} />

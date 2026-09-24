@@ -9,7 +9,6 @@ export type MobileHeaderBarOwnProps = {
   logoAlt?: string | null;
   menuOpen: boolean;
   onOpenMenu: () => void;
-  className?: string;
 };
 
 export type MobileHeaderBarProps = MobileHeaderBarOwnProps;

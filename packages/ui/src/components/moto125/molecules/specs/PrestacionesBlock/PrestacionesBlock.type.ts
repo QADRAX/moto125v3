@@ -8,7 +8,6 @@ import type { SectionHeader } from "../../../../generic/molecules/content/Sectio
  */
 export type PrestacionesBlockOwnProps = {
   prestaciones: ArticlePrestaciones | Record<string, string | undefined | null>;
-  className?: string;
 };
 
 export type PrestacionesBlockProps = PrestacionesBlockOwnProps;

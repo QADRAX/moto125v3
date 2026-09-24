@@ -7,7 +7,6 @@ export type ArticleViewOwnProps = {
   article: Article;
   /** Related articles for the carousel (typically from `selectRelatedArticles`). */
   relatedArticles?: Article[];
-  className?: string;
 };
 
 export type ArticleViewProps = ArticleViewOwnProps;

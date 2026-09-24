@@ -14,6 +14,11 @@ export const Heading = React.forwardRef(function Heading(
     className,
     sx,
     level = 2,
+    appearance = "default",
+    mt,
+    mb,
+    lineClamp,
+    visibility,
     children,
     ...rest
   } = props;
@@ -25,8 +30,8 @@ export const Heading = React.forwardRef(function Heading(
     <Component
       ref={ref as never}
       className={cn(
-        headingVariants({ level: tagLevel }),
-        sxToClassName(sx),
+        headingVariants({ level: tagLevel, appearance }),
+        sxToClassName({ mt, mb, lineClamp, visibility, ...sx }),
         className,
       )}
       {...rest}

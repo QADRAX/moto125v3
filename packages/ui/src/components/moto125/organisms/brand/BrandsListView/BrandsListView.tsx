@@ -16,8 +16,6 @@ export function BrandsListView({
   breadcrumbs,
   searchQuery: controlledQuery,
   onSearchQueryChange,
-  className,
-  sx,
 }: BrandsListViewProps) {
   const m = useUiMessages();
   const [internalQuery, setInternalQuery] = React.useState("");
@@ -36,9 +34,9 @@ export function BrandsListView({
   }, [companies, query]);
 
   return (
-    <Container variant="page" className={className} sx={sx}>
+    <Container variant="page">
       {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
-      <Heading level={1} sx={{ mb: "md" }}>
+      <Heading level={1} appearance="page" mb="md">
         {m.brands.title}
       </Heading>
       <TextField
@@ -47,7 +45,9 @@ export function BrandsListView({
         onChange={(e) => setQuery(e.target.value)}
         placeholder={m.search.brandPlaceholder}
         aria-label={m.search.brandAria}
-        sx={{ mb: "lg", width: "full", maxWidth: "md" }}
+        mb="lg"
+        width="full"
+        maxWidth="md"
       />
       <EntityGrid columns={2} columnsMd={3} columnsLg={4} gap="lg">
         {filtered.map((company) => (

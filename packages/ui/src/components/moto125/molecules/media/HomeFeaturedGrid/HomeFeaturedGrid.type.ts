@@ -4,7 +4,6 @@ import type { FeaturedMediaItem } from "../FeaturedMediaCard/FeaturedMediaCard.t
 export type HomeFeaturedGridOwnProps = {
   hero: FeaturedMediaItem;
   items: FeaturedMediaItem[];
-  className?: string;
 };
 
 export type HomeFeaturedGridProps = HomeFeaturedGridOwnProps;

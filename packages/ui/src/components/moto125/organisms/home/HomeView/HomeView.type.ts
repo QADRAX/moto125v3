@@ -1,6 +1,5 @@
 import type { Article } from "@moto125/domain-types";
 import type { FeaturedMediaItem } from "../../../molecules/media/FeaturedMediaCard/FeaturedMediaCard.type.js";
-import type { Sx } from "../../../../../utils/sx.js";
 
 export type HomeCategoryBlock = {
   title: string;
@@ -15,8 +14,6 @@ export type HomeViewOwnProps = {
     items: FeaturedMediaItem[];
   };
   categories: HomeCategoryBlock[];
-  className?: string;
-  sx?: Sx;
 };
 
 export type HomeViewProps = HomeViewOwnProps;

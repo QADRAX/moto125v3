@@ -14,7 +14,6 @@ export type NavDropdownOwnProps = {
   /** Trigger label (shown uppercase). */
   label: string;
   items: NavMenuLink[];
-  className?: string;
 };
 
 export type NavDropdownProps = NavDropdownOwnProps;

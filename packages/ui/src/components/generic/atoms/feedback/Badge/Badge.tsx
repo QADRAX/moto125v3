@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
+import { textWeightVariants } from "../../typography/Text/Text.variants.js";
 import { badgeVariants } from "./Badge.variants.js";
 import type { BadgeProps } from "./Badge.type.js";
 
@@ -15,6 +16,15 @@ export const Badge = React.forwardRef(function Badge(
     sx,
     variant,
     color,
+    mb,
+    ml,
+    weight,
+    position,
+    display,
+    top,
+    left,
+    select,
+    rounded,
     children,
     ...rest
   } = props;
@@ -24,7 +34,18 @@ export const Badge = React.forwardRef(function Badge(
       ref={ref as never}
       className={cn(
         badgeVariants({ variant, color }),
-        sxToClassName(sx),
+        weight ? textWeightVariants({ weight }) : null,
+        sxToClassName({
+          mb,
+          ml,
+          position,
+          display,
+          top,
+          left,
+          select,
+          rounded,
+          ...sx,
+        }),
         className,
       )}
       {...rest}

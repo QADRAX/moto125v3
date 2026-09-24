@@ -1,7 +1,6 @@
 import type { ArticleContentBlock, Company, Moto } from "@moto125/domain-types";
 
 
-import type { Sx } from "../../../../../utils/sx.js";
 
 
 
@@ -23,10 +22,6 @@ export type ArticleContentOwnProps = {
   motos?: Moto[] | null;
 
   companies?: Company[] | null;
-
-  className?: string;
-
-  sx?: Sx;
 
 };
 

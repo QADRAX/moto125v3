@@ -30,14 +30,12 @@ const darkenHoverGradient =
 export function FeaturedMediaCard({
   item,
   size = "hero",
-  className,
-  sx,
 }: FeaturedMediaCardProps) {
   const styles = sizeStyles[size];
   const isHero = size === "hero";
 
   return (
-    <Card variant="outlined" className={className} sx={sx}>
+    <Card variant="outlined">
       <CardActionArea
         href={item.href}
         aria-label={item.title}
@@ -54,44 +52,30 @@ export function FeaturedMediaCard({
         <CardOverlay gradient={styles.gradient} />
         <CardOverlay gradient={darkenHoverGradient} hover />
 
-        <CardContent overlay sx={{ p: isHero ? "md" : "sm" }}>
+        <CardContent overlay p={isHero ? "md" : "sm"}>
           <Heading
             level={isHero ? 2 : 3}
-            sx={{
-              m: "none",
-              fontWeight: "bold",
-              color: "white",
-              fontSize: isHero ? "3xl" : "xl",
-              leading: "tight",
-              textTransform: "uppercase",
-              dropShadow: isHero,
-            }}
+            appearance={isHero ? "hero" : "heroCompact"}
           >
             {item.title}
           </Heading>
           {(item.meta || item.badgeLabel) && (
-            <Stack
-              direction="row"
-              align="center"
-              gap="xs"
-              sx={{
-                mt: "xs",
-                color: "whiteFaint",
-                fontSize: isHero ? "sm" : "xs",
-              }}
-            >
+            <Stack direction="row" align="center" gap="xs" mt="xs">
               {item.meta ? (
-                <Text component="p" variant="caption" sx={{ m: "none" }}>
+                <Text
+                  component="p"
+                  variant="caption"
+                  tone="whiteMuted"
+                  mb="none"
+                >
                   {item.meta}
                 </Text>
               ) : null}
               {item.badgeLabel ? (
                 <Badge
-                  sx={{
-                    fontWeight: isHero ? "bold" : "semibold",
-                    ...(isHero ? { mb: "sm" } : {}),
-                  }}
-                  style={{ marginLeft: item.meta ? 8 : 0 }}
+                  ml={item.meta ? "sm" : undefined}
+                  weight={isHero ? "bold" : "semibold"}
+                  mb={isHero ? "sm" : undefined}
                 >
                   {item.badgeLabel}
                 </Badge>

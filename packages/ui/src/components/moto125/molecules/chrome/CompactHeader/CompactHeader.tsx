@@ -3,7 +3,6 @@
 import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { HeaderBar } from "../HeaderBar/HeaderBar.js";
-import { cn } from "../../../../../utils/cn.js";
 import type { CompactHeaderProps } from "./CompactHeader.type.js";
 
 /**
@@ -19,18 +18,9 @@ export function CompactHeader({
   onOpenMenu,
   onSearch,
   showSearch = true,
-  className,
 }: CompactHeaderProps) {
   return (
-    <Box
-      sx={{
-        zIndex: "header",
-        bg: "white",
-        border: "primaryThick",
-      }}
-      className={cn("compact-header", className)}
-      aria-hidden="true"
-    >
+    <Box compactHeaderShell aria-hidden="true">
       <HeaderBar
         siteName={siteName}
         logoUrl={logoUrl}

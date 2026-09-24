@@ -1,9 +1,7 @@
 "use client";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
-import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
+import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { YouTubeEmbed } from "../../../../generic/molecules/media/YouTubeEmbed/YouTubeEmbed.js";
 import type { ArticleVideoSectionProps } from "./ArticleVideoSection.type.js";
 
@@ -14,13 +12,11 @@ export function ArticleVideoSection({
   src,
   title,
   heading = "Vídeo de Youtube",
-  className,
 }: ArticleVideoSectionProps) {
-  const m = useUiMessages();
+  useUiMessages();
   return (
-    <Box component="section" sx={{ mb: "lg", spaceY: "md" }} className={className}>
-      <SectionHeader>{heading}</SectionHeader>
+    <Section title={heading} mt="none" mb="lg">
       <YouTubeEmbed src={src} title={title ?? "Vídeo"} />
-    </Box>
+    </Section>
   );
 }

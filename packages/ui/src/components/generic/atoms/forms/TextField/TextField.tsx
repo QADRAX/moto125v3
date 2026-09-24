@@ -15,6 +15,9 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
       slotProps,
       endAdornment,
       adornment,
+      mb,
+      maxWidth,
+      width,
       ...rest
     },
     ref,
@@ -23,12 +26,17 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
 
     return (
       <Box
-        sx={{ position: "relative", flex: 1, width: "full" }}
+        mb={mb}
+        maxWidth={maxWidth}
+        sx={{
+          position: "relative",
+          flex: 1,
+          ...(width ? { width } : { width: "full" }),
+        }}
         className={cn(className)}
       >
-        <Box
-          component="input"
-          ref={ref as never}
+        <input
+          ref={ref}
           className={cn(
             textFieldVariants({ adornment: hasEnd ? "end" : "none" }),
             sxToClassName(sx),

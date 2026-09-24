@@ -18,7 +18,6 @@ export type SiteHeaderOwnProps = {
   showSearch?: boolean;
   /** Stick the main header while scrolling. */
   sticky?: boolean;
-  className?: string;
 };
 
 export type SiteHeaderProps = SiteHeaderOwnProps;

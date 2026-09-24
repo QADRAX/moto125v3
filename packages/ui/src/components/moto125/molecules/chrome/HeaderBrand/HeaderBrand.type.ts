@@ -11,7 +11,6 @@ export type HeaderBrandOwnProps = {
   /** `bar` fixes logo height for main/compact headers (reduces scroll flicker). */
   size?: HeaderBrandSize;
   href?: string;
-  className?: string;
   onNavigate?: () => void;
 };
 

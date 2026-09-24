@@ -3,18 +3,38 @@ export type LayoutSx = {
   display?: "block" | "flex" | "inlineFlex" | "inlineBlock" | "grid" | "none";
   position?: "relative" | "absolute" | "fixed" | "sticky" | "static";
   inset?: 0 | "x0" | "y0";
-  top?: "full" | "0" | "sm";
-  left?: "0" | "full" | "center";
+  top?: "full" | "0" | "sm" | "3";
+  left?: "0" | "full" | "center" | "3";
   right?: "0" | "sm";
   bottom?: "0";
   translate?: "centerX" | "centerY" | "nFullX";
   overflow?: "auto" | "hidden" | "visible" | "xAuto" | "yAuto";
-  width?: "full" | "auto" | "fit" | "half" | "xs" | "sm" | "md" | "lg" | "xl";
-  maxWidth?: "full" | "none" | "prose" | "page" | "md" | "lg" | "xl" | "sm";
+  width?:
+    | "full"
+    | "auto"
+    | "fit"
+    | "half"
+    | "2xs"
+    | "xs"
+    | "sm"
+    | "md"
+    | "lg"
+    | "xl";
+  maxWidth?:
+    | "full"
+    | "none"
+    | "prose"
+    | "page"
+    | "md"
+    | "lg"
+    | "xl"
+    | "sm"
+    | "icon"
+    | "auto";
   minWidth?: 0 | "sm" | "md";
-  height?: "full" | "auto" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
+  height?: "full" | "auto" | "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
   minHeight?: "screen" | "none";
-  maxHeight?: "full" | "viewport" | "sm" | "md" | "lg";
+  maxHeight?: "full" | "viewport" | "sm" | "md" | "lg" | "icon" | "12" | "70pct";
   flex?: 1 | "none";
   flexDirection?: "row" | "column";
   flexWrap?: "wrap" | "nowrap";

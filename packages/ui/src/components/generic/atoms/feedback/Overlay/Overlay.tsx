@@ -13,6 +13,7 @@ export function Overlay({
   className,
   sx,
   variant = "scrim",
+  zIndex,
   open = true,
   onClose,
   children,
@@ -26,7 +27,7 @@ export function Overlay({
         role="presentation"
         className={cn(
           overlayVariants({ variant }),
-          sxToClassName(sx),
+          sxToClassName({ zIndex, ...sx }),
           className,
         )}
         onClick={onClose}

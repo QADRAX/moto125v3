@@ -10,14 +10,10 @@ import type { ArticleMarkdownProps } from "./ArticleMarkdown.type.js";
  */
 export function ArticleMarkdown({
   source,
-  className,
-  sx,
 }: ArticleMarkdownProps) {
   return (
     <Markdown
       source={source}
-      className={className}
-      sx={sx}
       components={articleMarkdownComponents}
     />
   );

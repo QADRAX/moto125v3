@@ -19,7 +19,6 @@ export function SiteHeader({
   onSearch,
   showSearch = true,
   sticky = true,
-  className,
 }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = React.useState(false);
 
@@ -43,7 +42,6 @@ export function SiteHeader({
         onSearch={onSearch}
         showSearch={showSearch}
         sticky={sticky}
-        className={className}
       />
       <MobileDrawer
         open={menuOpen}

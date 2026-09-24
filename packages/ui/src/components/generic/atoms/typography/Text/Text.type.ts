@@ -1,12 +1,42 @@
 import type * as React from "react";
 import type { PolymorphicProps } from "../../../../../types/polymorphic.js";
 import type { TypographyOwnProps } from "../../../../../types/typography.js";
+import type { SpaceScale } from "../../../../../sx/types/space.js";
+import type { LayoutSx } from "../../../../../sx/types/layout.js";
+import type { ColorSx } from "../../../../../sx/types/color.js";
 import type { TextVariantProps } from "./Text.variants.js";
+import type { AnchorVariantProps } from "../../actions/Anchor/Anchor.variants.js";
 
 /** Props for body, caption, and muted inline copy. */
 export type TextOwnProps = TypographyOwnProps & {
-  /** Body, muted, or caption typography preset. */
+  /** Body, muted, caption, or product typography preset. */
   variant?: TextVariantProps["variant"];
+  /** Optional color override (defaults come from variant). */
+  tone?: TextVariantProps["color"];
+  /** Font weight token (prefer over className utilities). */
+  weight?: TextVariantProps["weight"];
+  mt?: SpaceScale;
+  mb?: SpaceScale;
+  my?: SpaceScale;
+  ml?: SpaceScale;
+  mr?: SpaceScale;
+  px?: SpaceScale;
+  pt?: SpaceScale;
+  pb?: SpaceScale;
+  opacity?: ColorSx["opacity"];
+  italic?: boolean;
+  select?: LayoutSx["select"];
+  lineClamp?: LayoutSx["lineClamp"];
+  leading?: "none" | "tight" | "relaxed";
+  textAlign?: "left" | "center" | "right";
+  /** When set, renders as Anchor (MUI Typography+Link pattern). */
+  href?: string;
+  /** Underline pattern when `href` is set. */
+  underline?: AnchorVariantProps["underline"];
+  /** When set without `href`, applies underline utilities on the text element. */
+  textUnderline?: AnchorVariantProps["underline"];
+  target?: React.HTMLAttributeAnchorTarget;
+  rel?: string;
 };
 
 export type TextProps<C extends React.ElementType = "p"> = PolymorphicProps<

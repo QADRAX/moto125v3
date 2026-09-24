@@ -7,7 +7,6 @@ import { ArticlePageHero } from "../../../molecules/article/ArticlePageHero/Arti
 import { ArticleContent } from "../ArticleContent/ArticleContent.js";
 import { ArticleFooter } from "../../../molecules/article/ArticleFooter/ArticleFooter.js";
 import { RelatedArticlesCarousel } from "../RelatedArticlesCarousel/RelatedArticlesCarousel.js";
-import { cn } from "../../../../../utils/cn.js";
 import type { ArticleViewProps } from "./ArticleView.type.js";
 
 /**
@@ -16,10 +15,9 @@ import type { ArticleViewProps } from "./ArticleView.type.js";
 export function ArticleView({
   article,
   relatedArticles = [],
-  className,
 }: ArticleViewProps) {
   return (
-    <Box className={cn(className)}>
+    <Box>
       <ArticlePageHero article={article} />
       <Container>
         <ArticleContent

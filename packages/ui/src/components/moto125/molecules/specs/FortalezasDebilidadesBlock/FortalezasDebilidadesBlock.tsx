@@ -1,48 +1,38 @@
 "use client";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
-import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
+import { Table } from "../../../../generic/atoms/data/Table/Table.js";
+import { TableHead } from "../../../../generic/atoms/data/TableHead/TableHead.js";
+import { TableBody } from "../../../../generic/atoms/data/TableBody/TableBody.js";
+import { TableRow } from "../../../../generic/atoms/data/TableRow/TableRow.js";
+import { TableCell } from "../../../../generic/atoms/data/TableCell/TableCell.js";
+import { Section } from "../../../../generic/molecules/content/Section/Section.js";
+import { ProsConsTableRow } from "../../../atoms/ProsConsTableRow/ProsConsTableRow.js";
 import type { FortalezasDebilidadesBlockProps } from "./FortalezasDebilidadesBlock.type.js";
 
 /** Pros and cons table for review articles. */
 export function FortalezasDebilidadesBlock({
   fortalezas,
   debilidades,
-  title = "Pros y Contras",
-  className,
+  title,
 }: FortalezasDebilidadesBlockProps) {
   const m = useUiMessages();
+  const sectionTitle = title ?? m.fortalezas.title;
   const pros = (fortalezas ?? []).filter((f) => f && f.value?.trim());
   const cons = (debilidades ?? []).filter((d) => d && d.value?.trim());
   const maxRows = Math.max(pros.length, cons.length);
   if (maxRows === 0) return null;
 
   return (
-    <Box component="section" sx={{ mt: "lg" }} className={className}>
-      <SectionHeader>{title}</SectionHeader>
-
-      <Box sx={{ overflow: "xAuto", maxWidth: "md", mx: "auto" }}>
-        <Box
-          component="table"
-          sx={{ width: "full", borderCollapse: "collapse", shadow: "sm" }}
-        >
-          <Box component="thead">
-            <Box component="tr" sx={{ bg: "surface" }}>
-              <Box
-                component="th"
-                sx={{
-                  width: "half",
-                  py: "sm",
-                  px: "md",
-                  textAlign: "left",
-                  fontWeight: "semibold",
-                  border: "bDefault",
-                }}
-              >
+    <Section title={sectionTitle} mt="lg">
+      <Box mx="auto" maxWidth="md" overflow="xAuto">
+        <Table>
+          <TableHead>
+            <TableRow variant="header">
+              <TableCell variant="header" align="left">
                 <Stack direction="row" align="center" gap="sm">
                   <Stack
                     component="span"
@@ -50,38 +40,28 @@ export function FortalezasDebilidadesBlock({
                     align="center"
                     justify="center"
                     gap="none"
+                    height="2xs"
+                    width="2xs"
+                    rounded="full"
+                    bg="success"
                     aria-hidden
-                    sx={{
-                      rounded: "full",
-                      bg: "success",
-                      color: "white",
-                      fontSize: "xs",
-                      fontWeight: "bold",
-                    }}
-                    style={{ width: 20, height: 20 }}
                   >
-                    ✓
+                    <Text component="span" variant="caption" tone="white" weight="bold">
+                      ✓
+                    </Text>
                   </Stack>
                   <Text
                     component="span"
                     variant="body"
-                    sx={{ m: "none", fontWeight: "semibold", color: "heading" }}
+                    tone="heading"
+                    mb="none"
+                    weight="semibold"
                   >
-                    Pros
+                    {m.fortalezas.pros}
                   </Text>
                 </Stack>
-              </Box>
-              <Box
-                component="th"
-                sx={{
-                  width: "half",
-                  py: "sm",
-                  px: "md",
-                  textAlign: "left",
-                  fontWeight: "semibold",
-                  border: "bDefault",
-                }}
-              >
+              </TableCell>
+              <TableCell variant="header" align="left">
                 <Stack direction="row" align="center" gap="sm">
                   <Stack
                     component="span"
@@ -89,53 +69,41 @@ export function FortalezasDebilidadesBlock({
                     align="center"
                     justify="center"
                     gap="none"
+                    height="2xs"
+                    width="2xs"
+                    rounded="full"
+                    bg="danger"
                     aria-hidden
-                    sx={{
-                      rounded: "full",
-                      bg: "danger",
-                      color: "white",
-                      fontSize: "xs",
-                      fontWeight: "bold",
-                    }}
-                    style={{ width: 20, height: 20 }}
                   >
-                    ✕
+                    <Text component="span" variant="caption" tone="white" weight="bold">
+                      ✕
+                    </Text>
                   </Stack>
                   <Text
                     component="span"
                     variant="body"
-                    sx={{ m: "none", fontWeight: "semibold", color: "heading" }}
+                    tone="heading"
+                    mb="none"
+                    weight="semibold"
                   >
-                    Contras
+                    {m.fortalezas.cons}
                   </Text>
                 </Stack>
-              </Box>
-            </Box>
-          </Box>
-          <Box component="tbody">
+              </TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
             {Array.from({ length: maxRows }).map((_, i) => (
-              <Box
-                component="tr"
+              <ProsConsTableRow
                 key={i}
-                sx={{ bg: i % 2 === 0 ? "surface" : "surface2" }}
-              >
-                <Box
-                  component="td"
-                  sx={{ py: "sm", px: "md", border: "bDefault", verticalAlign: "top" }}
-                >
-                  {pros[i]?.value ?? ""}
-                </Box>
-                <Box
-                  component="td"
-                  sx={{ py: "sm", px: "md", border: "bDefault", verticalAlign: "top" }}
-                >
-                  {cons[i]?.value ?? ""}
-                </Box>
-              </Box>
+                pro={pros[i]?.value}
+                con={cons[i]?.value}
+                index={i}
+              />
             ))}
-          </Box>
-        </Box>
+          </TableBody>
+        </Table>
       </Box>
-    </Box>
+    </Section>
   );
 }

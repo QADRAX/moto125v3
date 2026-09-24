@@ -18,8 +18,6 @@ export type SiteLayoutOwnProps = {
   onSearch?: (query: string) => void;
   showSearch?: boolean;
   stickyHeader?: boolean;
-  className?: string;
-  mainClassName?: string;
 };
 
 export type SiteLayoutProps = SiteLayoutOwnProps;

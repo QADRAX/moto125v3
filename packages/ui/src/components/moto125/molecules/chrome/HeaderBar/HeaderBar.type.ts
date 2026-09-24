@@ -21,7 +21,6 @@ export type HeaderBarOwnProps = {
   onSearch?: (query: string) => void;
   /** Show search control in the desktop nav. */
   showSearch?: boolean;
-  className?: string;
 };
 
 export type HeaderBarProps = HeaderBarOwnProps;

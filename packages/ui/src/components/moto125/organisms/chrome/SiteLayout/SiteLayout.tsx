@@ -1,11 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { Main } from "../../../../generic/atoms/layout/Main/Main.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { SiteHeader } from "../SiteHeader/SiteHeader.js";
 import { SiteFooter } from "../SiteFooter/SiteFooter.js";
-import { cn } from "../../../../../utils/cn.js";
 import type { SiteLayoutProps } from "./SiteLayout.type.js";
 
 /**
@@ -24,19 +23,9 @@ export function SiteLayout({
   onSearch,
   showSearch = true,
   stickyHeader = true,
-  className,
-  mainClassName,
 }: SiteLayoutProps) {
   return (
-    <Stack
-      direction="column"
-      gap="none"
-      sx={{
-        minHeight: "screen",
-        bg: "bg",
-      }}
-      className={cn(className)}
-    >
+    <Stack direction="column" gap="none" minHeight="screen" bg="bg">
       <SiteHeader
         siteName={siteName}
         logoUrl={logoUrl}
@@ -46,9 +35,7 @@ export function SiteLayout({
         showSearch={showSearch}
         sticky={stickyHeader}
       />
-      <Box component="main" sx={{ flex: 1 }} className={cn(mainClassName)}>
-        {children}
-      </Box>
+      <Main flex={1}>{children}</Main>
       <SiteFooter
         siteName={siteName}
         siteDescription={siteDescription ?? undefined}

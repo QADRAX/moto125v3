@@ -16,6 +16,10 @@ export const Button = React.forwardRef(function Button(
     size,
     color,
     focusRing = "primary",
+    font,
+    fontSize,
+    fontWeight,
+    textTransform,
     children,
     ...rest
   } = props;
@@ -24,7 +28,7 @@ export const Button = React.forwardRef(function Button(
     <ButtonBase
       ref={ref as never}
       focusRing={focusRing}
-      sx={sx}
+      sx={{ font, fontSize, fontWeight, textTransform, ...sx }}
       className={cn(buttonVariants({ variant, size, color }), className)}
       {...rest}
     >

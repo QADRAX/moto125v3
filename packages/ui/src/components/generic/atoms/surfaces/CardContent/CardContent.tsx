@@ -9,9 +9,13 @@ export function CardContent({
   className,
   sx,
   overlay = false,
+  p,
+  grow,
+  textAlign,
   children,
   ...rest
 }: CardContentProps) {
+  const padding = p ?? (overlay ? "md" : "sm");
   return (
     <Component
       className={cn(
@@ -21,10 +25,10 @@ export function CardContent({
                 position: "absolute",
                 inset: "x0",
                 bottom: "0",
-                p: "md",
+                p: padding,
                 ...sx,
               }
-            : { p: "sm", ...sx },
+            : { p: padding, flex: grow, textAlign, ...sx },
         ),
         className,
       )}

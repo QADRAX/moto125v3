@@ -1,6 +1,5 @@
 import type { Article, Company, Moto, MotoType } from "@moto125/domain-types";
 import type { BreadcrumbItem } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
-import type { Sx } from "../../../../../utils/sx.js";
 import type { Container } from "../../../../generic/atoms/layout/Container/Container.js";
 import type { Breadcrumbs } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
 import type { BrandHeader } from "../../../molecules/brand/BrandHeader/BrandHeader.js";
@@ -15,8 +14,6 @@ export type BrandViewOwnProps = {
   motos?: Moto[];
   motoTypes?: MotoType[];
   defaultActiveOnly?: boolean;
-  className?: string;
-  sx?: Sx;
 };
 
 export type BrandViewProps = BrandViewOwnProps;

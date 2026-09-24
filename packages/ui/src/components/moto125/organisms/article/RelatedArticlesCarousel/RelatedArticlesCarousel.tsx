@@ -19,29 +19,17 @@ export function RelatedArticlesCarousel({
   moreHref = "/articulos",
   moreLabel = "Ver más",
   intervalMs = 5000,
-  className,
 }: RelatedArticlesCarouselProps) {
-  const m = useUiMessages();
+  useUiMessages();
   if (!articles.length) return null;
 
   return (
-    <Box className={className}>
-      <Box sx={{ mt: "xl", spaceY: "md" }}>
+    <Box>
+      <Box mt="xl" spaceY="md">
         <Container>
           <SectionHeader
             action={
-              <Anchor
-                href={moreHref}
-                variant="default"
-                underline="hover"
-                sx={{
-                  inlineFrom: "sm",
-                  fontSize: "sm",
-                  font: "heading",
-                  textTransform: "uppercase",
-                  color: "primary",
-                }}
-              >
+              <Anchor href={moreHref} typography="label" underline="hover">
                 {moreLabel}
               </Anchor>
             }

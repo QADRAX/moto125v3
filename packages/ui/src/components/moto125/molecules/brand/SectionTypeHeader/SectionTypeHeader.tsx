@@ -16,68 +16,47 @@ export function SectionTypeHeader({
   label,
   count,
   href,
-  className,
-  sx,
 }: SectionTypeHeaderProps) {
   const m = useUiMessages();
 
   return (
-    <Stack
-      direction="row"
-      align="center"
-      gap="md"
-      className={className}
-      sx={{ mb: "md", ...sx }}
-    >
+    <Stack direction="row" align="center" gap="md" mb="md">
       <Stack
         aria-hidden
         direction="row"
         align="center"
         justify="center"
-        sx={{
-          width: "xs",
-          height: "lg",
-          shrink: 0,
-          rounded: "full",
-          bg: "surface",
-          border: "default",
-          shadow: "sm",
-        }}
+        height="lg"
+        width="xs"
+        shrink={0}
+        rounded="full"
+        border="default"
+        bg="surface"
+        shadow="sm"
       >
         {icon ? (
           <Image
             src={icon}
             alt=""
             fit="contain"
-            sx={{ maxHeight: "sm" }}
-            style={{ maxHeight: 36, maxWidth: 36 }}
+            boxMaxHeight="icon"
+            boxMaxWidth="icon"
           />
         ) : (
-          <Box aria-hidden sx={{ height: "sm", width: "fit" }} />
+          <Box aria-hidden height="sm" width="fit" />
         )}
       </Stack>
-      <Box sx={{ minWidth: 0 }}>
-        <Heading level={3} sx={{ m: "none", leading: "tight" }}>
+      <Stack gap="xs" minWidthZero>
+        <Heading level={3} appearance="section">
           {label}
-          <Text component="span" sx={{ ml: "sm", opacity: "muted" }}>
+          <Text component="span" variant="caption" ml="sm">
             ({count})
           </Text>
         </Heading>
-        <Anchor
-          href={href}
-          sx={{
-            mt: "xs",
-            display: "inlineBlock",
-            fontSize: "xs",
-            textTransform: "uppercase",
-            tracking: "wide",
-            color: "muted",
-            transition: "colors",
-          }}
-        >
+        <Anchor href={href} typography="overline" tone="muted">
           {formatMessage(m.sectionTypeHeader.otherModels, { label })}
         </Anchor>
-      </Box>
+      </Stack>
     </Stack>
   );
 }

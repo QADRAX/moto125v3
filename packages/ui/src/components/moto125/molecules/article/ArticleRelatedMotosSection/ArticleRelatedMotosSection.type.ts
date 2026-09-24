@@ -7,7 +7,6 @@ export type ArticleRelatedMotosSectionOwnProps = {
   motos: Moto[];
   /** Section heading. */
   heading?: string;
-  className?: string;
 };
 
 export type ArticleRelatedMotosSectionProps = ArticleRelatedMotosSectionOwnProps;

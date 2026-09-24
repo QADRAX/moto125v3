@@ -14,7 +14,6 @@ export type MobileDrawerOwnProps = {
   logoAlt?: string | null;
   items: NavMenuItem[];
   searchHref?: string;
-  className?: string;
 };
 
 export type MobileDrawerProps = MobileDrawerOwnProps;

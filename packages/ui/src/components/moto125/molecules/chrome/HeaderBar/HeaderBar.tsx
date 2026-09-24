@@ -1,8 +1,8 @@
 "use client";
 
 import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
+import { Show } from "../../../../generic/atoms/layout/Show/Show.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { MobileHeaderBar } from "../MobileHeaderBar/MobileHeaderBar.js";
 import { HeaderBrand } from "../HeaderBrand/HeaderBrand.js";
 import { HeaderNav } from "../HeaderNav/HeaderNav.js";
@@ -21,11 +21,10 @@ export function HeaderBar({
   onOpenMenu,
   onSearch,
   showSearch = true,
-  className,
 }: HeaderBarProps) {
   return (
-    <Container variant="page" className={className}>
-      <Box sx={{ visibleUntil: "md" }}>
+    <Container variant="page">
+      <Show until="md">
         <MobileHeaderBar
           siteName={siteName}
           logoUrl={logoUrl}
@@ -33,26 +32,26 @@ export function HeaderBar({
           menuOpen={menuOpen}
           onOpenMenu={onOpenMenu ?? (() => undefined)}
         />
-      </Box>
+      </Show>
 
-      <Box sx={{ visibleFrom: "md", width: "full" }}>
-        <Stack direction="row" align="center" gap="md" sx={{ height: "lg" }}>
+      <Show from="md" width="full">
+        <Stack direction="row" align="center" gap="md" height="lg">
           <HeaderBrand
             siteName={siteName}
             logoUrl={logoUrl}
             logoAlt={logoAlt}
             size="bar"
           />
-          <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Stack grow minWidthZero>
             <HeaderNav
               items={navItems}
               align="center"
               showSearch={showSearch}
               onSearch={onSearch}
             />
-          </Box>
+          </Stack>
         </Stack>
-      </Box>
+      </Show>
     </Container>
   );
 }

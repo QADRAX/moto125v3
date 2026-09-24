@@ -1,13 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { Nav } from "../../../../generic/atoms/layout/Nav/Nav.js";
+import { List } from "../../../../generic/atoms/layout/List/List.js";
+import { ListItem } from "../../../../generic/atoms/layout/ListItem/ListItem.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { NavDropdown } from "../NavDropdown/NavDropdown.js";
 import { HeaderSearch } from "../HeaderSearch/HeaderSearch.js";
-import { cn } from "../../../../../utils/cn.js";
 import type { HeaderNavProps } from "./HeaderNav.type.js";
 
 export function HeaderNav({
@@ -15,65 +16,39 @@ export function HeaderNav({
   align = "center",
   showSearch = true,
   onSearch,
-  className,
 }: HeaderNavProps) {
   const { Link } = useUi();
 
   return (
-    <Box
-      component="nav"
-      sx={{
-        font: "heading",
-        fontWeight: "bold",
-        fontSize: "lg",
-        textTransform: "uppercase",
-        leading: "none",
-        tracking: "wide",
-        color: "heading",
-      }}
-      className={cn(className)}
-    >
-      <Stack
-        component="ul"
+    <Nav variant="header">
+      <List
+        gap="md"
         direction="row"
         wrap
         align="center"
-        gap="md"
         justify={align === "center" ? "center" : "start"}
-        sx={{
-          m: "none",
-          p: "none",
-          listStyle: "none",
-        }}
       >
         {items.map((item) =>
           item.children?.length ? (
             <NavDropdown key={item.key} label={item.label} items={item.children} />
           ) : (
-            <Box component="li" key={item.key}>
+            <ListItem key={item.key}>
               <Anchor
                 component={Link}
                 href={item.href!}
-                variant="inherit"
-                sx={{
-                  px: "md",
-                  py: "xs",
-                  hoverBg: "subtle",
-                  transition: "colors",
-                  noUnderline: true,
-                  color: "inherit",
-                  leading: "none",
-                }}
+                variant="navItem"
+                tone="inherit"
+                transition="colors"
               >
                 <Stack direction="row" align="center" gap="none">
                   {item.label}
                 </Stack>
               </Anchor>
-            </Box>
+            </ListItem>
           ),
         )}
         {showSearch ? <HeaderSearch onSearch={onSearch} /> : null}
-      </Stack>
-    </Box>
+      </List>
+    </Nav>
   );
 }

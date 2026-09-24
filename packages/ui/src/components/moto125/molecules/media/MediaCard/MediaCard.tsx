@@ -22,8 +22,6 @@ export function MediaCard({
   variant = "flat",
   layout = "media",
   size = "medium",
-  className,
-  sx,
 }: MediaCardProps) {
   const mediaSize = size ?? "medium";
   const isLogo = layout === "logo";
@@ -35,25 +33,23 @@ export function MediaCard({
         ? "elevation"
         : "flat";
 
+  const titleAppearance = isLogo
+    ? "cardLogoTitle"
+    : mediaSize === "large"
+      ? "cardEmphasisLarge"
+      : "cardEmphasis";
+
   return (
     <Card
       variant={cardVariant}
-      className={className}
-      sx={{
-        height: "full",
-        group: true,
-        ...(isLogo ? { rounded: "lg" } : {}),
-        ...sx,
-      }}
+      height="full"
+      group
+      rounded={isLogo ? "lg" : undefined}
     >
-      <CardActionArea
-        href={item.href}
-        aria-label={item.title}
-        sx={{ height: "full" }}
-      >
-        <Stack direction="column" sx={{ height: "full" }}>
+      <CardActionArea href={item.href} aria-label={item.title}>
+        <Stack direction="column" height="full">
           <CardMedia
-            sx={{ bg: "placeholder" }}
+            bg="placeholder"
             style={
               isLogo ? { height: 128 } : { height: mediaHeightBySize[mediaSize] }
             }
@@ -63,28 +59,20 @@ export function MediaCard({
                 direction="row"
                 align="center"
                 justify="center"
-                sx={{ height: "full", width: "full" }}
+                height="full"
+                width="full"
               >
                 {item.imageUrl ? (
                   <Image
-                src={item.imageUrl}
-                alt={item.imageAlt ?? item.title}
-                loading={mediaSize === "large" ? "eager" : "lazy"}
-                fit={isLogo ? "contain" : "cover"}
-                fullWidth={!isLogo}
-                sx={
-                  isLogo
-                    ? { height: "auto", hoverScale: "subtle" }
-                    : {
-                        height: "full",
-                        hoverScale: "subtle",
-                        transition: "transform",
-                      }
-                }
-                style={isLogo ? { maxHeight: "70%" } : undefined}
+                    src={item.imageUrl}
+                    alt={item.imageAlt ?? item.title}
+                    loading={mediaSize === "large" ? "eager" : "lazy"}
+                    fit="contain"
+                    boxMaxHeight="70pct"
+                    interactive
                   />
                 ) : (
-                  <Box sx={{ height: "sm", bg: "placeholder" }} />
+                  <Box aria-hidden height="sm" bg="placeholder" width="full" />
                 )}
               </Stack>
             ) : item.imageUrl ? (
@@ -94,66 +82,38 @@ export function MediaCard({
                 loading={mediaSize === "large" ? "eager" : "lazy"}
                 fit="cover"
                 fullWidth
-                sx={{
-                  height: "full",
-                  hoverScale: "subtle",
-                  transition: "transform",
-                }}
+                boxHeight="full"
+                interactive
               />
             ) : null}
             {item.badgeLabel ? (
-              <Badge sx={{ position: "absolute" }} style={{ top: 8, left: 8 }}>
+              <Badge variant="overlayChip" position="absolute" top="3" left="3">
                 {item.badgeLabel}
               </Badge>
             ) : null}
           </CardMedia>
 
           <CardContent
-            sx={
-              isLogo
-                ? { p: "md", textAlign: "center" }
-                : { p: "xs", flex: 1 }
-            }
+            grow={1}
+            p={isLogo ? "md" : "xs"}
+            textAlign={isLogo ? "center" : undefined}
           >
-            <Stack direction="column" gap="xs" sx={{ flex: 1 }}>
+            <Stack direction="column" gap="xs" grow>
               {!isLogo && item.meta ? (
-                <Text
-                  component="p"
-                  variant="caption"
-                  sx={{ m: "none", fontSize: "xs", color: "muted" }}
-                >
+                <Text component="p" variant="meta" mb="none">
                   {item.meta}
                 </Text>
               ) : null}
-              <Heading
-                level={3}
-                sx={
-                  isLogo
-                    ? {
-                        m: "none",
-                        fontSize: "base",
-                        fontWeight: "semibold",
-                        tracking: "normal",
-                      }
-                    : {
-                        mt: "xs",
-                        mb: "sm",
-                        fontWeight: "bold",
-                        textTransform: "uppercase",
-                        leading: "tight",
-                        fontSize: mediaSize === "large" ? "2xl" : "lg",
-                        transition: "colors",
-                        color: "heading",
-                      }
-                }
-              >
+              <Heading level={3} appearance={titleAppearance}>
                 {item.title}
               </Heading>
               {isLogo && item.meta ? (
                 <Text
                   component="p"
                   variant="caption"
-                  sx={{ mt: "xs", fontSize: "sm", opacity: "muted" }}
+                  mt="xs"
+                  mb="none"
+                  opacity="muted"
                 >
                   {item.meta}
                 </Text>

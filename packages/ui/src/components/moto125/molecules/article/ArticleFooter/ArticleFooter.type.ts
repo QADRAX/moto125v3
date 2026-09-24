@@ -10,8 +10,6 @@ export type ArticleFooterOwnProps = {
 
   article: Article;
 
-  className?: string;
-
 };
 
 

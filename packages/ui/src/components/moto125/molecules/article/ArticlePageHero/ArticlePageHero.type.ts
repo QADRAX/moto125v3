@@ -7,7 +7,6 @@ import type { YouTubeLink } from "../../../../generic/molecules/media/YouTubeLin
 /** Props for {@link ArticlePageHero}: cover, title, and meta for an article detail page. */
 export type ArticlePageHeroOwnProps = {
   article: Article;
-  className?: string;
 };
 
 export type ArticlePageHeroProps = ArticlePageHeroOwnProps;

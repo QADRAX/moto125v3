@@ -6,9 +6,10 @@ import type { Moto, MotoType } from "@moto125/domain-types";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
 import { ActiveFilterToggle } from "../../../../generic/molecules/forms/ActiveFilterToggle/ActiveFilterToggle.js";
-import { MotoMediaCard } from "../../media/MotoMediaCard/MotoMediaCard.js";
+import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
 import { SectionTypeHeader } from "../SectionTypeHeader/SectionTypeHeader.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
 import { slugify } from "../../../../../utils/slugify.js";
@@ -102,8 +103,6 @@ export function BrandMotoSections({
   motoTypes,
   title = "Modelos",
   defaultActiveOnly = true,
-  className,
-  sx,
 }: BrandMotoSectionsProps) {
   const m = useUiMessages();
   const { sections, activeOnly, setActiveOnly, anyActive, hasData } =
@@ -112,7 +111,7 @@ export function BrandMotoSections({
   if (!hasData) return null;
 
   return (
-    <Stack gap="xl" className={className} sx={sx}>
+    <Stack gap="xl">
       <SectionHeader
         action={
           anyActive ? (
@@ -125,15 +124,10 @@ export function BrandMotoSections({
       >
         {title}
       </SectionHeader>
-      <Stack gap="xl" sx={{ mt: "xl", p: "sm" }}>
+      <Stack gap="xl" mt="xl" p="sm">
         {sections.map((section) => (
-          <Box
-            component="section"
-            key={section.href}
-            sx={{ mt: "none" }}
-            style={{ scrollMarginTop: 96 }}
-          >
-            <Box sx={{ mb: "xl" }}>
+          <Section key={section.href} mt="none" scrollMargin>
+            <Box mb="xl">
               <SectionTypeHeader
                 icon={section.icon}
                 label={section.label}
@@ -143,12 +137,10 @@ export function BrandMotoSections({
             </Box>
             <EntityGrid columns={2} columnsMd={3} columnsLg={4} gap="lg">
               {section.items.map((m) => (
-                <Box key={m.documentId} sx={{ hoverScale: "subtle" }}>
-                  <MotoMediaCard moto={m} />
-                </Box>
+                <MotoMediaGridItem key={m.documentId} moto={m} />
               ))}
             </EntityGrid>
-          </Box>
+          </Section>
         ))}
       </Stack>
     </Stack>

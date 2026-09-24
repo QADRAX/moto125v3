@@ -1,26 +1,24 @@
 "use client";
 
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
 import { FeaturedMediaCard } from "../FeaturedMediaCard/FeaturedMediaCard.js";
 import type { HomeFeaturedGridProps } from "./HomeFeaturedGrid.type.js";
 
-export function HomeFeaturedGrid({ hero, items, className }: HomeFeaturedGridProps) {
+export function HomeFeaturedGrid({ hero, items }: HomeFeaturedGridProps) {
   return (
-    <Box
-      component="section"
+    <Section
       aria-label="Destacados"
-      sx={{ mx: "auto", maxWidth: "full" }}
-      className={className}
+      mt="none"
     >
       <FeaturedMediaCard item={hero} size="hero" />
       {items.length > 0 ? (
-        <AutoFillGrid min="sm" gap="xs" sx={{ mt: "xs" }}>
+        <AutoFillGrid min="sm" gap="xs" mt="xs">
           {items.map((item) => (
             <FeaturedMediaCard key={item.href} item={item} size="small" />
           ))}
         </AutoFillGrid>
       ) : null}
-    </Box>
+    </Section>
   );
 }

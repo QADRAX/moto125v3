@@ -14,6 +14,8 @@ export type EntityGridOwnProps = {
   columnsMd?: 1 | 2 | 3 | 4;
   columnsLg?: 1 | 2 | 3 | 4;
   gap?: Sx["gap"];
+  /** When true, grid items stretch to equal row height. */
+  itemsStretch?: boolean;
   className?: string;
   sx?: Sx;
 };
