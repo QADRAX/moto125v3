@@ -3,9 +3,11 @@ import { mapCompanyToMediaCardItem } from "../../../../../moto125/mappers/mediaC
 import { catalogHref } from "../../../../../utils/catalog/searchParams.js";
 import type { CompanyMediaCardProps } from "./CompanyMediaCard.type.js";
 
+/** Brand logo tile — {@link MediaCard} with `appearance="catalog"`. */
 export function CompanyMediaCard({
   company,
-  layout = "logo",
+  appearance = "catalog",
+  layout,
   meta,
   badgeLabel,
   hrefQuery,
@@ -16,6 +18,7 @@ export function CompanyMediaCard({
   return (
     <MediaCard
       {...mediaCardProps}
+      appearance={layout === "logo" ? "catalog" : appearance}
       layout={layout}
       item={{
         ...item,

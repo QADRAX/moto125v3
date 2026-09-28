@@ -20,12 +20,18 @@ import { serializeBrandCatalogQuery } from "../../../../../utils/catalog/searchP
 import type { BrandCatalogQuery } from "../../../../../utils/catalog/types.js";
 import type { BrandsListViewProps } from "./BrandsListView.type.js";
 
-const DEFAULT_QUERY: BrandCatalogQuery = {
-  withActiveMotos: true,
-  includeHistorical: false,
-};
+const DEFAULT_QUERY: BrandCatalogQuery = {};
 
-/** Brands index with compact catalog filters (active 125 models by default). */
+function brandModelCountLabel(
+  count: number,
+  noModels: string,
+  modelCount: string,
+): string {
+  if (count === 0) return noModels;
+  return formatMessage(modelCount, { count: String(count) });
+}
+
+/** Brands index with compact catalog filters. */
 export function BrandsListView({
   companies,
   motos,
@@ -63,11 +69,8 @@ export function BrandsListView({
       if (!q) return items;
       return items.filter((i) => i.company.name.toLowerCase().includes(q));
     }
-    if (!interactive) {
-      return filterBrandListItems(items, query, universeMotos);
-    }
     return filterBrandListItems(items, query, universeMotos);
-  }, [enableFilters, hasMotoUniverse, interactive, items, query, universeMotos]);
+  }, [enableFilters, hasMotoUniverse, items, query, universeMotos]);
 
   const hrefQuery = React.useMemo(
     () => serializeBrandCatalogQuery(query),
@@ -99,14 +102,11 @@ export function BrandsListView({
               key={item.company.documentId}
               company={item.company}
               hrefQuery={hrefQuery}
-              meta={formatMessage(m.catalog.brandModelsMeta, {
-                active: item.activeCount,
-                types: item.typeLabels.length,
-                classes: item.classLabels.length,
-              })}
-              badgeLabel={
-                item.activeCount > 0 ? m.catalog.inStores : m.catalog.historical
-              }
+              badgeLabel={brandModelCountLabel(
+                item.totalCount,
+                m.motos.noModels,
+                m.motos.modelCount,
+              )}
             />
           ))}
         </EntityGrid>

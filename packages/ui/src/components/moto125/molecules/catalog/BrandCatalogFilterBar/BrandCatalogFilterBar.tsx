@@ -22,7 +22,6 @@ import { IconFacetMenu } from "../../../../generic/molecules/forms/IconFacetMenu
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { cn } from "../../../../../utils/cn.js";
 
 export type BrandCatalogFilterBarProps = {
   query: BrandCatalogQuery;
@@ -39,15 +38,6 @@ function patch(
   return { ...query, ...next };
 }
 
-function toggleBtnClass(on: boolean): string {
-  return cn(
-    "inline-flex h-9 items-center rounded-lg border px-2 text-xs font-medium",
-    on
-      ? "border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)]"
-      : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-heading)]",
-  );
-}
-
 /** Compact filters for the brands index. */
 export function BrandCatalogFilterBar({
   query,
@@ -59,12 +49,6 @@ export function BrandCatalogFilterBar({
   const m = useUiMessages();
   const { navigate } = useUi();
   const interactive = Boolean(onQueryChange);
-  const withActive =
-    query.withActiveMotos === undefined &&
-    query.includeHistorical === undefined
-      ? true
-      : query.withActiveMotos === true;
-  const withHistorical = query.includeHistorical === true;
   const powertrain =
     query.powertrain ?? legacyToPowertrain({ engineType: query.engineType }) ?? [];
 
@@ -159,20 +143,6 @@ export function BrandCatalogFilterBar({
         />
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => apply({ withActiveMotos: !withActive })}
-            className={toggleBtnClass(withActive)}
-          >
-            {m.catalog.activeOnly}
-          </button>
-          <button
-            type="button"
-            onClick={() => apply({ includeHistorical: !withHistorical })}
-            className={toggleBtnClass(withHistorical)}
-          >
-            {m.catalog.historicalFilter}
-          </button>
           {facets.clases.length > 0 ? (
             <IconFacetMenu
               label={m.catalog.facetClase}

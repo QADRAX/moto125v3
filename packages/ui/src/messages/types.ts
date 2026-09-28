@@ -140,6 +140,7 @@ export type UiMessages = {
     viewAllFiltered: string;
     historical: string;
     inStores: string;
+    discontinued: string;
     brandModelsMeta: string;
     tabArticles: string;
     tabMotos: string;

@@ -190,6 +190,7 @@ export const esMessages: UiMessages = {
     viewAllFiltered: "Ver todas",
     historical: "Histórica",
     inStores: "En tiendas",
+    discontinued: "Descatalogada",
     brandModelsMeta: "{active} en tiendas · {types} tipos · {classes} clases",
     tabArticles: "Artículos",
     tabMotos: "Motos",

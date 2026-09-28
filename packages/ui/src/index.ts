@@ -35,6 +35,7 @@ export { cn } from "./utils/cn.js";
 export { sxToClassName } from "./utils/sx.js";
 export type { Sx } from "./utils/sx.js";
 export { mediaUrl } from "./utils/mediaUrl.js";
+export { formatMotoPrice } from "./utils/formatMotoPrice.js";
 export { slugify } from "./utils/slugify.js";
 export { normalizeYouTube } from "./utils/normalizeYouTube.js";
 export type { NormalizedYouTube } from "./utils/normalizeYouTube.js";
@@ -55,6 +56,9 @@ export {
   resolveQueryPowertrain,
   powertrainValueForMoto,
   powertrainLabel,
+  powertrainCardLabel,
+  powertrainNormativaTooltip,
+  buildMotoCardPowertrainTooltip,
   matchesPowertrain,
   comparePowertrainValues,
   legacyToPowertrain,

@@ -13,7 +13,8 @@ import {
   serializeMotoCatalogQuery,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
-import { getThumbnailUrl, slugify } from "@/utils/utils";
+import { slugify } from "@moto125/ui";
+import { getThumbnailUrl } from "@/utils/utils";
 import { MotoProductJsonLdFromMoto } from "@/components/seo/MotoProductJsonLd";
 import MotoDetailClient from "@/components/motos/MotoDetailClient";
 

@@ -9,9 +9,9 @@ import {
   filterMotos,
   parseMotoCatalogSearchParams,
   serializeMotoCatalogQuery,
+  slugify,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
-import { slugify } from "@/utils/utils";
 import MotosByTypeClient from "@/components/motos/MotosByTypeClient";
 
 function findClassBySlug(

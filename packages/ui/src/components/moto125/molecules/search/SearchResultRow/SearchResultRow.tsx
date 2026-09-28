@@ -20,7 +20,7 @@ export function SearchResultRow({
 
   return (
     <ListItem>
-      <Box border="default" rounded="lg" p="md" shadow="sm">
+      <Box border="default" rounded="none" p="md" bg="surface">
         <Anchor
           href={href}
           display="block"

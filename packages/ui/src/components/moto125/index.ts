@@ -13,6 +13,15 @@ export type { ProsConsTableRowProps } from "./atoms/ProsConsTableRow/ProsConsTab
 export { PrestacionesMetricCard } from "./atoms/PrestacionesMetricCard/PrestacionesMetricCard.js";
 export type { PrestacionesMetricCardProps } from "./atoms/PrestacionesMetricCard/PrestacionesMetricCard.type.js";
 
+export { CatalogCardShell } from "./atoms/CatalogCardShell/CatalogCardShell.js";
+export type { CatalogCardShellProps } from "./atoms/CatalogCardShell/CatalogCardShell.type.js";
+
+export { CatalogCardTitleBar } from "./atoms/CatalogCardTitleBar/CatalogCardTitleBar.js";
+export type { CatalogCardTitleBarProps } from "./atoms/CatalogCardTitleBar/CatalogCardTitleBar.type.js";
+
+export { CatalogCardMediaBadge } from "./atoms/CatalogCardMediaBadge/CatalogCardMediaBadge.js";
+export type { CatalogCardMediaBadgeProps } from "./atoms/CatalogCardMediaBadge/CatalogCardMediaBadge.type.js";
+
 export { MotoMediaGridItem } from "./atoms/MotoMediaGridItem/MotoMediaGridItem.js";
 export type { MotoMediaGridItemProps } from "./atoms/MotoMediaGridItem/MotoMediaGridItem.type.js";
 
@@ -66,6 +75,7 @@ export type {
   MediaCardProps,
   MediaCardItem,
   MediaCardOwnProps,
+  MediaCardAppearance,
 } from "./molecules/media/MediaCard/MediaCard.type.js";
 
 export { FeaturedMediaCard } from "./molecules/media/FeaturedMediaCard/FeaturedMediaCard.js";

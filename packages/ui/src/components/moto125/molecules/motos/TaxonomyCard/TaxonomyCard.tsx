@@ -3,15 +3,16 @@
 import { formatMessage } from "../../../../../messages/merge.js";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { Image } from "../../../../generic/atoms/media/Image/Image.js";
 import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
+import { CardActionArea } from "../../../../generic/atoms/surfaces/CardActionArea/CardActionArea.js";
+import { CardMedia } from "../../../../generic/atoms/surfaces/CardMedia/CardMedia.js";
+import { CatalogCardShell } from "../../../atoms/CatalogCardShell/CatalogCardShell.js";
+import { CatalogCardTitleBar } from "../../../atoms/CatalogCardTitleBar/CatalogCardTitleBar.js";
+import { CatalogCardMediaBadge } from "../../../atoms/CatalogCardMediaBadge/CatalogCardMediaBadge.js";
 import type { TaxonomyCardProps } from "./TaxonomyCard.type.js";
 
-/** Class/type taxonomy card (ClassCard / TypeCard parity). */
+/** Class/type taxonomy card — shared catalog chrome. */
 export function TaxonomyCard({
   variant = "class",
   name,
@@ -32,39 +33,46 @@ export function TaxonomyCard({
     (variant === "class" ? m.motos.exploreTypes : m.motos.exploreModels);
 
   return (
-    <Anchor href={href} aria-label={`${name} — ${countLabel}`} variant="taxonomyCard">
-      <Stack
-        direction="row"
-        align="center"
-        justify="center"
-        position="relative"
-        width="full"
-        aspectRatio="wide"
-        className="ui-media-skeleton"
-      >
-        <Badge variant="overlayChip" position="absolute" top="3" left="3">
-          {countLabel}
-        </Badge>
-        {imageUrl ? (
-          <Image
-            src={imageUrl}
-            alt={name}
-            loading="lazy"
-            fit="contain"
-            boxMaxHeight="md"
-            boxWidth="auto"
-            interactive
-          />
-        ) : null}
-      </Stack>
-      <Box p="md">
-        <Heading level={4} appearance="card">
-          {name}
-        </Heading>
-        <Text component="p" variant="caption" mt="xs" mb="none" opacity="muted">
-          {footer}
-        </Text>
-      </Box>
-    </Anchor>
+    <CatalogCardShell>
+      <CardActionArea href={href} aria-label={`${name} — ${countLabel}`}>
+        <Stack direction="column" gap="none" height="full">
+          <CardMedia aspectRatio="wide">
+            <Stack
+              direction="row"
+              align="center"
+              justify="center"
+              height="full"
+              width="full"
+              gap="none"
+            >
+              <CatalogCardMediaBadge>{countLabel}</CatalogCardMediaBadge>
+              {imageUrl ? (
+                <Image
+                  src={imageUrl}
+                  alt={name}
+                  loading="lazy"
+                  fit="contain"
+                  boxMaxHeight="md"
+                  boxWidth="auto"
+                  interactive
+                />
+              ) : null}
+            </Stack>
+          </CardMedia>
+
+          <CatalogCardTitleBar>
+            <Heading
+              level={4}
+              appearance="cardLogoTitle"
+              component="span"
+              className="truncate leading-none text-inherit"
+              title={footer}
+            >
+              {name}
+            </Heading>
+          </CatalogCardTitleBar>
+        </Stack>
+      </CardActionArea>
+    </CatalogCardShell>
   );
 }

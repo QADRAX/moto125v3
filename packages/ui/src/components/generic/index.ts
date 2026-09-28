@@ -115,6 +115,9 @@ export type {
 export { Dialog } from "./atoms/feedback/Dialog/Dialog.js";
 export type { DialogProps, DialogOwnProps } from "./atoms/feedback/Dialog/Dialog.type.js";
 
+export { Tooltip } from "./atoms/feedback/Tooltip/Tooltip.js";
+export type { TooltipProps, TooltipOwnProps } from "./atoms/feedback/Tooltip/Tooltip.type.js";
+
 export { Menu } from "./atoms/navigation/Menu/Menu.js";
 export type { MenuProps, MenuOwnProps } from "./atoms/navigation/Menu/Menu.type.js";
 

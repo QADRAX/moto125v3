@@ -35,6 +35,9 @@ export {
 export {
   powertrainValueForMoto,
   powertrainLabel,
+  powertrainCardLabel,
+  powertrainNormativaTooltip,
+  buildMotoCardPowertrainTooltip,
   matchesPowertrain,
   comparePowertrainValues,
   legacyToPowertrain,

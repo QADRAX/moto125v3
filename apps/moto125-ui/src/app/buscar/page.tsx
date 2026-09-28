@@ -66,7 +66,7 @@ export default async function SearchPage(props: Props) {
   const nq = normalizeSearchText(q);
   const brandHits = q
     ? companies
-        .filter((c) => c && c.active !== false)
+        .filter((c) => Boolean(c))
         .filter((c) => normalizeSearchText(c.name).includes(nq))
         .map((company) => ({
           company,

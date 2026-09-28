@@ -8,43 +8,36 @@ function mediaUrl(url?: string | null): string | undefined {
   return url;
 }
 
+function formatArticleDate(article: Article): string | undefined {
+  const date = article.publicationDate ?? article.publishedAt ?? null;
+  if (!date) return undefined;
+  return new Date(date).toLocaleDateString("es-ES", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function mapArticleFields(article: Article): MediaCardItem {
+  return {
+    href: `/${article.slug}`,
+    title: article.title ?? article.slug,
+    imageUrl: mediaUrl(article.coverImage?.url),
+    imageAlt: article.coverImage?.alternativeText ?? article.title ?? undefined,
+    meta: formatArticleDate(article),
+    badgeLabel: article.articleType?.name ?? undefined,
+  };
+}
+
 export function mapArticleToMediaCardItem(
   article: Article,
   _options?: { emphasis?: boolean },
 ): MediaCardItem {
-  const date = article.publicationDate ?? article.publishedAt ?? null;
-  return {
-    href: `/${article.slug}`,
-    title: article.title ?? article.slug,
-    imageUrl: mediaUrl(article.coverImage?.url),
-    imageAlt: article.coverImage?.alternativeText ?? article.title ?? undefined,
-    meta: date
-      ? new Date(date).toLocaleDateString("es-ES", {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-        })
-      : undefined,
-    badgeLabel: undefined,
-  };
+  return mapArticleFields(article);
 }
 
-export function mapArticleToFeaturedItem(article: Article) {
-  const date = article.publicationDate ?? article.publishedAt ?? null;
-  return {
-    href: `/${article.slug}`,
-    title: article.title ?? article.slug,
-    imageUrl: mediaUrl(article.coverImage?.url),
-    imageAlt: article.coverImage?.alternativeText ?? article.title ?? undefined,
-    meta: date
-      ? new Date(date).toLocaleDateString("es-ES", {
-          day: "numeric",
-          month: "short",
-          year: "numeric",
-        })
-      : undefined,
-    badgeLabel: article.articleType?.name ?? undefined,
-  };
+export function mapArticleToFeaturedItem(article: Article): MediaCardItem {
+  return mapArticleFields(article);
 }
 
 export function mapMotoToMediaCardItem(moto: Moto): MediaCardItem {
@@ -60,7 +53,6 @@ export function mapMotoToMediaCardItem(moto: Moto): MediaCardItem {
     imageAlt: image?.alternativeText ?? moto.modelName,
     meta:
       [moto.company?.name, normativa].filter(Boolean).join(" · ") || undefined,
-    badgeLabel: moto.active ? "En tiendas" : undefined,
   };
 }
 
@@ -70,6 +62,5 @@ export function mapCompanyToMediaCardItem(company: Company): MediaCardItem {
     title: company.name,
     imageUrl: mediaUrl(company.image?.url),
     imageAlt: company.image?.alternativeText ?? company.name,
-    meta: company.description ?? undefined,
   };
 }

@@ -26,6 +26,7 @@ export function CardMedia({
           aspectRatio,
           ...sx,
         }),
+        "isolate",
         skeleton && "ui-media-skeleton",
         className,
       )}

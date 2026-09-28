@@ -358,15 +358,13 @@ export function clearArticleCatalogQuery(): ArticleCatalogQuery {
   return {};
 }
 
-/** Map moto URL params onto brand-index filters. */
+/** Map moto URL params onto brand-index filters (availability unused for now). */
 export function parseBrandCatalogSearchParams(
   params: SearchParamsLike | SearchParamsRecord,
 ): BrandCatalogQuery {
   const moto = parseMotoCatalogSearchParams(params);
   return {
     q: moto.q,
-    withActiveMotos: moto.includeActive !== false,
-    includeHistorical: moto.includeHistorical === true,
     tipos: moto.tipos,
     clases: moto.clases,
     powertrain: moto.powertrain,
@@ -377,15 +375,18 @@ export function parseBrandCatalogSearchParams(
 export function serializeBrandCatalogQuery(
   query: BrandCatalogQuery,
 ): Record<string, string> {
-  return serializeMotoCatalogQuery({
+  const out = serializeMotoCatalogQuery({
     q: query.q,
-    includeActive: query.withActiveMotos !== false,
-    includeHistorical: query.includeHistorical === true,
     tipos: query.tipos,
     clases: query.clases,
     powertrain: query.powertrain,
     engineType: query.engineType,
   });
+  // Brand index ignores availability; never leak avail/hist into /marcas URLs.
+  delete out.avail;
+  delete out.hist;
+  delete out.active;
+  return out;
 }
 
 export function brandCatalogHref(

@@ -9,7 +9,7 @@ import BrandsListClient from "@/components/brands/BrandsListClient";
 function getCompanies(state: ContentCacheRootState): Company[] {
   const list = state?.data?.companies ?? [];
   return list
-    .filter((c) => c && c.active !== false)
+    .filter(Boolean)
     .slice()
     .sort((a, b) =>
       (a.name ?? "").localeCompare(b.name ?? "", "es", { sensitivity: "base" }),

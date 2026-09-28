@@ -48,6 +48,71 @@ export function powertrainLabel(value: PowertrainValue): string {
   return value;
 }
 
+/**
+ * Compact visible label beside a powertrain icon on cards:
+ * Euro text for combustion, engine name otherwise.
+ */
+export function powertrainCardLabel(value: PowertrainValue): string {
+  if (value.startsWith("combustion:")) {
+    return formatNormativaLabel(value.slice("combustion:".length));
+  }
+  return powertrainLabel(value);
+}
+
+/** Normativa-only tooltip copy (null when the powertrain has no Euro label). */
+export function powertrainNormativaTooltip(
+  value: PowertrainValue,
+): string | null {
+  if (!value.startsWith("combustion:")) return null;
+  return formatNormativaLabel(value.slice("combustion:".length));
+}
+
+function formatSpecNum(value: number | null | undefined, unit: string): string | null {
+  if (value == null || !Number.isFinite(value) || value === 0) return null;
+  const n = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2 }).format(
+    value,
+  );
+  return `${n} ${unit}`;
+}
+
+/**
+ * Card powertrain tooltip (two lines when both groups exist):
+ * 1) engine kind · normativa
+ * 2) cilindrada · potencia
+ * Omits missing fields (no N/A placeholders).
+ */
+export function buildMotoCardPowertrainTooltip(moto: Moto): string | null {
+  const line1: string[] = [];
+  const line2: string[] = [];
+  const value = powertrainValueForMoto(moto);
+
+  if (value === "electrico") line1.push("Eléctrico");
+  else if (value === "hibrido") line1.push("Híbrido");
+  else if (value) line1.push("Combustión");
+
+  if (moto.normativa) {
+    line1.push(formatNormativaLabel(moto.normativa));
+  }
+
+  const combustion = moto.fichaTecnica?.combustionEngine;
+  const electric = moto.fichaTecnica?.electricEngine;
+
+  const displacement = formatSpecNum(combustion?.engineDisplacement, "cc");
+  if (displacement) line2.push(displacement);
+
+  const powerCv = formatSpecNum(combustion?.horsePower, "CV");
+  const powerKw =
+    formatSpecNum(electric?.powerKW, "kW") ??
+    formatSpecNum(electric?.powerPM, "kW");
+  if (powerCv) line2.push(powerCv);
+  else if (powerKw) line2.push(powerKw);
+
+  const lines = [line1, line2]
+    .map((parts) => parts.join(" · "))
+    .filter(Boolean);
+  return lines.length ? lines.join("\n") : null;
+}
+
 export function matchesPowertrain(
   m: Moto,
   selected: PowertrainValue[] | undefined,

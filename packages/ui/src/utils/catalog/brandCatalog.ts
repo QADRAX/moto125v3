@@ -102,21 +102,11 @@ export function buildBrandListItems(
 }
 
 function brandMatchesAvailability(
-  item: BrandListItem,
-  query: BrandCatalogQuery,
+  _item: BrandListItem,
+  _query: BrandCatalogQuery,
 ): boolean {
-  const withActive = query.withActiveMotos === true;
-  const withHistorical = query.includeHistorical === true;
-  const unset =
-    query.withActiveMotos === undefined &&
-    query.includeHistorical === undefined;
-  // Default: only brands with active motos
-  if (unset) return item.activeCount > 0;
-  // Both off → show all brands that have any motos
-  if (!withActive && !withHistorical) return item.totalCount > 0;
-  const okActive = withActive && item.activeCount > 0;
-  const okHistorical = withHistorical && item.historicalCount > 0;
-  return okActive || okHistorical;
+  // Availability flags (withActiveMotos / includeHistorical) are unused for now.
+  return true;
 }
 
 export function filterBrandListItems(
@@ -150,17 +140,7 @@ export function filterBrandListItems(
       const companyMotos = (motos ?? []).filter(
         (m) => m.company?.documentId === item.company.documentId,
       );
-      const withActive = query.withActiveMotos !== false;
-      const withHistorical = query.includeHistorical === true;
-      const bothOff =
-        query.withActiveMotos === false && !withHistorical;
-      const ok = companyMotos.some((m) => {
-        if (!matchesPowertrain(m, powertrain)) return false;
-        if (bothOff) return true;
-        if (m.active && withActive) return true;
-        if (!m.active && withHistorical) return true;
-        return false;
-      });
+      const ok = companyMotos.some((m) => matchesPowertrain(m, powertrain));
       if (!ok) return false;
     }
     return true;
@@ -200,9 +180,6 @@ export function buildBrandFacetOptions(
     }
   }
 
-  const withActive = query.withActiveMotos !== false;
-  const withHistorical = query.includeHistorical === true;
-  const bothOff = query.withActiveMotos === false && !withHistorical;
   for (const item of filterBrandListItems(
     items,
     { ...query, powertrain: undefined, engineType: undefined },
@@ -210,10 +187,6 @@ export function buildBrandFacetOptions(
   )) {
     for (const m of motos ?? []) {
       if (m.company?.documentId !== item.company.documentId) continue;
-      if (!bothOff) {
-        if (m.active && !withActive) continue;
-        if (!m.active && !withHistorical) continue;
-      }
       const value = powertrainValueForMoto(m);
       if (value) bump(powertrain, value, powertrainLabel(value));
     }
@@ -246,7 +219,7 @@ export function buildBrandFacetOptions(
 }
 
 export function clearBrandCatalogQuery(): BrandCatalogQuery {
-  return { withActiveMotos: true, includeHistorical: false };
+  return {};
 }
 
 export function hasActiveBrandFilters(query: BrandCatalogQuery): boolean {
@@ -255,8 +228,6 @@ export function hasActiveBrandFilters(query: BrandCatalogQuery): boolean {
       query.tipos?.length ||
       query.clases?.length ||
       query.powertrain?.length ||
-      query.engineType?.length ||
-      query.withActiveMotos === false ||
-      query.includeHistorical === true,
+      query.engineType?.length,
   );
 }
