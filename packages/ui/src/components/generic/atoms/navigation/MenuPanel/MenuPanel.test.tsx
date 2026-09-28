@@ -10,11 +10,15 @@ describe("MenuPanel", () => {
 
   it("applies visible styles when open", () => {
     renderWithUi(<MenuPanel open>Panel</MenuPanel>);
-    expect(screen.getByText("Panel").className).toContain("opacity-100");
+    expect(screen.getByText("Panel").parentElement?.className).toContain(
+      "opacity-100",
+    );
   });
 
   it("applies hidden styles when closed", () => {
     renderWithUi(<MenuPanel open={false}>Panel</MenuPanel>);
-    expect(screen.getByText("Panel").className).toContain("opacity-0");
+    expect(screen.getByText("Panel").parentElement?.className).toContain(
+      "opacity-0",
+    );
   });
 });

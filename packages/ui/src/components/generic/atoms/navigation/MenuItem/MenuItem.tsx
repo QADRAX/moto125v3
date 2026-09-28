@@ -21,7 +21,8 @@ export function MenuItem({
       className={cn(className)}
       sx={{
         display: "block",
-        px: "sm",
+        width: "full",
+        px: "md",
         py: "sm",
         hoverBg: "subtle",
         transition: "colors",

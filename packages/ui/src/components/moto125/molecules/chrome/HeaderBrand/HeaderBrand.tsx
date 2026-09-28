@@ -14,8 +14,8 @@ const SIZE_PX = {
   md: 32,
   lg: 40,
   xl: 48,
-  /** Shared by main + compact header bars (h-12). */
-  bar: 32,
+  /** Shared by main + compact header bars (h-14). */
+  bar: 44,
 } as const;
 
 export function HeaderBrand({

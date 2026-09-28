@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { ListItem } from "../../../../generic/atoms/layout/ListItem/ListItem.js";
 import { ChevronDownIcon } from "../../../../generic/atoms/icons/ChevronDownIcon.js";
 import { Menu } from "../../../../generic/atoms/navigation/Menu/Menu.js";
@@ -14,24 +13,43 @@ import type { NavDropdownProps } from "./NavDropdown.type.js";
 
 /**
  * Nav dropdown — composes generic Menu atoms.
+ * Hover previews the panel; click pins it open until outside click / Escape.
  */
 export function NavDropdown({ label, items }: NavDropdownProps) {
-  const m = useUiMessages();
-  const [open, setOpen] = React.useState(false);
+  const [hovered, setHovered] = React.useState(false);
+  const [pinned, setPinned] = React.useState(false);
+  const rootRef = React.useRef<HTMLLIElement>(null);
+  const open = hovered || pinned;
+
+  React.useEffect(() => {
+    if (!pinned) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setPinned(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPinned(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [pinned]);
 
   return (
-    <ListItem position="relative" textTransform="uppercase">
+    <ListItem ref={rootRef} position="relative" textTransform="uppercase">
       <Menu
-        onMouseEnter={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
-        onFocus={() => setOpen(true)}
-        onBlur={(e: React.FocusEvent) => {
-          if (!e.currentTarget.contains(e.relatedTarget as Node)) {
-            setOpen(false);
-          }
-        }}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
       >
-        <MenuButton aria-expanded={open} aria-haspopup="menu">
+        <MenuButton
+          aria-expanded={open}
+          aria-haspopup="menu"
+          onClick={() => setPinned((value) => !value)}
+        >
           {(label ?? "Artículos").toUpperCase()}
           <ChevronDownIcon />
         </MenuButton>
@@ -40,7 +58,7 @@ export function NavDropdown({ label, items }: NavDropdownProps) {
           <MenuList>
             {items.length > 0 ? (
               items.map((link) => (
-                <ListItem key={link.key}>
+                <ListItem key={link.key} sx={{ width: "full" }}>
                   <MenuItem href={link.href}>{link.label}</MenuItem>
                 </ListItem>
               ))

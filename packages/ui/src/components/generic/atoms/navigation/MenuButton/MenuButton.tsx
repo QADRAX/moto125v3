@@ -5,7 +5,7 @@ import { Stack } from "../../layout/Stack/Stack.js";
 import { ButtonBase } from "../../actions/ButtonBase/ButtonBase.js";
 import type { MenuButtonProps } from "./MenuButton.type.js";
 
-/** Trigger control for menus (inherits surrounding typography). */
+/** Trigger control for menus — padding matches header `navItem` anchors. */
 export function MenuButton({
   children,
   className,
@@ -21,11 +21,13 @@ export function MenuButton({
       align="center"
       gap="xs"
       sx={{
-        px: "sm",
+        display: "inlineFlex",
+        px: "md",
         py: "xs",
         leading: "none",
         hoverBg: "subtle",
         textTransform: "uppercase",
+        cursor: "pointer",
         ...sx,
       }}
       className={className}

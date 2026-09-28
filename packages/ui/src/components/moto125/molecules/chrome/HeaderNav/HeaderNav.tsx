@@ -4,7 +4,6 @@ import * as React from "react";
 import { Nav } from "../../../../generic/atoms/layout/Nav/Nav.js";
 import { List } from "../../../../generic/atoms/layout/List/List.js";
 import { ListItem } from "../../../../generic/atoms/layout/ListItem/ListItem.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { NavDropdown } from "../NavDropdown/NavDropdown.js";
@@ -39,10 +38,10 @@ export function HeaderNav({
                 variant="navItem"
                 tone="inherit"
                 transition="colors"
+                display="inlineFlex"
+                sx={{ alignItems: "center" }}
               >
-                <Stack direction="row" align="center" gap="none">
-                  {item.label}
-                </Stack>
+                {item.label}
               </Anchor>
             </ListItem>
           ),
