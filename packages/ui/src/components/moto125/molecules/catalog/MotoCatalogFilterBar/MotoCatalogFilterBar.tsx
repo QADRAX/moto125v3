@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { formatMessage } from "../../../../../messages/merge.js";
 import type {
@@ -71,10 +72,15 @@ export function MotoCatalogFilterBar({
   className,
 }: MotoCatalogFilterBarProps) {
   const m = useUiMessages();
-  const { Link } = useUi();
+  const { Link, navigate } = useUi();
   const interactive = Boolean(onQueryChange);
   const avail = resolveQueryAvailability(query);
   const powertrain = resolveQueryPowertrain(query) ?? [];
+
+  const [draftQ, setDraftQ] = React.useState(query.q ?? "");
+  React.useEffect(() => {
+    setDraftQ(query.q ?? "");
+  }, [query.q]);
 
   const apply = (patch: Partial<MotoCatalogQuery>) => {
     if (interactive) {
@@ -82,7 +88,7 @@ export function MotoCatalogFilterBar({
       return;
     }
     if (pathname) {
-      window.location.assign(
+      navigate(
         motoCatalogHref(
           pathname,
           patchQuery(query, patch),
@@ -99,7 +105,7 @@ export function MotoCatalogFilterBar({
       return;
     }
     if (pathname) {
-      window.location.assign(
+      navigate(
         motoCatalogHref(pathname, clearMotoCatalogQuery(), undefined, {
           ...extraParams,
         }),
@@ -206,16 +212,19 @@ export function MotoCatalogFilterBar({
 
       <Stack gap="sm">
         <FilterSearchField
-          value={query.q ?? ""}
-          onChange={(q) => apply({ q: q || undefined })}
+          value={interactive ? (query.q ?? "") : draftQ}
+          onChange={(q) => {
+            if (interactive) apply({ q: q || undefined });
+            else setDraftQ(q);
+          }}
           onSubmit={(q) => apply({ q: q.trim() || undefined })}
           chips={chips}
           placeholder={m.catalog.searchModelsBrands}
           ariaLabel={m.catalog.searchModelsBrands}
           onClearAll={
-            hasActiveMotoFilters(query) || query.q
+            hasActiveMotoFilters(query) || query.q || draftQ
               ? () => {
-                  if (query.q && chips.length === 0) {
+                  if ((interactive ? query.q : draftQ) && chips.length === 0) {
                     apply({ q: undefined });
                   } else {
                     navigateClear();

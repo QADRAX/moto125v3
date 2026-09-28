@@ -146,6 +146,7 @@ export type {
   UiLinkProps,
   UiContextValue,
   UiProviderProps,
+  UiNavigate,
 } from "./contexts/UiProvider/index.js";
 
 export * from "./components/generic/index.js";

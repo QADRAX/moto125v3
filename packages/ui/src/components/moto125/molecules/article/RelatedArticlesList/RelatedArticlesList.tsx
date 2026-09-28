@@ -6,7 +6,6 @@ import type { Article } from "@moto125/domain-types";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { List } from "../../../../generic/atoms/layout/List/List.js";
-import { ListItem } from "../../../../generic/atoms/layout/ListItem/ListItem.js";
 import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { RelatedArticleRow } from "../RelatedArticleRow/RelatedArticleRow.js";
@@ -63,9 +62,10 @@ export function RelatedArticlesList({
       <Box mx="auto" p="sm">
         <List gap="sm">
           {visibleItems.map((a) => (
-            <ListItem key={a.documentId ?? a.id}>
-              <RelatedArticleRow article={a} />
-            </ListItem>
+            <RelatedArticleRow
+              key={a.documentId ?? a.id}
+              article={a}
+            />
           ))}
         </List>
         {hasMore ? (

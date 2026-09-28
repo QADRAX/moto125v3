@@ -1,6 +1,7 @@
 "use client";
 
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import * as React from "react";
+import { useUi, useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { formatMessage } from "../../../../../messages/merge.js";
 import type {
   ArticleCatalogQuery,
@@ -46,7 +47,13 @@ export function ArticleCatalogFilterBar({
   className,
 }: ArticleCatalogFilterBarProps) {
   const m = useUiMessages();
+  const { navigate } = useUi();
   const interactive = Boolean(onQueryChange);
+
+  const [draftQ, setDraftQ] = React.useState(query.q ?? "");
+  React.useEffect(() => {
+    setDraftQ(query.q ?? "");
+  }, [query.q]);
 
   const apply = (patch: Partial<ArticleCatalogQuery>) => {
     if (interactive) {
@@ -54,7 +61,7 @@ export function ArticleCatalogFilterBar({
       return;
     }
     if (pathname) {
-      window.location.assign(articleCatalogHref(pathname, query, patch));
+      navigate(articleCatalogHref(pathname, query, patch));
     }
   };
 
@@ -64,9 +71,7 @@ export function ArticleCatalogFilterBar({
       return;
     }
     if (pathname) {
-      window.location.assign(
-        articleCatalogHref(pathname, clearArticleCatalogQuery()),
-      );
+      navigate(articleCatalogHref(pathname, clearArticleCatalogQuery()));
     }
   };
 
@@ -129,14 +134,19 @@ export function ArticleCatalogFilterBar({
 
       <Stack gap="sm">
         <FilterSearchField
-          value={query.q ?? ""}
-          onChange={(q) => apply({ q: q || undefined })}
+          value={interactive ? (query.q ?? "") : draftQ}
+          onChange={(q) => {
+            if (interactive) apply({ q: q || undefined });
+            else setDraftQ(q);
+          }}
           onSubmit={(q) => apply({ q: q.trim() || undefined })}
           chips={chips}
           placeholder={m.catalog.searchArticles}
           ariaLabel={m.catalog.searchArticles}
           onClearAll={
-            hasActiveArticleFilters(query) ? navigateClear : undefined
+            hasActiveArticleFilters(query) || draftQ
+              ? navigateClear
+              : undefined
           }
           clearAllLabel={m.catalog.clearAll}
         />

@@ -1,6 +1,7 @@
 "use client";
 
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import * as React from "react";
+import { useUi, useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { formatMessage } from "../../../../../messages/merge.js";
 import type {
   TaxonomyNavFacetOptions,
@@ -68,6 +69,7 @@ export function TaxonomyNavFilterBar({
   className,
 }: TaxonomyNavFilterBarProps) {
   const m = useUiMessages();
+  const { navigate } = useUi();
   const interactive = Boolean(onQueryChange);
   const includeActive = query.includeActive === true;
   const includeHistorical = query.includeHistorical === true;
@@ -78,6 +80,11 @@ export function TaxonomyNavFilterBar({
   const histOn = includeHistorical;
   const powertrain = resolveQueryPowertrain(query) ?? [];
 
+  const [draftQ, setDraftQ] = React.useState(query.q ?? "");
+  React.useEffect(() => {
+    setDraftQ(query.q ?? "");
+  }, [query.q]);
+
   const apply = (patch: Partial<TaxonomyNavQuery>) => {
     const next = { ...query, ...patch };
     if (interactive) {
@@ -85,9 +92,7 @@ export function TaxonomyNavFilterBar({
       return;
     }
     if (pathname) {
-      window.location.assign(
-        motoCatalogHref(pathname, taxonomyAsMotoQuery(next)),
-      );
+      navigate(motoCatalogHref(pathname, taxonomyAsMotoQuery(next)));
     }
   };
 
@@ -97,7 +102,7 @@ export function TaxonomyNavFilterBar({
       return;
     }
     if (pathname) {
-      window.location.assign(
+      navigate(
         motoCatalogHref(pathname, taxonomyAsMotoQuery(clearTaxonomyNavQuery())),
       );
     }
@@ -142,14 +147,19 @@ export function TaxonomyNavFilterBar({
     >
       <Stack gap="sm">
         <FilterSearchField
-          value={query.q ?? ""}
-          onChange={(q) => apply({ q: q || undefined })}
+          value={interactive ? (query.q ?? "") : draftQ}
+          onChange={(q) => {
+            if (interactive) apply({ q: q || undefined });
+            else setDraftQ(q);
+          }}
           onSubmit={(q) => apply({ q: q.trim() || undefined })}
           chips={chips}
           placeholder={m.catalog.searchTaxonomy}
           ariaLabel={m.catalog.searchTaxonomy}
           onClearAll={
-            hasActiveTaxonomyNavFilters(query) ? navigateClear : undefined
+            hasActiveTaxonomyNavFilters(query) || draftQ
+              ? navigateClear
+              : undefined
           }
           clearAllLabel={m.catalog.clearAll}
         />

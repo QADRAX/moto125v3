@@ -1,6 +1,7 @@
 "use client";
 
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import * as React from "react";
+import { useUi, useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { formatMessage } from "../../../../../messages/merge.js";
 import type {
   BrandCatalogQuery,
@@ -56,6 +57,7 @@ export function BrandCatalogFilterBar({
   className,
 }: BrandCatalogFilterBarProps) {
   const m = useUiMessages();
+  const { navigate } = useUi();
   const interactive = Boolean(onQueryChange);
   const withActive =
     query.withActiveMotos === undefined &&
@@ -66,6 +68,11 @@ export function BrandCatalogFilterBar({
   const powertrain =
     query.powertrain ?? legacyToPowertrain({ engineType: query.engineType }) ?? [];
 
+  const [draftQ, setDraftQ] = React.useState(query.q ?? "");
+  React.useEffect(() => {
+    setDraftQ(query.q ?? "");
+  }, [query.q]);
+
   const apply = (next: Partial<BrandCatalogQuery>) => {
     const updated = patch(query, next);
     if (interactive) {
@@ -73,7 +80,7 @@ export function BrandCatalogFilterBar({
       return;
     }
     if (pathname) {
-      window.location.assign(brandCatalogHref(pathname, updated));
+      navigate(brandCatalogHref(pathname, updated));
     }
   };
 
@@ -83,9 +90,7 @@ export function BrandCatalogFilterBar({
       return;
     }
     if (pathname) {
-      window.location.assign(
-        brandCatalogHref(pathname, clearBrandCatalogQuery()),
-      );
+      navigate(brandCatalogHref(pathname, clearBrandCatalogQuery()));
     }
   };
 
@@ -136,14 +141,19 @@ export function BrandCatalogFilterBar({
     >
       <Stack gap="sm">
         <FilterSearchField
-          value={query.q ?? ""}
-          onChange={(q) => apply({ q: q || undefined })}
+          value={interactive ? (query.q ?? "") : draftQ}
+          onChange={(q) => {
+            if (interactive) apply({ q: q || undefined });
+            else setDraftQ(q);
+          }}
           onSubmit={(q) => apply({ q: q.trim() || undefined })}
           chips={chips}
           placeholder={m.catalog.searchBrands}
           ariaLabel={m.catalog.searchBrands}
           onClearAll={
-            hasActiveBrandFilters(query) ? navigateClear : undefined
+            hasActiveBrandFilters(query) || draftQ
+              ? navigateClear
+              : undefined
           }
           clearAllLabel={m.catalog.clearAll}
         />
