@@ -1,17 +1,18 @@
 "use client";
 
 import * as React from "react";
-import type { Moto, MotoType } from "@moto125/domain-types";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
+import { List } from "../../../../generic/atoms/layout/List/List.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
 import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
+import { MotoMediaListItem } from "../../media/MotoMediaListItem/MotoMediaListItem.js";
 import { SectionTypeHeader } from "../SectionTypeHeader/SectionTypeHeader.js";
 import { MotoCatalogFilterBar } from "../../catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
 import { slugify } from "../../../../../utils/slugify.js";
 import { filterMotos } from "../../../../../utils/catalog/filterMotos.js";
@@ -21,6 +22,12 @@ import {
   catalogHref,
   serializeMotoCatalogQuery,
 } from "../../../../../utils/catalog/searchParams.js";
+import {
+  autoFillGridPropsForView,
+  isListView,
+  normalizeCatalogView,
+} from "../../../../../utils/catalog/viewOptions.js";
+import type { Moto, MotoType } from "@moto125/domain-types";
 import type { MotoCatalogQuery } from "../../../../../utils/catalog/types.js";
 import type { BrandMotoSectionsProps } from "./BrandMotoSections.type.js";
 
@@ -42,15 +49,6 @@ function buildMotoTypeIndex(motoTypes?: MotoType[] | null) {
     if (t?.documentId) map.set(t.documentId, t);
   }
   return map;
-}
-
-function sortMotosActiveFirst(a: Moto, b: Moto): number {
-  if (a.active !== b.active) return a.active ? -1 : 1;
-  return (a.fullName ?? a.modelName).localeCompare(
-    b.fullName ?? b.modelName,
-    "es",
-    { sensitivity: "base" },
-  );
 }
 
 function groupByType(
@@ -81,17 +79,51 @@ function groupByType(
   }
 
   return Array.from(groupsMap.values())
-    .map((s) => ({ ...s, items: s.items.slice().sort(sortMotosActiveFirst) }))
     .filter((s) => s.items.length > 0)
     .sort((a, b) =>
       a.label.localeCompare(b.label, "es", { sensitivity: "base" }),
     );
 }
 
+function MotoItems({
+  items,
+  viewMode,
+  hrefQuery,
+}: {
+  items: Moto[];
+  viewMode: ReturnType<typeof normalizeCatalogView>;
+  hrefQuery: Record<string, string>;
+}) {
+  if (isListView(viewMode)) {
+    return (
+      <List gap="sm">
+        {items.map((moto) => (
+          <MotoMediaListItem
+            key={moto.documentId}
+            moto={moto}
+            hrefQuery={hrefQuery}
+          />
+        ))}
+      </List>
+    );
+  }
+  const density = autoFillGridPropsForView(viewMode);
+  return (
+    <AutoFillGrid {...density} gap="md">
+      {items.map((moto) => (
+        <MotoMediaGridItem
+          key={moto.documentId}
+          moto={moto}
+          hrefQuery={hrefQuery}
+        />
+      ))}
+    </AutoFillGrid>
+  );
+}
+
 /**
- * Brand page moto groups with catalog filters.
- * Interactive by default (Storybook); URL mode when `query`+`facets`+`pathname`
- * without `onQueryChange`.
+ * Brand page moto list with catalog filters.
+ * Default: flat list. Optional `group="type"` sections by moto type.
  */
 export function BrandMotoSections({
   motos,
@@ -99,10 +131,14 @@ export function BrandMotoSections({
   title = "Modelos",
   defaultActiveOnly = true,
   enableFilters = true,
+  embedded = false,
+  viewMode: viewModeProp,
+  groupByType: groupByTypeProp = false,
   pathname,
   query: controlledQuery,
   facets: controlledFacets,
   onQueryChange: controlledOnChange,
+  popularityByMotoId,
 }: BrandMotoSectionsProps) {
   const m = useUiMessages();
   const universe = React.useMemo(() => (motos ?? []).filter(Boolean), [motos]);
@@ -130,9 +166,7 @@ export function BrandMotoSections({
         .filter(Boolean) as NonNullable<Moto["company"]>[],
       motoTypes: [
         ...(motoTypes ?? []),
-        ...universe
-          .map((x) => x.motoType)
-          .filter(Boolean),
+        ...universe.map((x) => x.motoType).filter(Boolean),
       ] as MotoType[],
       motoClasses: universe
         .map((x) => x.motoType?.motoClass)
@@ -141,18 +175,16 @@ export function BrandMotoSections({
     return buildMotoFacetOptions(universe, query, icons);
   }, [controlledFacets, universe, query, motoTypes]);
 
-
   const filtered = React.useMemo(() => {
-    if (!interactive && isControlled) {
-      // URL mode: universe already filtered by caller, still honor activeOnly from query
-      return filterMotos(universe, query);
-    }
-    return filterMotos(universe, query);
-  }, [interactive, isControlled, universe, query]);
+    return filterMotos(universe, query, { popularityByMotoId });
+  }, [universe, query, popularityByMotoId]);
+
+  const viewMode = normalizeCatalogView(viewModeProp ?? query.view);
+  const grouped = groupByTypeProp || query.group === "type";
 
   const sections = React.useMemo(
-    () => groupByType(filtered, typeIndex),
-    [filtered, typeIndex],
+    () => (grouped ? groupByType(filtered, typeIndex) : []),
+    [grouped, filtered, typeIndex],
   );
 
   const hrefQuery = React.useMemo(
@@ -162,10 +194,13 @@ export function BrandMotoSections({
 
   if (!universe.length) return null;
 
+  const showChrome = !embedded;
+  const showFilters = showChrome && enableFilters;
+
   return (
     <Stack gap="xl">
-      <SectionHeader>{title}</SectionHeader>
-      {enableFilters ? (
+      {showChrome ? <SectionHeader>{title}</SectionHeader> : null}
+      {showFilters ? (
         <MotoCatalogFilterBar
           query={query}
           facets={facets}
@@ -176,14 +211,23 @@ export function BrandMotoSections({
         />
       ) : null}
 
-      {sections.length === 0 ? (
+      {filtered.length === 0 ? (
         <Text component="p" variant="muted" opacity="muted">
           {m.catalog.emptyFiltered}
         </Text>
-      ) : (
-        <Stack gap="xl" mt="md" p="sm">
+      ) : grouped ? (
+        <Stack
+          gap="xl"
+          mt={showChrome ? "md" : "none"}
+          p={showChrome ? "sm" : undefined}
+        >
           {sections.map((section) => (
-            <Section key={section.href} mt="none" scrollMargin>
+            <Section
+              key={section.href}
+              id={`tipo-${slugify(section.label)}`}
+              mt="none"
+              scrollMargin
+            >
               <Box mb="xl">
                 <SectionTypeHeader
                   icon={section.icon}
@@ -192,18 +236,22 @@ export function BrandMotoSections({
                   href={catalogHref(section.href, hrefQuery)}
                 />
               </Box>
-              <EntityGrid columns={1} columnsSm={2} columnsLg={3} gap="md">
-                {section.items.map((moto) => (
-                  <MotoMediaGridItem
-                    key={moto.documentId}
-                    moto={moto}
-                    hrefQuery={hrefQuery}
-                  />
-                ))}
-              </EntityGrid>
+              <MotoItems
+                items={section.items}
+                viewMode={viewMode}
+                hrefQuery={hrefQuery}
+              />
             </Section>
           ))}
         </Stack>
+      ) : (
+        <Box mt={showChrome ? "md" : "none"} p={showChrome ? "sm" : undefined}>
+          <MotoItems
+            items={filtered}
+            viewMode={viewMode}
+            hrefQuery={hrefQuery}
+          />
+        </Box>
       )}
     </Stack>
   );

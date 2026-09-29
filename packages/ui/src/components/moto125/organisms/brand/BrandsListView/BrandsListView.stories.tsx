@@ -12,10 +12,7 @@ export const FromMirror: StoryObj = {
   render: () => (
     <BrandsListView
       companies={listCompanies({ activeOnly: true })}
-      breadcrumbs={[
-        { label: "Inicio", href: "/" },
-        { label: "Marcas" },
-      ]}
+      breadcrumbs={[{ label: "Marcas" }]}
     />
   ),
 };

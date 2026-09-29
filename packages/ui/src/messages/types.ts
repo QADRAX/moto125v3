@@ -66,6 +66,10 @@ export type UiMessages = {
   motos: {
     title: string;
     typeFallback: string;
+    classesCrumb: string;
+    classesTitle: string;
+    classTypesCrumb: string;
+    typesTitle: string;
     exploreModels: string;
     exploreTypes: string;
     noModels: string;
@@ -116,8 +120,11 @@ export type UiMessages = {
     resultCountActive: string;
     resultCountBrands: string;
     resultCountTaxonomy: string;
+    pagedSummary: string;
     emptyFiltered: string;
     facetMarca: string;
+    facetSearchPlaceholder: string;
+    facetSearchEmpty: string;
     facetTipo: string;
     facetClase: string;
     facetNormativa: string;
@@ -127,10 +134,43 @@ export type UiMessages = {
     facetArticleType: string;
     facetMoto: string;
     facetTag: string;
+    facetAvailability: string;
     yearFrom: string;
     yearTo: string;
     searchModelsBrands: string;
     filtersAria: string;
+    filtersToggle: string;
+    sortToggle: string;
+    sortPopularidad: string;
+    /** @deprecated Prefer sortNameAsc / sortNameDesc. */
+    sortName: string;
+    sortNameAsc: string;
+    sortNameDesc: string;
+    sortYearDesc: string;
+    sortYearAsc: string;
+    sortDateDesc: string;
+    sortDateAsc: string;
+    /** @deprecated Prefer sortTitleAsc / sortTitleDesc. */
+    sortTitle: string;
+    sortTitleAsc: string;
+    sortTitleDesc: string;
+    viewToggle: string;
+    viewGrid: string;
+    viewList: string;
+    viewListDesc: string;
+    viewGrid2: string;
+    viewGrid2Desc: string;
+    viewGrid3: string;
+    viewGrid3Desc: string;
+    viewGrid4: string;
+    viewGrid4Desc: string;
+    viewLayoutSection: string;
+    viewGroupSection: string;
+    viewGroupFlat: string;
+    viewGroupFlatDesc: string;
+    viewGroupType: string;
+    viewGroupTypeDesc: string;
+    sectionNavAria: string;
     openFacet: string;
     selectedCount: string;
     clearAll: string;
@@ -139,6 +179,7 @@ export type UiMessages = {
     relatedByBrand: string;
     viewAllFiltered: string;
     historical: string;
+    showDiscontinued: string;
     inStores: string;
     discontinued: string;
     brandModelsMeta: string;

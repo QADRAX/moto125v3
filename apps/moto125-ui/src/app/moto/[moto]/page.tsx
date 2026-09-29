@@ -5,15 +5,20 @@ import type { Moto } from "@moto125/api-client";
 import {
   catalogHref,
   catalogSlug,
+  buildCatalogPopularityIndex,
   findMotoGenerations,
   findRelatedByBrand,
   findRelatedByType,
+  flattenMotoPopularity,
   motoCatalogHref,
   parseMotoCatalogSearchParams,
+  selectArticlesForMoto,
   serializeMotoCatalogQuery,
+  buildMotoDetailTrail,
+  esMessages,
+  slugify,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
-import { slugify } from "@moto125/ui";
 import { getThumbnailUrl } from "@/utils/utils";
 import { MotoProductJsonLdFromMoto } from "@/components/seo/MotoProductJsonLd";
 import MotoDetailClient from "@/components/motos/MotoDetailClient";
@@ -79,51 +84,41 @@ export default async function MotoDetailPage(props: {
   const mc = moto.motoType?.motoClass ?? null;
   const mt = moto.motoType ?? null;
 
-  const crumbs: Array<{ label: string; href?: string }> = [
-    { label: "Motos", href: withQuery("/motos", hrefQuery) },
-  ];
+  const brandPath = moto.company
+    ? `/marcas/${slugify(moto.company.name)}`
+    : undefined;
+
+  const crumbs = buildMotoDetailTrail({
+    copy: {
+      classes: esMessages.motos.classesCrumb,
+    },
+    className: mc?.name,
+    type: mt,
+    brandName: moto.company?.name,
+    brandHref: brandPath,
+    motoLabel: moto.fullName ?? moto.modelName,
+    hrefQuery,
+  });
 
   let typeListPath: string | undefined;
-  if (mc?.name) {
-    const classSlug = slugify(mc.name);
-    crumbs.push({
-      label: mc.name,
-      href: withQuery(`/motos/${classSlug}`, hrefQuery),
-    });
-  }
-
-  if (mt?.name || mt?.fullName) {
-    const typeLabel = mt?.fullName ?? mt?.name!;
+  if (mc?.name && (mt?.name || mt?.fullName)) {
     const typeSlug = slugify(mt?.name ?? mt?.fullName ?? "");
-    const baseSegments = ["", "motos"];
-    if (mc?.name) baseSegments.push(slugify(mc.name));
-    typeListPath = baseSegments.concat(typeSlug).join("/");
-    crumbs.push({
-      label: typeLabel,
-      href: withQuery(typeListPath, hrefQuery),
-    });
+    typeListPath = `/motos/${slugify(mc.name)}/${typeSlug}`;
   }
-
-  let brandPath: string | undefined;
-  if (moto.company) {
-    const companyNameSlug = slugify(moto.company.name);
-    brandPath = `/marcas/${companyNameSlug}`;
-    crumbs.push({
-      label: moto.company.name,
-      href: withQuery(brandPath, hrefQuery),
-    });
-  }
-
-  crumbs.push({ label: moto.fullName ?? moto.modelName });
 
   const generations = findMotoGenerations(allMotos, moto);
+  const popularityByMotoId = flattenMotoPopularity(
+    buildCatalogPopularityIndex(state.data?.articles, { motos: allMotos }),
+  );
   const relatedByType = findRelatedByType(allMotos, moto, {
     activeOnly: true,
     limit: 8,
+    popularityByMotoId,
   });
   const relatedByBrand = findRelatedByBrand(allMotos, moto, {
     activeOnly: true,
     limit: 8,
+    popularityByMotoId,
   });
 
   const relatedByTypeHref = typeListPath
@@ -147,13 +142,19 @@ export default async function MotoDetailPage(props: {
         ? withQuery(brandPath, hrefQuery)
         : undefined;
 
+  const relatedArticles = selectArticlesForMoto(
+    state.data?.articles,
+    moto,
+    { embedded: moto.articles, limit: 24 },
+  );
+
   return (
     <>
       <MotoProductJsonLdFromMoto moto={moto} />
       <MotoDetailClient
         moto={moto}
         breadcrumbs={crumbs}
-        relatedArticles={moto.articles}
+        relatedArticles={relatedArticles}
         generations={generations}
         relatedByType={relatedByType}
         relatedByTypeHref={relatedByTypeHref}

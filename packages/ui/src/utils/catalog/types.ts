@@ -5,11 +5,44 @@ import type {
 import type { MotoAvailability } from "./availability.js";
 import { DEFAULT_AVAILABILITY } from "./availability.js";
 
-/** Sort modes for moto catalog lists. */
-export type MotoCatalogSort = "default" | "name" | "year-desc" | "year-asc";
+/** Sort modes for moto catalog lists. `default` = popularidad por artículos. */
+export type MotoCatalogSort =
+  | "default"
+  | "name"
+  | "name-asc"
+  | "name-desc"
+  | "year-desc"
+  | "year-asc";
 
 /** Sort modes for article catalog lists. */
-export type ArticleCatalogSort = "date-desc" | "date-asc" | "title";
+export type ArticleCatalogSort =
+  | "date-desc"
+  | "date-asc"
+  | "title"
+  | "title-asc"
+  | "title-desc";
+
+/** Sort modes for brand index. `default` = popularidad por artículos. */
+export type BrandCatalogSort =
+  | "default"
+  | "name"
+  | "name-asc"
+  | "name-desc";
+
+/**
+ * Catalog list presentation.
+ * - `list` — dense rows
+ * - `grid-2` / `grid-3` / `grid-4` — responsive column density
+ * - legacy `grid` normalizes to `grid-3`
+ */
+export type CatalogViewMode = "list" | "grid-2" | "grid-3" | "grid-4" | "grid";
+
+/** Default grid density (1 / sm:2 / lg:3). */
+export const DEFAULT_CATALOG_VIEW: Exclude<CatalogViewMode, "grid"> =
+  "grid-3";
+
+/** Brand moto grouping. Absent = flat list (default). */
+export type CatalogGroupMode = "type";
 
 /**
  * Parsed moto catalog filters (URL / UI state).
@@ -42,6 +75,9 @@ export type MotoCatalogQuery = {
   priceMin?: number;
   priceMax?: number;
   sort?: MotoCatalogSort;
+  view?: CatalogViewMode;
+  /** Brand detail: group motos by type (`type`) or flat (absent). */
+  group?: CatalogGroupMode;
 };
 
 export type ArticleCatalogQuery = {
@@ -49,8 +85,10 @@ export type ArticleCatalogQuery = {
   tipos?: string[];
   marcas?: string[];
   motos?: string[];
+  /** @deprecated Tag filters removed from UI; ignored if present in URLs. */
   tags?: string[];
   sort?: ArticleCatalogSort;
+  view?: CatalogViewMode;
 };
 
 /** Brand index filters. */
@@ -66,6 +104,8 @@ export type BrandCatalogQuery = {
   powertrain?: string[];
   /** @deprecated Prefer `powertrain`. */
   engineType?: MotoEngineType[];
+  sort?: BrandCatalogSort;
+  view?: CatalogViewMode;
 };
 
 /** Taxonomy (class/type) navigation filters. */
@@ -80,6 +120,7 @@ export type TaxonomyNavQuery = {
   engineType?: MotoEngineType[];
   /** @deprecated Prefer `powertrain`. */
   normativa?: MotoNormativa[];
+  view?: CatalogViewMode;
 };
 
 export type FacetOption = {
@@ -94,7 +135,7 @@ export type MotoFacetOptions = {
   marcas: FacetOption[];
   tipos: FacetOption[];
   clases: FacetOption[];
-  /** Combined Combustión-Euro / Eléctrico / Híbrido. */
+  /** Combined Combustión / Eléctrico / Híbrido (coarse). */
   powertrain: FacetOption[];
   /** @deprecated Prefer `powertrain`. */
   normativa: FacetOption[];
@@ -110,7 +151,9 @@ export type MotoFacetOptions = {
 export type ArticleFacetOptions = {
   tipos: FacetOption[];
   marcas: FacetOption[];
+  /** Nested under selected marcas (empty when no marca filter). */
   motos: FacetOption[];
+  /** @deprecated Always empty; tag facets removed. */
   tags: FacetOption[];
   resultCount: number;
 };
@@ -122,6 +165,8 @@ export type BrandFacetOptions = {
   /** @deprecated Prefer `powertrain`. */
   engineType: FacetOption[];
   resultCount: number;
+  /** Brands with only historical (no active) motos — drives the discontinued toggle. */
+  historicalOnlyCount: number;
 };
 
 export type TaxonomyNavFacetOptions = {

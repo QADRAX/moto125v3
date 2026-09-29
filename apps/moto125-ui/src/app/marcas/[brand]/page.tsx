@@ -5,9 +5,13 @@ import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import type { Company, Moto } from "@moto125/api-client";
 import {
   buildCatalogIconIndex,
+  buildCatalogPopularityIndex,
   buildMotoFacetOptions,
   catalogHref,
+  esMessages,
+  flattenMotoPopularity,
   parseMotoCatalogSearchParams,
+  selectArticlesForCompany,
   serializeMotoCatalogQuery,
   slugify,
 } from "@moto125/ui";
@@ -74,6 +78,14 @@ export default async function BrandDetailPage(props: {
     motoClasses: state.data?.taxonomies?.motoClasses,
   });
   const facets = buildMotoFacetOptions(motos, query, icons);
+  const popularityByMotoId = flattenMotoPopularity(
+    buildCatalogPopularityIndex(state.data?.articles, { motos }),
+  );
+  const relatedArticles = selectArticlesForCompany(
+    state.data?.articles,
+    company,
+    { embedded: company.articles, limit: 24 },
+  );
 
   return (
     <>
@@ -81,15 +93,16 @@ export default async function BrandDetailPage(props: {
       <BrandDetailClient
         company={company}
         breadcrumbs={[
-          { label: "Marcas", href: catalogHref("/marcas", hrefQuery) },
+          { label: esMessages.nav.marcas, href: catalogHref("/marcas", hrefQuery) },
           { label: company.name },
         ]}
-        relatedArticles={company.articles ?? []}
+        relatedArticles={relatedArticles}
         motos={motos}
         motoTypes={motoTypes}
         pathname={pathname}
         query={query}
         facets={facets}
+        popularityByMotoId={popularityByMotoId}
       />
     </>
   );

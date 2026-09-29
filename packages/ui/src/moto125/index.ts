@@ -1,4 +1,9 @@
 export { selectRelatedArticles } from "./utils/selectRelatedArticles.js";
+export {
+  selectArticlesForCompany,
+  selectArticlesForMoto,
+} from "./utils/selectEntityArticles.js";
+export type { SelectEntityArticlesOpts } from "./utils/selectEntityArticles.js";
 
 export {
   mapArticleToMediaCardItem,

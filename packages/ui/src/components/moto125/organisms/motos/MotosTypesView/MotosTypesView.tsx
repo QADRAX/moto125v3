@@ -2,12 +2,13 @@
 
 import * as React from "react";
 import type { Moto } from "@moto125/domain-types";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
+import {
+  useUi,
+  useUiMessages,
+} from "../../../../../contexts/UiProvider/UiProvider.js";
 import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
-import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Breadcrumbs } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
+import { CatalogBrowseLayout } from "../../../../generic/molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.js";
 import { TaxonomyCard } from "../../../molecules/motos/TaxonomyCard/TaxonomyCard.js";
 import { TaxonomyNavFilterBar } from "../../../molecules/catalog/TaxonomyNavFilterBar/TaxonomyNavFilterBar.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
@@ -15,10 +16,12 @@ import { slugify } from "../../../../../utils/slugify.js";
 import {
   buildTaxonomyNavFacets,
   clearTaxonomyNavQuery,
+  countTaxonomyFiltersBadge,
   filterMotoTypes,
-} from "../../../../../utils/catalog/taxonomyNav.js";
+} from "../../../../../utils/catalog/index.js";
 import {
   catalogHref,
+  motoCatalogHref,
   serializeMotoCatalogQuery,
 } from "../../../../../utils/catalog/searchParams.js";
 import type {
@@ -37,6 +40,7 @@ function taxonomyAsMotoQuery(q: TaxonomyNavQuery): MotoCatalogQuery {
     powertrain: q.powertrain,
     engineType: q.engineType,
     normativa: q.normativa,
+    view: q.view,
   };
 }
 
@@ -54,6 +58,7 @@ export function MotosTypesView({
   classSlug: classSlugProp,
 }: MotosTypesViewProps) {
   const m = useUiMessages();
+  const { navigate } = useUi();
   const [internalQuery, setInternalQuery] = React.useState<TaxonomyNavQuery>(() =>
     clearTaxonomyNavQuery(),
   );
@@ -62,6 +67,20 @@ export function MotosTypesView({
   const interactive = Boolean(controlledOnChange) || !isControlled;
   const query = isControlled ? controlledQuery! : internalQuery;
   const setQuery = controlledOnChange ?? setInternalQuery;
+
+  const patchQuery = React.useCallback(
+    (patch: Partial<TaxonomyNavQuery>) => {
+      const next = { ...query, ...patch };
+      if (interactive) {
+        setQuery(next);
+        return;
+      }
+      if (pathname) {
+        navigate(motoCatalogHref(pathname, taxonomyAsMotoQuery(next)));
+      }
+    },
+    [interactive, setQuery, query, pathname, navigate],
+  );
 
   const universe = (motos ?? []) as Moto[];
   const facets = React.useMemo(
@@ -84,21 +103,32 @@ export function MotosTypesView({
     [query],
   );
 
+  const showFilters = enableFilters && universe.length > 0;
+  const filterBarProps = {
+    query,
+    facets,
+    optionCount: visible.length,
+    onQueryChange: interactive ? setQuery : undefined,
+    pathname: interactive ? undefined : pathname,
+    embedded: true as const,
+  };
+
   return (
-    <Container>
-      {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
-      <Heading level={1} appearance="brand" mb="md">
-        {title}
-      </Heading>
-      {enableFilters && universe.length > 0 ? (
-        <TaxonomyNavFilterBar
-          query={query}
-          facets={facets}
-          optionCount={visible.length}
-          onQueryChange={interactive ? setQuery : undefined}
-          pathname={interactive ? undefined : pathname}
-        />
-      ) : null}
+    <CatalogBrowseLayout
+      breadcrumbs={breadcrumbs}
+      title={title}
+      titleAppearance="brand"
+      filters={
+        showFilters ? (
+          <TaxonomyNavFilterBar
+            {...filterBarProps}
+            variant="facets"
+            menuPlacement="bottom"
+          />
+        ) : undefined
+      }
+      filtersBadge={showFilters ? countTaxonomyFiltersBadge(query) : undefined}
+    >
       {visible.length === 0 ? (
         <Text component="p" variant="muted" opacity="muted">
           {m.catalog.emptyFiltered}
@@ -108,15 +138,17 @@ export function MotosTypesView({
           {visible.map((type) => {
             const label = type.fullName ?? type.name ?? "Tipo";
             const classSlug =
-              classSlugProp ??
-              slugify(type.motoClass?.name ?? "");
+              classSlugProp ?? slugify(type.motoClass?.name ?? "");
             const typeSlug = slugify(type.name ?? type.fullName ?? label);
             return (
               <TaxonomyCard
                 key={type.documentId}
                 variant="type"
                 name={label}
-                href={catalogHref(`/motos/${classSlug}/${typeSlug}`, hrefQuery)}
+                href={catalogHref(
+                  `/motos/${classSlug}/${typeSlug}`,
+                  hrefQuery,
+                )}
                 imageUrl={mediaUrl(type.image?.url) ?? undefined}
                 count={type.matchCount || counts?.[type.documentId]}
               />
@@ -124,6 +156,6 @@ export function MotosTypesView({
           })}
         </EntityGrid>
       )}
-    </Container>
+    </CatalogBrowseLayout>
   );
 }

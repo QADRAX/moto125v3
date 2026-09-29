@@ -64,8 +64,13 @@ function compareArticles(
   b: Article,
   sort: ArticleCatalogSort,
 ): number {
-  if (sort === "title") {
+  if (sort === "title" || sort === "title-asc") {
     return (a.title || a.slug || "").localeCompare(b.title || b.slug || "", "es", {
+      sensitivity: "base",
+    });
+  }
+  if (sort === "title-desc") {
+    return (b.title || b.slug || "").localeCompare(a.title || a.slug || "", "es", {
       sensitivity: "base",
     });
   }
@@ -106,13 +111,6 @@ export function filterArticles(
         .map((m) => m?.moto125Id)
         .filter(Boolean) as string[];
       if (!query.motos.some((id) => ids.includes(id))) return false;
-    }
-    if (query.tags?.length) {
-      const tags = (a.tags ?? [])
-        .map((t) => normalizeSearchText(t?.Value ?? ""))
-        .filter(Boolean);
-      const want = query.tags.map(normalizeSearchText);
-      if (!want.some((t) => tags.includes(t))) return false;
     }
     return true;
   });

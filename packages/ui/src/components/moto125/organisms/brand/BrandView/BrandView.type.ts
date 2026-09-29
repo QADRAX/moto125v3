@@ -15,6 +15,8 @@ export type BrandViewOwnProps = {
   pathname?: string;
   query?: MotoCatalogQuery;
   facets?: MotoFacetOptions;
+  /** Flat popularidad scores for moto sections. */
+  popularityByMotoId?: Record<string, number>;
 };
 
 export type BrandViewProps = BrandViewOwnProps;

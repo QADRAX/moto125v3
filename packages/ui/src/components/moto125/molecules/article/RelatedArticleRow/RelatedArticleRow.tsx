@@ -35,8 +35,8 @@ export function RelatedArticleRow({
         transition="colors"
         group
       >
-        <Stack direction="row" align="stretch" gap="sm">
-          <MediaThumb src={cover} alt={title} size="md" />
+        <Stack direction="row" align="center" gap="sm">
+          <MediaThumb src={cover} alt={title} size="md" variant="cover" rounded={false} />
           <Stack direction="column" justify="center" gap="none" grow minWidthZero>
             <Heading level={3} appearance="card" lineClamp={2}>
               <Text component="span" textUnderline="hover">

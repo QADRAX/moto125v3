@@ -38,7 +38,6 @@ export const Detalle: StoryObj<StoryArgs> = {
           motoTypes={listMotoTypes()}
           relatedArticles={listArticles({ withCover: true, limit: 8 })}
           breadcrumbs={[
-            { label: "Inicio", href: "/" },
             { label: "Marcas", href: "/marcas" },
             { label: company.name },
           ]}

@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import type { Metadata, ResolvingMetadata } from "next";
 import {
   buildArticleFacetOptions,
+  buildArticlesIndexTrail,
+  esMessages,
   filterArticles,
   parseArticleCatalogSearchParams,
 } from "@moto125/ui";
@@ -53,9 +55,10 @@ export default async function ArticulosPagedPage(props: Props) {
 
   return (
     <ArticlesListClient
-      title={`Artículos — Página ${info.page}`}
+      title={`${esMessages.nav.articulos} — Página ${info.page}`}
       titleVisuallyHidden
       articles={slice}
+      breadcrumbs={buildArticlesIndexTrail(esMessages.nav.articulos)}
       pathname={pathname}
       query={query}
       facets={facets}

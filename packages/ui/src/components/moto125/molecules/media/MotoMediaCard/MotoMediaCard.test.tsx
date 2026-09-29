@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderWithUi, screen, userEvent } from '@/__test__/renderWithUi.js';
+import { renderWithUi, screen } from '@/__test__/renderWithUi.js';
 import { MotoMediaCard } from "./MotoMediaCard.js";
 import { motoDetailFull } from '@moto125/ui-fixtures/loaders.js';
 
@@ -21,35 +21,23 @@ describe("MotoMediaCard", () => {
     expect(screen.queryByText("---- €")).not.toBeInTheDocument();
   });
 
-  it("shows placeholder when active moto has no price", () => {
+  it("shows price overlay when active moto has no price", () => {
     renderWithUi(
       <MotoMediaCard moto={{ ...motoDetailFull, active: true, priece: null }} />,
     );
     expect(screen.getByText("---- €")).toBeInTheDocument();
   });
 
-  it("shows two-line powertrain tooltip on icon hover", async () => {
-    const user = userEvent.setup();
+  it("does not render a powertrain icon overlay", () => {
     const { container } = renderWithUi(
       <MotoMediaCard
         moto={{
           ...motoDetailFull,
           engineType: "combustión",
           normativa: "Euro 5",
-          fichaTecnica: {
-            combustionEngine: {
-              engineDisplacement: 125,
-              horsePower: 15,
-            },
-          },
         }}
       />,
     );
-    const icon = container.querySelector("svg");
-    expect(icon).toBeTruthy();
-    await user.hover(icon!);
-    expect(screen.getByRole("tooltip").textContent).toBe(
-      "Combustión · Euro 5\n125 cc · 15 CV",
-    );
+    expect(container.querySelector("svg")).toBeNull();
   });
 });

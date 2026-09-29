@@ -32,12 +32,14 @@ export function Breadcrumbs({
               key={`${item.label}-${index}`}
               direction="row"
               align="center"
-              gap="sm"
+              gap="xs"
+              className="min-w-0 shrink-0"
             >
               {index > 0 ? (
                 <Box
                   component="span"
-                  sx={{ select: "none", color: "muted" }}
+                  className="select-none opacity-40"
+                  aria-hidden
                 >
                   /
                 </Box>

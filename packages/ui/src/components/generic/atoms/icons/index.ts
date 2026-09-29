@@ -2,6 +2,15 @@ export type { IconProps } from "./Icon.type.js";
 export { MenuIcon } from "./MenuIcon.js";
 export { CloseIcon } from "./CloseIcon.js";
 export { SearchIcon } from "./SearchIcon.js";
+export { FilterIcon } from "./FilterIcon.js";
+export { SortIcon } from "./SortIcon.js";
+export { GridIcon } from "./GridIcon.js";
+export { Grid2Icon } from "./Grid2Icon.js";
+export { Grid3Icon } from "./Grid3Icon.js";
+export { Grid4Icon } from "./Grid4Icon.js";
+export { ListIcon } from "./ListIcon.js";
+export { GroupFlatIcon } from "./GroupFlatIcon.js";
+export { GroupTypeIcon } from "./GroupTypeIcon.js";
 export { ChevronDownIcon } from "./ChevronDownIcon.js";
 export { YouTubeIcon } from "./YouTubeIcon.js";
 export {

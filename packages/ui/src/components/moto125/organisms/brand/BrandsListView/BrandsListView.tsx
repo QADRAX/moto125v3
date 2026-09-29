@@ -2,21 +2,32 @@
 
 import * as React from "react";
 import type { Moto } from "@moto125/domain-types";
-import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
-import { Breadcrumbs } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
-import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
+import { List } from "../../../../generic/atoms/layout/List/List.js";
+import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
+import { CatalogBrowseLayout } from "../../../../generic/molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.js";
 import { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
+import { CompanyMediaListItem } from "../../../molecules/media/CompanyMediaListItem/CompanyMediaListItem.js";
 import { BrandCatalogFilterBar } from "../../../molecules/catalog/BrandCatalogFilterBar/BrandCatalogFilterBar.js";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import {
+  useUi,
+  useUiMessages,
+} from "../../../../../contexts/UiProvider/UiProvider.js";
 import { formatMessage } from "../../../../../messages/merge.js";
 import {
+  asBrandSort,
+  autoFillGridPropsForView,
+  brandCatalogHref,
+  brandIndexViewOptions,
+  brandSortOptions,
   buildBrandFacetOptions,
   buildBrandListItems,
+  countBrandFiltersBadge,
   filterBrandListItems,
-} from "../../../../../utils/catalog/brandCatalog.js";
-import { serializeBrandCatalogQuery } from "../../../../../utils/catalog/searchParams.js";
+  isListView,
+  normalizeCatalogView,
+  serializeBrandCatalogQuery,
+} from "../../../../../utils/catalog/index.js";
 import type { BrandCatalogQuery } from "../../../../../utils/catalog/types.js";
 import type { BrandsListViewProps } from "./BrandsListView.type.js";
 
@@ -35,6 +46,7 @@ function brandModelCountLabel(
 export function BrandsListView({
   companies,
   motos,
+  articles,
   breadcrumbs,
   enableFilters = true,
   query: controlledQuery,
@@ -42,6 +54,7 @@ export function BrandsListView({
   pathname,
 }: BrandsListViewProps) {
   const m = useUiMessages();
+  const { navigate } = useUi();
   const [internalQuery, setInternalQuery] =
     React.useState<BrandCatalogQuery>(DEFAULT_QUERY);
 
@@ -50,11 +63,24 @@ export function BrandsListView({
   const query = controlledQuery ?? internalQuery;
   const setQuery = onQueryChange ?? setInternalQuery;
 
+  const patchQuery = React.useCallback(
+    (patch: Partial<BrandCatalogQuery>) => {
+      if (interactive) {
+        setQuery({ ...query, ...patch });
+        return;
+      }
+      if (pathname) {
+        navigate(brandCatalogHref(pathname, query, patch));
+      }
+    },
+    [interactive, setQuery, query, pathname, navigate],
+  );
+
   const universeMotos = (motos ?? []) as Moto[];
   const hasMotoUniverse = universeMotos.length > 0;
   const items = React.useMemo(
-    () => buildBrandListItems(companies, universeMotos),
-    [companies, universeMotos],
+    () => buildBrandListItems(companies, universeMotos, articles),
+    [companies, universeMotos, articles],
   );
 
   const facets = React.useMemo(
@@ -77,40 +103,87 @@ export function BrandsListView({
     [query],
   );
 
+  const viewMode = normalizeCatalogView(query.view);
+  const showFilters = enableFilters && hasMotoUniverse;
+  const filterBarProps = {
+    query,
+    facets,
+    onQueryChange: interactive ? setQuery : undefined,
+    pathname: interactive ? undefined : pathname,
+    embedded: true as const,
+  };
+
   return (
-    <Container>
-      {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
-      <Heading level={1} appearance="brand" mb="lg">
-        {m.brands.title}
-      </Heading>
-      {enableFilters && hasMotoUniverse ? (
-        <BrandCatalogFilterBar
-          query={query}
-          facets={facets}
-          onQueryChange={interactive ? setQuery : undefined}
-          pathname={interactive ? undefined : pathname}
-        />
-      ) : null}
+    <CatalogBrowseLayout
+      breadcrumbs={breadcrumbs}
+      title={m.brands.title}
+      titleAppearance="brand"
+      summary={formatMessage(m.catalog.resultCountBrands, {
+        count: facets.resultCount,
+      })}
+      filters={
+        showFilters ? (
+          <BrandCatalogFilterBar
+            {...filterBarProps}
+            variant="facets"
+            menuPlacement="bottom"
+          />
+        ) : undefined
+      }
+      filtersBadge={showFilters ? countBrandFiltersBadge(query) : undefined}
+      sort={{
+        value: asBrandSort(query.sort ?? "default"),
+        options: brandSortOptions(m.catalog),
+        defaultValue: "default",
+        onChange: (value) => patchQuery({ sort: asBrandSort(value) }),
+      }}
+      view={{
+        value: viewMode,
+        options: brandIndexViewOptions(m.catalog),
+        defaultValue: "grid-3",
+        onChange: (value) =>
+          patchQuery({ view: normalizeCatalogView(value) }),
+      }}
+    >
       {filtered.length === 0 ? (
         <Text component="p" variant="muted" opacity="muted">
           {m.catalog.emptyFiltered}
         </Text>
+      ) : isListView(viewMode) ? (
+        <List gap="sm">
+          {filtered.map((item) => (
+            <CompanyMediaListItem
+              key={item.company.documentId}
+              company={item.company}
+              hrefQuery={hrefQuery}
+              badgeLabel={brandModelCountLabel(
+                query.includeHistorical
+                  ? item.totalCount
+                  : item.activeCount,
+                m.motos.noModels,
+                m.motos.modelCount,
+              )}
+            />
+          ))}
+        </List>
       ) : (
-        <EntityGrid columns={2} columnsMd={3} columnsLg={4} gap="md">
+        <AutoFillGrid {...autoFillGridPropsForView(viewMode)} gap="md">
           {filtered.map((item) => (
             <CompanyMediaCard
               key={item.company.documentId}
               company={item.company}
               hrefQuery={hrefQuery}
               badgeLabel={brandModelCountLabel(
-                item.totalCount,
+                query.includeHistorical
+                  ? item.totalCount
+                  : item.activeCount,
                 m.motos.noModels,
                 m.motos.modelCount,
               )}
             />
           ))}
-        </EntityGrid>
+        </AutoFillGrid>
       )}
-    </Container>
+    </CatalogBrowseLayout>
   );
 }

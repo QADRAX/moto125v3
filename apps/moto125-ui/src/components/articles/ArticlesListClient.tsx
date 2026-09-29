@@ -5,6 +5,7 @@ import {
   serializeArticleCatalogQuery,
   type ArticleCatalogQuery,
   type ArticleFacetOptions,
+  type BreadcrumbItem,
 } from "@moto125/ui";
 import type { Article } from "@moto125/api-client";
 
@@ -16,6 +17,7 @@ export type ArticlesListClientProps = {
   query: ArticleCatalogQuery;
   facets: ArticleFacetOptions;
   showTipoFacet?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
   pagination?: {
     page: number;
     totalPages: number;

@@ -2,6 +2,8 @@ import "server-only";
 import type { Metadata } from "next";
 import {
   buildArticleFacetOptions,
+  buildArticlesIndexTrail,
+  esMessages,
   filterArticles,
   parseArticleCatalogSearchParams,
 } from "@moto125/ui";
@@ -31,8 +33,9 @@ export default async function ArticulosIndexPage(props: {
 
   return (
     <ArticlesListClient
-      title="Artículos"
+      title={esMessages.nav.articulos}
       articles={slice}
+      breadcrumbs={buildArticlesIndexTrail(esMessages.nav.articulos)}
       pathname={pathname}
       query={query}
       facets={facets}

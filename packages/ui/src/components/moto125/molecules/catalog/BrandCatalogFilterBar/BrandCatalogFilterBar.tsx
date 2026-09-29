@@ -11,17 +11,21 @@ import {
   clearBrandCatalogQuery,
   hasActiveBrandFilters,
 } from "../../../../../utils/catalog/brandCatalog.js";
-import { legacyToPowertrain, powertrainLabel } from "../../../../../utils/catalog/powertrain.js";
-import {
-  brandCatalogHref,
-  toggleFacetValue,
-} from "../../../../../utils/catalog/searchParams.js";
-import { FilterSearchField } from "../../../../generic/molecules/forms/FilterSearchField/FilterSearchField.js";
-import type { FilterSearchChip } from "../../../../generic/molecules/forms/FilterSearchField/FilterSearchField.js";
+import { legacyToPowertrain } from "../../../../../utils/catalog/powertrain.js";
+import { brandCatalogHref } from "../../../../../utils/catalog/searchParams.js";
 import { IconFacetMenu } from "../../../../generic/molecules/forms/IconFacetMenu/IconFacetMenu.js";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import {
+  CatalogFilterField,
+  CatalogFilterShell,
+  catalogFilterClearClass,
+  catalogFilterToggleClass,
+} from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { cn } from "../../../../../utils/cn.js";
+
+/** @deprecated `search` treated as facets (no text filter). */
+export type BrandCatalogFilterBarVariant = "full" | "search" | "facets";
 
 export type BrandCatalogFilterBarProps = {
   query: BrandCatalogQuery;
@@ -29,6 +33,10 @@ export type BrandCatalogFilterBarProps = {
   onQueryChange?: (query: BrandCatalogQuery) => void;
   pathname?: string;
   className?: string;
+  embedded?: boolean;
+  variant?: BrandCatalogFilterBarVariant;
+  /** Dropdown opens above (`top`) or below (`bottom`, default). */
+  menuPlacement?: "top" | "bottom";
 };
 
 function patch(
@@ -38,24 +46,23 @@ function patch(
   return { ...query, ...next };
 }
 
-/** Compact filters for the brands index. */
+/** Compact brand catalog facet controls (no free-text search). */
 export function BrandCatalogFilterBar({
   query,
   facets,
   onQueryChange,
   pathname = "",
   className,
+  embedded = false,
+  variant = "full",
+  menuPlacement = "bottom",
 }: BrandCatalogFilterBarProps) {
   const m = useUiMessages();
   const { navigate } = useUi();
   const interactive = Boolean(onQueryChange);
   const powertrain =
     query.powertrain ?? legacyToPowertrain({ engineType: query.engineType }) ?? [];
-
-  const [draftQ, setDraftQ] = React.useState(query.q ?? "");
-  React.useEffect(() => {
-    setDraftQ(query.q ?? "");
-  }, [query.q]);
+  const histOn = query.includeHistorical === true;
 
   const apply = (next: Partial<BrandCatalogQuery>) => {
     const updated = patch(query, next);
@@ -78,106 +85,96 @@ export function BrandCatalogFilterBar({
     }
   };
 
-  const chips: FilterSearchChip[] = [];
-  for (const v of query.tipos ?? []) {
-    const opt = facets.tipos.find((o) => o.value === v);
-    chips.push({
-      key: `tipo-${v}`,
-      label: opt?.label ?? v,
-      iconUrl: opt?.iconUrl,
-      onRemove: () => apply({ tipos: toggleFacetValue(query.tipos, v) }),
-    });
-  }
-  for (const v of query.clases ?? []) {
-    const opt = facets.clases.find((o) => o.value === v);
-    chips.push({
-      key: `clase-${v}`,
-      label: opt?.label ?? v,
-      iconUrl: opt?.iconUrl,
-      onRemove: () => apply({ clases: toggleFacetValue(query.clases, v) }),
-    });
-  }
-  for (const v of powertrain) {
-    const opt = facets.powertrain.find((o) => o.value === v);
-    chips.push({
-      key: `pt-${v}`,
-      label: opt?.label ?? powertrainLabel(v),
-      powertrainValue: v,
-      onRemove: () =>
-        apply({
-          powertrain: toggleFacetValue(powertrain, v),
-          engineType: undefined,
-        }),
-    });
-  }
-
   return (
-    <Box
+    <CatalogFilterShell
       className={className}
-      mb="md"
-      position="sticky"
-      border="default"
-      rounded="lg"
-      bg="surface"
-      p="sm"
-      style={{ top: "0.5rem", zIndex: 20 }}
+      embedded={embedded}
       aria-label={m.catalog.filtersAria}
     >
       <Stack gap="sm">
-        <FilterSearchField
-          value={interactive ? (query.q ?? "") : draftQ}
-          onChange={(q) => {
-            if (interactive) apply({ q: q || undefined });
-            else setDraftQ(q);
-          }}
-          onSubmit={(q) => apply({ q: q.trim() || undefined })}
-          chips={chips}
-          placeholder={m.catalog.searchBrands}
-          ariaLabel={m.catalog.searchBrands}
-          onClearAll={
-            hasActiveBrandFilters(query) || draftQ
-              ? navigateClear
-              : undefined
-          }
-          clearAllLabel={m.catalog.clearAll}
-        />
+        {facets.historicalOnlyCount > 0 || histOn ? (
+          <button
+            type="button"
+            title={m.catalog.showDiscontinued}
+            aria-pressed={histOn}
+            aria-label={m.catalog.showDiscontinued}
+            onClick={() =>
+              apply({
+                withActiveMotos: true,
+                includeHistorical: !histOn,
+              })
+            }
+            className={cn(
+              catalogFilterToggleClass(histOn),
+              "w-full justify-center",
+            )}
+          >
+            {m.catalog.showDiscontinued}
+          </button>
+        ) : null}
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          {facets.clases.length > 0 ? (
+        {facets.clases.length > 0 ? (
+          <CatalogFilterField label={m.catalog.facetClase}>
             <IconFacetMenu
               label={m.catalog.facetClase}
               options={facets.clases}
               selected={query.clases}
+              placement={menuPlacement}
+              fullWidth
+              showIcons
+              iconVariant="plain"
               onChange={(clases) => apply({ clases })}
             />
-          ) : null}
-          {facets.tipos.length > 0 ? (
+          </CatalogFilterField>
+        ) : null}
+        {facets.tipos.length > 0 ? (
+          <CatalogFilterField label={m.catalog.facetTipo}>
             <IconFacetMenu
               label={m.catalog.facetTipo}
               options={facets.tipos}
               selected={query.tipos}
+              placement={menuPlacement}
+              fullWidth
+              showIcons
+              iconVariant="plain"
               onChange={(tipos) => apply({ tipos })}
             />
-          ) : null}
-          {facets.powertrain.length > 0 ? (
+          </CatalogFilterField>
+        ) : null}
+        {facets.powertrain.length > 0 ? (
+          <CatalogFilterField label={m.catalog.facetEngine}>
             <IconFacetMenu
               label={m.catalog.facetEngine}
               options={facets.powertrain}
               selected={powertrain}
               powertrainIcons
+              placement={menuPlacement}
+              fullWidth
               onChange={(vals) =>
                 apply({ powertrain: vals, engineType: undefined })
               }
             />
-          ) : null}
-        </div>
+          </CatalogFilterField>
+        ) : null}
 
-        <Text component="p" variant="caption" opacity="muted" mb="none">
-          {formatMessage(m.catalog.resultCountBrands, {
-            count: facets.resultCount,
-          })}
-        </Text>
+        {hasActiveBrandFilters(query) ? (
+          <button
+            type="button"
+            onClick={navigateClear}
+            className={catalogFilterClearClass()}
+          >
+            {m.catalog.clearFilters}
+          </button>
+        ) : null}
+
+        {variant === "full" && !embedded ? (
+          <Text component="p" variant="caption" opacity="muted" mb="none">
+            {formatMessage(m.catalog.resultCountBrands, {
+              count: facets.resultCount,
+            })}
+          </Text>
+        ) : null}
       </Stack>
-    </Box>
+    </CatalogFilterShell>
   );
 }

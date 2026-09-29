@@ -16,10 +16,7 @@ export const Listado: StoryObj = {
       <BrandsListView
         companies={listCompanies({ activeOnly: false })}
         motos={mirrorMotos}
-        breadcrumbs={[
-          { label: "Inicio", href: "/" },
-          { label: "Marcas" },
-        ]}
+        breadcrumbs={[{ label: "Marcas" }]}
       />
     </PageShell>
   ),

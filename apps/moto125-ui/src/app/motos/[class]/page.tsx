@@ -7,6 +7,9 @@ import {
   parseMotoCatalogSearchParams,
   serializeMotoCatalogQuery,
   slugify,
+  buildMotosTypesTrail,
+  esMessages,
+  formatMessage,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import MotosTypesClient from "@/components/motos/MotosTypesClient";
@@ -37,7 +40,7 @@ export async function generateMetadata(props: {
   const mc = findClassBySlug(state, params.class);
   if (!mc) return { title: "Clase no encontrada" };
   return {
-    title: `Tipos de ${mc.name}`,
+    title: formatMessage(esMessages.motos.typesTitle, { class: mc.name }),
     description: `Explora tipos de ${mc.name}.`,
     alternates: { canonical: "/motos/" + params.class },
   };
@@ -83,19 +86,23 @@ export default async function MotosTypesByClassPage(props: {
     powertrain: motoQuery.powertrain,
     engineType: motoQuery.engineType,
     normativa: motoQuery.normativa,
+    view: motoQuery.view,
   };
 
   const pathname = `/motos/${params.class}`;
 
   return (
     <MotosTypesClient
-      title={`Tipos de ${mc.name}`}
+      title={formatMessage(esMessages.motos.typesTitle, { class: mc.name })}
       motoTypes={types}
       motos={motos}
-      breadcrumbs={[
-        { label: "Motos", href: catalogHref("/motos", hrefQuery) },
-        { label: mc.name },
-      ]}
+      breadcrumbs={buildMotosTypesTrail({
+        copy: {
+          classes: esMessages.motos.classesCrumb,
+        },
+        className: mc.name,
+        hrefQuery,
+      })}
       enableFilters
       query={query}
       pathname={pathname}

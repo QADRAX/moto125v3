@@ -21,7 +21,7 @@ describe("MotosClassesView", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Selecciona la clase de moto",
+        name: "Clases de moto",
       }),
     ).toBeTruthy();
     expect(screen.getByText("5 modelos")).toBeTruthy();

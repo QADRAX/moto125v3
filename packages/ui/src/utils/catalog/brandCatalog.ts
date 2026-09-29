@@ -1,4 +1,4 @@
-import type { Company, Moto } from "@moto125/domain-types";
+import type { Article, Company, Moto } from "@moto125/domain-types";
 import type {
   BrandCatalogQuery,
   BrandFacetOptions,
@@ -13,12 +13,15 @@ import {
   powertrainLabel,
   powertrainValueForMoto,
 } from "./powertrain.js";
+import { buildCatalogPopularityIndex } from "./popularity.js";
 
 export type BrandListItem = {
   company: Company;
   activeCount: number;
   historicalCount: number;
   totalCount: number;
+  /** Editorial popularity from linked articles (recency + consistency). */
+  popularityScore: number;
   typeLabels: string[];
   classLabels: string[];
   typeSlugs: string[];
@@ -47,10 +50,11 @@ function sortOpts(map: Map<string, FacetOption>): FacetOption[] {
   );
 }
 
-/** Enrich companies with moto counts and taxonomy labels. */
+/** Enrich companies with moto counts, taxonomy labels, and article popularity. */
 export function buildBrandListItems(
   companies: readonly Company[] | null | undefined,
   motos: readonly Moto[] | null | undefined,
+  articles?: readonly Article[] | null,
 ): BrandListItem[] {
   const byCompany = new Map<string, Moto[]>();
   for (const m of motos ?? []) {
@@ -60,6 +64,10 @@ export function buildBrandListItems(
     list.push(m);
     byCompany.set(id, list);
   }
+
+  const popularity = buildCatalogPopularityIndex(articles, {
+    companies: companies ?? [],
+  });
 
   return (companies ?? [])
     .filter(Boolean)
@@ -84,6 +92,7 @@ export function buildBrandListItems(
         activeCount: active.length,
         historicalCount: historical.length,
         totalCount: list.length,
+        popularityScore: popularity.byCompanyId[company.documentId] ?? 0,
         typeLabels: Array.from(types.values()).sort((a, b) =>
           a.localeCompare(b, "es", { sensitivity: "base" }),
         ),
@@ -102,11 +111,15 @@ export function buildBrandListItems(
 }
 
 function brandMatchesAvailability(
-  _item: BrandListItem,
-  _query: BrandCatalogQuery,
+  item: BrandListItem,
+  query: BrandCatalogQuery,
 ): boolean {
-  // Availability flags (withActiveMotos / includeHistorical) are unused for now.
-  return true;
+  const withActive = query.withActiveMotos !== false;
+  const includeHistorical = query.includeHistorical === true;
+
+  if (withActive && item.activeCount > 0) return true;
+  if (includeHistorical && item.historicalCount > 0) return true;
+  return false;
 }
 
 export function filterBrandListItems(
@@ -120,8 +133,10 @@ export function filterBrandListItems(
     query.powertrain?.length
       ? query.powertrain
       : legacyToPowertrain({ engineType: query.engineType });
+  const includeHistorical = query.includeHistorical === true;
 
-  return items.filter((item) => {
+  return items
+    .filter((item) => {
     if (!brandMatchesAvailability(item, query)) return false;
 
     if (tokens.length) {
@@ -138,13 +153,37 @@ export function filterBrandListItems(
     }
     if (powertrain?.length) {
       const companyMotos = (motos ?? []).filter(
-        (m) => m.company?.documentId === item.company.documentId,
+        (m) =>
+          m.company?.documentId === item.company.documentId &&
+          (includeHistorical || m.active),
       );
       const ok = companyMotos.some((m) => matchesPowertrain(m, powertrain));
       if (!ok) return false;
     }
     return true;
-  });
+  })
+    .slice()
+    .sort((a, b) => {
+      const sort = query.sort ?? "default";
+      if (sort === "name" || sort === "name-asc") {
+        return (a.company.name ?? "").localeCompare(b.company.name ?? "", "es", {
+          sensitivity: "base",
+        });
+      }
+      if (sort === "name-desc") {
+        return (b.company.name ?? "").localeCompare(a.company.name ?? "", "es", {
+          sensitivity: "base",
+        });
+      }
+      // Popularidad: article recency + consistency, then active models, then name.
+      if (b.popularityScore !== a.popularityScore) {
+        return b.popularityScore - a.popularityScore;
+      }
+      if (b.activeCount !== a.activeCount) return b.activeCount - a.activeCount;
+      return (a.company.name ?? "").localeCompare(b.company.name ?? "", "es", {
+        sensitivity: "base",
+      });
+    });
 }
 
 export function buildBrandFacetOptions(
@@ -153,9 +192,13 @@ export function buildBrandFacetOptions(
   motos: readonly Moto[] | null | undefined,
 ): BrandFacetOptions {
   const filtered = filterBrandListItems(items, query, motos);
+  const historicalOnlyCount = items.filter(
+    (i) => i.activeCount === 0 && i.historicalCount > 0,
+  ).length;
   const tipos = new Map<string, FacetOption>();
   const clases = new Map<string, FacetOption>();
   const powertrain = new Map<string, FacetOption>();
+  const includeHistorical = query.includeHistorical === true;
 
   for (const item of filterBrandListItems(
     items,
@@ -187,12 +230,14 @@ export function buildBrandFacetOptions(
   )) {
     for (const m of motos ?? []) {
       if (m.company?.documentId !== item.company.documentId) continue;
+      if (!includeHistorical && !m.active) continue;
       const value = powertrainValueForMoto(m);
       if (value) bump(powertrain, value, powertrainLabel(value));
     }
   }
 
   for (const m of motos ?? []) {
+    if (!includeHistorical && !m.active) continue;
     const slug = catalogSlug(m.motoType?.name ?? m.motoType?.fullName ?? "");
     const opt = tipos.get(slug);
     if (opt && !opt.iconUrl) {
@@ -215,6 +260,7 @@ export function buildBrandFacetOptions(
     ),
     engineType: [],
     resultCount: filtered.length,
+    historicalOnlyCount,
   };
 }
 
@@ -228,6 +274,8 @@ export function hasActiveBrandFilters(query: BrandCatalogQuery): boolean {
       query.tipos?.length ||
       query.clases?.length ||
       query.powertrain?.length ||
-      query.engineType?.length,
+      query.engineType?.length ||
+      query.includeHistorical === true ||
+      query.withActiveMotos === false,
   );
 }

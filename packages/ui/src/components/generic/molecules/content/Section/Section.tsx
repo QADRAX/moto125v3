@@ -2,8 +2,7 @@ import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
 import { SectionHeader } from "../SectionHeader/SectionHeader.js";
 import type { SectionProps } from "./Section.type.js";
-
-const SCROLL_MARGIN_TOP_PX = 96;
+import { CATALOG_BROWSE_DOCK_HEIGHT_PX } from "../../layout/CatalogBrowseLayout/CatalogBrowseLayout.type.js";
 
 /**
  * Page section landmark with optional SectionHeader.
@@ -20,12 +19,18 @@ export function Section({
   pt,
   pb,
   scrollMargin,
+  id,
 }: SectionProps) {
   return (
     <section
+      id={id}
       aria-label={ariaLabel}
       className={cn(sxToClassName({ mt, mb, pt, pb }), className)}
-      style={scrollMargin ? { scrollMarginTop: SCROLL_MARGIN_TOP_PX } : undefined}
+      style={
+        scrollMargin
+          ? { scrollMarginBottom: CATALOG_BROWSE_DOCK_HEIGHT_PX }
+          : undefined
+      }
     >
       {title != null ? (
         <SectionHeader action={action}>{title}</SectionHeader>

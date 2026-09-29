@@ -13,11 +13,23 @@ import {
   mirrorMotos,
 } from "@moto125/ui-fixtures/loaders";
 import { slugify } from "../../utils/slugify";
+import {
+  buildMotosByTypeTrail,
+  buildMotosClassesTrail,
+  buildMotosTypesTrail,
+  taxonomyTypeCrumbLabel,
+} from "../../utils/catalog/taxonomyBreadcrumbs";
+import { formatMessage } from "../../messages/merge";
+import { esMessages } from "../../messages/es";
 
 const iconCatalog = {
   companies: listCompanies({ activeOnly: false }),
   motoTypes: listMotoTypes(),
   motoClasses: listMotoClasses(),
+};
+
+const trailCopy = {
+  classes: esMessages.motos.classesCrumb,
 };
 
 const meta: Meta = {
@@ -34,10 +46,8 @@ export const Clases: StoryObj = {
         motoClasses={listMotoClasses()}
         motos={mirrorMotos}
         counts={countMotosByClass()}
-        breadcrumbs={[
-          { label: "Inicio", href: "/" },
-          { label: "Motos" },
-        ]}
+        title={esMessages.motos.classesTitle}
+        breadcrumbs={buildMotosClassesTrail(trailCopy)}
       />
     </PageShell>
   ),
@@ -62,15 +72,17 @@ export const Tipos: StoryObj = {
     return (
       <PageShell>
         <MotosTypesView
-          title={clazz.name}
+          title={formatMessage(esMessages.motos.typesTitle, {
+            class: clazz.name,
+          })}
           motoTypes={types.length ? types : listMotoTypes()}
           motos={classMotos.length ? classMotos : mirrorMotos}
           counts={countMotosByType()}
-          breadcrumbs={[
-            { label: "Inicio", href: "/" },
-            { label: "Motos", href: "/motos" },
-            { label: clazz.name },
-          ]}
+          breadcrumbs={buildMotosTypesTrail({
+            copy: trailCopy,
+            className: clazz.name,
+          })}
+          classSlug={slugify(clazz.name)}
         />
       </PageShell>
     );
@@ -109,29 +121,29 @@ export const PorTipo: StoryObj = {
     const motos = richest
       ? listMotos({ motoTypeId: richest.id, activeOnly: false })
       : listMotos({ activeOnly: false, limit: 40 });
-    const typeName =
-      richest?.fullName ??
-      motos[0]?.motoType?.fullName ??
-      motos[0]?.motoType?.name ??
-      "Motos";
     const className =
       richest?.className ?? motos[0]?.motoType?.motoClass?.name ?? "Motos";
+    const type = {
+      name: richest?.name ?? motos[0]?.motoType?.name,
+      fullName:
+        richest?.fullName ??
+        motos[0]?.motoType?.fullName ??
+        motos[0]?.motoType?.name,
+    };
+    const typeTitle = taxonomyTypeCrumbLabel(type, className) || "Motos";
 
     return (
       <PageShell>
         <MotosByTypeView
-          title={typeName}
+          title={typeTitle}
           motos={motos}
           iconCatalog={iconCatalog}
-          breadcrumbs={[
-            { label: "Inicio", href: "/" },
-            { label: "Motos", href: "/motos" },
-            {
-              label: className,
-              href: `/motos/${slugify(className)}`,
-            },
-            { label: typeName },
-          ]}
+          breadcrumbs={buildMotosByTypeTrail({
+            copy: trailCopy,
+            className,
+            classSlug: slugify(className),
+            type,
+          })}
         />
       </PageShell>
     );

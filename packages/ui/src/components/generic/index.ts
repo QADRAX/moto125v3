@@ -39,6 +39,7 @@ export type {
   MediaThumbProps,
   MediaThumbOwnProps,
   MediaThumbSize,
+  MediaThumbVariant,
 } from "./atoms/layout/MediaThumb/MediaThumb.type.js";
 
 export { PageHeader } from "./atoms/layout/PageHeader/PageHeader.js";
@@ -170,6 +171,15 @@ export {
   MenuIcon,
   CloseIcon,
   SearchIcon,
+  FilterIcon,
+  SortIcon,
+  GridIcon,
+  Grid2Icon,
+  Grid3Icon,
+  Grid4Icon,
+  ListIcon,
+  GroupFlatIcon,
+  GroupTypeIcon,
   ChevronDownIcon,
   YouTubeIcon,
   PowertrainCombustionIcon,
@@ -230,6 +240,14 @@ export type {
 export { CatalogFilterBar } from "./molecules/forms/CatalogFilterBar/CatalogFilterBar.js";
 export type { CatalogFilterBarProps } from "./molecules/forms/CatalogFilterBar/CatalogFilterBar.js";
 
+export {
+  CatalogFilterShell,
+  CatalogFilterField,
+  catalogFilterToggleClass,
+  catalogFilterClearClass,
+} from "./molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
+export type { CatalogFilterShellProps } from "./molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
+
 export { FilterSearchField } from "./molecules/forms/FilterSearchField/FilterSearchField.js";
 export type {
   FilterSearchFieldProps,
@@ -240,7 +258,10 @@ export { IconFacetMenu } from "./molecules/forms/IconFacetMenu/IconFacetMenu.js"
 export type { IconFacetMenuProps } from "./molecules/forms/IconFacetMenu/IconFacetMenu.js";
 
 export { FacetIcon } from "./molecules/forms/FacetIcon/FacetIcon.js";
-export type { FacetIconProps } from "./molecules/forms/FacetIcon/FacetIcon.js";
+export type {
+  FacetIconProps,
+  FacetIconVariant,
+} from "./molecules/forms/FacetIcon/FacetIcon.js";
 
 export { Markdown } from "./organisms/content/Markdown/Markdown.js";
 export type { MarkdownProps } from "./organisms/content/Markdown/Markdown.type.js";
@@ -259,6 +280,27 @@ export { EntityGrid } from "./molecules/layout/EntityGrid/EntityGrid.js";
 export type { EntityGridProps } from "./molecules/layout/EntityGrid/EntityGrid.type.js";
 export { AutoFillGrid } from "./molecules/layout/AutoFillGrid/AutoFillGrid.js";
 export type { AutoFillGridProps } from "./molecules/layout/AutoFillGrid/AutoFillGrid.type.js";
+
+export { CatalogBrowseLayout } from "./molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.js";
+export type {
+  CatalogBrowseLayoutProps,
+  CatalogBrowseBrandIdentity,
+  CatalogBrowseSortConfig,
+  CatalogBrowseSortOption,
+  CatalogBrowseViewConfig,
+  CatalogBrowseViewSecondary,
+  CatalogBrowseChromePlacement,
+  CatalogViewMode as CatalogBrowseViewMode,
+} from "./molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.type.js";
+export {
+  CATALOG_BROWSE_SCROLL_MARGIN_PX,
+  CATALOG_BROWSE_DOCK_HEIGHT_PX,
+  CATALOG_BROWSE_DOCK_OFFSET,
+  CATALOG_BROWSE_HEADER_OFFSET,
+  normalizeCatalogBreadcrumbs,
+} from "./molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.type.js";
+export { CatalogSortMenu } from "./molecules/forms/CatalogSortMenu/CatalogSortMenu.js";
+export { CatalogViewMenu } from "./molecules/forms/CatalogViewMenu/CatalogViewMenu.js";
 
 export { AutoCarousel } from "./organisms/media/AutoCarousel/AutoCarousel.js";
 export type { AutoCarouselProps } from "./organisms/media/AutoCarousel/AutoCarousel.type.js";

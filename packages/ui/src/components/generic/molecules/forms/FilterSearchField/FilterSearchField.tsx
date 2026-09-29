@@ -44,7 +44,7 @@ export function FilterSearchField({
   return (
     <div
       className={cn(
-        "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-1.5",
+        "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-none border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-1.5",
         "focus-within:ring-2 focus-within:ring-[var(--color-primary)]",
         className,
       )}
@@ -55,7 +55,7 @@ export function FilterSearchField({
           key={chip.key}
           type="button"
           className={cn(
-            "inline-flex max-w-[11rem] items-center gap-1.5 rounded-full border border-[var(--color-border)]",
+            "inline-flex max-w-[11rem] items-center gap-1.5 rounded-none border border-[var(--color-border)]",
             "bg-[var(--color-surface-2)] py-0.5 pl-0.5 pr-2 text-xs font-medium text-[var(--color-heading)]",
             "hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)]/5",
           )}
@@ -74,7 +74,7 @@ export function FilterSearchField({
           <span className="min-w-0 truncate">{chip.label}</span>
           <span
             aria-hidden
-            className="ml-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full text-[10px] leading-none text-[var(--color-muted)]"
+            className="ml-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center text-[10px] leading-none text-[var(--color-muted)]"
           >
             ×
           </span>
@@ -101,7 +101,7 @@ export function FilterSearchField({
       {(chips.length > 0 || value) && onClearAll ? (
         <button
           type="button"
-          className="shrink-0 rounded px-1.5 py-0.5 text-xs text-[var(--color-muted)] hover:text-[var(--color-heading)]"
+          className="shrink-0 px-1.5 py-0.5 text-xs text-[var(--color-muted)] hover:text-[var(--color-heading)]"
           onClick={(e) => {
             e.stopPropagation();
             onClearAll();

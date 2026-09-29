@@ -87,10 +87,11 @@ export function CatalogFilterBar({
       mb="lg"
       position="sticky"
       border="default"
-      rounded="lg"
+      rounded="none"
       bg="surface"
       p="md"
-      style={{ top: "0.5rem", zIndex: 10 }}
+      shadow="md"
+      style={{ top: "var(--moto125-header-offset, 3.5rem)", zIndex: 40 }}
     >
       <Stack gap="md">
         <Form

@@ -32,7 +32,6 @@ export const FromMirror: StoryObj<StoryArgs> = {
         motos={motos}
         relatedArticles={related}
         breadcrumbs={[
-          { label: "Inicio", href: "/" },
           { label: "Marcas", href: "/marcas" },
           { label: company.name },
         ]}

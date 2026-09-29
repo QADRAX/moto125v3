@@ -1,6 +1,9 @@
 export type {
   MotoCatalogSort,
   ArticleCatalogSort,
+  BrandCatalogSort,
+  CatalogViewMode,
+  CatalogGroupMode,
   MotoCatalogQuery,
   ArticleCatalogQuery,
   BrandCatalogQuery,
@@ -13,7 +16,7 @@ export type {
   SearchTab,
   MotoAvailability,
 } from "./types.js";
-export { DEFAULT_AVAILABILITY } from "./types.js";
+export { DEFAULT_AVAILABILITY, DEFAULT_CATALOG_VIEW } from "./types.js";
 
 export {
   normalizeSearchText,
@@ -31,6 +34,7 @@ export {
   isCombustionEngine,
   resolveQueryPowertrain,
 } from "./filterMotos.js";
+export type { FilterMotosOptions } from "./filterMotos.js";
 
 export {
   powertrainValueForMoto,
@@ -41,8 +45,34 @@ export {
   matchesPowertrain,
   comparePowertrainValues,
   legacyToPowertrain,
+  coarsePowertrainValue,
+  normalizePowertrainSelection,
 } from "./powertrain.js";
 export type { PowertrainValue } from "./powertrain.js";
+
+export {
+  articlePublicationTime,
+  isVisibleArticle,
+  companyMatchesArticle,
+  motoMatchesArticle,
+  dedupeArticles,
+  sortArticlesByDateDesc,
+} from "./articleLinks.js";
+
+export {
+  POPULARITY_HALF_LIFE_YEARS,
+  POPULARITY_CONSISTENCY_YEARS,
+  POPULARITY_CONSISTENCY_WEIGHT,
+  articleRecencyWeight,
+  scoreArticlesPopularity,
+  buildCatalogPopularityIndex,
+  motoPopularityScore,
+  flattenMotoPopularity,
+} from "./popularity.js";
+export type {
+  ArticlePopularityBreakdown,
+  CatalogPopularityIndex,
+} from "./popularity.js";
 
 export {
   buildCatalogIconIndex,
@@ -63,6 +93,13 @@ export {
 } from "./facets.js";
 
 export {
+  countMotoFiltersBadge,
+  countBrandFiltersBadge,
+  countArticleFiltersBadge,
+  countTaxonomyFiltersBadge,
+} from "./filterBadges.js";
+
+export {
   buildBrandListItems,
   filterBrandListItems,
   buildBrandFacetOptions,
@@ -79,6 +116,62 @@ export {
   clearTaxonomyNavQuery,
   hasActiveTaxonomyNavFilters,
 } from "./taxonomyNav.js";
+
+export {
+  taxonomyTypeCrumbLabel,
+  buildMotosClassesTrail,
+  buildMotosTypesTrail,
+  buildMotosByTypeTrail,
+  buildMotoDetailTrail,
+} from "./taxonomyBreadcrumbs.js";
+export type {
+  TaxonomyTypeLabelSource,
+  MotosTaxonomyTrailCopy,
+  MotoDetailTrailOpts,
+} from "./taxonomyBreadcrumbs.js";
+
+export {
+  buildArticlesIndexTrail,
+  buildArticlesByTypeTrail,
+} from "./articleBreadcrumbs.js";
+
+export { paginateItems } from "./paginateItems.js";
+
+export {
+  motoSortOptions,
+  brandSortOptions,
+  articleSortOptions,
+  asMotoSort,
+  asBrandSort,
+  asArticleSort,
+  normalizeMotoSort,
+  normalizeBrandSort,
+  normalizeArticleSort,
+} from "./sortOptions.js";
+export type {
+  CatalogSortOption,
+  CatalogSortDirection,
+} from "./sortOptions.js";
+
+export {
+  normalizeCatalogView,
+  normalizeCatalogGroup,
+  isListView,
+  autoFillGridPropsForView,
+  entityGridPropsForView,
+  motoTypeViewOptions,
+  brandIndexViewOptions,
+  articleViewOptions,
+  brandDetailViewOptions,
+  brandDetailGroupOptions,
+} from "./viewOptions.js";
+export type {
+  CatalogViewIconId,
+  CatalogViewOption,
+  CatalogGridDensity,
+  AutoFillGridPropsForView,
+  EntityGridColumnProps,
+} from "./viewOptions.js";
 
 export {
   parseMotoCatalogSearchParams,

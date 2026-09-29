@@ -2,8 +2,11 @@ import "server-only";
 import type { Metadata, ResolvingMetadata } from "next";
 import {
   buildArticleFacetOptions,
+  buildArticlesByTypeTrail,
+  esMessages,
   filterArticles,
   parseArticleCatalogSearchParams,
+  serializeArticleCatalogQuery,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
@@ -44,11 +47,17 @@ export default async function ArticulosTipoIndexPage(props: Props) {
   const { slice, info } = paginate(filtered, 1, PAGE_SIZE);
   const human = toUpperCamelCase(params.tipo);
   const pathname = `/articulos/tipo/${params.tipo}`;
+  const hrefQuery = serializeArticleCatalogQuery(baseQuery);
 
   return (
     <ArticlesListClient
       title={human}
       articles={slice}
+      breadcrumbs={buildArticlesByTypeTrail({
+        articlesLabel: esMessages.nav.articulos,
+        typeLabel: human,
+        hrefQuery,
+      })}
       pathname={pathname}
       query={baseQuery}
       facets={facets}

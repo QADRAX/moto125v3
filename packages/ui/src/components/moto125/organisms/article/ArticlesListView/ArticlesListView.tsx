@@ -3,15 +3,32 @@
 import * as React from "react";
 import type { Article } from "@moto125/domain-types";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
+import { List } from "../../../../generic/atoms/layout/List/List.js";
+import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
 import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
-import { ArticleEmphasisGrid } from "../../../molecules/media/ArticleEmphasisGrid/ArticleEmphasisGrid.js";
+import { CatalogBrowseLayout } from "../../../../generic/molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.js";
+import { ArticleMediaCard } from "../../../molecules/media/ArticleMediaCard/ArticleMediaCard.js";
+import { RelatedArticleRow } from "../../../molecules/article/RelatedArticleRow/RelatedArticleRow.js";
 import { ArticleCatalogFilterBar } from "../../../molecules/catalog/ArticleCatalogFilterBar/ArticleCatalogFilterBar.js";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import {
+  useUi,
+  useUiMessages,
+} from "../../../../../contexts/UiProvider/UiProvider.js";
+import { formatMessage } from "../../../../../messages/merge.js";
 import { filterArticles } from "../../../../../utils/catalog/filterArticles.js";
 import { buildArticleFacetOptions } from "../../../../../utils/catalog/facets.js";
+import {
+  articleCatalogHref,
+  articleSortOptions,
+  articleViewOptions,
+  asArticleSort,
+  autoFillGridPropsForView,
+  countArticleFiltersBadge,
+  isListView,
+  normalizeCatalogView,
+} from "../../../../../utils/catalog/index.js";
 import type { ArticleCatalogQuery } from "../../../../../utils/catalog/types.js";
 import type { ArticlesListViewProps } from "./ArticlesListView.type.js";
 
@@ -19,6 +36,7 @@ import type { ArticlesListViewProps } from "./ArticlesListView.type.js";
 export function ArticlesListView({
   title,
   articles: universe,
+  breadcrumbs,
   pagination,
   allEmphasis = true,
   titleVisuallyHidden = false,
@@ -31,6 +49,7 @@ export function ArticlesListView({
   emptyMessage,
 }: ArticlesListViewProps) {
   const m = useUiMessages();
+  const { navigate } = useUi();
   const [internalQuery, setInternalQuery] = React.useState<ArticleCatalogQuery>(
     {},
   );
@@ -55,31 +74,106 @@ export function ArticlesListView({
     enableFilters &&
     (interactive || Boolean(pathname && controlledQuery && controlledFacets));
 
+  const patchQuery = React.useCallback(
+    (patch: Partial<ArticleCatalogQuery>) => {
+      if (interactive) {
+        setQuery({ ...query, ...patch });
+        return;
+      }
+      if (pathname) {
+        navigate(articleCatalogHref(pathname, query, patch));
+      }
+    },
+    [interactive, setQuery, query, pathname, navigate],
+  );
+
+  const viewMode = normalizeCatalogView(query.view);
+  const filterBarProps = {
+    query,
+    facets,
+    showTipo: showTipoFacet,
+    onQueryChange: interactive ? setQuery : undefined,
+    pathname: interactive ? undefined : pathname,
+    embedded: true as const,
+  };
+
+  const trail = breadcrumbs ?? [{ label: m.nav.articulos }];
+  const pageTitle = titleVisuallyHidden ? title : title;
+
+  const summary = !showFilters
+    ? undefined
+    : pagination && pagination.totalPages > 1
+      ? formatMessage(m.catalog.pagedSummary, {
+          page: pagination.page,
+          totalPages: pagination.totalPages,
+          count: facets.resultCount,
+        })
+      : formatMessage(m.catalog.resultCount, { count: facets.resultCount });
+
   return (
-    <Container>
-      <Heading
-        level={1}
-        appearance="page"
-        mb="md"
-        visibility={titleVisuallyHidden ? "srOnly" : undefined}
-      >
-        {title}
-      </Heading>
-      {showFilters ? (
-        <ArticleCatalogFilterBar
-          query={query}
-          facets={facets}
-          showTipo={showTipoFacet}
-          onQueryChange={interactive ? setQuery : undefined}
-          pathname={interactive ? undefined : pathname}
-        />
+    <CatalogBrowseLayout
+      breadcrumbs={trail}
+      title={pageTitle}
+      titleAppearance="page"
+      summary={summary}
+      filters={
+        showFilters ? (
+          <ArticleCatalogFilterBar
+            {...filterBarProps}
+            variant="facets"
+            menuPlacement="bottom"
+          />
+        ) : undefined
+      }
+      filtersBadge={showFilters ? countArticleFiltersBadge(query) : undefined}
+      sort={
+        showFilters
+          ? {
+              value: asArticleSort(query.sort ?? "date-desc"),
+              options: articleSortOptions(m.catalog),
+              defaultValue: "date-desc",
+              onChange: (value) =>
+                patchQuery({ sort: asArticleSort(value) }),
+            }
+          : undefined
+      }
+      view={
+        showFilters
+          ? {
+              value: viewMode,
+              options: articleViewOptions(m.catalog),
+              defaultValue: "grid-3",
+              onChange: (value) =>
+                patchQuery({ view: normalizeCatalogView(value) }),
+            }
+          : undefined
+      }
+    >
+      {titleVisuallyHidden ? (
+        <Heading level={1} appearance="page" visibility="srOnly" mb="none">
+          {title}
+        </Heading>
       ) : null}
       {visible.length === 0 ? (
         <Text component="p" variant="muted" opacity="muted">
           {emptyMessage ?? m.catalog.emptyFiltered}
         </Text>
+      ) : isListView(viewMode) ? (
+        <List gap="sm">
+          {(visible as Article[]).map((article) => (
+            <RelatedArticleRow key={article.documentId} article={article} />
+          ))}
+        </List>
       ) : (
-        <ArticleEmphasisGrid articles={visible as Article[]} allEmphasis={allEmphasis} />
+        <AutoFillGrid {...autoFillGridPropsForView(viewMode)} gap="md">
+          {(visible as Article[]).map((article) => (
+            <ArticleMediaCard
+              key={article.documentId}
+              article={article}
+              emphasis={allEmphasis}
+            />
+          ))}
+        </AutoFillGrid>
       )}
       {pagination && !interactive ? (
         <Box mt="lg">
@@ -92,6 +186,6 @@ export function ArticlesListView({
           />
         </Box>
       ) : null}
-    </Container>
+    </CatalogBrowseLayout>
   );
 }

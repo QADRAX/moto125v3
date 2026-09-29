@@ -12,29 +12,33 @@ import {
   hasActiveTaxonomyNavFilters,
 } from "../../../../../utils/catalog/taxonomyNav.js";
 import { resolveQueryPowertrain } from "../../../../../utils/catalog/filterMotos.js";
-import { powertrainLabel } from "../../../../../utils/catalog/powertrain.js";
-import {
-  motoCatalogHref,
-  toggleFacetValue,
-} from "../../../../../utils/catalog/searchParams.js";
+import { motoCatalogHref } from "../../../../../utils/catalog/searchParams.js";
 import type { MotoCatalogQuery } from "../../../../../utils/catalog/types.js";
-import { FilterSearchField } from "../../../../generic/molecules/forms/FilterSearchField/FilterSearchField.js";
-import type { FilterSearchChip } from "../../../../generic/molecules/forms/FilterSearchField/FilterSearchField.js";
 import { IconFacetMenu } from "../../../../generic/molecules/forms/IconFacetMenu/IconFacetMenu.js";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import {
+  CatalogFilterField,
+  CatalogFilterShell,
+  catalogFilterClearClass,
+  catalogFilterToggleClass,
+} from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { cn } from "../../../../../utils/cn.js";
+
+/** @deprecated `search` treated as facets (no text filter). */
+export type TaxonomyNavFilterBarVariant = "full" | "search" | "facets";
 
 export type TaxonomyNavFilterBarProps = {
   query: TaxonomyNavQuery;
   facets: TaxonomyNavFacetOptions;
   optionCount: number;
-  /** Interactive mode. Omit (with `pathname`) for URL navigation. */
   onQueryChange?: (query: TaxonomyNavQuery) => void;
-  /** URL mode: navigate via moto catalog query params. */
   pathname?: string;
   className?: string;
+  embedded?: boolean;
+  variant?: TaxonomyNavFilterBarVariant;
+  /** Dropdown opens above (`top`) or below (`bottom`, default). */
+  menuPlacement?: "top" | "bottom";
 };
 
 function taxonomyAsMotoQuery(q: TaxonomyNavQuery): MotoCatalogQuery {
@@ -50,16 +54,7 @@ function taxonomyAsMotoQuery(q: TaxonomyNavQuery): MotoCatalogQuery {
   };
 }
 
-function toggleBtnClass(on: boolean): string {
-  return cn(
-    "inline-flex h-9 items-center rounded-lg border px-2 text-xs font-medium",
-    on
-      ? "border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)]"
-      : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-heading)]",
-  );
-}
-
-/** Shared compact filters for Motos clases / tipos navigation. */
+/** Compact taxonomy nav facets (no free-text search). */
 export function TaxonomyNavFilterBar({
   query,
   facets,
@@ -67,23 +62,16 @@ export function TaxonomyNavFilterBar({
   onQueryChange,
   pathname = "",
   className,
+  embedded = false,
+  variant = "full",
+  menuPlacement = "bottom",
 }: TaxonomyNavFilterBarProps) {
   const m = useUiMessages();
   const { navigate } = useUi();
   const interactive = Boolean(onQueryChange);
-  const includeActive = query.includeActive === true;
   const includeHistorical = query.includeHistorical === true;
-  const activeOn =
-    query.includeActive === undefined && query.includeHistorical === undefined
-      ? true
-      : includeActive;
   const histOn = includeHistorical;
   const powertrain = resolveQueryPowertrain(query) ?? [];
-
-  const [draftQ, setDraftQ] = React.useState(query.q ?? "");
-  React.useEffect(() => {
-    setDraftQ(query.q ?? "");
-  }, [query.q]);
 
   const apply = (patch: Partial<TaxonomyNavQuery>) => {
     const next = { ...query, ...patch };
@@ -108,96 +96,53 @@ export function TaxonomyNavFilterBar({
     }
   };
 
-  const chips: FilterSearchChip[] = [];
-  for (const v of query.marcas ?? []) {
-    const opt = facets.marcas.find((o) => o.value === v);
-    chips.push({
-      key: `marca-${v}`,
-      label: opt?.label ?? v,
-      iconUrl: opt?.iconUrl,
-      onRemove: () => apply({ marcas: toggleFacetValue(query.marcas, v) }),
-    });
-  }
-  for (const v of powertrain) {
-    const opt = facets.powertrain.find((o) => o.value === v);
-    chips.push({
-      key: `pt-${v}`,
-      label: opt?.label ?? powertrainLabel(v),
-      powertrainValue: v,
-      onRemove: () =>
-        apply({
-          powertrain: toggleFacetValue(powertrain, v),
-          normativa: undefined,
-          engineType: undefined,
-        }),
-    });
-  }
-
   return (
-    <Box
+    <CatalogFilterShell
       className={className}
-      mb="md"
-      position="sticky"
-      border="default"
-      rounded="lg"
-      bg="surface"
-      p="sm"
-      style={{ top: "0.5rem", zIndex: 20 }}
+      embedded={embedded}
       aria-label={m.catalog.filtersAria}
     >
       <Stack gap="sm">
-        <FilterSearchField
-          value={interactive ? (query.q ?? "") : draftQ}
-          onChange={(q) => {
-            if (interactive) apply({ q: q || undefined });
-            else setDraftQ(q);
-          }}
-          onSubmit={(q) => apply({ q: q.trim() || undefined })}
-          chips={chips}
-          placeholder={m.catalog.searchTaxonomy}
-          ariaLabel={m.catalog.searchTaxonomy}
-          onClearAll={
-            hasActiveTaxonomyNavFilters(query) || draftQ
-              ? navigateClear
-              : undefined
+        <button
+          type="button"
+          title={m.catalog.showDiscontinued}
+          aria-pressed={histOn}
+          aria-label={m.catalog.showDiscontinued}
+          onClick={() =>
+            apply({
+              includeActive: true,
+              includeHistorical: !histOn,
+            })
           }
-          clearAllLabel={m.catalog.clearAll}
-        />
+          className={cn(catalogFilterToggleClass(histOn), "w-full justify-center")}
+        >
+          {m.catalog.showDiscontinued}
+        </button>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() =>
-              apply({
-                includeActive: !activeOn,
-                includeHistorical: histOn,
-              })
-            }
-            className={toggleBtnClass(activeOn)}
-          >
-            {m.catalog.activeOnly}
-          </button>
-          <button
-            type="button"
-            onClick={() => apply({ includeHistorical: !histOn })}
-            className={toggleBtnClass(histOn)}
-          >
-            {m.catalog.historicalFilter}
-          </button>
-          {facets.marcas.length > 0 ? (
+        {facets.marcas.length > 0 ? (
+          <CatalogFilterField label={m.catalog.facetMarca}>
             <IconFacetMenu
               label={m.catalog.facetMarca}
               options={facets.marcas}
               selected={query.marcas}
+              placement={menuPlacement}
+              searchable
+              fullWidth
+              showIcons
+              iconVariant="plain"
               onChange={(marcas) => apply({ marcas })}
             />
-          ) : null}
-          {facets.powertrain.length > 0 ? (
+          </CatalogFilterField>
+        ) : null}
+        {facets.powertrain.length > 0 ? (
+          <CatalogFilterField label={m.catalog.facetEngine}>
             <IconFacetMenu
               label={m.catalog.facetEngine}
               options={facets.powertrain}
               selected={powertrain}
               powertrainIcons
+              placement={menuPlacement}
+              fullWidth
               onChange={(vals) =>
                 apply({
                   powertrain: vals,
@@ -206,16 +151,29 @@ export function TaxonomyNavFilterBar({
                 })
               }
             />
-          ) : null}
-        </div>
+          </CatalogFilterField>
+        ) : null}
 
-        <Text component="p" variant="caption" opacity="muted" mb="none">
-          {formatMessage(m.catalog.resultCountTaxonomy, {
-            count: optionCount,
-            motos: facets.resultCount,
-          })}
-        </Text>
+        {hasActiveTaxonomyNavFilters(query) ? (
+          <button
+            type="button"
+            onClick={navigateClear}
+            className={catalogFilterClearClass()}
+          >
+            {m.catalog.clearFilters}
+          </button>
+        ) : null}
+
+        {variant === "full" && !embedded ? (
+          <Text component="p" variant="caption" opacity="muted" mb="none">
+            {formatMessage(m.catalog.resultCountTaxonomy, {
+              count: optionCount,
+              motos: facets.resultCount,
+            })}
+          </Text>
+        ) : null}
       </Stack>
-    </Box>
+    </CatalogFilterShell>
   );
 }
+

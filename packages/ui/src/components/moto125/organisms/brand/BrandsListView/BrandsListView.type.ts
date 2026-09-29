@@ -1,4 +1,4 @@
-import type { Company, Moto } from "@moto125/domain-types";
+import type { Article, Company, Moto } from "@moto125/domain-types";
 import type { BreadcrumbItem } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
 import type { BrandCatalogQuery } from "../../../../../utils/catalog/types.js";
 
@@ -7,6 +7,8 @@ export type BrandsListViewOwnProps = {
   companies: Company[];
   /** Full moto universe for counts / filters (defaults to empty). */
   motos?: Moto[];
+  /** Article universe for popularidad (recency + consistency). */
+  articles?: Article[];
   breadcrumbs?: BreadcrumbItem[];
   enableFilters?: boolean;
   query?: BrandCatalogQuery;

@@ -219,14 +219,12 @@ export function buildArticleFacetOptions(
     if (omit === "tipos") next.tipos = undefined;
     if (omit === "marcas") next.marcas = undefined;
     if (omit === "motos") next.motos = undefined;
-    if (omit === "tags") next.tags = undefined;
     return next;
   };
 
   const tipos = new Map<string, FacetOption>();
   const marcas = new Map<string, FacetOption>();
   const motos = new Map<string, FacetOption>();
-  const tags = new Map<string, FacetOption>();
 
   for (const a of filterArticles(list, baseWithout("tipos"))) {
     const name = a.articleType?.name;
@@ -245,22 +243,14 @@ export function buildArticleFacetOptions(
     }
   }
   for (const a of filterArticles(list, baseWithout("motos"))) {
+    // Nested: only expose motos when ≥1 marca is selected; scope to those brands.
+    if (!query.marcas?.length) continue;
     for (const m of a.relatedMotos ?? []) {
-      if (m?.moto125Id) {
-        const label = m.fullName ?? m.modelName ?? m.moto125Id;
-        bump(
-          motos,
-          m.moto125Id,
-          label,
-          resolveIcon(m.images?.[0]?.url),
-        );
-      }
-    }
-  }
-  for (const a of filterArticles(list, baseWithout("tags"))) {
-    for (const t of a.tags ?? []) {
-      const v = t?.Value?.trim();
-      if (v) bump(tags, v.toLowerCase(), v);
+      if (!m?.moto125Id) continue;
+      const brandSlug = catalogSlug(m.company?.name ?? "");
+      if (!brandSlug || !query.marcas.includes(brandSlug)) continue;
+      const label = m.fullName ?? m.modelName ?? m.moto125Id;
+      bump(motos, m.moto125Id, label, undefined, brandSlug);
     }
   }
 
@@ -268,7 +258,7 @@ export function buildArticleFacetOptions(
     tipos: toSortedOptions(tipos),
     marcas: toSortedOptions(marcas),
     motos: toSortedOptions(motos),
-    tags: toSortedOptions(tags),
+    tags: [],
     resultCount: results.length,
   };
 }

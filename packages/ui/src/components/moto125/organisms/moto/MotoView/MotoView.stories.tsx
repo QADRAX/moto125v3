@@ -9,6 +9,8 @@ import {
   motoKeyControl,
 } from "../../../../../__stories__/fixtureControls";
 import { slugify } from "../../../../../utils/slugify.js";
+import { buildMotoDetailTrail } from "../../../../../utils/catalog/taxonomyBreadcrumbs.js";
+import { esMessages } from "../../../../../messages/es.js";
 
 type StoryArgs = { motoKey: string };
 
@@ -28,14 +30,16 @@ export const FromMirror: StoryObj<StoryArgs> = {
       <MotoView
         moto={moto}
         relatedArticles={listArticles({ withCover: true, limit: 6 })}
-        breadcrumbs={[
-          { label: "Inicio", href: "/" },
-          { label: "Motos", href: "/motos" },
-          ...(company
-            ? [{ label: company, href: `/marcas/${slugify(company)}` }]
-            : []),
-          { label: moto.fullName ?? moto.modelName },
-        ]}
+        breadcrumbs={buildMotoDetailTrail({
+          copy: {
+            classes: esMessages.motos.classesCrumb,
+          },
+          className: moto.motoType?.motoClass?.name,
+          type: moto.motoType,
+          brandName: company,
+          brandHref: company ? `/marcas/${slugify(company)}` : undefined,
+          motoLabel: moto.fullName ?? moto.modelName,
+        })}
       />
     );
   },

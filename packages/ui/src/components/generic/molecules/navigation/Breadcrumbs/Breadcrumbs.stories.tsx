@@ -24,3 +24,25 @@ export const Default: Story = {
     ),
   ],
 };
+
+export const LongTrailInNarrowStrip: Story = {
+  name: "Long trail (narrow / mobile)",
+  args: {
+    items: [
+      { label: "Scooter", href: "/motos/scooter" },
+      { label: "Aventura", href: "/motos/scooter/aventura" },
+      { label: "SYM", href: "/marcas/sym" },
+      { label: "SYM ADX 125" },
+    ],
+  },
+  decorators: [
+    (Story) => (
+      <div className="mx-auto flex h-14 max-w-[22rem] items-center border border-[var(--color-border)] px-4">
+        <div className="min-w-0 flex-1 overflow-hidden">
+          <Story />
+        </div>
+        <div className="ml-2 shrink-0 text-xs opacity-50">⋮</div>
+      </div>
+    ),
+  ],
+};

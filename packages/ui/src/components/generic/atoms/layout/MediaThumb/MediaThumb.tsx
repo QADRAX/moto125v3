@@ -1,55 +1,90 @@
-import { Box } from "../Box/Box.js";
-import { Image } from "../../media/Image/Image.js";
 import { cn } from "../../../../../utils/cn.js";
 import type { MediaThumbProps } from "./MediaThumb.type.js";
 
-/** Presets aligned with moto125-ui search (w-32 h-20) and related rows (w-44 h-28). */
-const sizeSx = {
-  sm: { width: "md" as const, height: "xl" as const },
-  md: { width: "lg" as const, height: "thumb" as const },
-  lg: { width: "xl" as const, height: "2xl" as const },
+/** Square moto photo (cover). */
+const PHOTO_PX = { sm: 64, md: 80, lg: 112 } as const;
+
+/** Landscape article cover (cover). */
+const COVER_PX = {
+  sm: { w: 96, h: 56 },
+  md: { w: 128, h: 80 },
+  lg: { w: 176, h: 112 },
 } as const;
 
-/** Fixed-size cover thumbnail with placeholder when `src` is absent. */
+/** Transparent brand/class/type logo (contain). */
+const LOGO_PX = {
+  sm: { w: 64, h: 48 },
+  md: { w: 96, h: 64 },
+  lg: { w: 128, h: 80 },
+} as const;
+
+/**
+ * Fixed-size list thumbnail.
+ * Forces explicit pixel box so img cover/contain never collapses or misaligns.
+ */
 export function MediaThumb({
   src,
   alt,
   size = "sm",
+  variant = "photo",
   rounded = true,
   loading = "lazy",
   className,
 }: MediaThumbProps) {
-  const dim = sizeSx[size];
-  const roundedSx = rounded ? { rounded: "md" as const } : {};
+  const dims =
+    variant === "logo"
+      ? LOGO_PX[size]
+      : variant === "cover"
+        ? COVER_PX[size]
+        : { w: PHOTO_PX[size], h: PHOTO_PX[size] };
+
+  const fitClass = variant === "logo" ? "object-contain" : "object-cover";
+  const roundedClass = rounded ? "rounded-md" : "rounded-none";
+  const boxStyle = {
+    width: dims.w,
+    height: dims.h,
+    minWidth: dims.w,
+    minHeight: dims.h,
+  };
 
   if (!src) {
     return (
-      <Box
+      <span
         aria-hidden
-        className={cn("ui-media-skeleton", className)}
-        sx={{ ...dim, ...roundedSx, shrink: 0 }}
+        className={cn(
+          variant === "logo" ? "bg-transparent" : "ui-media-skeleton block",
+          roundedClass,
+          "shrink-0 overflow-hidden",
+          className,
+        )}
+        style={boxStyle}
       />
     );
   }
 
   return (
-    <Box
-      className={cn("ui-media-skeleton", className)}
-      sx={{
-        ...dim,
-        ...roundedSx,
-        shrink: 0,
-        position: "relative",
-        overflow: "hidden",
-      }}
+    <span
+      className={cn(
+        variant === "logo" ? "bg-transparent" : "bg-[var(--color-surface-2)]",
+        roundedClass,
+        "relative block shrink-0 overflow-hidden",
+        className,
+      )}
+      style={boxStyle}
     >
-      <Image
+      <img
         src={src}
         alt={alt}
+        width={dims.w}
+        height={dims.h}
         loading={loading}
-        fit="cover"
-        sx={{ absoluteFill: true }}
+        decoding="async"
+        className={cn(
+          "absolute inset-0 block h-full w-full max-w-none",
+          fitClass,
+        )}
+        draggable={false}
       />
-    </Box>
+    </span>
   );
 }

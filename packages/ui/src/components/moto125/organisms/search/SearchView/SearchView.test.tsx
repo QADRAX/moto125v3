@@ -23,7 +23,7 @@ describe("SearchView", () => {
         articleRangeStart={1}
       />,
     );
-    expect(screen.getByText(/Mostrando/)).toBeTruthy();
+    expect(screen.getAllByText(/Mostrando/).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("listitem").length).toBe(articles.length);
   });
 

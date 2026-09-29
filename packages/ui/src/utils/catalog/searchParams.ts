@@ -6,6 +6,9 @@ import type {
   ArticleCatalogQuery,
   ArticleCatalogSort,
   BrandCatalogQuery,
+  BrandCatalogSort,
+  CatalogGroupMode,
+  CatalogViewMode,
   MotoCatalogQuery,
   MotoCatalogSort,
   SearchTab,
@@ -16,6 +19,10 @@ import {
   parseOptionalInt,
 } from "./normalize.js";
 import { legacyToPowertrain } from "./powertrain.js";
+import {
+  normalizeCatalogGroup,
+  normalizeCatalogView,
+} from "./viewOptions.js";
 
 export type SearchParamsLike = {
   get(name: string): string | null;
@@ -69,16 +76,55 @@ function parseMotoSort(raw: string | null): MotoCatalogSort | undefined {
   if (
     raw === "default" ||
     raw === "name" ||
+    raw === "name-asc" ||
+    raw === "name-desc" ||
     raw === "year-desc" ||
     raw === "year-asc"
   ) {
-    return raw;
+    return raw === "name" ? "name-asc" : raw;
+  }
+  return undefined;
+}
+
+function parseCatalogView(raw: string | null): CatalogViewMode | undefined {
+  if (
+    raw === "list" ||
+    raw === "grid-2" ||
+    raw === "grid-3" ||
+    raw === "grid-4" ||
+    raw === "grid"
+  ) {
+    return normalizeCatalogView(raw);
+  }
+  return undefined;
+}
+
+function parseCatalogGroup(raw: string | null): CatalogGroupMode | undefined {
+  return normalizeCatalogGroup(raw);
+}
+
+function parseBrandSort(raw: string | null): BrandCatalogSort | undefined {
+  if (
+    raw === "default" ||
+    raw === "name" ||
+    raw === "name-asc" ||
+    raw === "name-desc"
+  ) {
+    return raw === "name" ? "name-asc" : raw;
   }
   return undefined;
 }
 
 function parseArticleSort(raw: string | null): ArticleCatalogSort | undefined {
-  if (raw === "date-desc" || raw === "date-asc" || raw === "title") return raw;
+  if (
+    raw === "date-desc" ||
+    raw === "date-asc" ||
+    raw === "title" ||
+    raw === "title-asc" ||
+    raw === "title-desc"
+  ) {
+    return raw === "title" ? "title-asc" : raw;
+  }
   return undefined;
 }
 
@@ -134,6 +180,8 @@ export function parseMotoCatalogSearchParams(
   const priceMin = parseOptionalInt(first(params, "priceMin"));
   const priceMax = parseOptionalInt(first(params, "priceMax"));
   const sort = parseMotoSort(first(params, "sort"));
+  const view = parseCatalogView(first(params, "view"));
+  const group = parseCatalogGroup(first(params, "group"));
 
   return {
     includeActive,
@@ -149,6 +197,8 @@ export function parseMotoCatalogSearchParams(
     priceMin,
     priceMax,
     sort,
+    view,
+    group,
   };
 }
 
@@ -159,16 +209,16 @@ export function parseArticleCatalogSearchParams(
   const tipos = parseCsvParam(first(params, "tipo"));
   const marcas = parseCsvParam(first(params, "marca"));
   const motos = parseCsvParam(first(params, "moto"));
-  const tags = parseCsvParam(first(params, "tag"));
   const sort = parseArticleSort(first(params, "sort"));
+  const view = parseCatalogView(first(params, "view"));
 
   return {
     q,
     tipos: tipos.length ? tipos : undefined,
     marcas: marcas.length ? marcas : undefined,
     motos: motos.length ? motos : undefined,
-    tags: tags.length ? tags : undefined,
     sort,
+    view,
   };
 }
 
@@ -230,7 +280,12 @@ export function serializeMotoCatalogQuery(
   if (query.yearMax != null) out.yearMax = String(query.yearMax);
   if (query.priceMin != null) out.priceMin = String(query.priceMin);
   if (query.priceMax != null) out.priceMax = String(query.priceMax);
-  if (query.sort && query.sort !== "default") out.sort = query.sort;
+  if (query.sort && query.sort !== "default") {
+    out.sort = query.sort === "name" ? "name-asc" : query.sort;
+  }
+  const view = query.view ? normalizeCatalogView(query.view) : undefined;
+  if (view && view !== "grid-3") out.view = view;
+  if (query.group === "type") out.group = "type";
 
   void opts;
   return out;
@@ -247,9 +302,11 @@ export function serializeArticleCatalogQuery(
   if (marca) out.marca = marca;
   const moto = joinCsvParam(query.motos);
   if (moto) out.moto = moto;
-  const tag = joinCsvParam(query.tags);
-  if (tag) out.tag = tag;
-  if (query.sort && query.sort !== "date-desc") out.sort = query.sort;
+  if (query.sort && query.sort !== "date-desc") {
+    out.sort = query.sort === "title" ? "title-asc" : query.sort;
+  }
+  const view = query.view ? normalizeCatalogView(query.view) : undefined;
+  if (view && view !== "grid-3") out.view = view;
   return out;
 }
 
@@ -349,7 +406,6 @@ export function hasActiveArticleFilters(query: ArticleCatalogQuery): boolean {
       query.tipos?.length ||
       query.marcas?.length ||
       query.motos?.length ||
-      query.tags?.length ||
       (query.sort && query.sort !== "date-desc"),
   );
 }
@@ -358,34 +414,60 @@ export function clearArticleCatalogQuery(): ArticleCatalogQuery {
   return {};
 }
 
-/** Map moto URL params onto brand-index filters (availability unused for now). */
+/** Map moto URL params onto brand-index filters. */
 export function parseBrandCatalogSearchParams(
   params: SearchParamsLike | SearchParamsRecord,
 ): BrandCatalogQuery {
   const moto = parseMotoCatalogSearchParams(params);
   return {
     q: moto.q,
+    withActiveMotos: moto.includeActive !== false,
+    includeHistorical: moto.includeHistorical === true,
     tipos: moto.tipos,
     clases: moto.clases,
     powertrain: moto.powertrain,
     engineType: moto.engineType,
+    sort:
+      parseBrandSort(first(params, "sort")) ??
+      (moto.sort === "name-desc"
+        ? "name-desc"
+        : moto.sort === "name-asc" || moto.sort === "name"
+          ? "name-asc"
+          : moto.sort === "default"
+            ? "default"
+            : undefined),
+    view: moto.view,
   };
 }
 
 export function serializeBrandCatalogQuery(
   query: BrandCatalogQuery,
 ): Record<string, string> {
+  const brandSort =
+    !query.sort || query.sort === "default"
+      ? undefined
+      : query.sort === "name" || query.sort === "name-asc"
+        ? ("name-asc" as const)
+        : query.sort === "name-desc"
+          ? ("name-desc" as const)
+          : undefined;
   const out = serializeMotoCatalogQuery({
     q: query.q,
     tipos: query.tipos,
     clases: query.clases,
     powertrain: query.powertrain,
     engineType: query.engineType,
+    sort: brandSort,
+    view: query.view,
+    includeActive: query.withActiveMotos !== false,
+    includeHistorical: query.includeHistorical === true,
   });
-  // Brand index ignores availability; never leak avail/hist into /marcas URLs.
+  // Brand index only uses `hist=1` for discontinued brands; drop other avail keys.
   delete out.avail;
-  delete out.hist;
   delete out.active;
+  if (query.includeHistorical !== true) {
+    delete out.hist;
+  }
   return out;
 }
 

@@ -3,8 +3,11 @@ import { notFound } from "next/navigation";
 import type { Metadata, ResolvingMetadata } from "next";
 import {
   buildArticleFacetOptions,
+  buildArticlesByTypeTrail,
+  esMessages,
   filterArticles,
   parseArticleCatalogSearchParams,
+  serializeArticleCatalogQuery,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
@@ -56,11 +59,17 @@ export default async function ArticulosTipoPagedPage(props: Props) {
 
   const human = toUpperCamelCase(params.tipo);
   const pathname = `/articulos/tipo/${params.tipo}`;
+  const hrefQuery = serializeArticleCatalogQuery(baseQuery);
 
   return (
     <ArticlesListClient
       title={`${human} — Página ${info.page}`}
       articles={slice}
+      breadcrumbs={buildArticlesByTypeTrail({
+        articlesLabel: esMessages.nav.articulos,
+        typeLabel: human,
+        hrefQuery,
+      })}
       pathname={pathname}
       query={baseQuery}
       facets={facets}

@@ -2,21 +2,9 @@
 
 import {
   MotosByTypeView,
-  type MotoCatalogQuery,
-  type MotoFacetOptions,
-  type BreadcrumbItem,
+  type MotosByTypeViewProps,
 } from "@moto125/ui";
-import type { Moto } from "@moto125/api-client";
 
-export type MotosByTypeClientProps = {
-  title: string;
-  motos: Moto[];
-  breadcrumbs: BreadcrumbItem[];
-  pathname: string;
-  query: MotoCatalogQuery;
-  facets: MotoFacetOptions;
-};
-
-export default function MotosByTypeClient(props: MotosByTypeClientProps) {
+export default function MotosByTypeClient(props: MotosByTypeViewProps) {
   return <MotosByTypeView {...props} />;
 }

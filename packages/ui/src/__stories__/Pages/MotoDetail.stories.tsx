@@ -7,6 +7,8 @@ import {
 } from "@moto125/ui-fixtures/loaders";
 import { fixtureDefaults, motoKeyControl } from "../fixtureControls";
 import { slugify } from "../../utils/slugify";
+import { buildMotoDetailTrail } from "../../utils/catalog/taxonomyBreadcrumbs";
+import { esMessages } from "../../messages/es";
 
 type StoryArgs = { motoKey: string };
 
@@ -28,14 +30,16 @@ export const Ficha: StoryObj<StoryArgs> = {
         <MotoView
           moto={moto}
           relatedArticles={listArticles({ withCover: true, limit: 6 })}
-          breadcrumbs={[
-            { label: "Inicio", href: "/" },
-            { label: "Motos", href: "/motos" },
-            ...(company
-              ? [{ label: company, href: `/marcas/${slugify(company)}` }]
-              : []),
-            { label: moto.fullName ?? moto.modelName },
-          ]}
+          breadcrumbs={buildMotoDetailTrail({
+            copy: {
+              classes: esMessages.motos.classesCrumb,
+            },
+            className: moto.motoType?.motoClass?.name,
+            type: moto.motoType,
+            brandName: company,
+            brandHref: company ? `/marcas/${slugify(company)}` : undefined,
+            motoLabel: moto.fullName ?? moto.modelName,
+          })}
         />
       </PageShell>
     );

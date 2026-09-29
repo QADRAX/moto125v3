@@ -12,14 +12,18 @@ import {
   clearArticleCatalogQuery,
   hasActiveArticleFilters,
   serializeArticleCatalogQuery,
-  toggleFacetValue,
 } from "../../../../../utils/catalog/searchParams.js";
-import { FilterSearchField } from "../../../../generic/molecules/forms/FilterSearchField/FilterSearchField.js";
-import type { FilterSearchChip } from "../../../../generic/molecules/forms/FilterSearchField/FilterSearchField.js";
 import { IconFacetMenu } from "../../../../generic/molecules/forms/IconFacetMenu/IconFacetMenu.js";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import {
+  CatalogFilterField,
+  CatalogFilterShell,
+  catalogFilterClearClass,
+} from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+
+/** @deprecated `search` treated as facets (no text filter). */
+export type ArticleCatalogFilterBarVariant = "full" | "search" | "facets";
 
 export type ArticleCatalogFilterBarProps = {
   query: ArticleCatalogQuery;
@@ -28,16 +32,33 @@ export type ArticleCatalogFilterBarProps = {
   onQueryChange?: (query: ArticleCatalogQuery) => void;
   pathname?: string;
   className?: string;
+  embedded?: boolean;
+  variant?: ArticleCatalogFilterBarVariant;
+  /** Dropdown opens above (`top`) or below (`bottom`, default). */
+  menuPlacement?: "top" | "bottom";
 };
 
 function patchQuery(
   query: ArticleCatalogQuery,
   patch: Partial<ArticleCatalogQuery>,
+  motoBrandById: Map<string, string | undefined>,
 ): ArticleCatalogQuery {
-  return { ...query, ...patch };
+  const next: ArticleCatalogQuery = { ...query, ...patch };
+  if ("marcas" in patch) {
+    if (!next.marcas?.length) {
+      next.motos = undefined;
+    } else if (next.motos?.length) {
+      const kept = next.motos.filter((id) => {
+        const brand = motoBrandById.get(id);
+        return brand != null && next.marcas!.includes(brand);
+      });
+      next.motos = kept.length ? kept : undefined;
+    }
+  }
+  return next;
 }
 
-/** Compact article list filters (interactive or URL). */
+/** Compact article facet controls (no free-text search). */
 export function ArticleCatalogFilterBar({
   query,
   facets,
@@ -45,23 +66,27 @@ export function ArticleCatalogFilterBar({
   onQueryChange,
   pathname = "",
   className,
+  embedded = false,
+  variant = "full",
+  menuPlacement = "bottom",
 }: ArticleCatalogFilterBarProps) {
   const m = useUiMessages();
   const { navigate } = useUi();
   const interactive = Boolean(onQueryChange);
-
-  const [draftQ, setDraftQ] = React.useState(query.q ?? "");
-  React.useEffect(() => {
-    setDraftQ(query.q ?? "");
-  }, [query.q]);
+  const hasMarcas = (query.marcas?.length ?? 0) > 0;
+  const motoBrandById = React.useMemo(
+    () => new Map(facets.motos.map((o) => [o.value, o.meta] as const)),
+    [facets.motos],
+  );
 
   const apply = (patch: Partial<ArticleCatalogQuery>) => {
+    const next = patchQuery(query, patch, motoBrandById);
     if (interactive) {
-      onQueryChange?.(patchQuery(query, patch));
+      onQueryChange?.(next);
       return;
     }
     if (pathname) {
-      navigate(articleCatalogHref(pathname, query, patch));
+      navigate(articleCatalogHref(pathname, next));
     }
   };
 
@@ -75,53 +100,13 @@ export function ArticleCatalogFilterBar({
     }
   };
 
-  const chips: FilterSearchChip[] = [];
-  for (const v of query.tipos ?? []) {
-    const opt = facets.tipos.find((o) => o.value === v);
-    chips.push({
-      key: `tipo-${v}`,
-      label: opt?.label ?? v,
-      onRemove: () => apply({ tipos: toggleFacetValue(query.tipos, v) }),
-    });
-  }
-  for (const v of query.marcas ?? []) {
-    const opt = facets.marcas.find((o) => o.value === v);
-    chips.push({
-      key: `marca-${v}`,
-      label: opt?.label ?? v,
-      iconUrl: opt?.iconUrl,
-      onRemove: () => apply({ marcas: toggleFacetValue(query.marcas, v) }),
-    });
-  }
-  for (const v of query.motos ?? []) {
-    const opt = facets.motos.find((o) => o.value === v);
-    chips.push({
-      key: `moto-${v}`,
-      label: opt?.label ?? v,
-      onRemove: () => apply({ motos: toggleFacetValue(query.motos, v) }),
-    });
-  }
-  for (const v of query.tags ?? []) {
-    chips.push({
-      key: `tag-${v}`,
-      label: v,
-      onRemove: () => apply({ tags: toggleFacetValue(query.tags, v) }),
-    });
-  }
-
   const serialized = serializeArticleCatalogQuery(query);
   const { q: _q, ...hiddenFields } = serialized;
 
   return (
-    <Box
+    <CatalogFilterShell
       className={className}
-      mb="md"
-      position="sticky"
-      border="default"
-      rounded="lg"
-      bg="surface"
-      p="sm"
-      style={{ top: "0.5rem", zIndex: 20 }}
+      embedded={embedded}
       aria-label={m.catalog.filtersAria}
     >
       {!interactive && pathname ? (
@@ -133,63 +118,62 @@ export function ArticleCatalogFilterBar({
       ) : null}
 
       <Stack gap="sm">
-        <FilterSearchField
-          value={interactive ? (query.q ?? "") : draftQ}
-          onChange={(q) => {
-            if (interactive) apply({ q: q || undefined });
-            else setDraftQ(q);
-          }}
-          onSubmit={(q) => apply({ q: q.trim() || undefined })}
-          chips={chips}
-          placeholder={m.catalog.searchArticles}
-          ariaLabel={m.catalog.searchArticles}
-          onClearAll={
-            hasActiveArticleFilters(query) || draftQ
-              ? navigateClear
-              : undefined
-          }
-          clearAllLabel={m.catalog.clearAll}
-        />
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          {showTipo && facets.tipos.length > 0 ? (
+        {showTipo && facets.tipos.length > 0 ? (
+          <CatalogFilterField label={m.catalog.facetArticleType}>
             <IconFacetMenu
               label={m.catalog.facetArticleType}
               options={facets.tipos}
               selected={query.tipos}
+              placement={menuPlacement}
+              fullWidth
               onChange={(tipos) => apply({ tipos })}
             />
-          ) : null}
-          {facets.marcas.length > 0 ? (
+          </CatalogFilterField>
+        ) : null}
+        {facets.marcas.length > 0 ? (
+          <CatalogFilterField label={m.catalog.facetMarca}>
             <IconFacetMenu
               label={m.catalog.facetMarca}
               options={facets.marcas}
               selected={query.marcas}
+              placement={menuPlacement}
+              searchable
+              fullWidth
+              showIcons
+              iconVariant="plain"
               onChange={(marcas) => apply({ marcas })}
             />
-          ) : null}
-          {facets.motos.length > 0 ? (
+          </CatalogFilterField>
+        ) : null}
+        {hasMarcas && facets.motos.length > 0 ? (
+          <CatalogFilterField label={m.catalog.facetMoto}>
             <IconFacetMenu
               label={m.catalog.facetMoto}
               options={facets.motos}
               selected={query.motos}
+              placement={menuPlacement}
+              fullWidth
               onChange={(motos) => apply({ motos })}
             />
-          ) : null}
-          {facets.tags.length > 0 ? (
-            <IconFacetMenu
-              label={m.catalog.facetTag}
-              options={facets.tags}
-              selected={query.tags}
-              onChange={(tags) => apply({ tags })}
-            />
-          ) : null}
-        </div>
+          </CatalogFilterField>
+        ) : null}
 
-        <Text component="p" variant="caption" opacity="muted" mb="none">
-          {formatMessage(m.catalog.resultCount, { count: facets.resultCount })}
-        </Text>
+        {hasActiveArticleFilters(query) ? (
+          <button
+            type="button"
+            onClick={navigateClear}
+            className={catalogFilterClearClass()}
+          >
+            {m.catalog.clearFilters}
+          </button>
+        ) : null}
+
+        {variant === "full" && !embedded ? (
+          <Text component="p" variant="caption" opacity="muted" mb="none">
+            {formatMessage(m.catalog.resultCount, { count: facets.resultCount })}
+          </Text>
+        ) : null}
       </Stack>
-    </Box>
+    </CatalogFilterShell>
   );
 }

@@ -5,6 +5,14 @@ import {
   fixtureLimitControl,
   fixtureMirrorStats,
 } from "../../../../../__stories__/fixtureControls";
+import {
+  buildArticleFacetOptions,
+  buildArticlesIndexTrail,
+  filterArticles,
+  paginateItems,
+  serializeArticleCatalogQuery,
+} from "../../../../../utils/catalog/index";
+import { esMessages } from "../../../../../messages/es";
 
 type StoryArgs = { limit: number; page: number };
 
@@ -12,7 +20,7 @@ const meta: Meta<StoryArgs> = {
   title: "Moto125/Organisms/Article/ArticlesListView",
   parameters: { layout: "fullscreen" },
   args: {
-    limit: Math.min(12, fixtureMirrorStats.articles),
+    limit: Math.min(48, fixtureMirrorStats.articles),
     page: 1,
   },
   argTypes: {
@@ -24,20 +32,35 @@ export default meta;
 
 export const FromMirror: StoryObj<StoryArgs> = {
   render: ({ limit, page }) => {
-    const all = listArticles({ withCover: true });
-    const pageSize = Math.max(1, limit);
-    const totalPages = Math.max(1, Math.ceil(all.length / pageSize));
-    const safePage = Math.min(page, totalPages);
-    const start = (safePage - 1) * pageSize;
-    const articles = all.slice(start, start + pageSize);
+    const universe = listArticles({ withCover: true, limit });
+    const query = {};
+    const facets = buildArticleFacetOptions(universe, query);
+    const filtered = filterArticles(universe, query);
+    const pageSize = 12;
+    const { slice, page: safePage, totalPages } = paginateItems(
+      filtered,
+      page,
+      pageSize,
+    );
+    const pathname = "/articulos";
     return (
       <ArticlesListView
         title="Artículos"
-        articles={articles}
+        articles={slice}
+        breadcrumbs={buildArticlesIndexTrail(esMessages.nav.articulos)}
+        pathname={pathname}
+        query={query}
+        facets={facets}
+        enableFilters
+        showTipoFacet
         pagination={{
-          baseHref: "/articulos",
           page: safePage,
           totalPages,
+          hrefSpec: {
+            pathname,
+            pagePathPrefix: `${pathname}/p`,
+            query: serializeArticleCatalogQuery(query),
+          },
         }}
       />
     );

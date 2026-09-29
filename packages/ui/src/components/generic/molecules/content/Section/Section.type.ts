@@ -14,8 +14,10 @@ export type SectionOwnProps = {
   mb?: SpaceScale;
   pt?: SpaceScale;
   pb?: SpaceScale;
-  /** Sticky anchor offset for in-page nav (BrandMotoSections). */
+  /** Bottom dock offset for in-page section jump anchors. */
   scrollMargin?: boolean;
+  /** Anchor id for in-page section jump links. */
+  id?: string;
 };
 
 export type SectionProps = SectionOwnProps;

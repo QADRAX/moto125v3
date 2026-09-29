@@ -23,6 +23,8 @@ export type MotosByTypeViewOwnProps = {
   query?: MotoCatalogQuery;
   facets?: MotoFacetOptions;
   onQueryChange?: (query: MotoCatalogQuery) => void;
+  /** Flat popularidad scores (`documentId` / `moto125Id`). */
+  popularityByMotoId?: Record<string, number>;
   /** Strapi icon catalogs when nested moto media is missing. */
   iconCatalog?: {
     companies?: Company[];

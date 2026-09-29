@@ -7,6 +7,8 @@ import {
   parseMotoCatalogSearchParams,
   serializeMotoCatalogQuery,
   slugify,
+  buildMotosClassesTrail,
+  esMessages,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import MotosClassesClient from "@/components/motos/MotosClassesClient";
@@ -40,13 +42,17 @@ export default async function MotosClassesPage(props: {
     powertrain: motoQuery.powertrain,
     engineType: motoQuery.engineType,
     normativa: motoQuery.normativa,
+    view: motoQuery.view,
   };
 
   return (
     <MotosClassesClient
       motoClasses={classes}
       motos={motos}
-      breadcrumbs={[{ label: "Motos" }]}
+      breadcrumbs={buildMotosClassesTrail({
+        classes: esMessages.motos.classesCrumb,
+      })}
+      title={esMessages.motos.classesTitle}
       enableFilters
       query={query}
       pathname="/motos"
@@ -56,7 +62,7 @@ export default async function MotosClassesPage(props: {
 
 export async function generateMetadata() {
   return {
-    title: "Motos por clase",
+    title: esMessages.motos.classesTitle,
     description: "Explora scooters y motos por clase.",
     alternates: { canonical: "/motos" },
   };

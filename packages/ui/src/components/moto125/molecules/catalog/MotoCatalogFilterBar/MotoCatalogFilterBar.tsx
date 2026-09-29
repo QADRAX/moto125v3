@@ -12,7 +12,6 @@ import {
   hasActiveMotoFilters,
   motoCatalogHref,
   serializeMotoCatalogQuery,
-  toggleFacetValue,
 } from "../../../../../utils/catalog/searchParams.js";
 import {
   priceBucketToRange,
@@ -20,15 +19,20 @@ import {
 } from "../../../../../utils/catalog/facets.js";
 import { resolveQueryAvailability } from "../../../../../utils/catalog/resolveAvailability.js";
 import { resolveQueryPowertrain } from "../../../../../utils/catalog/filterMotos.js";
-import { powertrainLabel } from "../../../../../utils/catalog/powertrain.js";
-import { FilterSearchField } from "../../../../generic/molecules/forms/FilterSearchField/FilterSearchField.js";
-import type { FilterSearchChip } from "../../../../generic/molecules/forms/FilterSearchField/FilterSearchField.js";
 import { IconFacetMenu } from "../../../../generic/molecules/forms/IconFacetMenu/IconFacetMenu.js";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import {
+  CatalogFilterField,
+  CatalogFilterShell,
+  catalogFilterClearClass,
+  catalogFilterToggleClass,
+} from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { cn } from "../../../../../utils/cn.js";
+
+/** @deprecated `search` is treated as `facets` (no text filter). */
+export type MotoCatalogFilterBarVariant = "full" | "search" | "facets";
 
 export type MotoCatalogFilterBarProps = {
   query: MotoCatalogQuery;
@@ -39,6 +43,11 @@ export type MotoCatalogFilterBarProps = {
   pathname?: string;
   extraParams?: Record<string, string | undefined>;
   className?: string;
+  embedded?: boolean;
+  /** Facet menus + active chips. `search` is ignored (no text input). */
+  variant?: MotoCatalogFilterBarVariant;
+  /** Dropdown opens above (`top`) or below (`bottom`, default). */
+  menuPlacement?: "top" | "bottom";
 };
 
 function patchQuery(
@@ -51,16 +60,7 @@ function patchQuery(
   return next;
 }
 
-function toggleBtnClass(on: boolean): string {
-  return cn(
-    "inline-flex h-9 items-center rounded-lg border px-2 text-xs font-medium",
-    on
-      ? "border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)]"
-      : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-heading)]",
-  );
-}
-
-/** Compact mobile-friendly moto catalog filters (chips-in-input + icon menus). */
+/** Compact moto catalog facet controls (no free-text search). */
 export function MotoCatalogFilterBar({
   query,
   facets,
@@ -70,17 +70,15 @@ export function MotoCatalogFilterBar({
   pathname = "",
   extraParams,
   className,
+  embedded = false,
+  variant = "full",
+  menuPlacement = "bottom",
 }: MotoCatalogFilterBarProps) {
   const m = useUiMessages();
   const { Link, navigate } = useUi();
   const interactive = Boolean(onQueryChange);
   const avail = resolveQueryAvailability(query);
   const powertrain = resolveQueryPowertrain(query) ?? [];
-
-  const [draftQ, setDraftQ] = React.useState(query.q ?? "");
-  React.useEffect(() => {
-    setDraftQ(query.q ?? "");
-  }, [query.q]);
 
   const apply = (patch: Partial<MotoCatalogQuery>) => {
     if (interactive) {
@@ -113,69 +111,10 @@ export function MotoCatalogFilterBar({
     }
   };
 
-  const chips: FilterSearchChip[] = [];
-  for (const v of query.marcas ?? []) {
-    const opt = facets.marcas.find((o) => o.value === v);
-    chips.push({
-      key: `marca-${v}`,
-      label: opt?.label ?? v,
-      iconUrl: opt?.iconUrl,
-      onRemove: () => apply({ marcas: toggleFacetValue(query.marcas, v) }),
-    });
-  }
-  for (const v of query.tipos ?? []) {
-    const opt = facets.tipos.find((o) => o.value === v);
-    chips.push({
-      key: `tipo-${v}`,
-      label: opt?.label ?? v,
-      iconUrl: opt?.iconUrl,
-      onRemove: () => apply({ tipos: toggleFacetValue(query.tipos, v) }),
-    });
-  }
-  for (const v of powertrain) {
-    const opt = facets.powertrain.find((o) => o.value === v);
-    chips.push({
-      key: `pt-${v}`,
-      label: opt?.label ?? powertrainLabel(v),
-      powertrainValue: v,
-      onRemove: () =>
-        apply({
-          powertrain: toggleFacetValue(powertrain, v),
-          normativa: undefined,
-          engineType: undefined,
-        }),
-    });
-  }
-  if (query.yearMin != null || query.yearMax != null) {
-    const label =
-      query.yearMin != null &&
-      query.yearMax != null &&
-      query.yearMin === query.yearMax
-        ? String(query.yearMin)
-        : query.yearMin != null && query.yearMax != null
-          ? `${query.yearMin}–${query.yearMax}`
-          : query.yearMin != null
-            ? `≥${query.yearMin}`
-            : `≤${query.yearMax}`;
-    chips.push({
-      key: "year",
-      label,
-      onRemove: () => apply({ yearMin: undefined, yearMax: undefined }),
-    });
-  }
   const priceBucket = priceRangeToBucket(query.priceMin, query.priceMax);
-  if (priceBucket) {
-    const opt = facets.prices.find((o) => o.value === priceBucket);
-    chips.push({
-      key: "price",
-      label: opt?.label ?? priceBucket,
-      onRemove: () => apply({ priceMin: undefined, priceMax: undefined }),
-    });
-  }
 
   const summary = formatMessage(m.catalog.resultCountActive, {
     count: facets.resultCount,
-    active: facets.activeCount,
   });
 
   const yearSelected =
@@ -191,15 +130,9 @@ export function MotoCatalogFilterBar({
   const { q: _q, ...restHidden } = serialized;
 
   return (
-    <Box
+    <CatalogFilterShell
       className={className}
-      mb="md"
-      position="sticky"
-      border="default"
-      rounded="lg"
-      bg="surface"
-      p="sm"
-      style={{ top: "0.5rem", zIndex: 20 }}
+      embedded={embedded}
       aria-label={m.catalog.filtersAria}
     >
       {!interactive && pathname ? (
@@ -211,102 +144,87 @@ export function MotoCatalogFilterBar({
       ) : null}
 
       <Stack gap="sm">
-        <FilterSearchField
-          value={interactive ? (query.q ?? "") : draftQ}
-          onChange={(q) => {
-            if (interactive) apply({ q: q || undefined });
-            else setDraftQ(q);
-          }}
-          onSubmit={(q) => apply({ q: q.trim() || undefined })}
-          chips={chips}
-          placeholder={m.catalog.searchModelsBrands}
-          ariaLabel={m.catalog.searchModelsBrands}
-          onClearAll={
-            hasActiveMotoFilters(query) || query.q || draftQ
-              ? () => {
-                  if ((interactive ? query.q : draftQ) && chips.length === 0) {
-                    apply({ q: undefined });
-                  } else {
-                    navigateClear();
-                  }
-                }
-              : undefined
-          }
-          clearAllLabel={m.catalog.clearAll}
-        />
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          {interactive ? (
+        {(facets.inactiveCount > 0 || avail.includeHistorical) ? (
+          interactive ? (
             <button
               type="button"
-              onClick={() => apply({ includeActive: !avail.includeActive })}
-              className={toggleBtnClass(avail.includeActive)}
+              title={m.catalog.showDiscontinued}
+              aria-pressed={avail.includeHistorical}
+              aria-label={m.catalog.showDiscontinued}
+              onClick={() =>
+                apply({
+                  includeActive: true,
+                  includeHistorical: !avail.includeHistorical,
+                })
+              }
+              className={cn(
+                catalogFilterToggleClass(avail.includeHistorical),
+                "w-full justify-center",
+              )}
             >
-              {m.catalog.activeOnly}
+              {m.catalog.showDiscontinued}
             </button>
           ) : (
             <Link
               href={motoCatalogHref(
                 pathname,
                 query,
-                { includeActive: !avail.includeActive },
+                {
+                  includeActive: true,
+                  includeHistorical: !avail.includeHistorical,
+                },
                 extraParams,
               )}
-              className={cn(toggleBtnClass(avail.includeActive), "no-underline")}
+              title={m.catalog.showDiscontinued}
+              aria-label={m.catalog.showDiscontinued}
+              className={cn(
+                catalogFilterToggleClass(avail.includeHistorical),
+                "w-full justify-center no-underline",
+              )}
             >
-              {m.catalog.activeOnly}
+              {m.catalog.showDiscontinued}
             </Link>
-          )}
-          {facets.inactiveCount > 0 || avail.includeHistorical ? (
-            interactive ? (
-              <button
-                type="button"
-                onClick={() =>
-                  apply({ includeHistorical: !avail.includeHistorical })
-                }
-                className={toggleBtnClass(avail.includeHistorical)}
-              >
-                {m.catalog.historicalFilter}
-              </button>
-            ) : (
-              <Link
-                href={motoCatalogHref(
-                  pathname,
-                  query,
-                  { includeHistorical: !avail.includeHistorical },
-                  extraParams,
-                )}
-                className={cn(
-                  toggleBtnClass(avail.includeHistorical),
-                  "no-underline",
-                )}
-              >
-                {m.catalog.historicalFilter}
-              </Link>
-            )
-          ) : null}
-          {showMarca && facets.marcas.length > 0 ? (
+          )
+        ) : null}
+
+        {showMarca && facets.marcas.length > 0 ? (
+          <CatalogFilterField label={m.catalog.facetMarca}>
             <IconFacetMenu
               label={m.catalog.facetMarca}
               options={facets.marcas}
               selected={query.marcas}
+              placement={menuPlacement}
+              searchable
+              fullWidth
+              showIcons
+              iconVariant="plain"
               onChange={(marcas) => apply({ marcas })}
             />
-          ) : null}
-          {showTipo && facets.tipos.length > 0 ? (
+          </CatalogFilterField>
+        ) : null}
+        {showTipo && facets.tipos.length > 0 ? (
+          <CatalogFilterField label={m.catalog.facetTipo}>
             <IconFacetMenu
               label={m.catalog.facetTipo}
               options={facets.tipos}
               selected={query.tipos}
+              placement={menuPlacement}
+              fullWidth
+              showIcons
+              iconVariant="plain"
               onChange={(tipos) => apply({ tipos })}
             />
-          ) : null}
-          {facets.powertrain.length > 0 ? (
+          </CatalogFilterField>
+        ) : null}
+        {facets.powertrain.length > 0 ? (
+          <CatalogFilterField label={m.catalog.facetEngine}>
             <IconFacetMenu
               label={m.catalog.facetEngine}
               options={facets.powertrain}
               selected={powertrain}
               powertrainIcons
+              placement={menuPlacement}
+              fullWidth
               onChange={(vals) =>
                 apply({
                   powertrain: vals,
@@ -315,13 +233,17 @@ export function MotoCatalogFilterBar({
                 })
               }
             />
-          ) : null}
-          {facets.years.length > 0 ? (
+          </CatalogFilterField>
+        ) : null}
+        {facets.years.length > 0 ? (
+          <CatalogFilterField label={m.catalog.facetYear}>
             <IconFacetMenu
               label={m.catalog.facetYear}
               options={facets.years}
               selected={yearSelected}
               single
+              placement={menuPlacement}
+              fullWidth
               onChange={(vals) => {
                 const y = vals?.[0] ? Number(vals[0]) : undefined;
                 apply(
@@ -331,13 +253,17 @@ export function MotoCatalogFilterBar({
                 );
               }}
             />
-          ) : null}
-          {facets.prices.length > 0 ? (
+          </CatalogFilterField>
+        ) : null}
+        {facets.prices.length > 0 ? (
+          <CatalogFilterField label={m.catalog.facetPrice}>
             <IconFacetMenu
               label={m.catalog.facetPrice}
               options={facets.prices}
               selected={priceBucket ? [priceBucket] : []}
               single
+              placement={menuPlacement}
+              fullWidth
               onChange={(vals) => {
                 const bucket = vals?.[0];
                 apply(
@@ -347,13 +273,25 @@ export function MotoCatalogFilterBar({
                 );
               }}
             />
-          ) : null}
-        </div>
+          </CatalogFilterField>
+        ) : null}
 
-        <Text component="p" variant="caption" opacity="muted" mb="none">
-          {summary}
-        </Text>
+        {hasActiveMotoFilters(query) ? (
+          <button
+            type="button"
+            onClick={navigateClear}
+            className={catalogFilterClearClass()}
+          >
+            {m.catalog.clearFilters}
+          </button>
+        ) : null}
+
+        {variant === "full" && !embedded ? (
+          <Text component="p" variant="caption" opacity="muted" mb="none">
+            {summary}
+          </Text>
+        ) : null}
       </Stack>
-    </Box>
+    </CatalogFilterShell>
   );
 }

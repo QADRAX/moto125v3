@@ -4,11 +4,14 @@ import type {
   ArticleFacetOptions,
 } from "../../../../../utils/catalog/types.js";
 import type { PaginationProps } from "../../../../generic/molecules/navigation/Pagination/Pagination.type.js";
+import type { BreadcrumbItem } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
 
 /** Props for {@link ArticlesListView}. */
 export type ArticlesListViewOwnProps = {
   title: string;
   articles: Article[];
+  /** Override chrome trail (default: single “Artículos” crumb). */
+  breadcrumbs?: BreadcrumbItem[];
   pagination?: Pick<
     PaginationProps,
     "page" | "totalPages" | "baseHref" | "hrefForPage" | "hrefSpec"

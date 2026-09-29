@@ -3,18 +3,24 @@
 import { cn } from "../../../../../utils/cn.js";
 import {
   PowertrainIcon,
-  powertrainEuroBadge,
   powertrainIconKind,
 } from "../../../atoms/icons/PowertrainIcon.js";
+
+export type FacetIconVariant = "tile" | "plain";
 
 export type FacetIconProps = {
   /** Remote PNG/JPG from Strapi (brand / type / class). */
   iconUrl?: string;
-  /** Powertrain value (`electrico`, `combustion:Euro 5`, …) for SVG. */
+  /** Powertrain value (`electrico`, `combustion`, `hibrido`) for SVG. */
   powertrainValue?: string;
   /** Fallback initials when no image. */
   label?: string;
   size?: "sm" | "md" | "lg";
+  /**
+   * `tile` — bordered padded box (legacy).
+   * `plain` — transparent PNG, no box (marcas / clases / tipos).
+   */
+  variant?: FacetIconVariant;
   className?: string;
 };
 
@@ -26,19 +32,41 @@ const BOX = {
 } as const;
 
 /**
- * Unified facet thumbnail: Strapi PNG in a padded tile, or powertrain SVG.
+ * Unified facet thumbnail: plain Strapi PNG, or powertrain SVG.
  */
 export function FacetIcon({
   iconUrl,
   powertrainValue,
   label,
   size = "md",
+  variant = "tile",
   className,
 }: FacetIconProps) {
   const px = SIZE_PX[size];
   const box = BOX[size];
 
   if (iconUrl) {
+    if (variant === "plain") {
+      return (
+        <span
+          className={cn(
+            "inline-flex shrink-0 items-center justify-center overflow-visible bg-transparent",
+            box,
+            className,
+          )}
+        >
+          <img
+            src={iconUrl}
+            alt=""
+            width={px}
+            height={px}
+            className="h-full w-full object-contain"
+            loading="lazy"
+            decoding="async"
+          />
+        </span>
+      );
+    }
     return (
       <span
         className={cn(
@@ -62,31 +90,29 @@ export function FacetIcon({
 
   if (powertrainValue) {
     const kind = powertrainIconKind(powertrainValue);
-    const badge = powertrainEuroBadge(powertrainValue);
     const tone =
       kind === "electric"
-        ? "text-sky-700 bg-sky-50 border-sky-200"
+        ? "text-sky-700"
         : kind === "hybrid"
-          ? "text-emerald-700 bg-emerald-50 border-emerald-200"
-          : "text-amber-800 bg-amber-50 border-amber-200";
+          ? "text-emerald-700"
+          : "text-amber-800";
 
     return (
       <span
         className={cn(
-          "relative inline-flex shrink-0 items-center justify-center rounded-md border",
+          "relative inline-flex shrink-0 items-center justify-center bg-transparent",
           box,
           tone,
           className,
         )}
       >
-        <PowertrainIcon kind={kind} size={Math.round(px * 0.72)} />
-        {badge ? (
-          <span className="absolute -bottom-0.5 -right-0.5 rounded bg-[var(--color-heading)] px-0.5 text-[8px] font-bold leading-none text-white">
-            {badge}
-          </span>
-        ) : null}
+        <PowertrainIcon kind={kind} size={Math.round(px * 0.9)} />
       </span>
     );
+  }
+
+  if (variant === "plain") {
+    return null;
   }
 
   const initials = (label ?? "?").trim().slice(0, 2).toUpperCase() || "?";

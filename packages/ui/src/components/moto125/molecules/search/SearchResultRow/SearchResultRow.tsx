@@ -29,7 +29,7 @@ export function SearchResultRow({
           group
         >
           <Stack direction="row" gap="md">
-            <MediaThumb src={cover} alt={title} size="sm" />
+            <MediaThumb src={cover} alt={title} size="sm" variant="cover" rounded={false} />
             <Stack direction="column" minWidthZero>
               <Heading level={2} appearance="card">
                 {title}

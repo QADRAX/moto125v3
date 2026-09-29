@@ -2,8 +2,7 @@
 
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { formatMessage } from "../../../../../messages/merge.js";
-import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
-import { Breadcrumbs } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
+import { CatalogBrowseLayout } from "../../../../generic/molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.js";
 import { MotoPageHeader } from "../../../molecules/moto/MotoPageHeader/MotoPageHeader.js";
 import { MotoFichaTecnicaBlock } from "../../../molecules/moto/MotoFichaTecnicaBlock/MotoFichaTecnicaBlock.js";
 import { MotoImageGallery } from "../../../molecules/moto/MotoImageGallery/MotoImageGallery.js";
@@ -12,7 +11,7 @@ import { MotoGenerationStrip } from "../../../molecules/catalog/MotoGenerationSt
 import { RelatedCatalogRail } from "../../../molecules/catalog/RelatedCatalogRail/RelatedCatalogRail.js";
 import type { MotoViewProps } from "./MotoView.type.js";
 
-/** Moto detail page: header → generations → ficha → related rails → articles → gallery. */
+/** Moto detail page: dock trail + header → generations → ficha → rails → gallery. */
 export function MotoView({
   moto,
   breadcrumbs,
@@ -28,8 +27,7 @@ export function MotoView({
   const brandName = moto.company?.name;
 
   return (
-    <Container>
-      {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
+    <CatalogBrowseLayout breadcrumbs={breadcrumbs}>
       <MotoPageHeader moto={moto} />
       {generations?.length ? (
         <MotoGenerationStrip
@@ -57,6 +55,6 @@ export function MotoView({
       ) : null}
       <RelatedArticlesList articles={relatedArticles} />
       <MotoImageGallery moto={moto} />
-    </Container>
+    </CatalogBrowseLayout>
   );
 }

@@ -24,6 +24,11 @@ export type SiteFooterOwnProps = {
   socialLinks?: SocialLink[];
   bottom?: { year?: number; version?: string; repoUrl?: string };
   extraNavSlot?: React.ReactNode;
+  /**
+   * Body-only footer for CatalogBrowseLayout fusion: no top primary rule / mt.
+   * Parent dock owns the chrome border.
+   */
+  embedded?: boolean;
 };
 
 export type SiteFooterProps = SiteFooterOwnProps;

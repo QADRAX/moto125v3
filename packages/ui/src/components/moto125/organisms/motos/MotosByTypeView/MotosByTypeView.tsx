@@ -1,18 +1,29 @@
 "use client";
 
 import * as React from "react";
-import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
-import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
-import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Breadcrumbs } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
+import { CatalogBrowseLayout } from "../../../../generic/molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.js";
+import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
 import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
 import { MotoCatalogFilterBar } from "../../../molecules/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import {
+  useUi,
+  useUiMessages,
+} from "../../../../../contexts/UiProvider/UiProvider.js";
+import { formatMessage } from "../../../../../messages/merge.js";
 import { filterMotos } from "../../../../../utils/catalog/filterMotos.js";
 import { buildMotoFacetOptions } from "../../../../../utils/catalog/facets.js";
 import { buildCatalogIconIndex } from "../../../../../utils/catalog/catalogIcons.js";
-import { serializeMotoCatalogQuery } from "../../../../../utils/catalog/searchParams.js";
+import {
+  asMotoSort,
+  autoFillGridPropsForView,
+  countMotoFiltersBadge,
+  motoCatalogHref,
+  motoSortOptions,
+  motoTypeViewOptions,
+  normalizeCatalogView,
+  serializeMotoCatalogQuery,
+} from "../../../../../utils/catalog/index.js";
 import type { MotoCatalogQuery } from "../../../../../utils/catalog/types.js";
 import type { MotosByTypeViewProps } from "./MotosByTypeView.type.js";
 
@@ -33,9 +44,11 @@ export function MotosByTypeView({
   facets: controlledFacets,
   onQueryChange: controlledOnChange,
   iconCatalog,
+  popularityByMotoId,
   emptyMessage,
 }: MotosByTypeViewProps) {
   const m = useUiMessages();
+  const { navigate } = useUi();
   const [internalQuery, setInternalQuery] = React.useState<MotoCatalogQuery>({
     includeActive: defaultActiveOnly,
     includeHistorical: !defaultActiveOnly,
@@ -46,6 +59,19 @@ export function MotosByTypeView({
   const interactive = Boolean(controlledOnChange) || !isControlled;
   const query = isControlled ? controlledQuery! : internalQuery;
   const setQuery = controlledOnChange ?? setInternalQuery;
+
+  const patchQuery = React.useCallback(
+    (patch: Partial<MotoCatalogQuery>) => {
+      if (interactive) {
+        setQuery({ ...query, ...patch });
+        return;
+      }
+      if (pathname) {
+        navigate(motoCatalogHref(pathname, query, patch));
+      }
+    },
+    [interactive, setQuery, query, pathname, navigate],
+  );
 
   const icons = React.useMemo(
     () =>
@@ -73,8 +99,11 @@ export function MotosByTypeView({
   );
 
   const visible = React.useMemo(
-    () => (interactive ? filterMotos(universe, query) : universe),
-    [interactive, universe, query],
+    () =>
+      interactive
+        ? filterMotos(universe, query, { popularityByMotoId })
+        : universe,
+    [interactive, universe, query, popularityByMotoId],
   );
 
   const hrefQuery = React.useMemo(
@@ -82,28 +111,56 @@ export function MotosByTypeView({
     [query],
   );
 
+  const viewMode = normalizeCatalogView(query.view);
+  const density = autoFillGridPropsForView(viewMode);
+  const filterBarProps = {
+    query,
+    facets,
+    onQueryChange: interactive ? setQuery : undefined,
+    pathname: interactive ? undefined : pathname,
+    showMarca: true as const,
+    showTipo: false as const,
+    embedded: true as const,
+  };
+
   return (
-    <Container>
-      {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
-      <Heading level={1} appearance="brand" mb="md">
-        {title}
-      </Heading>
-      {enableFilters ? (
-        <MotoCatalogFilterBar
-          query={query}
-          facets={facets}
-          onQueryChange={interactive ? setQuery : undefined}
-          pathname={interactive ? undefined : pathname}
-          showMarca
-          showTipo={false}
-        />
-      ) : null}
+    <CatalogBrowseLayout
+      breadcrumbs={breadcrumbs}
+      title={title}
+      titleAppearance="brand"
+      summary={formatMessage(m.catalog.resultCountActive, {
+        count: facets.resultCount,
+      })}
+      filters={
+        enableFilters ? (
+          <MotoCatalogFilterBar
+            {...filterBarProps}
+            variant="facets"
+            menuPlacement="bottom"
+          />
+        ) : undefined
+      }
+      filtersBadge={enableFilters ? countMotoFiltersBadge(query) : undefined}
+      sort={{
+        value: asMotoSort(query.sort ?? "default"),
+        options: motoSortOptions(m.catalog),
+        defaultValue: "default",
+        onChange: (value) => patchQuery({ sort: asMotoSort(value) }),
+      }}
+      view={{
+        value: viewMode === "list" ? "grid-3" : viewMode,
+        options: motoTypeViewOptions(m.catalog),
+        defaultValue: "grid-3",
+        onChange: (value) =>
+          patchQuery({ view: normalizeCatalogView(value) }),
+      }}
+    >
       {visible.length === 0 ? (
         <Text component="p" variant="muted" opacity="muted">
           {emptyMessage ?? m.catalog.emptyFiltered}
         </Text>
       ) : (
-        <EntityGrid columns={2} columnsMd={3} gap="lg">
+        <AutoFillGrid {...density} gap="lg">
           {visible.map((moto) => (
             <MotoMediaGridItem
               key={moto.documentId}
@@ -111,8 +168,8 @@ export function MotosByTypeView({
               hrefQuery={hrefQuery}
             />
           ))}
-        </EntityGrid>
+        </AutoFillGrid>
       )}
-    </Container>
+    </CatalogBrowseLayout>
   );
 }

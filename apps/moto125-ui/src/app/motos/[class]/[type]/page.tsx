@@ -4,12 +4,16 @@ import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import type { MotoClass, MotoType, Moto } from "@moto125/api-client";
 import {
   buildCatalogIconIndex,
+  buildCatalogPopularityIndex,
   buildMotoFacetOptions,
-  catalogHref,
   filterMotos,
+  flattenMotoPopularity,
   parseMotoCatalogSearchParams,
   serializeMotoCatalogQuery,
   slugify,
+  buildMotosByTypeTrail,
+  taxonomyTypeCrumbLabel,
+  esMessages,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import MotosByTypeClient from "@/components/motos/MotosByTypeClient";
@@ -45,8 +49,10 @@ export async function generateMetadata(props: {
   const mc = findClassBySlug(state, params.class);
   const mt = findTypeBySlug(state, params.type);
   if (!mc || !mt) return { title: "Tipo no encontrado" };
+  const typeTitle =
+    taxonomyTypeCrumbLabel(mt, mc.name) || mt.fullName || mt.name || "";
   return {
-    title: `${mt.fullName ?? mt.name} — ${mc.name}`,
+    title: `${typeTitle} — ${mc.name}`,
     description: `Listado de motos ${mt.name} (${mc.name}).`,
     alternates: {
       canonical: "/motos/" + params.class + "/" + params.type,
@@ -75,23 +81,39 @@ export default async function MotosByTypePage(props: {
     motoClasses: state.data?.taxonomies?.motoClasses,
   });
   const facets = buildMotoFacetOptions(universe, query, icons);
-  const motos = filterMotos(universe, query);
+  const popularityByMotoId = flattenMotoPopularity(
+    buildCatalogPopularityIndex(state.data?.articles, { motos: universe }),
+  );
+  const motos = filterMotos(universe, query, { popularityByMotoId });
+
+  const typeTitle =
+    taxonomyTypeCrumbLabel(mt, mc.name) ||
+    mt.fullName ||
+    mt.name ||
+    mt.documentId;
 
   return (
     <MotosByTypeClient
-      title={mt.fullName ?? mt.name ?? mt.documentId}
+      title={typeTitle}
       motos={motos}
       pathname={pathname}
       query={query}
       facets={facets}
-      breadcrumbs={[
-        { label: "Motos", href: catalogHref("/motos", hrefQuery) },
-        {
-          label: mc.name,
-          href: catalogHref(`/motos/${params.class}`, hrefQuery),
+      popularityByMotoId={popularityByMotoId}
+      iconCatalog={{
+        companies: state.data?.companies,
+        motoTypes: state.data?.taxonomies?.motoTypes,
+        motoClasses: state.data?.taxonomies?.motoClasses,
+      }}
+      breadcrumbs={buildMotosByTypeTrail({
+        copy: {
+          classes: esMessages.motos.classesCrumb,
         },
-        { label: mt.fullName ?? mt.name ?? "" },
-      ]}
+        className: mc.name,
+        classSlug: params.class,
+        type: mt,
+        hrefQuery,
+      })}
     />
   );
 }
