@@ -205,4 +205,26 @@ describe("CatalogBrowseLayout", () => {
     expect(listbox.className).toMatch(/top-full/);
     expect(listbox.className).toMatch(/z-\[60\]/);
   });
+
+  it("renders a sticky pagination dock with end sentinel", () => {
+    renderWithUi(
+      <CatalogBrowseLayout
+        title="Artículos"
+        pagination={<nav aria-label="Paginación">Páginas</nav>}
+      >
+        <p>Lista</p>
+      </CatalogBrowseLayout>,
+    );
+
+    expect(
+      document.querySelector("[data-catalog-browse-pagination]"),
+    ).toBeTruthy();
+    expect(
+      document.querySelector("[data-catalog-browse-pagination-end]"),
+    ).toBeTruthy();
+    expect(
+      document.querySelector("[data-catalog-browse-pagination-fade]"),
+    ).toBeTruthy();
+    expect(screen.getByRole("navigation", { name: "Paginación" })).toBeTruthy();
+  });
 });

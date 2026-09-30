@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import type { Article } from "@moto125/domain-types";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { List } from "../../../../generic/atoms/layout/List/List.js";
 import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
 import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
@@ -148,6 +147,17 @@ export function ArticlesListView({
             }
           : undefined
       }
+      pagination={
+        pagination && !interactive && pagination.totalPages > 1 ? (
+          <Pagination
+            page={pagination.page}
+            totalPages={pagination.totalPages}
+            baseHref={pagination.baseHref}
+            hrefSpec={pagination.hrefSpec}
+            hrefForPage={pagination.hrefForPage}
+          />
+        ) : undefined
+      }
     >
       {titleVisuallyHidden ? (
         <Heading level={1} appearance="page" visibility="srOnly" mb="none">
@@ -175,17 +185,6 @@ export function ArticlesListView({
           ))}
         </AutoFillGrid>
       )}
-      {pagination && !interactive ? (
-        <Box mt="lg">
-          <Pagination
-            page={pagination.page}
-            totalPages={pagination.totalPages}
-            baseHref={pagination.baseHref}
-            hrefSpec={pagination.hrefSpec}
-            hrefForPage={pagination.hrefForPage}
-          />
-        </Box>
-      ) : null}
     </CatalogBrowseLayout>
   );
 }

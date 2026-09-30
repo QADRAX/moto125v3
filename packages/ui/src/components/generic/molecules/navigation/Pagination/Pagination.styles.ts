@@ -4,14 +4,12 @@ import { Text } from "../../../atoms/typography/Text/Text.js";
 import type { SlotPropsOf } from "../../../../../types/slots.js";
 import type { SlotStyleConfig } from "../../../../../types/useSlots.js";
 
-export const paginationLinkSx = {
-  px: "sm" as const,
-  py: "xs" as const,
-  border: "default" as const,
-  rounded: "md" as const,
-  hoverBg: "subtle" as const,
-  transition: "colors" as const,
-};
+/** Chrome-aligned action label — denser than filter chrome icons, readable as primary nav. */
+export const paginationActionClassName =
+  "inline-flex items-center justify-center min-w-9 px-2.5 py-2 font-heading text-xs font-bold uppercase tracking-[var(--tracking-wide-1)] text-[var(--color-heading)] opacity-70 transition-opacity hover:opacity-100 hover:text-[var(--color-primary)]";
+
+export const paginationActionCurrentClassName =
+  "opacity-100 text-[var(--color-primary)]";
 
 export const paginationSlotComponents = {
   root: Stack,
@@ -26,14 +24,20 @@ export const paginationSlotPropsDefaults = {
     direction: "row" as const,
     wrap: true,
     align: "center" as const,
-    gap: "sm" as const,
-    sx: { mt: "lg" },
+    justify: "center" as const,
+    gap: "none" as const,
+    className: "gap-1 data-[catalog-pagination]:justify-center",
   },
   pageLink: {
-    sx: paginationLinkSx,
+    variant: "inherit" as const,
+    underline: "none" as const,
+    className: paginationActionClassName,
   },
   ellipsis: {
-    sx: { px: "sm" },
+    component: "span" as const,
+    className:
+      "inline-flex min-w-9 items-center justify-center px-1.5 font-heading text-xs font-bold uppercase tracking-[var(--tracking-wide-1)] opacity-40",
+    mb: "none" as const,
   },
 } satisfies SlotPropsOf<PaginationSlotMap>;
 

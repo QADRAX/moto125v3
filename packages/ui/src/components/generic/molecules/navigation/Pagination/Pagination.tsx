@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "../../../../../utils/cn.js";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { mergeSlotProps } from "../../../../../types/slots.js";
 import { useSlots } from "../../../../../types/useSlots.js";
@@ -10,12 +11,13 @@ import {
   type PaginationProps,
 } from "./Pagination.type.js";
 import {
-  paginationLinkSx,
+  paginationActionClassName,
+  paginationActionCurrentClassName,
   paginationStyles,
 } from "./Pagination.styles.js";
 
 /**
- * Windowed pagination nav (moto125-ui Pagination parity).
+ * Windowed pagination nav — dense chrome-style actions (no boxed links).
  */
 export function Pagination({
   page,
@@ -36,7 +38,12 @@ export function Pagination({
     slotProps,
     className,
     sx,
-    extras: { root: { "aria-label": m.pagination.ariaLabel } },
+    extras: {
+      root: {
+        "aria-label": m.pagination.ariaLabel,
+        "data-catalog-pagination": "",
+      },
+    },
   });
 
   const href = (p: number) => {
@@ -50,11 +57,18 @@ export function Pagination({
   const end = Math.min(totalPages, start + windowSize - 1);
   const pages = Array.from({ length: end - start + 1 }, (_, i) => start + i);
 
-  const pageLinkProps = (extra?: Partial<AnchorProps>) =>
-    mergeSlotProps(
-      slot.pageLink.props as AnchorProps,
-      extra ?? {},
-    );
+  const pageLinkProps = (opts?: {
+    current?: boolean;
+    extra?: Partial<AnchorProps>;
+  }) =>
+    mergeSlotProps(slot.pageLink.props as AnchorProps, {
+      ...(opts?.extra ?? {}),
+      className: cn(
+        paginationActionClassName,
+        opts?.current && paginationActionCurrentClassName,
+        (opts?.extra as { className?: string } | undefined)?.className,
+      ),
+    });
 
   return (
     <slot.root.Component component="nav" {...slot.root.props}>
@@ -74,7 +88,7 @@ export function Pagination({
             1
           </slot.pageLink.Component>
           {start > 2 ? (
-            <slot.ellipsis.Component component="span" {...slot.ellipsis.props}>
+            <slot.ellipsis.Component {...slot.ellipsis.props}>
               …
             </slot.ellipsis.Component>
           ) : null}
@@ -86,11 +100,7 @@ export function Pagination({
           key={p}
           href={href(p)}
           aria-current={p === page ? "page" : undefined}
-          {...pageLinkProps(
-            p === page
-              ? { sx: { ...paginationLinkSx, bg: "overlaySoft", fontWeight: "medium" } }
-              : undefined,
-          )}
+          {...pageLinkProps({ current: p === page })}
         >
           {p}
         </slot.pageLink.Component>
@@ -99,7 +109,7 @@ export function Pagination({
       {end < totalPages ? (
         <>
           {end < totalPages - 1 ? (
-            <slot.ellipsis.Component component="span" {...slot.ellipsis.props}>
+            <slot.ellipsis.Component {...slot.ellipsis.props}>
               …
             </slot.ellipsis.Component>
           ) : null}

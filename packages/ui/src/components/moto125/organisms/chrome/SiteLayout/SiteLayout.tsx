@@ -113,7 +113,11 @@ function SiteLayoutBody({
         sticky={stickyHeader}
       />
       <Main flex={1}>{children}</Main>
-      {footerClaimed ? null : <SiteFooter {...footerProps} />}
+      {footerClaimed ? null : (
+        <div data-site-layout-footer>
+          <SiteFooter {...footerProps} />
+        </div>
+      )}
     </Stack>
   );
 }

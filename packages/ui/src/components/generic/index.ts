@@ -297,6 +297,8 @@ export {
   CATALOG_BROWSE_DOCK_HEIGHT_PX,
   CATALOG_BROWSE_DOCK_OFFSET,
   CATALOG_BROWSE_HEADER_OFFSET,
+  CATALOG_BROWSE_PAGINATION_HEIGHT_PX,
+  CATALOG_BROWSE_PAGINATION_OFFSET,
   normalizeCatalogBreadcrumbs,
 } from "./molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.type.js";
 export { CatalogSortMenu } from "./molecules/forms/CatalogSortMenu/CatalogSortMenu.js";

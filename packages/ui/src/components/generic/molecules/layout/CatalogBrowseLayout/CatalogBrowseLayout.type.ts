@@ -83,14 +83,25 @@ export type CatalogBrowseLayoutProps = {
   elevation?: boolean;
   children?: React.ReactNode;
   className?: string;
+  /**
+   * Sticky bottom pagination dock (articles / search).
+   * Pinned while browsing; unpins when the end sentinel enters the viewport.
+   */
+  pagination?: React.ReactNode;
 };
 
 /** Chrome bar height — matches header bar (`height="lg"` / h-14). */
 export const CATALOG_BROWSE_DOCK_HEIGHT_PX = 56;
 
+/** Bottom pagination dock height (bar + bottom breathing room). */
+export const CATALOG_BROWSE_PAGINATION_HEIGHT_PX = 56;
+
 /** Bottom dock footprint including the 3px primary rule (same as AppHeader). */
 export const CATALOG_BROWSE_DOCK_OFFSET =
   "calc(3.5rem + 3px)" as const;
+
+/** Spacer when pagination dock is fixed. */
+export const CATALOG_BROWSE_PAGINATION_OFFSET = "3.5rem" as const;
 
 /** Default sticky top under SiteHeader. */
 export const CATALOG_BROWSE_HEADER_OFFSET =

@@ -21,6 +21,7 @@ import type { CatalogBrowseLayoutProps } from "./CatalogBrowseLayout.type.js";
 import {
   CATALOG_BROWSE_DOCK_OFFSET,
   CATALOG_BROWSE_HEADER_OFFSET,
+  CATALOG_BROWSE_PAGINATION_OFFSET,
   normalizeCatalogBreadcrumbs,
 } from "./CatalogBrowseLayout.type.js";
 
@@ -30,6 +31,7 @@ const DOCK_ICON_SIZE = 18;
  * Catalog list framing with sticky trail/actions chrome.
  * - `chromePlacement="top"` (default): under SiteHeader, no border, white→transparent fade.
  * - `chromePlacement="bottom"`: dock fused with SiteFooter (primary rule).
+ * - Optional `pagination`: fixed bottom dock with fade; unpins near page end / footer.
  */
 export function CatalogBrowseLayout({
   breadcrumbs,
@@ -42,6 +44,7 @@ export function CatalogBrowseLayout({
   sort,
   view,
   summary,
+  pagination,
   filtersOpen: filtersOpenControlled,
   defaultFiltersOpen = false,
   onFiltersOpenChange,
@@ -74,10 +77,13 @@ export function CatalogBrowseLayout({
   );
 
   const dockRef = React.useRef<HTMLDivElement>(null);
+  const paginationEndRef = React.useRef<HTMLDivElement>(null);
   const panelId = React.useId();
   const hasFilters = filters != null;
   const hasSort = sort != null && sort.options.length > 0;
   const hasView = view != null && view.options.length > 0;
+  const hasPagination = pagination != null;
+  const [paginationPinned, setPaginationPinned] = React.useState(true);
   const badge = filtersBadge ?? 0;
   const trail = normalizeCatalogBreadcrumbs(breadcrumbs);
   const hasTrail = trail.length > 0;
@@ -117,6 +123,46 @@ export function CatalogBrowseLayout({
       document.removeEventListener("keydown", onKey);
     };
   }, [open, setOpen]);
+
+  React.useEffect(() => {
+    if (!hasPagination) return;
+    const end = paginationEndRef.current;
+    if (!end) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setPaginationPinned(false);
+      return;
+    }
+
+    const footerEl =
+      typeof document !== "undefined"
+        ? (document.querySelector(
+            "[data-site-layout-footer], [data-catalog-browse-footer], footer",
+          ) as HTMLElement | null)
+        : null;
+
+    let endVisible = false;
+    let footerVisible = false;
+    const sync = () => {
+      setPaginationPinned(!(endVisible || footerVisible));
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.target === end) endVisible = entry.isIntersecting;
+          else if (footerEl && entry.target === footerEl) {
+            footerVisible = entry.isIntersecting;
+          }
+        }
+        sync();
+      },
+      { root: null, threshold: 0 },
+    );
+
+    io.observe(end);
+    if (footerEl) io.observe(footerEl);
+    return () => io.disconnect();
+  }, [hasPagination]);
 
   const chromeStrip = hasDockChrome ? (
       <div
@@ -340,6 +386,51 @@ export function CatalogBrowseLayout({
       ? { paddingBottom: CATALOG_BROWSE_DOCK_OFFSET }
       : undefined;
 
+  const paginationDock = hasPagination ? (
+    <>
+      <div
+        ref={paginationEndRef}
+        className="h-px w-full shrink-0"
+        aria-hidden
+        data-catalog-browse-pagination-end
+      />
+      {paginationPinned ? (
+        <div
+          aria-hidden
+          className="w-full shrink-0"
+          style={{ height: CATALOG_BROWSE_PAGINATION_OFFSET }}
+          data-catalog-browse-pagination-spacer
+        />
+      ) : null}
+      <div
+        className={cn(
+          "z-30 w-full",
+          paginationPinned
+            ? "fixed bottom-0 left-0 right-0"
+            : "relative",
+        )}
+        data-catalog-browse-pagination
+        data-catalog-browse-pagination-pinned={
+          paginationPinned ? "true" : "false"
+        }
+      >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-full h-8 bg-gradient-to-t from-white to-transparent"
+          data-catalog-browse-pagination-fade
+        />
+        <div className="bg-white/95 pb-3 pt-1.5 backdrop-blur-[2px]">
+          <Container
+            variant="page"
+            className="flex min-h-12 items-center justify-center"
+          >
+            {pagination}
+          </Container>
+        </div>
+      </div>
+    </>
+  ) : null;
+
   return (
     <div
       className={cn(className)}
@@ -365,6 +456,8 @@ export function CatalogBrowseLayout({
           {children != null ? (
             <div style={contentPad}>{children}</div>
           ) : null}
+
+          {paginationDock}
         </Container>
 
         {!isTop ? chromeStrip : null}

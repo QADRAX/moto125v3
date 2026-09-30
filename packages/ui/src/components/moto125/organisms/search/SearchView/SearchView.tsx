@@ -116,6 +116,15 @@ export function SearchView({
             })
           : undefined
       }
+      pagination={
+        pagination && tab === "articulos" && pagination.totalPages > 1 ? (
+          <Pagination
+            page={pagination.page}
+            totalPages={pagination.totalPages}
+            hrefSpec={pagination.hrefSpec}
+          />
+        ) : undefined
+      }
     >
       {!query ? null : activeTotal === 0 ? (
         <Text component="p" variant="muted" opacity="muted">
@@ -157,14 +166,6 @@ export function SearchView({
                 />
               ))}
             </EntityGrid>
-          ) : null}
-
-          {pagination && tab === "articulos" ? (
-            <Pagination
-              page={pagination.page}
-              totalPages={pagination.totalPages}
-              hrefSpec={pagination.hrefSpec}
-            />
           ) : null}
         </>
       )}
