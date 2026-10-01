@@ -1,5 +1,4 @@
 "use client";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
 import * as React from "react";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
@@ -10,22 +9,19 @@ import { HeroBackdrop } from "../../../atoms/hero/HeroBackdrop/HeroBackdrop.js";
 import { HeroTitle } from "../../../atoms/hero/HeroTitle/HeroTitle.js";
 import { HeroMeta } from "../../../atoms/hero/HeroMeta/HeroMeta.js";
 import { HeroMetaItem } from "../../../atoms/hero/HeroMetaItem/HeroMetaItem.js";
+import {
+  articleTitle,
+  formatArticleDate,
+} from "./ArticlePageHero.utils.js";
 import type { ArticlePageHeroProps } from "./ArticlePageHero.type.js";
 
-function formatDate(iso?: string | null) {
-  if (!iso) return null;
-  return new Date(iso).toLocaleDateString("es-ES", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
-
-export function ArticlePageHero({ article }: ArticlePageHeroProps) {
-  useUiMessages();
-  const title = article.title ?? article.slug;
+/** Article detail hero: cover backdrop, title, and authorship / type meta. */
+export function ArticlePageHero({ article, labels }: ArticlePageHeroProps) {
+  const title = articleTitle(article, article.slug);
   const imageUrl = article.coverImage?.url;
-  const date = formatDate(article.publicationDate ?? article.publishedAt);
+  const date = formatArticleDate(
+    article.publicationDate ?? article.publishedAt,
+  );
   const typeName = article.articleType?.name;
 
   const metaParts: Array<{ key: string; node: React.ReactNode }> = [];
@@ -52,7 +48,7 @@ export function ArticlePageHero({ article }: ArticlePageHeroProps) {
             tone="whiteMuted"
             weight="semibold"
           >
-            Autor del texto:
+            {labels.authorLabel}
           </Text>{" "}
           {article.authorText}
         </HeroMetaItem>
@@ -70,7 +66,7 @@ export function ArticlePageHero({ article }: ArticlePageHeroProps) {
             tone="whiteMuted"
             weight="semibold"
           >
-            Fotos:
+            {labels.photosLabel}
           </Text>{" "}
           {article.authorPhotos}
         </HeroMetaItem>
@@ -88,7 +84,7 @@ export function ArticlePageHero({ article }: ArticlePageHeroProps) {
             tone="whiteMuted"
             weight="semibold"
           >
-            Acción:
+            {labels.actionLabel}
           </Text>{" "}
           {article.authorAction}
         </HeroMetaItem>

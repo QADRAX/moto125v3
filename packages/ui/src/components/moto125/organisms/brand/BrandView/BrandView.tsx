@@ -162,7 +162,15 @@ export function BrandView({
         groupByType={query.group === "type"}
         popularityByMotoId={popularityByMotoId}
       />
-      <RelatedArticlesList articles={relatedArticles} />
+      <RelatedArticlesList
+        articles={relatedArticles}
+        labels={{
+          title: m.related.listTitle,
+          fallbackTitle: m.related.articleFallback,
+          loadMore: m.common.loadMore,
+          loadMoreAria: m.common.loadMoreAria,
+        }}
+      />
     </BrowseLayout>
   );
 }

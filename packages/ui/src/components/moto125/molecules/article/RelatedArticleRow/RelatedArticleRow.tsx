@@ -1,5 +1,4 @@
 "use client";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
 import { ListItem } from "../../../../generic/atoms/layout/ListItem/ListItem.js";
 import { MediaThumb } from "../../../../generic/atoms/layout/MediaThumb/MediaThumb.js";
@@ -9,20 +8,22 @@ import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
+import {
+  formatRelatedArticleDate,
+  relatedArticleHref,
+} from "./RelatedArticleRow.utils.js";
 import type { RelatedArticleRowProps } from "./RelatedArticleRow.type.js";
 
 /** Horizontal related-article row (thumbnail + title + type + date). */
-export function RelatedArticleRow({ article }: RelatedArticleRowProps) {
-  useUiMessages();
-  const href = `/${article.slug}`;
+export function RelatedArticleRow({
+  article,
+  fallbackTitle,
+}: RelatedArticleRowProps) {
+  const href = relatedArticleHref(article);
   const cover = mediaUrl(article.coverImage?.url);
-  const title = article.title ?? "Artículo";
+  const title = article.title?.trim() || fallbackTitle;
   const rawDate = article.publicationDate ?? article.createdAt;
-  const dateLabel = rawDate
-    ? new Intl.DateTimeFormat("es-ES", { dateStyle: "long" }).format(
-        new Date(rawDate),
-      )
-    : null;
+  const dateLabel = formatRelatedArticleDate(rawDate);
 
   return (
     <ListItem>

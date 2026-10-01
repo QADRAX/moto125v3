@@ -220,14 +220,14 @@ export type {
   SocialLink,
 } from "./molecules/chrome/SiteFooter/SiteFooter.type.js";
 
-export { ArticleContent } from "./organisms/article/ArticleContent/ArticleContent.js";
-export type { ArticleContentProps } from "./organisms/article/ArticleContent/ArticleContent.type.js";
+export { ArticleContent } from "./molecules/article/ArticleContent/ArticleContent.js";
+export type { ArticleContentProps } from "./molecules/article/ArticleContent/ArticleContent.type.js";
 
 export { ArticleView } from "./organisms/article/ArticleView/ArticleView.js";
 export type { ArticleViewProps } from "./organisms/article/ArticleView/ArticleView.type.js";
 
-export { RelatedArticlesCarousel } from "./organisms/article/RelatedArticlesCarousel/RelatedArticlesCarousel.js";
-export type { RelatedArticlesCarouselProps } from "./organisms/article/RelatedArticlesCarousel/RelatedArticlesCarousel.type.js";
+export { RelatedArticlesCarousel } from "./molecules/article/RelatedArticlesCarousel/RelatedArticlesCarousel.js";
+export type { RelatedArticlesCarouselProps } from "./molecules/article/RelatedArticlesCarousel/RelatedArticlesCarousel.type.js";
 
 export { ArticlesListView } from "./organisms/article/ArticlesListView/ArticlesListView.js";
 export type { ArticlesListViewProps } from "./organisms/article/ArticlesListView/ArticlesListView.type.js";

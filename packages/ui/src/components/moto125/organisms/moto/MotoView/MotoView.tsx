@@ -53,7 +53,15 @@ export function MotoView({
           hrefQuery={hrefQuery}
         />
       ) : null}
-      <RelatedArticlesList articles={relatedArticles} />
+      <RelatedArticlesList
+        articles={relatedArticles}
+        labels={{
+          title: m.related.listTitle,
+          fallbackTitle: m.related.articleFallback,
+          loadMore: m.common.loadMore,
+          loadMoreAria: m.common.loadMoreAria,
+        }}
+      />
       <MotoImageGallery moto={moto} />
     </BrowseLayout>
   );

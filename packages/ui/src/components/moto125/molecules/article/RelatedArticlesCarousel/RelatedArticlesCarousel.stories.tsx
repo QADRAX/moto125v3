@@ -7,6 +7,7 @@ import {
   fixtureLimitControl,
   fixtureMirrorStats,
 } from "../../../../../__stories__/fixtureControls";
+import { esMessages } from "../../../../../messages/es";
 
 type StoryArgs = {
   limit: number;
@@ -15,7 +16,7 @@ type StoryArgs = {
 };
 
 const meta: Meta<StoryArgs> = {
-  title: "Moto125/Organisms/Article/RelatedArticlesCarousel",
+  title: "Moto125/Molecules/Article/RelatedArticlesCarousel",
   parameters: { layout: "fullscreen" },
   args: {
     limit: fixtureDefaults.limit,
@@ -41,6 +42,9 @@ export const FromMirror: Story = {
         limit,
       })}
       intervalMs={intervalMs}
+      title={esMessages.related.carouselTitle}
+      moreLabel={esMessages.common.more}
+      ariaLabel={esMessages.related.carouselAria}
     />
   ),
 };

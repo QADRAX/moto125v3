@@ -1,32 +1,27 @@
 "use client";
 
-import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
 import { Show } from "../../../../generic/atoms/layout/Show/Show.js";
 import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
 import { AutoCarousel } from "../../../../generic/organisms/media/AutoCarousel/AutoCarousel.js";
-import { ArticleMediaCard } from "../../../molecules/media/ArticleMediaCard/ArticleMediaCard.js";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { ArticleMediaCard } from "../../media/ArticleMediaCard/ArticleMediaCard.js";
 import type { RelatedArticlesCarouselProps } from "./RelatedArticlesCarousel.type.js";
 
 /**
- * Carousel of related article cards; articles are chosen by the host (e.g. shared tags).
+ * Carousel of related article cards; articles are chosen by the host.
+ * Note: imports generic `AutoCarousel` organism (layer debt until that is demoted).
  */
 export function RelatedArticlesCarousel({
   articles,
   title,
-  moreHref = "/articulos",
   moreLabel,
+  ariaLabel,
+  moreHref = "/articulos",
   intervalMs = 5000,
 }: RelatedArticlesCarouselProps) {
-  const m = useUiMessages();
   if (!articles.length) return null;
-
-  const heading = title ?? m.related.carouselTitle;
-  const more = moreLabel ?? m.common.more;
-  const aria = m.related.carouselAria;
 
   return (
     <Box>
@@ -36,18 +31,18 @@ export function RelatedArticlesCarousel({
             action={
               <Show from="sm">
                 <Anchor href={moreHref} typography="label" underline="hover">
-                  {more}
+                  {moreLabel}
                 </Anchor>
               </Show>
             }
           >
-            {heading}
+            {title}
           </SectionHeader>
         </Container>
       </Box>
       <Container variant="wide">
         <AutoCarousel
-          ariaLabel={aria}
+          ariaLabel={ariaLabel}
           intervalMs={intervalMs}
           pauseOnTouchDrag
           snap

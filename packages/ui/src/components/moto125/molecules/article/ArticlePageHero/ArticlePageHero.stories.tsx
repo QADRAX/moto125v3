@@ -5,6 +5,7 @@ import {
   articleSlugControl,
   fixtureDefaults,
 } from "../../../../../__stories__/fixtureControls";
+import { esMessages } from "../../../../../messages/es";
 
 type StoryArgs = { articleSlug: string };
 
@@ -20,6 +21,13 @@ type Story = StoryObj<StoryArgs>;
 
 export const FromMirror: Story = {
   render: ({ articleSlug }) => (
-    <ArticlePageHero article={requireArticleBySlug(articleSlug)} />
+    <ArticlePageHero
+      article={requireArticleBySlug(articleSlug)}
+      labels={{
+        authorLabel: esMessages.article.authorLabel,
+        photosLabel: esMessages.article.photosLabel,
+        actionLabel: esMessages.article.actionLabel,
+      }}
+    />
   ),
 };

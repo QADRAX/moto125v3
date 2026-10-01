@@ -1,18 +1,18 @@
 "use client";
 
-import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { ArticleMarkdown } from "../../content/ArticleMarkdown/ArticleMarkdown.js";
-import { FortalezasDebilidadesBlock } from "../../../molecules/moto/FortalezasDebilidadesBlock/FortalezasDebilidadesBlock.js";
-import { PrestacionesBlock } from "../../../molecules/moto/PrestacionesBlock/PrestacionesBlock.js";
-import { ArticleVideoSection } from "../../../molecules/article/ArticleVideoSection/ArticleVideoSection.js";
-import { ArticleRelatedMotosSection } from "../../../molecules/article/ArticleRelatedMotosSection/ArticleRelatedMotosSection.js";
-import { ArticleRelatedCompaniesSection } from "../../../molecules/article/ArticleRelatedCompaniesSection/ArticleRelatedCompaniesSection.js";
+import { ArticleMarkdown } from "../../../organisms/content/ArticleMarkdown/ArticleMarkdown.js";
+import { FortalezasDebilidadesBlock } from "../../moto/FortalezasDebilidadesBlock/FortalezasDebilidadesBlock.js";
+import { PrestacionesBlock } from "../../moto/PrestacionesBlock/PrestacionesBlock.js";
+import { ArticleVideoSection } from "../ArticleVideoSection/ArticleVideoSection.js";
+import { ArticleRelatedMotosSection } from "../ArticleRelatedMotosSection/ArticleRelatedMotosSection.js";
+import { ArticleRelatedCompaniesSection } from "../ArticleRelatedCompaniesSection/ArticleRelatedCompaniesSection.js";
 import type { ArticleContentProps } from "./ArticleContent.type.js";
 
 /**
- * Article body orchestrator: CMS blocks + optional video and related entity sections.
+ * Article body composer: CMS blocks + optional video and related entity sections.
+ * Note: imports `ArticleMarkdown` organism (layer debt until Markdown is demoted).
  */
 export function ArticleContent({
   blocks,
@@ -20,6 +20,7 @@ export function ArticleContent({
   youtubeTitle,
   motos,
   companies,
+  labels,
   markdownComponents,
 }: ArticleContentProps) {
   if (!blocks?.length && !youtubeLink && !motos?.length && !companies?.length) {
@@ -62,13 +63,25 @@ export function ArticleContent({
       })}
 
       {youtubeLink ? (
-        <ArticleVideoSection src={youtubeLink} title={youtubeTitle} />
+        <ArticleVideoSection
+          src={youtubeLink}
+          title={youtubeTitle ?? labels.videoEmbed}
+          heading={labels.videoTitle}
+        />
       ) : null}
 
-      {motos?.length ? <ArticleRelatedMotosSection motos={motos} /> : null}
+      {motos?.length ? (
+        <ArticleRelatedMotosSection
+          motos={motos}
+          heading={labels.relatedMotos}
+        />
+      ) : null}
 
       {companies?.length ? (
-        <ArticleRelatedCompaniesSection companies={companies} />
+        <ArticleRelatedCompaniesSection
+          companies={companies}
+          heading={labels.relatedCompanies}
+        />
       ) : null}
     </Stack>
   );

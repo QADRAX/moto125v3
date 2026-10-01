@@ -158,7 +158,11 @@ export function ArticlesListView({
       ) : isListView(viewMode) ? (
         <List gap="sm">
           {(visible as Article[]).map((article) => (
-            <RelatedArticleRow key={article.documentId} article={article} />
+            <RelatedArticleRow
+              key={article.documentId}
+              article={article}
+              fallbackTitle={m.related.articleFallback}
+            />
           ))}
         </List>
       ) : (

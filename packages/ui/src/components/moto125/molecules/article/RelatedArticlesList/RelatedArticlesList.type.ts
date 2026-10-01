@@ -1,12 +1,15 @@
 import type { Article } from "@moto125/domain-types";
-import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import type { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
-import type { Button } from "../../../../generic/atoms/actions/Button/Button.js";
-import type { RelatedArticleRow } from "../RelatedArticleRow/RelatedArticleRow.js";
+
+export type RelatedArticlesListLabels = {
+  title: string;
+  fallbackTitle: string;
+  loadMore: string;
+  loadMoreAria: string;
+};
 
 export type RelatedArticlesListOwnProps = {
   articles?: Article[] | null;
-  title?: string;
+  labels: RelatedArticlesListLabels;
   limit?: number;
   batchSize?: number;
 };

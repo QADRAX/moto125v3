@@ -1,13 +1,9 @@
 import type { Article } from "@moto125/domain-types";
-import type { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
-import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import type { Image } from "../../../../generic/atoms/media/Image/Image.js";
-import type { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
-import type { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import type { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
 
 export type RelatedArticleRowOwnProps = {
   article: Article;
+  /** Fallback when `article.title` is empty (from messages). */
+  fallbackTitle: string;
 };
 
 export type RelatedArticleRowProps = RelatedArticleRowOwnProps;
