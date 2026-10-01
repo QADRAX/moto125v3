@@ -35,7 +35,7 @@ export function CompanyMediaListItem({
         transition="colors"
         group
       >
-        <Stack direction="row" align="center" gap="sm">
+        <Stack direction="row" align="center" gap="sm" minWidthZero>
           <MediaThumb
             src={imageUrl}
             alt={company.image?.alternativeText ?? title}
@@ -50,13 +50,19 @@ export function CompanyMediaListItem({
             grow
             minWidthZero
           >
-            <Heading level={3} appearance="card" lineClamp={2}>
-              <Text component="span" textUnderline="hover">
+            <Heading
+              level={3}
+              appearance="listTitle"
+              truncate
+              minWidthZero
+              title={title}
+            >
+              <Text component="span" textUnderline="hover" tone="inherit" mb="none">
                 {title}
               </Text>
             </Heading>
             {metaLabel ? (
-              <Text component="p" variant="meta" mt="xs" opacity="muted">
+              <Text component="p" variant="listMeta" mt="xs" truncate mb="none">
                 {metaLabel}
               </Text>
             ) : null}

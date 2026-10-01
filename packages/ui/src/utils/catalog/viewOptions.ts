@@ -164,7 +164,7 @@ export function brandDetailViewOptions(
   return layoutOptions(m, true);
 }
 
-/** Brand detail grouping options (secondary menu section). */
+/** Brand detail grouping options (GroupMenu). */
 export function brandDetailGroupOptions(
   m: UiMessages["catalog"],
 ): CatalogViewOption[] {

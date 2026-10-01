@@ -156,6 +156,7 @@ export type UiMessages = {
     sortTitleAsc: string;
     sortTitleDesc: string;
     viewToggle: string;
+    groupToggle: string;
     viewGrid: string;
     viewList: string;
     viewListDesc: string;

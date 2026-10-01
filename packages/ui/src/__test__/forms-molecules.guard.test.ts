@@ -10,7 +10,7 @@ const formsRoot = path.resolve(
 );
 
 /** Living forms molecules — must not include Catalog* / IconFacet. */
-const LIVING_FORMS = ["FilterChip", "FilterPanelControl", "Select"] as const;
+const LIVING_FORMS = ["FilterChip", "FilterMenu", "Select"] as const;
 
 const TSX_PURITY_BASELINE = new Set<string>([]);
 const MISSING_STYLES_BASELINE = new Set<string>([]);
@@ -94,7 +94,7 @@ function tsxPurityOffenses(text: string): string[] {
 }
 
 describe("generic forms molecules guardrails", () => {
-  it("living set is FilterChip + Select only", () => {
+  it("living set is FilterChip + FilterMenu + Select", () => {
     expect(listFormDirs()).toEqual([...LIVING_FORMS].sort());
   });
 

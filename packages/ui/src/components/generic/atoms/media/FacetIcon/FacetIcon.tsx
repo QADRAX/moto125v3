@@ -115,7 +115,24 @@ export function FacetIcon({
   }
 
   if (variant === "plain") {
-    return null;
+    const initials = (label ?? "?").trim().slice(0, 2).toUpperCase() || "?";
+    return (
+      <Stack
+        component="span"
+        direction="row"
+        align="center"
+        justify="center"
+        shrink={0}
+        width={box}
+        height={box}
+        overflow="hidden"
+        bg="transparent"
+      >
+        <Text component="span" variant="meta" mb="none" opacity="muted">
+          {initials}
+        </Text>
+      </Stack>
+    );
   }
 
   const initials = (label ?? "?").trim().slice(0, 2).toUpperCase() || "?";

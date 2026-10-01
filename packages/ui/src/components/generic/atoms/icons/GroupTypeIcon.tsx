@@ -1,8 +1,7 @@
-import * as React from "react";
-import { cn } from "../../../../utils/cn.js";
 import type { IconProps } from "./Icon.type.js";
+import { cn } from "../../../../utils/cn.js";
 
-/** Group-by-section icon (stacked bands). */
+/** Group-by-type — two clusters separated by a gap. */
 export function GroupTypeIcon({ size = 18, ...props }: IconProps) {
   return (
     <svg
@@ -14,7 +13,14 @@ export function GroupTypeIcon({ size = 18, ...props }: IconProps) {
       {...props}
     >
       <path
-        d="M4 5h16M4 9h10M4 14h16M4 18h10"
+        d="M4 5h16M4 9h12"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path
+        d="M4 15h16M4 19h12"
         stroke="currentColor"
         strokeWidth="2"
         strokeLinecap="round"

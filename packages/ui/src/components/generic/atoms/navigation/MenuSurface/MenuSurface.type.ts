@@ -9,6 +9,14 @@ export type MenuSurfaceOwnProps = {
   role?: string;
   "aria-label"?: string;
   "aria-multiselectable"?: boolean;
+  /** Opt into square primary scrollbar styling (theme.css). */
+  "data-menu-scroll"?: boolean;
+  /** `y` = parent expand; `x` = nested flyout. */
+  "data-menu-axis"?: "x" | "y";
+  /** Presence state for enter/exit motion. */
+  "data-state"?: "open" | "closed";
+  /** Nested flyout side — sets transform-origin for horizontal motion. */
+  "data-flyout"?: "left" | "right";
 };
 
 export type MenuSurfaceProps = MenuSurfaceOwnProps &

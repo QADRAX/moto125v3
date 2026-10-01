@@ -38,6 +38,9 @@ export const textVariants = cva("", {
       /** Results count in the dock — one step smaller than dockAction. */
       dockMeta:
         "font-heading text-[length:clamp(0.6875rem,0.7vw+0.5rem,0.9375rem)] font-bold uppercase tracking-[var(--tracking-wide-1)] text-[var(--color-heading)]",
+      /** Catalog list row subtitle / meta — uppercase muted chrome. */
+      listMeta:
+        "font-heading text-[length:clamp(0.625rem,0.55vw+0.45rem,0.75rem)] font-bold uppercase tracking-[var(--tracking-wide-1)] text-[var(--color-muted)] leading-snug",
     },
   },
   defaultVariants: {

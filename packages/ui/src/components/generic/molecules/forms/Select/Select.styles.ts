@@ -67,11 +67,12 @@ export const selectSlotPropsDefaults = {
     shrink: 0 as const,
     border: "bDefault" as const,
     bg: "surface" as const,
-    p: "xs" as const,
+    px: "none" as const,
+    py: "none" as const,
   },
   searchField: {
     type: "search" as const,
-    density: "compact" as const,
+    density: "menu" as const,
     width: "full" as const,
   },
   list: {
@@ -94,14 +95,13 @@ export const selectSlotPropsDefaults = {
     truncate: true,
     grow: true,
     minWidthZero: true,
-    tone: "inherit" as const,
+    tone: "heading" as const,
   },
   optionDescription: {
     component: "span" as const,
     variant: "meta" as const,
-    tone: "inherit" as const,
+    tone: "muted" as const,
     display: "block" as const,
-    opacity: "muted" as const,
   },
   optionMeta: {
     component: "span" as const,

@@ -43,9 +43,10 @@ export function ViewMenu({
   return (
     <Menu
       aria-label={label}
+      exclusiveId="view"
       placement={placement}
       align="right"
-      size="md"
+      size="sm"
       closeOnSelect={false}
       triggerActive={active}
       triggerLabel={triggerLabel}

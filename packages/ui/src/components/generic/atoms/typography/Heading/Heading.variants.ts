@@ -22,7 +22,11 @@ export const headingVariants = cva(
         cardEmphasisLarge:
           "m-0 font-bold uppercase leading-tight text-[length:var(--text-2xl)] transition-colors text-[var(--color-heading)] mt-1 mb-2",
         cardLogoTitle:
-          "m-0 font-semibold tracking-normal text-base transition-colors text-[var(--color-heading)]",
+          // Same order as breadcrumb rail; cqi keeps dense grid tiles readable.
+          "m-0 block min-w-0 font-bold uppercase leading-none tracking-[var(--tracking-wide-1)] text-[length:clamp(0.8125rem,6.5cqi,1.125rem)] transition-colors text-inherit",
+        /** Catalog / related list row title — uppercase, viewport-aware. */
+        listTitle:
+          "m-0 block min-w-0 font-bold uppercase leading-snug tracking-[var(--tracking-wide-1)] text-[length:clamp(0.8125rem,0.85vw+0.55rem,1.0625rem)] text-[var(--color-heading)]",
         section: "m-0 font-bold leading-tight",
         /** Pill section bar title (moto125-ui SectionHeader: text-lg). */
         sectionHeader:

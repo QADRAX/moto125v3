@@ -6,7 +6,6 @@ import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
 import {
   formatRelatedArticleDate,
@@ -14,7 +13,7 @@ import {
 } from "./RelatedArticleRow.utils.js";
 import type { RelatedArticleRowProps } from "./RelatedArticleRow.type.js";
 
-/** Horizontal related-article row (thumbnail + title + type + date). */
+/** Horizontal related-article row (thumbnail + title + type · date meta). */
 export function RelatedArticleRow({
   article,
   fallbackTitle,
@@ -24,6 +23,8 @@ export function RelatedArticleRow({
   const title = article.title?.trim() || fallbackTitle;
   const rawDate = article.publicationDate ?? article.createdAt;
   const dateLabel = formatRelatedArticleDate(rawDate);
+  const typeLabel = article.articleType?.name?.trim() || null;
+  const metaParts = [typeLabel, dateLabel].filter(Boolean);
 
   return (
     <ListItem>
@@ -34,7 +35,7 @@ export function RelatedArticleRow({
         transition="colors"
         group
       >
-        <Stack direction="row" align="center" gap="sm">
+        <Stack direction="row" align="center" gap="sm" minWidthZero>
           <MediaThumb
             src={cover}
             alt={title}
@@ -49,24 +50,29 @@ export function RelatedArticleRow({
             grow
             minWidthZero
           >
-            <Heading level={3} appearance="card" lineClamp={2}>
-              <Text component="span" textUnderline="hover">
+            <Heading
+              level={3}
+              appearance="listTitle"
+              truncate
+              minWidthZero
+              title={title}
+            >
+              <Text component="span" textUnderline="hover" tone="inherit" mb="none">
                 {title}
               </Text>
-              {article.articleType?.name ? (
-                <Badge ml="sm" display="inlineBlock" weight="bold">
-                  {article.articleType.name}
-                </Badge>
-              ) : null}
             </Heading>
-            {dateLabel && rawDate ? (
+            {metaParts.length > 0 ? (
               <Text
-                component="time"
-                variant="meta"
+                component={rawDate && dateLabel ? "time" : "p"}
+                variant="listMeta"
                 mt="xs"
-                dateTime={new Date(rawDate).toISOString()}
+                truncate
+                mb="none"
+                {...(rawDate && dateLabel
+                  ? { dateTime: new Date(rawDate).toISOString() }
+                  : null)}
               >
-                {dateLabel}
+                {metaParts.join(" · ")}
               </Text>
             ) : null}
           </Stack>

@@ -6,6 +6,7 @@ import { BrandMotoSections } from "../../../organisms/brand/BrandMotoSections/Br
 import { MotoCatalogFilterBar } from "../../../organisms/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
+import { GroupMenu } from "../../../molecules/catalog/GroupMenu/GroupMenu.js";
 import { RelatedArticlesList } from "../../../molecules/article/RelatedArticlesList/RelatedArticlesList.js";
 import {
   useUi,
@@ -125,6 +126,19 @@ export function BrandView({
           onChange={(value) => patchQuery({ sort: asMotoSort(value) })}
         />
       }
+      group={
+        <GroupMenu
+          label={m.catalog.groupToggle}
+          value={groupValue}
+          options={brandDetailGroupOptions(m.catalog)}
+          defaultValue="none"
+          onChange={(value) =>
+            patchQuery({
+              group: value === "type" ? "type" : undefined,
+            })
+          }
+        />
+      }
       view={
         <ViewMenu
           label={m.catalog.viewToggle}
@@ -134,17 +148,6 @@ export function BrandView({
           onChange={(value) =>
             patchQuery({ view: normalizeCatalogView(value) })
           }
-          layoutSectionLabel={m.catalog.viewLayoutSection}
-          secondary={{
-            value: groupValue,
-            options: brandDetailGroupOptions(m.catalog),
-            defaultValue: "none",
-            sectionLabel: m.catalog.viewGroupSection,
-            onChange: (value) =>
-              patchQuery({
-                group: value === "type" ? "type" : undefined,
-              }),
-          }}
         />
       }
     >

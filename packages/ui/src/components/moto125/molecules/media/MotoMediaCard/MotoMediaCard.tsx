@@ -16,6 +16,7 @@ import type { MotoMediaCardProps } from "./MotoMediaCard.type.js";
 
 /**
  * Catalog moto card — shared catalog chrome + price overlay.
+ * Title truncates; year stays visible as end adornment; price badge clamps to media.
  */
 export function MotoMediaCard({ moto, hrefQuery }: MotoMediaCardProps) {
   const image = moto.images?.[0];
@@ -32,8 +33,9 @@ export function MotoMediaCard({ moto, hrefQuery }: MotoMediaCardProps) {
       : "---- €";
 
   const brandModel = [brand, model].filter(Boolean).join(" ");
+  const title = brandModel || model;
   const ariaParts = [
-    brandModel || model,
+    title,
     year != null ? String(year) : null,
     priceLabel,
   ].filter(Boolean);
@@ -42,8 +44,8 @@ export function MotoMediaCard({ moto, hrefQuery }: MotoMediaCardProps) {
   return (
     <CatalogCardShell>
       <CardActionArea href={href} aria-label={ariaLabel}>
-        <Stack direction="column" gap="none" height="full">
-          <CardMedia aspectRatio="video">
+        <Stack direction="column" gap="none" height="full" minWidthZero>
+          <CardMedia aspectRatio="video" sx={{ minWidth: 0 }}>
             {imageUrl ? (
               <Image
                 src={imageUrl}
@@ -61,24 +63,34 @@ export function MotoMediaCard({ moto, hrefQuery }: MotoMediaCardProps) {
             ) : null}
           </CardMedia>
 
-          <CatalogCardTitleBar>
+          <CatalogCardTitleBar
+            endAdornment={
+              year != null ? (
+                <Text
+                  component="span"
+                  variant="label"
+                  tone="inherit"
+                  weight="bold"
+                  leading="none"
+                  mb="none"
+                  shrink={0}
+                >
+                  {year}
+                </Text>
+              ) : null
+            }
+          >
             <Heading
               level={4}
               appearance="cardLogoTitle"
               component="span"
               truncate
+              minWidthZero
               leading="none"
               tone="inherit"
+              title={title}
             >
-              <Text component="span" weight="semibold" mb="none">
-                {brandModel || model}
-              </Text>
-              {year != null ? (
-                <Text component="span" weight="normal" mb="none">
-                  {" "}
-                  {year}
-                </Text>
-              ) : null}
+              {title}
             </Heading>
           </CatalogCardTitleBar>
         </Stack>

@@ -1,1 +1,0 @@
-export const FILTER_PANEL_DOCK_ICON_SIZE = 18;

@@ -13,6 +13,8 @@ export const textFieldVariants = cva(
         comfortable: "",
         /** Compact field for menus / facet search. */
         compact: "rounded-none px-2 py-1.5 text-sm focus:ring-1",
+        /** Borderless field — same type as menu item labels (`label` scale). */
+        menu: "rounded-none border-0 bg-transparent px-2.5 py-1.5 font-heading text-sm font-medium uppercase leading-snug tracking-[var(--tracking-wide-1)] text-[var(--color-heading)] placeholder:text-[var(--color-muted)] shadow-none focus:ring-0 focus:outline-none",
       },
     },
     defaultVariants: {

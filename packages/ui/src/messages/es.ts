@@ -208,6 +208,7 @@ export const esMessages: UiMessages = {
     sortTitleAsc: "Título A–Z",
     sortTitleDesc: "Título Z–A",
     viewToggle: "Visualización",
+    groupToggle: "Agrupación",
     viewGrid: "Cuadrícula",
     viewList: "Lista",
     viewListDesc: "Filas densas con más detalle",

@@ -6,9 +6,10 @@ import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Image } from "../../../../generic/atoms/media/Image/Image.js";
 import { Breadcrumbs } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
 import { StickyDock } from "../../../../generic/molecules/layout/StickyDock/StickyDock.js";
-import { FilterPanelControl } from "../../../../generic/molecules/forms/FilterPanelControl/FilterPanelControl.js";
+import { FilterMenu } from "../../../../generic/molecules/forms/FilterMenu/FilterMenu.js";
 import { PaginationDock } from "../../../../generic/molecules/navigation/PaginationDock/PaginationDock.js";
 import { PageFrame } from "../../../../generic/molecules/layout/PageFrame/PageFrame.js";
+import { ExclusiveOpenProvider } from "../../../../../hooks/useExclusiveOpen.js";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { usePastSentinel } from "../../../../../hooks/usePastSentinel.js";
 import {
@@ -20,7 +21,7 @@ import type { BrowseLayoutProps } from "./BrowseLayout.type.js";
 const EMPTY_SENTINEL_REF: React.RefObject<Element | null> = { current: null };
 
 /**
- * moto125 sealed browse layout: PageFrame + StickyDock + filters/scope/sort/view.
+ * moto125 sealed browse layout: PageFrame + StickyDock + scope/filters/sort/view/group.
  * Summary lives in the bottom PaginationDock (left), not the top chrome.
  */
 export function BrowseLayout({
@@ -31,6 +32,7 @@ export function BrowseLayout({
   toolbar,
   search,
   filters,
+  group,
   scope,
   sort,
   view,
@@ -44,14 +46,13 @@ export function BrowseLayout({
   stickyTop,
   dockReveal = "always",
   dockRevealSentinelRef,
-  elevation = true,
+  elevation: _elevation = true,
   children,
-  closeFiltersLabel,
+  closeFiltersLabel: _closeFiltersLabel,
   breadcrumbAriaLabel,
 }: BrowseLayoutProps) {
   const m = useUiMessages();
   const label = filtersLabel ?? m.catalog.filtersToggle;
-  const closeLabel = closeFiltersLabel ?? m.common.close;
   const crumbAria = breadcrumbAriaLabel ?? m.nav.breadcrumbAria;
   const top = stickyTop ?? MOTO125_BROWSE_STICKY_TOP;
   const revealPast = dockReveal === "past-sentinel";
@@ -61,6 +62,7 @@ export function BrowseLayout({
   );
 
   const hasFilters = filters != null;
+  const hasGroup = group != null;
   const hasScope = scope != null;
   const hasSort = sort != null;
   const hasView = view != null;
@@ -72,6 +74,7 @@ export function BrowseLayout({
     hasTrail ||
     title != null ||
     hasFilters ||
+    hasGroup ||
     hasScope ||
     hasSort ||
     hasView ||
@@ -135,27 +138,28 @@ export function BrowseLayout({
     ) : null;
 
   const actions = (
-    <>
+    <ExclusiveOpenProvider
+      defaultActiveId={defaultFiltersOpen ? "filters" : null}
+    >
       {hasScope ? scope : null}
       {hasFilters ? (
-        <FilterPanelControl
+        <FilterMenu
           label={label}
-          closeLabel={closeLabel}
           badge={filtersBadge}
           open={filtersOpen}
           defaultOpen={defaultFiltersOpen}
           onOpenChange={onFiltersOpenChange}
-          elevation={elevation}
         >
           {filters}
-        </FilterPanelControl>
+        </FilterMenu>
       ) : null}
       {hasSort ? sort : null}
       {hasView ? view : null}
-    </>
+      {hasGroup ? group : null}
+    </ExclusiveOpenProvider>
   );
 
-  const hasActions = hasFilters || hasScope || hasSort || hasView;
+  const hasActions = hasFilters || hasGroup || hasScope || hasSort || hasView;
   const hasPaginationDock = summary != null || pagination != null;
 
   return (

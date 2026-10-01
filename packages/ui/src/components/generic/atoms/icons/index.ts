@@ -9,9 +9,12 @@ export { Grid2Icon } from "./Grid2Icon.js";
 export { Grid3Icon } from "./Grid3Icon.js";
 export { Grid4Icon } from "./Grid4Icon.js";
 export { ListIcon } from "./ListIcon.js";
+export { GroupIcon } from "./GroupIcon.js";
 export { GroupFlatIcon } from "./GroupFlatIcon.js";
 export { GroupTypeIcon } from "./GroupTypeIcon.js";
 export { ChevronDownIcon } from "./ChevronDownIcon.js";
+export { ChevronLeftIcon } from "./ChevronLeftIcon.js";
+export { ChevronRightIcon } from "./ChevronRightIcon.js";
 export { YouTubeIcon } from "./YouTubeIcon.js";
 export {
   PowertrainCombustionIcon,

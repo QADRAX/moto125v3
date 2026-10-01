@@ -32,6 +32,7 @@ export function SortMenu({
   return (
     <Menu
       aria-label={label}
+      exclusiveId="sort"
       placement={placement}
       align="right"
       size="sm"
@@ -68,20 +69,23 @@ export function SortMenu({
             <Text
               component="span"
               variant="meta"
+              tone={selectedOpt ? "primary" : undefined}
               shrink={0}
               opacity={selectedOpt ? "full" : "none"}
               aria-hidden
+              mb="none"
             >
               ✓
             </Text>
             <Text
               component="span"
               variant="label"
-              weight="bold"
+              weight="medium"
               truncate
               grow
               minWidthZero
-              tone="inherit"
+              tone="heading"
+              mb="none"
             >
               {opt.label}
             </Text>
@@ -89,8 +93,8 @@ export function SortMenu({
               <Text
                 component="span"
                 variant="meta"
+                tone={selectedOpt ? "primary" : "muted"}
                 shrink={0}
-                opacity="muted"
                 aria-hidden
               >
                 {dir === "asc" ? "↑" : "↓"}

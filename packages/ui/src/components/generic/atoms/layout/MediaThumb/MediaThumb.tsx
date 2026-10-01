@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { cn } from "../../../../../utils/cn.js";
 import {
   mediaThumbImageVariants,
@@ -5,48 +6,48 @@ import {
 } from "./MediaThumb.variants.js";
 import type { MediaThumbProps } from "./MediaThumb.type.js";
 
-/** Square moto photo (cover). */
-const PHOTO_PX = { sm: 64, md: 80, lg: 112 } as const;
-
-/** Landscape article cover (cover). */
-const COVER_PX = {
-  sm: { w: 96, h: 56 },
-  md: { w: 128, h: 80 },
-  lg: { w: 176, h: 112 },
-} as const;
-
-/** Transparent brand/class/type logo (contain). */
-const LOGO_PX = {
-  sm: { w: 64, h: 48 },
-  md: { w: 96, h: 64 },
-  lg: { w: 128, h: 80 },
+/**
+ * Shared outer box for every list thumb (moto / brand / taxonomy / article).
+ * Same footprint; `logo` uses contain, photo/cover use cover.
+ * Width clamps with viewport so rows stay readable on narrow screens.
+ */
+const LIST_PX = {
+  sm: {
+    w: 88,
+    h: 66,
+    cssW: "clamp(4.5rem, 18vw, 5.5rem)",
+  },
+  md: {
+    w: 112,
+    h: 84,
+    cssW: "clamp(5.5rem, 20vw, 7rem)",
+  },
+  lg: {
+    w: 144,
+    h: 108,
+    cssW: "clamp(6.5rem, 22vw, 9rem)",
+  },
 } as const;
 
 /**
- * Fixed-size list thumbnail.
- * Forces explicit pixel box so img cover/contain never collapses or misaligns.
+ * Fixed-aspect list thumbnail.
+ * All variants share the same box size so catalog list rows align.
  */
 export function MediaThumb({
   src,
   alt,
-  size = "sm",
+  size = "md",
   variant = "photo",
-  rounded = true,
+  rounded = false,
   loading = "lazy",
 }: MediaThumbProps) {
-  const dims =
-    variant === "logo"
-      ? LOGO_PX[size]
-      : variant === "cover"
-        ? COVER_PX[size]
-        : { w: PHOTO_PX[size], h: PHOTO_PX[size] };
-
+  const dims = LIST_PX[size];
   const fit = variant === "logo" ? "contain" : "cover";
-  const boxStyle = {
-    width: dims.w,
-    height: dims.h,
-    minWidth: dims.w,
-    minHeight: dims.h,
+  const boxStyle: CSSProperties = {
+    width: dims.cssW,
+    aspectRatio: "4 / 3",
+    height: "auto",
+    minWidth: "4.5rem",
   };
 
   if (!src) {

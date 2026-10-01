@@ -47,7 +47,7 @@ export function TaxonomyListItem({
         group
         aria-label={`${name} — ${countLabel}`}
       >
-        <Stack direction="row" align="center" gap="sm">
+        <Stack direction="row" align="center" gap="sm" minWidthZero>
           <MediaThumb
             src={imageUrl}
             alt={name}
@@ -62,12 +62,18 @@ export function TaxonomyListItem({
             grow
             minWidthZero
           >
-            <Heading level={3} appearance="card" lineClamp={2}>
-              <Text component="span" textUnderline="hover">
+            <Heading
+              level={3}
+              appearance="listTitle"
+              truncate
+              minWidthZero
+              title={name}
+            >
+              <Text component="span" textUnderline="hover" tone="inherit" mb="none">
                 {name}
               </Text>
             </Heading>
-            <Text component="p" variant="meta" mt="xs" opacity="muted">
+            <Text component="p" variant="listMeta" mt="xs" truncate mb="none">
               {meta}
             </Text>
           </Stack>

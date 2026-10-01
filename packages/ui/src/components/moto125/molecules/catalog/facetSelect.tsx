@@ -24,16 +24,15 @@ export function mapFacetSelectOptions(
     label: o.label,
     disabled: o.count === 0,
     meta: o.meta ?? o.count,
-    startAdornment:
-      iconsOn && (o.iconUrl || powertrainIcons) ? (
-        <FacetIcon
-          iconUrl={o.iconUrl}
-          powertrainValue={powertrainIcons ? o.value : undefined}
-          label={o.label}
-          size="lg"
-          variant={powertrainIcons ? "tile" : iconVariant}
-        />
-      ) : undefined,
+    startAdornment: iconsOn ? (
+      <FacetIcon
+        iconUrl={o.iconUrl}
+        powertrainValue={powertrainIcons ? o.value : undefined}
+        label={o.label}
+        size="sm"
+        variant={powertrainIcons ? "tile" : iconVariant}
+      />
+    ) : undefined,
   }));
 }
 

@@ -125,8 +125,8 @@ export function MediaCard({
     return (
       <CatalogCardShell>
         <CardActionArea href={item.href} aria-label={item.title}>
-          <Stack direction="column" gap="none" height="full">
-            <CardMedia style={{ height: 128 }}>
+          <Stack direction="column" gap="none" height="full" minWidthZero>
+            <CardMedia aspectRatio="video" sx={{ minWidth: 0 }}>
               <Stack
                 direction="row"
                 align="center"
@@ -134,6 +134,7 @@ export function MediaCard({
                 height="full"
                 width="full"
                 gap="none"
+                minWidthZero
               >
                 {item.imageUrl ? (
                   <Image
@@ -164,8 +165,10 @@ export function MediaCard({
                 appearance="cardLogoTitle"
                 component="span"
                 truncate
+                minWidthZero
                 leading="none"
                 tone="inherit"
+                title={item.title}
               >
                 {item.title}
               </Heading>

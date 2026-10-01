@@ -276,9 +276,12 @@ export {
   Grid3Icon,
   Grid4Icon,
   ListIcon,
+  GroupIcon,
   GroupFlatIcon,
   GroupTypeIcon,
   ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   YouTubeIcon,
   PowertrainCombustionIcon,
   PowertrainElectricIcon,
@@ -350,6 +353,14 @@ export type {
   MenuOwnProps,
 } from "./molecules/navigation/Menu/Menu.type.js";
 
+export { MenuSubmenu } from "./molecules/navigation/MenuSubmenu/MenuSubmenu.js";
+export type {
+  MenuSubmenuProps,
+  MenuSubmenuOwnProps,
+  MenuSubmenuOption,
+  MenuSubmenuLabels,
+} from "./molecules/navigation/MenuSubmenu/MenuSubmenu.type.js";
+
 export { Markdown } from "./organisms/content/Markdown/Markdown.js";
 export type { MarkdownProps } from "./organisms/content/Markdown/Markdown.type.js";
 export {
@@ -382,8 +393,11 @@ export {
   PAGINATION_DOCK_OFFSET,
 } from "./molecules/layout/PageFrame/PageFrame.constants.js";
 
-export { FilterPanelControl } from "./molecules/forms/FilterPanelControl/FilterPanelControl.js";
-export type { FilterPanelControlProps } from "./molecules/forms/FilterPanelControl/FilterPanelControl.type.js";
+export { FilterMenu } from "./molecules/forms/FilterMenu/FilterMenu.js";
+export type {
+  FilterMenuProps,
+  FilterMenuOwnProps,
+} from "./molecules/forms/FilterMenu/FilterMenu.type.js";
 
 export { PaginationDock } from "./molecules/navigation/PaginationDock/PaginationDock.js";
 export type { PaginationDockProps } from "./molecules/navigation/PaginationDock/PaginationDock.type.js";

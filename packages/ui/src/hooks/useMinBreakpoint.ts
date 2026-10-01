@@ -1,4 +1,4 @@
-﻿import * as React from "react";
+import * as React from "react";
 
 const BP_PX = {
   sm: 640,
@@ -9,6 +9,12 @@ const BP_PX = {
 export type MinBreakpoint = keyof typeof BP_PX;
 
 function subscribeViewport(onChange: () => void) {
+  if (typeof ResizeObserver === "undefined") {
+    window.addEventListener("resize", onChange);
+    return () => {
+      window.removeEventListener("resize", onChange);
+    };
+  }
   const ro = new ResizeObserver(onChange);
   ro.observe(document.documentElement);
   window.addEventListener("resize", onChange);

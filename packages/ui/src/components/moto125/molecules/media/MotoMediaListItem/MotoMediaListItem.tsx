@@ -46,7 +46,7 @@ export function MotoMediaListItem({ moto, hrefQuery }: MotoMediaListItemProps) {
         transition="colors"
         group
       >
-        <Stack direction="row" align="center" gap="sm">
+        <Stack direction="row" align="center" gap="sm" minWidthZero>
           <MediaThumb
             src={imageUrl}
             alt={image?.alternativeText ?? title}
@@ -61,21 +61,19 @@ export function MotoMediaListItem({ moto, hrefQuery }: MotoMediaListItemProps) {
             grow
             minWidthZero
           >
-            <Heading level={3} appearance="card" lineClamp={2} minWidthZero>
-              <Text component="span" textUnderline="hover">
-                <Text component="span" weight="semibold" mb="none">
-                  {brandModel || model}
-                </Text>
-                {year != null ? (
-                  <Text component="span" weight="normal" mb="none">
-                    {" "}
-                    {year}
-                  </Text>
-                ) : null}
+            <Heading
+              level={3}
+              appearance="listTitle"
+              truncate
+              minWidthZero
+              title={title}
+            >
+              <Text component="span" textUnderline="hover" tone="inherit" mb="none">
+                {title}
               </Text>
             </Heading>
             {metaParts.length > 0 ? (
-              <Text component="p" variant="meta" mt="xs" opacity="muted">
+              <Text component="p" variant="listMeta" mt="xs" truncate mb="none">
                 {metaParts.join(" · ")}
               </Text>
             ) : null}

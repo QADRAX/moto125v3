@@ -21,7 +21,12 @@ export type BrowseLayoutProps = {
   toolbar?: React.ReactNode;
   search?: React.ReactNode;
   filters?: React.ReactNode;
-  /** Optional scope switcher (e.g. article type menu), leftmost action. */
+  /**
+   * Optional grouping control (e.g. brand detail flat vs by type).
+   * Rendered as the rightmost dock action.
+   */
+  group?: React.ReactNode;
+  /** Optional scope switcher (e.g. article type menu). */
   scope?: React.ReactNode;
   sort?: React.ReactNode;
   view?: React.ReactNode;

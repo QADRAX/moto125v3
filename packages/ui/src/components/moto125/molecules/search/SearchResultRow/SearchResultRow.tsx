@@ -18,6 +18,11 @@ export function SearchResultRow({
   const title = article.title || article.slug;
   const date =
     article.publicationDate || article.publishedAt || article.createdAt;
+  const typeLabel = article.articleType?.name?.trim() || null;
+  const dateLabel = date
+    ? new Date(date).toLocaleDateString("es-ES")
+    : null;
+  const metaParts = [typeLabel, dateLabel].filter(Boolean);
 
   return (
     <ListItem>
@@ -29,16 +34,22 @@ export function SearchResultRow({
           transition="colors"
           group
         >
-          <Stack direction="row" gap="md">
+          <Stack direction="row" align="center" gap="sm" minWidthZero>
             <MediaThumb
               src={cover}
               alt={title}
-              size="sm"
+              size="md"
               variant="cover"
               rounded={false}
             />
-            <Stack direction="column" minWidthZero>
-              <Heading level={2} appearance="card">
+            <Stack direction="column" gap="none" grow minWidthZero>
+              <Heading
+                level={2}
+                appearance="listTitle"
+                truncate
+                minWidthZero
+                title={title}
+              >
                 {title}
               </Heading>
               {snippetHtml ? (
@@ -46,14 +57,15 @@ export function SearchResultRow({
                   component="p"
                   variant="caption"
                   mt="xs"
-                  lineClamp={3}
+                  lineClamp={2}
                   opacity="muted"
+                  mb="none"
                   dangerouslySetInnerHTML={{ __html: snippetHtml }}
                 />
               ) : null}
-              {date ? (
-                <Text component="p" variant="meta" mt="xs">
-                  {new Date(date).toLocaleDateString("es-ES")}
+              {metaParts.length > 0 ? (
+                <Text component="p" variant="listMeta" mt="xs" truncate mb="none">
+                  {metaParts.join(" · ")}
                 </Text>
               ) : null}
             </Stack>

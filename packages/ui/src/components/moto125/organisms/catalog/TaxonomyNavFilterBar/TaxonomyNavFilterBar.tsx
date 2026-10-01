@@ -17,15 +17,13 @@ import {
 import { resolveQueryPowertrain } from "../../../../../utils/catalog/filterMotos.js";
 import { motoCatalogHref } from "../../../../../utils/catalog/searchParams.js";
 import { taxonomyAsMotoQuery } from "../../../../../utils/catalog/taxonomyNav.js";
-import { Select } from "../../../../generic/molecules/forms/Select/Select.js";
-import { facetTriggerStart, mapFacetSelectOptions } from "../../../molecules/catalog/facetSelect.js";
+import { FilterMenu } from "../../../../generic/molecules/forms/FilterMenu/FilterMenu.js";
+import { MenuSubmenu } from "../../../../generic/molecules/navigation/MenuSubmenu/MenuSubmenu.js";
+import { MenuOption } from "../../../../generic/atoms/navigation/MenuOption/MenuOption.js";
+import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { mapFacetSelectOptions } from "../../../molecules/catalog/facetSelect.js";
 import { FilterBarPanel } from "../../../molecules/catalog/FilterBarPanel/FilterBarPanel.js";
 import { MOTO125_FILTER_STICKY_TOP } from "../../../molecules/catalog/FilterBarPanel/FilterBarPanel.constants.js";
-import { FilterField } from "../../../molecules/catalog/FilterField/FilterField.js";
-import { FilterClearButton } from "../../../molecules/catalog/FilterClearButton/FilterClearButton.js";
-import { MenuTrigger } from "../../../../generic/atoms/navigation/MenuTrigger/MenuTrigger.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 
 /** @deprecated `search` treated as facets (no text filter). */
 export type TaxonomyNavFilterBarVariant = "full" | "search" | "facets";
@@ -38,11 +36,11 @@ export type TaxonomyNavFilterBarProps = {
   pathname?: string;
   embedded?: boolean;
   variant?: TaxonomyNavFilterBarVariant;
-  /** Dropdown opens above (`top`) or below (`bottom`, default). */
+  /** @deprecated Unused — submenu placement is owned by MenuSubmenu. */
   menuPlacement?: "top" | "bottom";
 };
 
-/** Compact taxonomy nav facets (no free-text search). */
+/** Compact taxonomy nav facets as nested MenuSubmenu items. */
 export function TaxonomyNavFilterBar({
   query,
   facets,
@@ -51,7 +49,6 @@ export function TaxonomyNavFilterBar({
   pathname = "",
   embedded = false,
   variant = "full",
-  menuPlacement = "bottom",
 }: TaxonomyNavFilterBarProps) {
   const m = useUiMessages();
   const { navigate } = useUi();
@@ -83,111 +80,135 @@ export function TaxonomyNavFilterBar({
     }
   };
 
-  return (
-    <FilterBarPanel
-      {...(embedded
-        ? { embedded: true as const }
-        : { stickyTop: MOTO125_FILTER_STICKY_TOP })}
-      aria-label={m.catalog.filtersAria}
-    >
-      {" "}
-      <Stack gap="sm">
-        <MenuTrigger
-          active={histOn}
-          title={m.catalog.showDiscontinued}
-          aria-pressed={histOn}
-          aria-label={m.catalog.showDiscontinued}
-          onClick={() =>
-            apply({
-              includeActive: true,
-              includeHistorical: !histOn,
-            })
-          }
+  const facetLabels = {
+    searchPlaceholder: m.catalog.facetSearchPlaceholder,
+    searchEmpty: m.catalog.facetSearchEmpty,
+    selectedCount: m.catalog.selectedCount,
+    back: m.common.close,
+  };
+
+  const body = (
+    <>
+      <MenuOption
+        selected={histOn}
+        density="compact"
+        onClick={() =>
+          apply({
+            includeActive: true,
+            includeHistorical: !histOn,
+          })
+        }
+      >
+        <Text
+          component="span"
+          variant="meta"
+          shrink={0}
+          opacity={histOn ? "full" : "none"}
+          aria-hidden
+        >
+          ✓
+        </Text>
+        <Text
+          component="span"
+          variant="label"
+          weight="medium"
+          truncate
+          grow
+          minWidthZero
+          tone="inherit"
         >
           {m.catalog.showDiscontinued}
-        </MenuTrigger>
+        </Text>
+      </MenuOption>
 
-        {facets.marcas.length > 0 ? (
-          <FilterField label={m.catalog.facetMarca}>
-            <Select
-              label={m.catalog.facetMarca}
-              options={mapFacetSelectOptions(facets.marcas, {
-                showIcons: true,
-                iconVariant: "plain",
-              })}
-              value={query.marcas}
-              multiple
-              searchable
-              fullWidth
-              triggerLayout="full"
-              placement={menuPlacement}
-              labels={{
-                openAria: m.catalog.openFacet,
-                selectedCount: m.catalog.selectedCount,
-                searchPlaceholder: m.catalog.facetSearchPlaceholder,
-                searchEmpty: m.catalog.facetSearchEmpty,
-              }}
-              renderTriggerStart={() =>
-                facetTriggerStart(facets.marcas, query.marcas, {
-                  showIcons: true,
-                  iconVariant: "plain",
-                })
-              }
-              onChange={(marcas) =>
-                apply({
-                  marcas: Array.isArray(marcas) ? marcas : undefined,
-                })
-              }
-            />
-          </FilterField>
-        ) : null}
-        {facets.powertrain.length > 0 ? (
-          <FilterField label={m.catalog.facetEngine}>
-            <Select
-              label={m.catalog.facetEngine}
-              options={mapFacetSelectOptions(facets.powertrain, {
-                powertrainIcons: true,
-              })}
-              value={powertrain}
-              multiple
-              fullWidth
-              triggerLayout="full"
-              placement={menuPlacement}
-              labels={{
-                openAria: m.catalog.openFacet,
-                selectedCount: m.catalog.selectedCount,
-              }}
-              renderTriggerStart={() =>
-                facetTriggerStart(facets.powertrain, powertrain, {
-                  powertrainIcons: true,
-                })
-              }
-              onChange={(vals) =>
-                apply({
-                  powertrain: Array.isArray(vals) ? vals : undefined,
-                  normativa: undefined,
-                  engineType: undefined,
-                })
-              }
-            />
-          </FilterField>
-        ) : null}
+      {facets.marcas.length > 0 ? (
+        <MenuSubmenu
+          id="marcas"
+          label={m.catalog.facetMarca}
+          options={mapFacetSelectOptions(facets.marcas, {
+            showIcons: true,
+            iconVariant: "plain",
+          })}
+          value={query.marcas}
+          multiple
+          searchable
+          labels={facetLabels}
+          onChange={(marcas) =>
+            apply({
+              marcas: Array.isArray(marcas) ? marcas : undefined,
+            })
+          }
+        />
+      ) : null}
+      {facets.powertrain.length > 0 ? (
+        <MenuSubmenu
+          id="powertrain"
+          label={m.catalog.facetEngine}
+          options={mapFacetSelectOptions(facets.powertrain, {
+            powertrainIcons: true,
+          })}
+          value={powertrain}
+          multiple
+          labels={facetLabels}
+          onChange={(vals) =>
+            apply({
+              powertrain: Array.isArray(vals) ? vals : undefined,
+              normativa: undefined,
+              engineType: undefined,
+            })
+          }
+        />
+      ) : null}
 
-        {hasActiveTaxonomyNavFilters(query) ? (
-          <FilterClearButton type="button" onClick={navigateClear}>
+      {hasActiveTaxonomyNavFilters(query) ? (
+        <MenuOption density="compact" onClick={navigateClear}>
+          <Text
+            component="span"
+            variant="label"
+            weight="medium"
+            truncate
+            grow
+            minWidthZero
+            tone="inherit"
+          >
             {m.catalog.clearFilters}
-          </FilterClearButton>
-        ) : null}
-
-        {variant === "full" && !embedded ? (
-          <Text component="p" variant="caption" opacity="muted" mb="none">
-            {formatMessage(m.catalog.resultCountTaxonomy, {
-              count: optionCount,
-              motos: facets.resultCount,
-            })}
           </Text>
-        ) : null}
-      </Stack>
+        </MenuOption>
+      ) : null}
+
+      {variant === "full" && !embedded ? (
+        <Text
+          component="div"
+          variant="caption"
+          opacity="muted"
+          px="md"
+          py="sm"
+          mb="none"
+          role="presentation"
+        >
+          {formatMessage(m.catalog.resultCountTaxonomy, {
+            count: optionCount,
+            motos: facets.resultCount,
+          })}
+        </Text>
+      ) : null}
+    </>
+  );
+
+  if (embedded) {
+    return (
+      <FilterBarPanel embedded aria-label={m.catalog.filtersAria}>
+        {body}
+      </FilterBarPanel>
+    );
+  }
+
+  return (
+    <FilterBarPanel
+      stickyTop={MOTO125_FILTER_STICKY_TOP}
+      aria-label={m.catalog.filtersAria}
+    >
+      <FilterMenu label={m.catalog.filtersToggle}>{body}</FilterMenu>
     </FilterBarPanel>
   );
 }

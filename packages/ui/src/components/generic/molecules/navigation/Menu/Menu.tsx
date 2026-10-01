@@ -1,22 +1,25 @@
 "use client";
 
-import type * as React from "react";
+import * as React from "react";
 import { IconButton } from "../../../atoms/actions/IconButton/IconButton.js";
 import { useSlots } from "../../../../../types/useSlots.js";
+import {
+  MenuNestingProvider,
+  useMenuNesting,
+} from "../../../../../hooks/useMenuNesting.js";
 import { useMenuState } from "./Menu.hooks.js";
 import { menuStyles } from "./Menu.styles.js";
 import type { MenuProps } from "./Menu.type.js";
 
 /**
- * Anchored menu list (MUI-like Menu). Composes dismiss + surface; children are menu items.
- * Does not re-export Popover slots (no drill-down).
+ * Anchored menu list (MUI-like Menu).
+ * Surfaces are fixed under the trigger, flush-right, growing left + down.
  */
 export function Menu({
   open,
   defaultOpen,
   onOpenChange,
-  placement = "bottom",
-  align = "left",
+  exclusiveId,
   size = "md",
   closeOnSelect = true,
   triggerVariant = "iconButton",
@@ -28,7 +31,13 @@ export function Menu({
   slots,
   slotProps,
 }: MenuProps) {
-  const state = useMenuState({ open, defaultOpen, onOpenChange });
+  const state = useMenuState({
+    open,
+    defaultOpen,
+    onOpenChange,
+    exclusiveId,
+  });
+  const showSurface = state.presence.mounted && state.anchor != null;
   const slot = useSlots(menuStyles, {
     slots: {
       ...(triggerVariant === "iconButton" ? { trigger: IconButton } : null),
@@ -50,11 +59,29 @@ export function Menu({
         sx: { color: "heading", overflow: "visible" },
       },
       surface: {
-        placement,
-        align,
+        placement: "anchored" as const,
         size,
         role: "menu",
         "aria-label": ariaLabel,
+        "data-menu-axis": "y",
+        "data-state": state.presence.state,
+        style: state.anchor
+          ? {
+              top: state.anchor.top,
+              right: state.anchor.right,
+              left: "auto",
+              width: state.anchor.width,
+              maxHeight: state.anchor.maxHeight,
+              zIndex: 70,
+              // Fixed box: clip (no scrollbars). Nested flyouts portal out.
+              overflow: "hidden",
+            }
+          : undefined,
+      },
+      list: {
+        style: state.anchor
+          ? { maxHeight: state.anchor.maxHeight, overflow: "hidden" }
+          : undefined,
       },
     },
   });
@@ -62,25 +89,51 @@ export function Menu({
   return (
     <slot.root.Component {...slot.root.props} ref={state.rootRef}>
       <slot.trigger.Component {...slot.trigger.props} />
-      {state.open ? (
-        <slot.surface.Component
-          {...slot.surface.props}
-          onClick={
-            closeOnSelect
-              ? (e: React.MouseEvent) => {
-                  const t = e.target as HTMLElement | null;
-                  if (t?.closest?.('[role="menuitem"], [role="option"]')) {
+      {showSurface ? (
+        <MenuNestingProvider
+          closeRoot={state.close}
+          escapeHandlerRef={state.escapeHandlerRef}
+        >
+          <MenuNestingBridge closeNestedThenRef={state.closeNestedThenRef} />
+          <slot.surface.Component
+            {...slot.surface.props}
+            onClick={
+              closeOnSelect
+                ? (e: React.MouseEvent) => {
+                    const t = e.target as HTMLElement | null;
+                    if (
+                      !t?.closest?.('[role="menuitem"], [role="option"]')
+                    ) {
+                      return;
+                    }
+                    if (t.closest?.('[aria-haspopup="menu"]')) return;
                     state.close();
                   }
-                }
-              : undefined
-          }
-        >
-          <slot.list.Component {...slot.list.props}>
-            {children}
-          </slot.list.Component>
-        </slot.surface.Component>
+                : undefined
+            }
+          >
+            <slot.list.Component {...slot.list.props}>
+              {children}
+            </slot.list.Component>
+          </slot.surface.Component>
+        </MenuNestingProvider>
       ) : null}
     </slot.root.Component>
   );
+}
+
+function MenuNestingBridge({
+  closeNestedThenRef,
+}: {
+  closeNestedThenRef: React.MutableRefObject<(then: () => void) => void>;
+}) {
+  const nesting = useMenuNesting();
+  React.useEffect(() => {
+    if (!nesting) return;
+    closeNestedThenRef.current = nesting.closeNestedThen;
+    return () => {
+      closeNestedThenRef.current = (then) => then();
+    };
+  }, [nesting, closeNestedThenRef]);
+  return null;
 }

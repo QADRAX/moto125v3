@@ -32,6 +32,6 @@ export type CatalogBrowseViewConfig = {
   options: CatalogViewOption[];
   onChange: (value: string) => void;
   defaultValue?: string;
-  /** e.g. brand grouping — rendered under a section divider. */
+  /** @deprecated Prefer dedicated `GroupMenu` via BrowseLayout `group` slot. */
   secondary?: CatalogBrowseViewSecondary;
 };

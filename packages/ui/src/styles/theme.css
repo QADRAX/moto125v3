@@ -381,6 +381,75 @@
     display: none;
   }
 
+  /** Square primary scrollbar for dock menus / submenu lists. */
+  [data-menu-scroll] {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) transparent;
+  }
+
+  [data-menu-scroll]::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  [data-menu-scroll]::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  [data-menu-scroll]::-webkit-scrollbar-thumb {
+    background-color: var(--color-primary);
+    border-radius: 0;
+  }
+
+  [data-menu-scroll]::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /**
+   * Menu presence motion:
+   * - parents (`data-menu-axis=y`): vertical scale from the top-right
+   * - nested (`data-menu-axis=x`): horizontal scale from the parent edge
+   */
+  [data-menu-axis="y"] {
+    transform-origin: top right;
+    transition:
+      opacity 200ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+      transform 200ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  [data-menu-axis="y"][data-state="closed"] {
+    opacity: 0;
+    transform: scaleY(0.92);
+    pointer-events: none;
+  }
+
+  [data-menu-axis="y"][data-state="open"] {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  [data-menu-axis="x"] {
+    transform-origin: right top;
+    transition:
+      opacity 200ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+      transform 200ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  [data-menu-axis="x"][data-flyout="right"] {
+    transform-origin: left top;
+  }
+
+  [data-menu-axis="x"][data-state="closed"] {
+    opacity: 0;
+    transform: scaleX(0.92);
+    pointer-events: none;
+  }
+
+  [data-menu-axis="x"][data-state="open"] {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
   .cursor-grab {
     cursor: grab;
   }

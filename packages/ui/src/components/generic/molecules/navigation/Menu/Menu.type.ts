@@ -7,6 +7,11 @@ export type MenuOwnProps = {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /**
+   * When set under `ExclusiveOpenProvider`, opening this menu closes siblings
+   * with other exclusive ids.
+   */
+  exclusiveId?: string;
   placement?: MenuSurfaceOwnProps["placement"];
   align?: MenuSurfaceOwnProps["align"];
   size?: MenuSurfaceOwnProps["size"];

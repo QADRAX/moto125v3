@@ -14,6 +14,11 @@ export type UseDismissableMenuOptions = {
   onEscape?: (event: KeyboardEvent) => boolean;
   /** Fires after the menu transitions to closed (outside click, Escape, or `close()`). */
   onClose?: () => void;
+  /**
+   * When false, skip document listeners (outside click / Escape / resize).
+   * Caller owns dismiss — used by Menu for ordered child→parent close.
+   */
+  bindDismiss?: boolean;
 };
 
 export type UseDismissableMenuResult = {
@@ -37,6 +42,7 @@ export function useDismissableMenu(
     onOpenChange,
     onEscape,
     onClose,
+    bindDismiss = true,
   } = options;
 
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen);
@@ -74,7 +80,7 @@ export function useDismissableMenu(
   }, [setOpen]);
 
   React.useEffect(() => {
-    if (!open) return;
+    if (!open || !bindDismiss) return;
     const onDoc = (e: MouseEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) close();
     };
@@ -83,13 +89,18 @@ export function useDismissableMenu(
       if (onEscapeRef.current?.(e)) return;
       close();
     };
+    const onResize = () => {
+      close();
+    };
     document.addEventListener("mousedown", onDoc);
     document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
     return () => {
       document.removeEventListener("mousedown", onDoc);
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
     };
-  }, [open, close]);
+  }, [open, close, bindDismiss]);
 
   return { open, setOpen, rootRef, close, toggle };
 }

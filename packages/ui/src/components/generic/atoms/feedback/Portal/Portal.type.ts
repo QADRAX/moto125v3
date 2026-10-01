@@ -6,6 +6,8 @@ export type PortalOwnProps = {
   children: React.ReactNode;
   /** Target mount node; defaults to `document.body` after client mount. */
   container?: Element | DocumentFragment | null;
+  /** When true, render children in place (no portal). Useful for drill-in menus. */
+  disabled?: boolean;
 };
 
 /** @alias {@link PortalOwnProps} */

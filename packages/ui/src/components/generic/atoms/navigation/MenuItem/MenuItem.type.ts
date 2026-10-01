@@ -22,6 +22,9 @@ export type MenuItemOwnProps = {
   role?: string;
   /** ARIA selected for listbox options. */
   "aria-selected"?: boolean;
+  "aria-expanded"?: boolean;
+  "aria-haspopup"?: boolean | "menu" | "listbox" | "true" | "false";
+  "aria-label"?: string;
   type?: "button" | "submit" | "reset";
   onClick?: React.MouseEventHandler;
 };

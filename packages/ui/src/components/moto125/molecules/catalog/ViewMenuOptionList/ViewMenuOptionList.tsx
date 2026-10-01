@@ -22,7 +22,7 @@ export function ViewMenuOptionList({
           <MenuOption
             key={opt.value}
             selected={selected}
-            density="option"
+            density="compact"
             onClick={() => onChange(opt.value)}
           >
             <Box
@@ -30,18 +30,21 @@ export function ViewMenuOptionList({
               display="inlineFlex"
               width="2xs"
               height="2xs"
+              color={selected ? "primary" : undefined}
               opacity={selected ? "full" : "muted"}
               aria-hidden
             >
               <Icon size={VIEW_MENU_OPTION_ICON_SIZE} />
             </Box>
-            <Box minWidthZero grow>
+            <Box minWidthZero grow overflow="hidden">
               <Text
                 component="span"
                 variant="label"
-                weight="bold"
-                tone="inherit"
+                weight="medium"
+                tone="heading"
                 display="block"
+                truncate
+                mb="none"
               >
                 {opt.label}
               </Text>
@@ -49,11 +52,12 @@ export function ViewMenuOptionList({
                 <Text
                   component="span"
                   variant="meta"
-                  tone="inherit"
+                  tone="muted"
                   display="block"
                   mt="xs"
-                  opacity="muted"
                   textTransform="normalCase"
+                  truncate
+                  mb="none"
                 >
                   {opt.description}
                 </Text>
@@ -62,9 +66,11 @@ export function ViewMenuOptionList({
             <Text
               component="span"
               variant="meta"
+              tone={selected ? "primary" : undefined}
               shrink={0}
               opacity={selected ? "full" : "none"}
               aria-hidden
+              mb="none"
             >
               ✓
             </Text>

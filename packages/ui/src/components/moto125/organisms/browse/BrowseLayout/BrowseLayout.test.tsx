@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import userEvent from "@testing-library/user-event";
-import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
+import { renderWithUi, screen, waitFor } from "@/__test__/renderWithUi.js";
 import { BrowseLayout } from "./BrowseLayout.js";
 import { SiteLayout } from "../../site/SiteLayout/SiteLayout.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import { normalizeCatalogBreadcrumbs } from "../../../../../utils/catalog/breadcrumbs.js";
+import { MENU_MOTION_MS } from "../../../../generic/molecules/navigation/Menu/Menu.constants.js";
 
 describe("normalizeCatalogBreadcrumbs", () => {
   it("strips Inicio / home", () => {
@@ -91,7 +92,7 @@ describe("BrowseLayout", () => {
     expect(onView).toHaveBeenCalledWith("list");
   });
 
-  it("opens facet panel from chrome", async () => {
+  it("opens filter menu from chrome", async () => {
     const user = userEvent.setup();
     renderWithUi(
       <BrowseLayout
@@ -104,8 +105,42 @@ describe("BrowseLayout", () => {
     );
 
     await user.click(screen.getByRole("button", { name: /filtros|filters/i }));
-    const panel = document.querySelector("[data-filter-panel]");
-    expect(panel?.hasAttribute("hidden")).toBe(false);
+    expect(screen.getByRole("menu")).toBeTruthy();
+    expect(screen.getByText("Panel facets")).toBeTruthy();
+  });
+
+  it("closes sort when opening filters (exclusive open)", async () => {
+    const user = userEvent.setup();
+    renderWithUi(
+      <BrowseLayout
+        title="Marcas"
+        filters={<div>Panel facets</div>}
+        sort={
+          <SortMenu
+            label="Sort"
+            value="default"
+            options={[
+              { value: "default", label: "Popularidad" },
+              { value: "name", label: "Nombre" },
+            ]}
+            onChange={() => undefined}
+          />
+        }
+      >
+        <p>grid</p>
+      </BrowseLayout>,
+    );
+
+    await user.click(screen.getByRole("button", { name: /sort/i }));
+    expect(screen.getByRole("option", { name: /popularidad/i })).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: /filtros|filters/i }));
+    await waitFor(
+      () => {
+        expect(screen.queryByRole("option", { name: /popularidad/i })).toBeNull();
+        expect(screen.getByText("Panel facets")).toBeTruthy();
+      },
+      { timeout: MENU_MOTION_MS * 2 + 100 },
+    );
   });
 
   it("renders site footer with top chrome", () => {

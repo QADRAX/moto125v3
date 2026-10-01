@@ -19,7 +19,9 @@ export function CatalogCardMediaBadge({
         weight="semibold"
         leading="none"
         truncate
+        minWidthZero
         display="block"
+        title={typeof children === "string" ? children : undefined}
       >
         {children}
       </Text>

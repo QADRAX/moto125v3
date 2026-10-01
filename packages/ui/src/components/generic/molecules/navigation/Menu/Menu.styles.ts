@@ -34,6 +34,9 @@ export const menuSlotPropsDefaults = {
     direction: "column" as const,
     gap: "none" as const,
     role: "none" as const,
+    overflow: "hidden" as const,
+    minWidthZero: true,
+    width: "full" as const,
   },
 } satisfies SlotPropsOf<MenuSlotMap>;
 

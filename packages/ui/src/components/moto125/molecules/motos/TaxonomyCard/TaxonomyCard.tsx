@@ -35,8 +35,8 @@ export function TaxonomyCard({
   return (
     <CatalogCardShell>
       <CardActionArea href={href} aria-label={`${name} — ${countLabel}`}>
-        <Stack direction="column" gap="none" height="full">
-          <CardMedia aspectRatio="wide">
+        <Stack direction="column" gap="none" height="full" minWidthZero>
+          <CardMedia aspectRatio="video" sx={{ minWidth: 0 }}>
             <Stack
               direction="row"
               align="center"
@@ -44,6 +44,7 @@ export function TaxonomyCard({
               height="full"
               width="full"
               gap="none"
+              minWidthZero
             >
               <CatalogCardMediaBadge>{countLabel}</CatalogCardMediaBadge>
               {imageUrl ? (
@@ -66,9 +67,10 @@ export function TaxonomyCard({
               appearance="cardLogoTitle"
               component="span"
               truncate
+              minWidthZero
               leading="none"
               tone="inherit"
-              title={footer}
+              title={name}
             >
               {name}
             </Heading>

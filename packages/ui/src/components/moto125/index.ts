@@ -230,6 +230,9 @@ export {
   ARTICLE_TYPE_MENU_ICON_SIZE,
 } from "./molecules/catalog/ArticleTypeMenu/ArticleTypeMenu.constants.js";
 
+export { GroupMenu } from "./molecules/catalog/GroupMenu/GroupMenu.js";
+export type { GroupMenuProps } from "./molecules/catalog/GroupMenu/GroupMenu.type.js";
+
 export { ArticlesListView } from "./organisms/article/ArticlesListView/ArticlesListView.js";
 export type { ArticlesListViewProps } from "./organisms/article/ArticlesListView/ArticlesListView.type.js";
 
