@@ -23,7 +23,7 @@ function countHistoricalBadge(query: {
   return 0;
 }
 
-/** Count discrete facet selections for CatalogBrowseLayout filters badge. */
+/** Count discrete facet selections for BrowseLayout filters badge. */
 export function countMotoFiltersBadge(query: MotoCatalogQuery): number {
   let n = 0;
   n += query.marcas?.length ?? 0;

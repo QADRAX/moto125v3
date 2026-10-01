@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
+import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { BrandMotoSections } from "../../../molecules/brand/BrandMotoSections/BrandMotoSections.js";
 import { MotoCatalogFilterBar } from "../../../molecules/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
@@ -11,6 +11,7 @@ import {
   useUi,
   useUiMessages,
 } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { useBrowseQueryState } from "../../../../../hooks/useBrowseQueryState.js";
 import { formatMessage } from "../../../../../messages/merge.js";
 import { buildMotoFacetOptions } from "../../../../../utils/catalog/facets.js";
 import { buildCatalogIconIndex } from "../../../../../utils/catalog/catalogIcons.js";
@@ -45,29 +46,20 @@ export function BrandView({
 }: BrandViewProps) {
   const m = useUiMessages();
   const { navigate } = useUi();
-  const [internalQuery, setInternalQuery] = React.useState<MotoCatalogQuery>({
-    includeActive: defaultActiveOnly,
-    includeHistorical: !defaultActiveOnly,
-    activeOnly: defaultActiveOnly,
-  });
 
-  const isControlled = controlledQuery !== undefined;
-  const interactive = !isControlled;
-  const query = isControlled ? controlledQuery! : internalQuery;
-  const setQuery = setInternalQuery;
-
-  const patchQuery = React.useCallback(
-    (patch: Partial<MotoCatalogQuery>) => {
-      if (interactive) {
-        setQuery({ ...query, ...patch });
-        return;
-      }
-      if (pathname) {
-        navigate(motoCatalogHref(pathname, query, patch));
-      }
-    },
-    [interactive, setQuery, query, pathname, navigate],
-  );
+  const { query, setQuery, patchQuery, interactive } =
+    useBrowseQueryState<MotoCatalogQuery>({
+      query: controlledQuery,
+      defaultQuery: {
+        includeActive: defaultActiveOnly,
+        includeHistorical: !defaultActiveOnly,
+        activeOnly: defaultActiveOnly,
+      },
+      buildHref: pathname
+        ? (next) => motoCatalogHref(pathname, next)
+        : undefined,
+      navigate,
+    });
 
   const universe = React.useMemo(() => (motos ?? []).filter(Boolean), [motos]);
 
@@ -104,7 +96,7 @@ export function BrandView({
     company.description?.trim() || company.url?.trim() || null;
 
   return (
-    <CatalogBrowseLayout
+    <BrowseLayout
       breadcrumbs={breadcrumbs}
       title={company.name}
       titleAppearance="brand"
@@ -171,6 +163,6 @@ export function BrandView({
         popularityByMotoId={popularityByMotoId}
       />
       <RelatedArticlesList articles={relatedArticles} />
-    </CatalogBrowseLayout>
+    </BrowseLayout>
   );
 }

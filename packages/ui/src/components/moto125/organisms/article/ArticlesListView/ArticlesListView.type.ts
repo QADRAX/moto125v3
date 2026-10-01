@@ -17,6 +17,7 @@ export type ArticlesListViewOwnProps = {
     "page" | "totalPages" | "baseHref" | "hrefForPage" | "hrefSpec"
   >;
   allEmphasis?: boolean;
+  /** @deprecated Unused — title is always sr-only via BrowseLayout. */
   titleVisuallyHidden?: boolean;
   enableFilters?: boolean;
   pathname?: string;

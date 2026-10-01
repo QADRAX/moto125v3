@@ -10,9 +10,9 @@ import {
   buildMotosTypesTrail,
   esMessages,
   formatMessage,
+  MotosTypesView,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
-import MotosTypesClient from "@/components/motos/MotosTypesClient";
 
 function findClassBySlug(
   state: ContentCacheRootState,
@@ -92,7 +92,7 @@ export default async function MotosTypesByClassPage(props: {
   const pathname = `/motos/${params.class}`;
 
   return (
-    <MotosTypesClient
+    <MotosTypesView
       title={formatMessage(esMessages.motos.typesTitle, { class: mc.name })}
       motoTypes={types}
       motos={motos}

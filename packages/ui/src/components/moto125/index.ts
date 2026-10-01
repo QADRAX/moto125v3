@@ -67,8 +67,8 @@ export type { CompactHeaderProps } from "./molecules/chrome/CompactHeader/Compac
 export { HeaderWatcher } from "./molecules/chrome/HeaderWatcher/HeaderWatcher.js";
 export type { HeaderWatcherProps } from "./molecules/chrome/HeaderWatcher/HeaderWatcher.js";
 
-export { ArticleMarkdown } from "./molecules/content/ArticleMarkdown/ArticleMarkdown.js";
-export type { ArticleMarkdownProps } from "./molecules/content/ArticleMarkdown/ArticleMarkdown.type.js";
+export { ArticleMarkdown } from "./organisms/content/ArticleMarkdown/ArticleMarkdown.js";
+export type { ArticleMarkdownProps } from "./organisms/content/ArticleMarkdown/ArticleMarkdown.type.js";
 
 export { MediaCard } from "./molecules/media/MediaCard/MediaCard.js";
 export type {
@@ -126,8 +126,8 @@ export type { TaxonomyCardProps } from "./molecules/motos/TaxonomyCard/TaxonomyC
 export { TaxonomyListItem } from "./molecules/motos/TaxonomyListItem/TaxonomyListItem.js";
 export type { TaxonomyListItemProps } from "./molecules/motos/TaxonomyListItem/TaxonomyListItem.type.js";
 
-export { BrandHeader } from "./molecules/brand/BrandHeader/BrandHeader.js";
-export type { BrandHeaderProps } from "./molecules/brand/BrandHeader/BrandHeader.type.js";
+export { BrandHeader } from "./organisms/brand/BrandHeader/BrandHeader.js";
+export type { BrandHeaderProps } from "./organisms/brand/BrandHeader/BrandHeader.type.js";
 
 export { SectionTypeHeader } from "./molecules/brand/SectionTypeHeader/SectionTypeHeader.js";
 export type { SectionTypeHeaderProps } from "./molecules/brand/SectionTypeHeader/SectionTypeHeader.type.js";
@@ -265,11 +265,15 @@ export type {
   SearchResultItem,
 } from "./organisms/search/SearchView/SearchView.type.js";
 
-export { CatalogBrowseLayout } from "./organisms/catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
+export { BrowseLayout } from "./organisms/browse/BrowseLayout/BrowseLayout.js";
+/** @deprecated Use {@link BrowseLayout}. */
+export { BrowseLayout as CatalogBrowseLayout } from "./organisms/browse/BrowseLayout/BrowseLayout.js";
 export type {
+  BrowseLayoutProps,
+  BrowseBrandIdentity,
   CatalogBrowseLayoutProps,
   CatalogBrowseBrandIdentity,
-} from "./organisms/catalog/CatalogBrowseLayout/CatalogBrowseLayout.type.js";
+} from "./organisms/browse/BrowseLayout/BrowseLayout.type.js";
 export {
   MOTO125_BROWSE_STICKY_TOP,
   normalizeCatalogBreadcrumbs,
@@ -277,7 +281,10 @@ export {
   PAGE_FRAME_DEFAULT_STICKY_TOP,
   PAGINATION_DOCK_HEIGHT_PX,
   PAGINATION_DOCK_OFFSET,
-} from "./organisms/catalog/CatalogBrowseLayout/CatalogBrowseLayout.type.js";
+} from "./organisms/browse/BrowseLayout/BrowseLayout.type.js";
+
+export { MotosTaxonomyView } from "./organisms/motos/MotosTaxonomyView/MotosTaxonomyView.js";
+export type { MotosTaxonomyViewProps } from "./organisms/motos/MotosTaxonomyView/MotosTaxonomyView.type.js";
 
 export { buildNavFromArticleTypes } from "../../moto125/nav/navModel.js";
 export type {

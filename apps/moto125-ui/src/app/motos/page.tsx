@@ -9,9 +9,9 @@ import {
   slugify,
   buildMotosClassesTrail,
   esMessages,
+  MotosClassesView,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
-import MotosClassesClient from "@/components/motos/MotosClassesClient";
 
 function getClasses(state: ContentCacheRootState): MotoClass[] {
   return state?.data?.taxonomies?.motoClasses ?? [];
@@ -46,7 +46,7 @@ export default async function MotosClassesPage(props: {
   };
 
   return (
-    <MotosClassesClient
+    <MotosClassesView
       motoClasses={classes}
       motos={motos}
       breadcrumbs={buildMotosClassesTrail({

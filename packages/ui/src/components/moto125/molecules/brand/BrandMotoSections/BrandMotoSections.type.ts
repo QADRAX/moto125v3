@@ -14,7 +14,7 @@ export type BrandMotoSectionsOwnProps = {
   /** Show catalog filter bar (default true). Ignored when `embedded`. */
   enableFilters?: boolean;
   /**
-   * When true, omit section chrome header + filters (parent CatalogBrowseLayout
+   * When true, omit section chrome header + filters (parent BrowseLayout
    * owns them).
    */
   embedded?: boolean;

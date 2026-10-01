@@ -106,6 +106,7 @@ export {
 export type { BrandListItem } from "./brandCatalog.js";
 
 export {
+  taxonomyAsMotoQuery,
   filterMotosForTaxonomyNav,
   filterMotoClasses,
   filterMotoTypes,

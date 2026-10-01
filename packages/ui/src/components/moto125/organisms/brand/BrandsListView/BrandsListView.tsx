@@ -5,7 +5,7 @@ import type { Moto } from "@moto125/domain-types";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { List } from "../../../../generic/atoms/layout/List/List.js";
 import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
-import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
+import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
@@ -15,6 +15,7 @@ import {
   useUi,
   useUiMessages,
 } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { useBrowseQueryState } from "../../../../../hooks/useBrowseQueryState.js";
 import { formatMessage } from "../../../../../messages/merge.js";
 import {
   asBrandSort,
@@ -32,17 +33,10 @@ import {
 } from "../../../../../utils/catalog/index.js";
 import type { BrandCatalogQuery } from "../../../../../utils/catalog/types.js";
 import type { BrandsListViewProps } from "./BrandsListView.type.js";
-
-const DEFAULT_QUERY: BrandCatalogQuery = {};
-
-function brandModelCountLabel(
-  count: number,
-  noModels: string,
-  modelCount: string,
-): string {
-  if (count === 0) return noModels;
-  return formatMessage(modelCount, { count: String(count) });
-}
+import {
+  brandModelCountLabel,
+  DEFAULT_BRAND_CATALOG_QUERY,
+} from "./BrandsListView.utils.js";
 
 /** Brands index with compact catalog filters. */
 export function BrandsListView({
@@ -57,26 +51,17 @@ export function BrandsListView({
 }: BrandsListViewProps) {
   const m = useUiMessages();
   const { navigate } = useUi();
-  const [internalQuery, setInternalQuery] =
-    React.useState<BrandCatalogQuery>(DEFAULT_QUERY);
 
-  const isControlled = controlledQuery !== undefined;
-  const interactive = Boolean(onQueryChange) || !isControlled;
-  const query = controlledQuery ?? internalQuery;
-  const setQuery = onQueryChange ?? setInternalQuery;
-
-  const patchQuery = React.useCallback(
-    (patch: Partial<BrandCatalogQuery>) => {
-      if (interactive) {
-        setQuery({ ...query, ...patch });
-        return;
-      }
-      if (pathname) {
-        navigate(brandCatalogHref(pathname, query, patch));
-      }
-    },
-    [interactive, setQuery, query, pathname, navigate],
-  );
+  const { query, setQuery, patchQuery, interactive } =
+    useBrowseQueryState<BrandCatalogQuery>({
+      query: controlledQuery,
+      onQueryChange,
+      defaultQuery: { ...DEFAULT_BRAND_CATALOG_QUERY },
+      buildHref: pathname
+        ? (next) => brandCatalogHref(pathname, next)
+        : undefined,
+      navigate,
+    });
 
   const universeMotos = (motos ?? []) as Moto[];
   const hasMotoUniverse = universeMotos.length > 0;
@@ -116,7 +101,7 @@ export function BrandsListView({
   };
 
   return (
-    <CatalogBrowseLayout
+    <BrowseLayout
       breadcrumbs={breadcrumbs}
       title={m.brands.title}
       titleAppearance="brand"
@@ -169,6 +154,7 @@ export function BrandsListView({
                 query.includeHistorical ? item.totalCount : item.activeCount,
                 m.motos.noModels,
                 m.motos.modelCount,
+                formatMessage,
               )}
             />
           ))}
@@ -184,11 +170,12 @@ export function BrandsListView({
                 query.includeHistorical ? item.totalCount : item.activeCount,
                 m.motos.noModels,
                 m.motos.modelCount,
+                formatMessage,
               )}
             />
           ))}
         </Grid>
       )}
-    </CatalogBrowseLayout>
+    </BrowseLayout>
   );
 }

@@ -14,9 +14,9 @@ import {
   buildMotosByTypeTrail,
   taxonomyTypeCrumbLabel,
   esMessages,
+  MotosByTypeView,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
-import MotosByTypeClient from "@/components/motos/MotosByTypeClient";
 
 function findClassBySlug(
   state: ContentCacheRootState,
@@ -93,7 +93,7 @@ export default async function MotosByTypePage(props: {
     mt.documentId;
 
   return (
-    <MotosByTypeClient
+    <MotosByTypeView
       title={typeTitle}
       motos={motos}
       pathname={pathname}

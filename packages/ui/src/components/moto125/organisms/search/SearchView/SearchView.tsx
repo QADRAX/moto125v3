@@ -10,24 +10,15 @@ import { TextField } from "../../../../generic/atoms/forms/TextField/TextField.j
 import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
 import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
 import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
-import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
+import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { SearchResultRow } from "../../../molecules/search/SearchResultRow/SearchResultRow.js";
 import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
 import { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
 import { FilterChip } from "../../../../generic/molecules/forms/FilterChip/FilterChip.js";
-import {
-  catalogHref,
-  serializeMotoCatalogQuery,
-} from "../../../../../utils/catalog/searchParams.js";
+import { serializeMotoCatalogQuery } from "../../../../../utils/catalog/searchParams.js";
 import type { SearchTab } from "../../../../../utils/catalog/types.js";
 import type { SearchViewProps } from "./SearchView.type.js";
-
-function tabHref(formAction: string, q: string, tab: SearchTab): string {
-  return catalogHref(formAction, {
-    q: q || undefined,
-    tab: tab === "articulos" ? undefined : tab,
-  });
-}
+import { searchTabHref } from "./SearchView.utils.js";
 
 /** Search page UI: tabs for articles / motos / brands (text input only in chrome). */
 export function SearchView({
@@ -71,7 +62,7 @@ export function SearchView({
         : brandResults.length;
 
   return (
-    <CatalogBrowseLayout
+    <BrowseLayout
       title={m.search.title}
       titleAppearance="page"
       toolbar={
@@ -79,7 +70,7 @@ export function SearchView({
           {tabs.map((t) => (
             <FilterChip
               key={t.id}
-              href={tabHref(formAction, query, t.id)}
+              href={searchTabHref(formAction, query, t.id)}
               selected={tab === t.id}
               count={query ? t.count : undefined}
             >
@@ -91,7 +82,7 @@ export function SearchView({
       search={
         <Form action={formAction} method="get" role="search">
           {tab !== "articulos" ? (
-            <input type="hidden" name="tab" value={tab} />
+            <TextField type="hidden" name="tab" value={tab} />
           ) : null}
           <Stack direction="row" gap="sm" align="center">
             <TextField
@@ -169,6 +160,6 @@ export function SearchView({
           ) : null}
         </>
       )}
-    </CatalogBrowseLayout>
+    </BrowseLayout>
   );
 }

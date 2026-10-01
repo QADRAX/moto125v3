@@ -2,9 +2,11 @@
 
 import * as React from "react";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
+import { List } from "../../../../generic/atoms/layout/List/List.js";
+import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
+import { MotoMediaListItem } from "../../../molecules/media/MotoMediaListItem/MotoMediaListItem.js";
 import { MotoCatalogFilterBar } from "../../../molecules/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
@@ -12,6 +14,7 @@ import {
   useUi,
   useUiMessages,
 } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { useBrowseQueryState } from "../../../../../hooks/useBrowseQueryState.js";
 import { formatMessage } from "../../../../../messages/merge.js";
 import { filterMotos } from "../../../../../utils/catalog/filterMotos.js";
 import { buildMotoFacetOptions } from "../../../../../utils/catalog/facets.js";
@@ -20,6 +23,7 @@ import {
   asMotoSort,
   gridPropsForView,
   countMotoFiltersBadge,
+  isListView,
   motoCatalogHref,
   motoSortOptions,
   motoTypeViewOptions,
@@ -51,29 +55,21 @@ export function MotosByTypeView({
 }: MotosByTypeViewProps) {
   const m = useUiMessages();
   const { navigate } = useUi();
-  const [internalQuery, setInternalQuery] = React.useState<MotoCatalogQuery>({
-    includeActive: defaultActiveOnly,
-    includeHistorical: !defaultActiveOnly,
-    activeOnly: defaultActiveOnly,
-  });
 
-  const isControlled = controlledQuery !== undefined;
-  const interactive = Boolean(controlledOnChange) || !isControlled;
-  const query = isControlled ? controlledQuery! : internalQuery;
-  const setQuery = controlledOnChange ?? setInternalQuery;
-
-  const patchQuery = React.useCallback(
-    (patch: Partial<MotoCatalogQuery>) => {
-      if (interactive) {
-        setQuery({ ...query, ...patch });
-        return;
-      }
-      if (pathname) {
-        navigate(motoCatalogHref(pathname, query, patch));
-      }
-    },
-    [interactive, setQuery, query, pathname, navigate],
-  );
+  const { query, setQuery, patchQuery, interactive } =
+    useBrowseQueryState<MotoCatalogQuery>({
+      query: controlledQuery,
+      onQueryChange: controlledOnChange,
+      defaultQuery: {
+        includeActive: defaultActiveOnly,
+        includeHistorical: !defaultActiveOnly,
+        activeOnly: defaultActiveOnly,
+      },
+      buildHref: pathname
+        ? (next) => motoCatalogHref(pathname, next)
+        : undefined,
+      navigate,
+    });
 
   const icons = React.useMemo(
     () =>
@@ -119,6 +115,7 @@ export function MotosByTypeView({
 
   const viewMode = normalizeCatalogView(query.view);
   const density = gridPropsForView(viewMode);
+  const listMode = isListView(viewMode);
   const filterBarProps = {
     query,
     facets,
@@ -130,7 +127,7 @@ export function MotosByTypeView({
   };
 
   return (
-    <CatalogBrowseLayout
+    <BrowseLayout
       breadcrumbs={breadcrumbs}
       title={title}
       titleAppearance="brand"
@@ -159,7 +156,7 @@ export function MotosByTypeView({
       view={
         <ViewMenu
           label={m.catalog.viewToggle}
-          value={viewMode === "list" ? "grid-3" : viewMode}
+          value={viewMode}
           options={motoTypeViewOptions(m.catalog)}
           defaultValue="grid-3"
           onChange={(value) =>
@@ -172,6 +169,16 @@ export function MotosByTypeView({
         <Text component="p" variant="muted" opacity="muted">
           {emptyMessage ?? m.catalog.emptyFiltered}
         </Text>
+      ) : listMode ? (
+        <List gap="sm">
+          {visible.map((moto) => (
+            <MotoMediaListItem
+              key={moto.documentId}
+              moto={moto}
+              hrefQuery={hrefQuery}
+            />
+          ))}
+        </List>
       ) : (
         <Grid {...density} gap="lg">
           {visible.map((moto) => (
@@ -183,6 +190,6 @@ export function MotosByTypeView({
           ))}
         </Grid>
       )}
-    </CatalogBrowseLayout>
+    </BrowseLayout>
   );
 }

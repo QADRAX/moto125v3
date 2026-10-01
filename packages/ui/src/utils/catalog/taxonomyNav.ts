@@ -1,6 +1,7 @@
 import type { Moto, MotoClass, MotoType } from "@moto125/domain-types";
 import type {
   FacetOption,
+  MotoCatalogQuery,
   TaxonomyNavFacetOptions,
   TaxonomyNavQuery,
 } from "./types.js";
@@ -12,6 +13,21 @@ import {
   powertrainLabel,
   powertrainValueForMoto,
 } from "./powertrain.js";
+
+/** Map taxonomy nav query → moto catalog query for URL hrefs / shared facets. */
+export function taxonomyAsMotoQuery(q: TaxonomyNavQuery): MotoCatalogQuery {
+  return {
+    q: q.q,
+    includeActive: q.includeActive,
+    includeHistorical: q.includeHistorical,
+    activeOnly: q.includeActive !== false && q.includeHistorical !== true,
+    marcas: q.marcas,
+    powertrain: q.powertrain,
+    engineType: q.engineType,
+    normativa: q.normativa,
+    view: q.view,
+  };
+}
 
 function bump(
   map: Map<string, FacetOption>,

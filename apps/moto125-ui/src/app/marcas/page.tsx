@@ -2,9 +2,8 @@ import "server-only";
 import { notFound } from "next/navigation";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import type { Company } from "@moto125/api-client";
-import { parseBrandCatalogSearchParams, esMessages } from "@moto125/ui";
+import { parseBrandCatalogSearchParams, esMessages, BrandsListView } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
-import BrandsListClient from "@/components/brands/BrandsListClient";
 
 function getCompanies(state: ContentCacheRootState): Company[] {
   const list = state?.data?.companies ?? [];
@@ -29,7 +28,7 @@ export default async function BrandsIndexPage(props: {
   const query = parseBrandCatalogSearchParams(searchParams);
 
   return (
-    <BrandsListClient
+    <BrandsListView
       companies={companies}
       motos={motos}
       articles={articles}

@@ -12,13 +12,13 @@ import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js"
 import {
   MOTO125_BROWSE_STICKY_TOP,
   normalizeCatalogBreadcrumbs,
-  type CatalogBrowseLayoutProps,
-} from "./CatalogBrowseLayout.type.js";
+  type BrowseLayoutProps,
+} from "./BrowseLayout.type.js";
 
 /**
- * moto125 sealed catalog browse chrome: PageFrame + StickyChrome + filters/sort/view.
+ * moto125 sealed browse chrome: PageFrame + StickyChrome + filters/sort/view.
  */
-export function CatalogBrowseLayout({
+export function BrowseLayout({
   breadcrumbs,
   title,
   titleAppearance = "brand",
@@ -40,7 +40,7 @@ export function CatalogBrowseLayout({
   children,
   closeFiltersLabel,
   breadcrumbAriaLabel,
-}: CatalogBrowseLayoutProps) {
+}: BrowseLayoutProps) {
   const m = useUiMessages();
   const label = filtersLabel ?? m.catalog.filtersToggle;
   const closeLabel = closeFiltersLabel ?? m.common.close;

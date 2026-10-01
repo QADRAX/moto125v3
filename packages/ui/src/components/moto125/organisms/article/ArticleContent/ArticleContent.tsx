@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { ArticleMarkdown } from "../../../molecules/content/ArticleMarkdown/ArticleMarkdown.js";
+import { ArticleMarkdown } from "../../content/ArticleMarkdown/ArticleMarkdown.js";
 import { FortalezasDebilidadesBlock } from "../../../molecules/specs/FortalezasDebilidadesBlock/FortalezasDebilidadesBlock.js";
 import { PrestacionesBlock } from "../../../molecules/specs/PrestacionesBlock/PrestacionesBlock.js";
 import { ArticleVideoSection } from "../../../molecules/article/ArticleVideoSection/ArticleVideoSection.js";

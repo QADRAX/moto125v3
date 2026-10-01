@@ -7,15 +7,7 @@ import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { Markdown } from "../../../../generic/organisms/content/Markdown/Markdown.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
 import type { BrandHeaderProps } from "./BrandHeader.type.js";
-
-function normalizeExternalUrl(url?: string | null): string | undefined {
-  if (!url) return undefined;
-  const trimmed = url.trim();
-  if (!trimmed) return undefined;
-  if (/^(https?:|mailto:|tel:)/i.test(trimmed)) return trimmed;
-  if (/^\/\//.test(trimmed)) return trimmed;
-  return `https://${trimmed}`;
-}
+import { normalizeExternalUrl } from "./BrandHeader.utils.js";
 
 /** Brand detail header: logo, name, external URL, markdown description. */
 export function BrandHeader({ company }: BrandHeaderProps) {

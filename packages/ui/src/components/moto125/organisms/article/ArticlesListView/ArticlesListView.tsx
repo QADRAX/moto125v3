@@ -6,7 +6,7 @@ import { List } from "../../../../generic/atoms/layout/List/List.js";
 import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
-import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
+import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { ArticleMediaCard } from "../../../molecules/media/ArticleMediaCard/ArticleMediaCard.js";
 import { RelatedArticleRow } from "../../../molecules/article/RelatedArticleRow/RelatedArticleRow.js";
 import { ArticleCatalogFilterBar } from "../../../molecules/catalog/ArticleCatalogFilterBar/ArticleCatalogFilterBar.js";
@@ -16,6 +16,7 @@ import {
   useUi,
   useUiMessages,
 } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { useBrowseQueryState } from "../../../../../hooks/useBrowseQueryState.js";
 import { formatMessage } from "../../../../../messages/merge.js";
 import { filterArticles } from "../../../../../utils/catalog/filterArticles.js";
 import { buildArticleFacetOptions } from "../../../../../utils/catalog/facets.js";
@@ -39,7 +40,6 @@ export function ArticlesListView({
   breadcrumbs,
   pagination,
   allEmphasis = true,
-  titleVisuallyHidden = false,
   pathname,
   query: controlledQuery,
   facets: controlledFacets,
@@ -50,14 +50,17 @@ export function ArticlesListView({
 }: ArticlesListViewProps) {
   const m = useUiMessages();
   const { navigate } = useUi();
-  const [internalQuery, setInternalQuery] = React.useState<ArticleCatalogQuery>(
-    {},
-  );
 
-  const isControlled = controlledQuery !== undefined;
-  const interactive = Boolean(controlledOnChange) || !isControlled;
-  const query = isControlled ? controlledQuery! : internalQuery;
-  const setQuery = controlledOnChange ?? setInternalQuery;
+  const { query, setQuery, patchQuery, interactive } =
+    useBrowseQueryState<ArticleCatalogQuery>({
+      query: controlledQuery,
+      onQueryChange: controlledOnChange,
+      defaultQuery: {},
+      buildHref: pathname
+        ? (next) => articleCatalogHref(pathname, next)
+        : undefined,
+      navigate,
+    });
 
   const facets = React.useMemo(
     () => controlledFacets ?? buildArticleFacetOptions(universe, query),
@@ -73,19 +76,6 @@ export function ArticlesListView({
   const showFilters =
     enableFilters &&
     (interactive || Boolean(pathname && controlledQuery && controlledFacets));
-
-  const patchQuery = React.useCallback(
-    (patch: Partial<ArticleCatalogQuery>) => {
-      if (interactive) {
-        setQuery({ ...query, ...patch });
-        return;
-      }
-      if (pathname) {
-        navigate(articleCatalogHref(pathname, query, patch));
-      }
-    },
-    [interactive, setQuery, query, pathname, navigate],
-  );
 
   const viewMode = normalizeCatalogView(query.view);
   const filterBarProps = {
@@ -110,7 +100,7 @@ export function ArticlesListView({
       : formatMessage(m.catalog.resultCount, { count: facets.resultCount });
 
   return (
-    <CatalogBrowseLayout
+    <BrowseLayout
       breadcrumbs={trail}
       title={title}
       titleAppearance="page"
@@ -182,6 +172,6 @@ export function ArticlesListView({
           ))}
         </Grid>
       )}
-    </CatalogBrowseLayout>
+    </BrowseLayout>
   );
 }

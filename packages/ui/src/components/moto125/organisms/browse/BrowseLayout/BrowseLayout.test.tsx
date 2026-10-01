@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
-import { CatalogBrowseLayout } from "./CatalogBrowseLayout.js";
+import { BrowseLayout } from "./BrowseLayout.js";
 import { SiteLayout } from "../../chrome/SiteLayout/SiteLayout.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
@@ -19,17 +19,17 @@ describe("normalizeCatalogBreadcrumbs", () => {
   });
 });
 
-describe("CatalogBrowseLayout", () => {
+describe("BrowseLayout", () => {
   it("keeps title sr-only and trail in the top chrome", () => {
     renderWithUi(
-      <CatalogBrowseLayout
+      <BrowseLayout
         breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Scooter" }]}
         title="Scooter"
         filters={<div>Facetas</div>}
         summary="12 resultados"
       >
         <p>Resultados</p>
-      </CatalogBrowseLayout>,
+      </BrowseLayout>,
     );
 
     const h1 = screen.getByRole("heading", { level: 1, name: "Scooter" });
@@ -47,7 +47,7 @@ describe("CatalogBrowseLayout", () => {
     const user = userEvent.setup();
     const onView = vi.fn();
     renderWithUi(
-      <CatalogBrowseLayout
+      <BrowseLayout
         title="Marcas"
         filters={<div>Panel facets</div>}
         filtersBadge={2}
@@ -78,7 +78,7 @@ describe("CatalogBrowseLayout", () => {
         }
       >
         <p>grid</p>
-      </CatalogBrowseLayout>,
+      </BrowseLayout>,
     );
 
     expect(screen.getByRole("button", { name: /filtros|filters/i })).toBeTruthy();
@@ -91,13 +91,13 @@ describe("CatalogBrowseLayout", () => {
   it("opens facet panel from chrome", async () => {
     const user = userEvent.setup();
     renderWithUi(
-      <CatalogBrowseLayout
+      <BrowseLayout
         title="Marcas"
         filters={<div>Panel facets</div>}
         filtersBadge={2}
       >
         <p>grid</p>
-      </CatalogBrowseLayout>,
+      </BrowseLayout>,
     );
 
     await user.click(screen.getByRole("button", { name: /filtros|filters/i }));
@@ -108,9 +108,9 @@ describe("CatalogBrowseLayout", () => {
   it("renders site footer with top chrome", () => {
     renderWithUi(
       <SiteLayout siteName="Moto125.cc" siteDescription="Desc">
-        <CatalogBrowseLayout title="Marcas" filters={<div>Facetas</div>}>
+        <BrowseLayout title="Marcas" filters={<div>Facetas</div>}>
           <p>grid</p>
-        </CatalogBrowseLayout>
+        </BrowseLayout>
       </SiteLayout>,
     );
     expect(screen.getByText("Desc")).toBeTruthy();
@@ -118,12 +118,12 @@ describe("CatalogBrowseLayout", () => {
 
   it("renders pagination dock", () => {
     renderWithUi(
-      <CatalogBrowseLayout
+      <BrowseLayout
         title="Artículos"
         pagination={<nav aria-label="Paginación">Páginas</nav>}
       >
         <p>Lista</p>
-      </CatalogBrowseLayout>,
+      </BrowseLayout>,
     );
     expect(document.querySelector("[data-pagination-dock]")).toBeTruthy();
     expect(document.querySelector("[data-pagination-dock-end]")).toBeTruthy();

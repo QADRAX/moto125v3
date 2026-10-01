@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { ArticleMarkdown } from "./ArticleMarkdown";
 
 const meta: Meta<typeof ArticleMarkdown> = {
-  title: "Moto125/Molecules/Content/ArticleMarkdown",
+  title: "Moto125/Organisms/Content/ArticleMarkdown",
   component: ArticleMarkdown,
 };
 export default meta;

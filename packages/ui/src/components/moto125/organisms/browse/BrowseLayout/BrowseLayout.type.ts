@@ -1,20 +1,23 @@
 import type * as React from "react";
 import type { BreadcrumbItem } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
 
-export type CatalogBrowseBrandIdentity = {
+export type BrowseBrandIdentity = {
   logoUrl?: string | null;
   /** Tooltip caption (description or URL). */
   description?: string | null;
   url?: string | null;
 };
 
-export type CatalogBrowseLayoutProps = {
+/** @deprecated Use {@link BrowseBrandIdentity}. */
+export type CatalogBrowseBrandIdentity = BrowseBrandIdentity;
+
+export type BrowseLayoutProps = {
   breadcrumbs?: BreadcrumbItem[];
   /** Page title — rendered as sr-only h1; trail last crumb is the visible title. */
   title?: React.ReactNode;
   titleAppearance?: "brand" | "page";
   /** Optional brand chrome in the dock (logo + tooltip). */
-  brandIdentity?: CatalogBrowseBrandIdentity;
+  brandIdentity?: BrowseBrandIdentity;
   toolbar?: React.ReactNode;
   search?: React.ReactNode;
   filters?: React.ReactNode;
@@ -33,6 +36,9 @@ export type CatalogBrowseLayoutProps = {
   closeFiltersLabel?: string;
   breadcrumbAriaLabel?: string;
 };
+
+/** @deprecated Use {@link BrowseLayoutProps}. */
+export type CatalogBrowseLayoutProps = BrowseLayoutProps;
 
 export type {
   CatalogBrowseSortConfig,

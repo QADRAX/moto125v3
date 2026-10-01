@@ -8,10 +8,10 @@ import {
   normalizeSearchText,
   parseMotoCatalogSearchParams,
   parseSearchTab,
+  SearchView,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import { PAGE_SIZE } from "@/constants";
-import SearchClient from "@/components/search/SearchClient";
 
 export const dynamic = "force-dynamic";
 
@@ -96,7 +96,7 @@ export default async function SearchPage(props: Props) {
   if (tab && tab !== "articulos") searchQueryRecord.tab = tab;
 
   return (
-    <SearchClient
+    <SearchView
       query={q}
       tab={tab}
       articleResults={articleSlice}

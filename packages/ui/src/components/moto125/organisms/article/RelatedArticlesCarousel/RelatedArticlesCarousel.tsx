@@ -1,5 +1,4 @@
 "use client";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
 import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
@@ -9,6 +8,7 @@ import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
 import { AutoCarousel } from "../../../../generic/organisms/media/AutoCarousel/AutoCarousel.js";
 import { ArticleMediaCard } from "../../../molecules/media/ArticleMediaCard/ArticleMediaCard.js";
+import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import type { RelatedArticlesCarouselProps } from "./RelatedArticlesCarousel.type.js";
 
 /**
@@ -16,13 +16,17 @@ import type { RelatedArticlesCarouselProps } from "./RelatedArticlesCarousel.typ
  */
 export function RelatedArticlesCarousel({
   articles,
-  title = "te puede interesar",
+  title,
   moreHref = "/articulos",
-  moreLabel = "Ver más",
+  moreLabel,
   intervalMs = 5000,
 }: RelatedArticlesCarouselProps) {
-  useUiMessages();
+  const m = useUiMessages();
   if (!articles.length) return null;
+
+  const heading = title ?? m.related.carouselTitle;
+  const more = moreLabel ?? m.common.more;
+  const aria = m.related.carouselAria;
 
   return (
     <Box>
@@ -32,18 +36,18 @@ export function RelatedArticlesCarousel({
             action={
               <Show from="sm">
                 <Anchor href={moreHref} typography="label" underline="hover">
-                  {moreLabel}
+                  {more}
                 </Anchor>
               </Show>
             }
           >
-            {title}
+            {heading}
           </SectionHeader>
         </Container>
       </Box>
       <Container variant="wide">
         <AutoCarousel
-          ariaLabel="Artículos relacionados"
+          ariaLabel={aria}
           intervalMs={intervalMs}
           pauseOnTouchDrag
           snap

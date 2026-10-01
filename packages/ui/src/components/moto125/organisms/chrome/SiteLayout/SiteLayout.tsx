@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Main } from "../../../../generic/atoms/layout/Main/Main.js";
+import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { SiteHeader } from "../SiteHeader/SiteHeader.js";
 import { SiteFooter } from "../SiteFooter/SiteFooter.js";
@@ -61,9 +62,9 @@ export function SiteLayout({
         sticky={stickyHeader}
       />
       <Main flex={1}>{children}</Main>
-      <div data-site-layout-footer>
+      <Box data-site-layout-footer="">
         <SiteFooter {...footerProps} />
-      </div>
+      </Box>
     </Stack>
   );
 }

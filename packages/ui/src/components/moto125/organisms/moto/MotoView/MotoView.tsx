@@ -2,7 +2,7 @@
 
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { formatMessage } from "../../../../../messages/merge.js";
-import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
+import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { MotoPageHeader } from "../../../molecules/moto/MotoPageHeader/MotoPageHeader.js";
 import { MotoFichaTecnicaBlock } from "../../../molecules/moto/MotoFichaTecnicaBlock/MotoFichaTecnicaBlock.js";
 import { MotoImageGallery } from "../../../molecules/moto/MotoImageGallery/MotoImageGallery.js";
@@ -27,7 +27,7 @@ export function MotoView({
   const brandName = moto.company?.name;
 
   return (
-    <CatalogBrowseLayout breadcrumbs={breadcrumbs}>
+    <BrowseLayout breadcrumbs={breadcrumbs}>
       <MotoPageHeader moto={moto} />
       {generations?.length ? (
         <MotoGenerationStrip
@@ -55,6 +55,6 @@ export function MotoView({
       ) : null}
       <RelatedArticlesList articles={relatedArticles} />
       <MotoImageGallery moto={moto} />
-    </CatalogBrowseLayout>
+    </BrowseLayout>
   );
 }

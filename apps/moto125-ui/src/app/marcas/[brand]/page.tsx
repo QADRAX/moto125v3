@@ -14,10 +14,10 @@ import {
   selectArticlesForCompany,
   serializeMotoCatalogQuery,
   slugify,
+  BrandView,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import { BrandJsonLdFromCompany } from "@/components/seo/BrandJsonLd";
-import BrandDetailClient from "@/components/brands/BrandDetailClient";
 
 function findCompanyBySlug(
   state: ContentCacheRootState,
@@ -90,7 +90,7 @@ export default async function BrandDetailPage(props: {
   return (
     <>
       <BrandJsonLdFromCompany company={company} />
-      <BrandDetailClient
+      <BrandView
         company={company}
         breadcrumbs={[
           { label: esMessages.nav.marcas, href: catalogHref("/marcas", hrefQuery) },

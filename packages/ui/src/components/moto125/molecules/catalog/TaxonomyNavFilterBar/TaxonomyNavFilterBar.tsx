@@ -16,7 +16,7 @@ import {
 } from "../../../../../utils/catalog/taxonomyNav.js";
 import { resolveQueryPowertrain } from "../../../../../utils/catalog/filterMotos.js";
 import { motoCatalogHref } from "../../../../../utils/catalog/searchParams.js";
-import type { MotoCatalogQuery } from "../../../../../utils/catalog/types.js";
+import { taxonomyAsMotoQuery } from "../../../../../utils/catalog/taxonomyNav.js";
 import { Select } from "../../../../generic/molecules/forms/Select/Select.js";
 import { facetTriggerStart, mapFacetSelectOptions } from "../facetSelect.js";
 import {
@@ -43,19 +43,6 @@ export type TaxonomyNavFilterBarProps = {
   /** Dropdown opens above (`top`) or below (`bottom`, default). */
   menuPlacement?: "top" | "bottom";
 };
-
-function taxonomyAsMotoQuery(q: TaxonomyNavQuery): MotoCatalogQuery {
-  return {
-    q: q.q,
-    includeActive: q.includeActive,
-    includeHistorical: q.includeHistorical,
-    activeOnly: q.includeActive !== false && q.includeHistorical !== true,
-    marcas: q.marcas,
-    powertrain: q.powertrain,
-    engineType: q.engineType,
-    normativa: q.normativa,
-  };
-}
 
 /** Compact taxonomy nav facets (no free-text search). */
 export function TaxonomyNavFilterBar({

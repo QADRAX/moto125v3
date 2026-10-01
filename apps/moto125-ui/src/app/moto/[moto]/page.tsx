@@ -17,11 +17,11 @@ import {
   buildMotoDetailTrail,
   esMessages,
   slugify,
+  MotoView,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import { getThumbnailUrl } from "@/utils/utils";
 import { MotoProductJsonLdFromMoto } from "@/components/seo/MotoProductJsonLd";
-import MotoDetailClient from "@/components/motos/MotoDetailClient";
 
 function findMotoByParam(
   state: ContentCacheRootState,
@@ -151,7 +151,7 @@ export default async function MotoDetailPage(props: {
   return (
     <>
       <MotoProductJsonLdFromMoto moto={moto} />
-      <MotoDetailClient
+      <MotoView
         moto={moto}
         breadcrumbs={crumbs}
         relatedArticles={relatedArticles}

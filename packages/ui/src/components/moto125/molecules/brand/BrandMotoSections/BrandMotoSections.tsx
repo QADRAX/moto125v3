@@ -13,7 +13,7 @@ import { MotoMediaListItem } from "../../media/MotoMediaListItem/MotoMediaListIt
 import { SectionTypeHeader } from "../SectionTypeHeader/SectionTypeHeader.js";
 import { MotoCatalogFilterBar } from "../../catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { mediaUrl } from "../../../../../utils/mediaUrl.js";
+import { useBrowseQueryState } from "../../../../../hooks/useBrowseQueryState.js";
 import { slugify } from "../../../../../utils/slugify.js";
 import { filterMotos } from "../../../../../utils/catalog/filterMotos.js";
 import { buildMotoFacetOptions } from "../../../../../utils/catalog/facets.js";
@@ -30,96 +30,10 @@ import {
 import type { Moto, MotoType } from "@moto125/domain-types";
 import type { MotoCatalogQuery } from "../../../../../utils/catalog/types.js";
 import type { BrandMotoSectionsProps } from "./BrandMotoSections.type.js";
-
-type SectionData = {
-  label: string;
-  icon?: string;
-  href: string;
-  items: Moto[];
-};
-
-function getTypeLabel(m: Moto): string {
-  const mt = m.motoType ?? null;
-  return (mt?.fullName ?? mt?.name ?? "Otros").trim();
-}
-
-function buildMotoTypeIndex(motoTypes?: MotoType[] | null) {
-  const map = new Map<string, MotoType>();
-  for (const t of motoTypes ?? []) {
-    if (t?.documentId) map.set(t.documentId, t);
-  }
-  return map;
-}
-
-function groupByType(
-  filtered: Moto[],
-  typeIndex: Map<string, MotoType>,
-): SectionData[] {
-  const groupsMap = new Map<string, SectionData>();
-  for (const m of filtered) {
-    const typeId = m.motoType?.documentId ?? "__otros__";
-    const label = getTypeLabel(m);
-    const t = typeIndex.get(typeId);
-    const cls = t?.motoClass?.name ?? m.motoType?.motoClass?.name;
-    const tname =
-      t?.name ?? t?.fullName ?? m.motoType?.name ?? m.motoType?.fullName;
-    if (!cls || !tname) continue;
-
-    const href = `/motos/${slugify(cls)}/${slugify(tname)}`;
-    const iconUrl = t?.image?.url ?? m.motoType?.image?.url ?? undefined;
-    const icon = iconUrl ? (mediaUrl(iconUrl) ?? undefined) : undefined;
-
-    const existing = groupsMap.get(typeId);
-    if (existing) {
-      existing.items.push(m);
-      if (!existing.icon && icon) existing.icon = icon;
-    } else {
-      groupsMap.set(typeId, { label, icon, href, items: [m] });
-    }
-  }
-
-  return Array.from(groupsMap.values())
-    .filter((s) => s.items.length > 0)
-    .sort((a, b) =>
-      a.label.localeCompare(b.label, "es", { sensitivity: "base" }),
-    );
-}
-
-function MotoItems({
-  items,
-  viewMode,
-  hrefQuery,
-}: {
-  items: Moto[];
-  viewMode: ReturnType<typeof normalizeCatalogView>;
-  hrefQuery: Record<string, string>;
-}) {
-  if (isListView(viewMode)) {
-    return (
-      <List gap="sm">
-        {items.map((moto) => (
-          <MotoMediaListItem
-            key={moto.documentId}
-            moto={moto}
-            hrefQuery={hrefQuery}
-          />
-        ))}
-      </List>
-    );
-  }
-  const density = gridPropsForView(viewMode);
-  return (
-    <Grid {...density} gap="md">
-      {items.map((moto) => (
-        <MotoMediaGridItem
-          key={moto.documentId}
-          moto={moto}
-          hrefQuery={hrefQuery}
-        />
-      ))}
-    </Grid>
-  );
-}
+import {
+  buildMotoTypeIndex,
+  groupMotosByType,
+} from "./BrandMotoSections.utils.js";
 
 /**
  * Brand page moto list with catalog filters.
@@ -147,16 +61,17 @@ export function BrandMotoSections({
     [motoTypes],
   );
 
-  const [internalQuery, setInternalQuery] = React.useState<MotoCatalogQuery>({
-    includeActive: defaultActiveOnly,
-    includeHistorical: !defaultActiveOnly,
-    activeOnly: defaultActiveOnly,
-  });
-
-  const isControlled = controlledQuery !== undefined;
-  const interactive = Boolean(controlledOnChange) || !isControlled;
-  const query = isControlled ? controlledQuery! : internalQuery;
-  const setQuery = controlledOnChange ?? setInternalQuery;
+  const { query, setQuery, interactive } = useBrowseQueryState<MotoCatalogQuery>(
+    {
+      query: controlledQuery,
+      onQueryChange: controlledOnChange,
+      defaultQuery: {
+        includeActive: defaultActiveOnly,
+        includeHistorical: !defaultActiveOnly,
+        activeOnly: defaultActiveOnly,
+      },
+    },
+  );
 
   const facets = React.useMemo(() => {
     if (controlledFacets) return controlledFacets;
@@ -181,9 +96,11 @@ export function BrandMotoSections({
 
   const viewMode = normalizeCatalogView(viewModeProp ?? query.view);
   const grouped = groupByTypeProp || query.group === "type";
+  const listMode = isListView(viewMode);
+  const density = gridPropsForView(viewMode);
 
   const sections = React.useMemo(
-    () => (grouped ? groupByType(filtered, typeIndex) : []),
+    () => (grouped ? groupMotosByType(filtered, typeIndex) : []),
     [grouped, filtered, typeIndex],
   );
 
@@ -196,6 +113,29 @@ export function BrandMotoSections({
 
   const showChrome = !embedded;
   const showFilters = showChrome && enableFilters;
+
+  const renderItems = (items: Moto[]) =>
+    listMode ? (
+      <List gap="sm">
+        {items.map((moto) => (
+          <MotoMediaListItem
+            key={moto.documentId}
+            moto={moto}
+            hrefQuery={hrefQuery}
+          />
+        ))}
+      </List>
+    ) : (
+      <Grid {...density} gap="md">
+        {items.map((moto) => (
+          <MotoMediaGridItem
+            key={moto.documentId}
+            moto={moto}
+            hrefQuery={hrefQuery}
+          />
+        ))}
+      </Grid>
+    );
 
   return (
     <Stack gap="xl">
@@ -236,21 +176,13 @@ export function BrandMotoSections({
                   href={catalogHref(section.href, hrefQuery)}
                 />
               </Box>
-              <MotoItems
-                items={section.items}
-                viewMode={viewMode}
-                hrefQuery={hrefQuery}
-              />
+              {renderItems(section.items)}
             </Section>
           ))}
         </Stack>
       ) : (
         <Box mt={showChrome ? "md" : "none"} p={showChrome ? "sm" : undefined}>
-          <MotoItems
-            items={filtered}
-            viewMode={viewMode}
-            hrefQuery={hrefQuery}
-          />
+          {renderItems(filtered)}
         </Box>
       )}
     </Stack>
