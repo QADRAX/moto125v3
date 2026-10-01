@@ -212,31 +212,6 @@
 }
 
 @layer components {
-  .compact-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 60;
-    transform: translate3d(0, -100%, 0);
-    pointer-events: none;
-    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-    padding-top: env(safe-area-inset-top);
-    backface-visibility: hidden;
-  }
-
-  body.show-compact-header .compact-header {
-    transform: translate3d(0, 0, 0);
-    pointer-events: auto;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .compact-header {
-      transition: none;
-    }
-  }
-
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;

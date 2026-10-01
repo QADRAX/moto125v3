@@ -337,6 +337,13 @@ export type {
   PopoverOwnProps,
 } from "./molecules/feedback/Popover/Popover.type.js";
 
+export { SearchDialog } from "./molecules/feedback/SearchDialog/SearchDialog.js";
+export type {
+  SearchDialogProps,
+  SearchDialogOwnProps,
+  SearchDialogLabels,
+} from "./molecules/feedback/SearchDialog/SearchDialog.type.js";
+
 export { Menu } from "./molecules/navigation/Menu/Menu.js";
 export type {
   MenuProps,
@@ -363,8 +370,8 @@ export type { YouTubeLinkProps } from "./molecules/media/YouTubeLink/YouTubeLink
 export { Grid } from "./molecules/layout/Grid/Grid.js";
 export type { GridProps } from "./molecules/layout/Grid/Grid.type.js";
 
-export { StickyChrome } from "./molecules/layout/StickyChrome/StickyChrome.js";
-export type { StickyChromeProps } from "./molecules/layout/StickyChrome/StickyChrome.type.js";
+export { StickyDock } from "./molecules/layout/StickyDock/StickyDock.js";
+export type { StickyDockProps } from "./molecules/layout/StickyDock/StickyDock.type.js";
 
 export { PageFrame } from "./molecules/layout/PageFrame/PageFrame.js";
 export type { PageFrameProps } from "./molecules/layout/PageFrame/PageFrame.type.js";

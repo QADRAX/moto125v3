@@ -54,7 +54,6 @@ export const Box = React.forwardRef(function Box(
     aspectRatio,
     display,
     absoluteFill,
-    compactHeaderShell,
     hoverScale,
     colSpan,
     colSpanSm,
@@ -69,8 +68,7 @@ export const Box = React.forwardRef(function Box(
     ...rest
   } = props;
 
-  const resolvedShell =
-    shell ?? (compactHeaderShell ? "compactHeader" : "none");
+  const resolvedShell = shell ?? "none";
 
   return (
     <Component

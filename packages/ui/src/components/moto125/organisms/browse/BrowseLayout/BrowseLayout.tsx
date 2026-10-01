@@ -1,22 +1,26 @@
 "use client";
 
+import type * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Image } from "../../../../generic/atoms/media/Image/Image.js";
 import { Breadcrumbs } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
-import { StickyChrome } from "../../../../generic/molecules/layout/StickyChrome/StickyChrome.js";
+import { StickyDock } from "../../../../generic/molecules/layout/StickyDock/StickyDock.js";
 import { FilterPanelControl } from "../../../../generic/molecules/forms/FilterPanelControl/FilterPanelControl.js";
 import { PaginationDock } from "../../../../generic/molecules/navigation/PaginationDock/PaginationDock.js";
 import { PageFrame } from "../../../../generic/molecules/layout/PageFrame/PageFrame.js";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { usePastSentinel } from "../../../../../hooks/usePastSentinel.js";
 import {
   MOTO125_BROWSE_STICKY_TOP,
   normalizeCatalogBreadcrumbs,
 } from "./BrowseLayout.constants.js";
 import type { BrowseLayoutProps } from "./BrowseLayout.type.js";
 
+const EMPTY_SENTINEL_REF: React.RefObject<Element | null> = { current: null };
+
 /**
- * moto125 sealed browse chrome: PageFrame + StickyChrome + filters/sort/view.
+ * moto125 sealed browse layout: PageFrame + StickyDock + filters/sort/view.
  */
 export function BrowseLayout({
   breadcrumbs,
@@ -36,6 +40,8 @@ export function BrowseLayout({
   filtersLabel,
   filtersBadge,
   stickyTop,
+  dockReveal = "always",
+  dockRevealSentinelRef,
   elevation = true,
   children,
   closeFiltersLabel,
@@ -46,6 +52,11 @@ export function BrowseLayout({
   const closeLabel = closeFiltersLabel ?? m.common.close;
   const crumbAria = breadcrumbAriaLabel ?? m.nav.breadcrumbAria;
   const top = stickyTop ?? MOTO125_BROWSE_STICKY_TOP;
+  const revealPast = dockReveal === "past-sentinel";
+  const { past: pastSentinel } = usePastSentinel(
+    dockRevealSentinelRef ?? EMPTY_SENTINEL_REF,
+    { enabled: revealPast && dockRevealSentinelRef != null },
+  );
 
   const hasFilters = filters != null;
   const hasSort = sort != null;
@@ -153,14 +164,19 @@ export function BrowseLayout({
     <PageFrame
       title={title}
       titleAppearance={titleAppearance}
+      slotProps={
+        revealPast ? { content: { variant: "flush" } } : undefined
+      }
       chrome={
         hasDockChrome ? (
-          <StickyChrome
+          <StickyDock
             stickyTop={top}
             leading={leading}
             actions={hasActions ? actions : null}
             toolbar={toolbar}
             search={search}
+            placement={revealPast ? "overlay" : "sticky"}
+            visible={revealPast ? pastSentinel : true}
           />
         ) : null
       }

@@ -58,8 +58,6 @@ export type BoxOwnProps = {
   aspectRatio?: LayoutSx["aspectRatio"];
   display?: LayoutSx["display"];
   absoluteFill?: LayoutSx["absoluteFill"];
-  /** @deprecated Prefer `shell="compactHeader"`. */
-  compactHeaderShell?: boolean;
   hoverScale?: EffectsSx["hoverScale"];
   colSpan?: GridSx["colSpan"];
   colSpanSm?: GridSx["colSpanSm"];

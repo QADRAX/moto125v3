@@ -37,35 +37,26 @@ export type { HeroMetaItemProps } from "./atoms/hero/HeroMetaItem/HeroMetaItem.t
 export { HeroBackdrop } from "./atoms/hero/HeroBackdrop/HeroBackdrop.js";
 export type { HeroBackdropProps } from "./atoms/hero/HeroBackdrop/HeroBackdrop.type.js";
 
-export { HeaderBrand } from "./molecules/chrome/HeaderBrand/HeaderBrand.js";
-export type { HeaderBrandProps } from "./molecules/chrome/HeaderBrand/HeaderBrand.type.js";
+export { HeaderBrand } from "./molecules/site/HeaderBrand/HeaderBrand.js";
+export type { HeaderBrandProps } from "./molecules/site/HeaderBrand/HeaderBrand.type.js";
 
-export { NavDropdown } from "./molecules/chrome/NavDropdown/NavDropdown.js";
-export type { NavDropdownProps } from "./molecules/chrome/NavDropdown/NavDropdown.type.js";
+export { NavDropdown } from "./molecules/site/NavDropdown/NavDropdown.js";
+export type { NavDropdownProps } from "./molecules/site/NavDropdown/NavDropdown.type.js";
 
-export { HeaderSearch } from "./molecules/chrome/HeaderSearch/HeaderSearch.js";
-export type { HeaderSearchProps } from "./molecules/chrome/HeaderSearch/HeaderSearch.type.js";
+export { HeaderSearch } from "./molecules/site/HeaderSearch/HeaderSearch.js";
+export type { HeaderSearchProps } from "./molecules/site/HeaderSearch/HeaderSearch.type.js";
 
-export { HeaderNav } from "./molecules/chrome/HeaderNav/HeaderNav.js";
-export type { HeaderNavProps } from "./molecules/chrome/HeaderNav/HeaderNav.type.js";
+export { HeaderNav } from "./molecules/site/HeaderNav/HeaderNav.js";
+export type { HeaderNavProps } from "./molecules/site/HeaderNav/HeaderNav.type.js";
 
-export { HeaderBar } from "./molecules/chrome/HeaderBar/HeaderBar.js";
-export type { HeaderBarProps } from "./molecules/chrome/HeaderBar/HeaderBar.type.js";
+export { HeaderBar } from "./molecules/site/HeaderBar/HeaderBar.js";
+export type { HeaderBarProps } from "./molecules/site/HeaderBar/HeaderBar.type.js";
 
-export { MobileHeaderBar } from "./molecules/chrome/MobileHeaderBar/MobileHeaderBar.js";
-export type { MobileHeaderBarProps } from "./molecules/chrome/MobileHeaderBar/MobileHeaderBar.type.js";
+export { MobileHeaderBar } from "./molecules/site/MobileHeaderBar/MobileHeaderBar.js";
+export type { MobileHeaderBarProps } from "./molecules/site/MobileHeaderBar/MobileHeaderBar.type.js";
 
-export { MobileDrawer } from "./organisms/chrome/MobileDrawer/MobileDrawer.js";
-export type { MobileDrawerProps } from "./organisms/chrome/MobileDrawer/MobileDrawer.type.js";
-
-export { MainHeader } from "./molecules/chrome/MainHeader/MainHeader.js";
-export type { MainHeaderProps } from "./molecules/chrome/MainHeader/MainHeader.type.js";
-
-export { CompactHeader } from "./molecules/chrome/CompactHeader/CompactHeader.js";
-export type { CompactHeaderProps } from "./molecules/chrome/CompactHeader/CompactHeader.type.js";
-
-export { HeaderWatcher } from "./molecules/chrome/HeaderWatcher/HeaderWatcher.js";
-export type { HeaderWatcherProps } from "./molecules/chrome/HeaderWatcher/HeaderWatcher.js";
+export { MobileDrawer } from "./molecules/site/MobileDrawer/MobileDrawer.js";
+export type { MobileDrawerProps } from "./molecules/site/MobileDrawer/MobileDrawer.type.js";
 
 export { ArticleMarkdown } from "./organisms/content/ArticleMarkdown/ArticleMarkdown.js";
 export type { ArticleMarkdownProps } from "./organisms/content/ArticleMarkdown/ArticleMarkdown.type.js";
@@ -207,18 +198,18 @@ export type {
 export { PrestacionesBlock } from "./molecules/moto/PrestacionesBlock/PrestacionesBlock.js";
 export type { PrestacionesBlockProps } from "./molecules/moto/PrestacionesBlock/PrestacionesBlock.type.js";
 
-export { SiteHeader } from "./molecules/chrome/SiteHeader/SiteHeader.js";
-export type { SiteHeaderProps } from "./molecules/chrome/SiteHeader/SiteHeader.type.js";
+export { SiteHeader } from "./molecules/site/SiteHeader/SiteHeader.js";
+export type { SiteHeaderProps } from "./molecules/site/SiteHeader/SiteHeader.type.js";
 
-export { SiteLayout } from "./organisms/chrome/SiteLayout/SiteLayout.js";
-export type { SiteLayoutProps } from "./organisms/chrome/SiteLayout/SiteLayout.type.js";
+export { SiteLayout } from "./organisms/site/SiteLayout/SiteLayout.js";
+export type { SiteLayoutProps } from "./organisms/site/SiteLayout/SiteLayout.type.js";
 
-export { SiteFooter } from "./molecules/chrome/SiteFooter/SiteFooter.js";
+export { SiteFooter } from "./molecules/site/SiteFooter/SiteFooter.js";
 export type {
   SiteFooterProps,
   FooterLink,
   SocialLink,
-} from "./molecules/chrome/SiteFooter/SiteFooter.type.js";
+} from "./molecules/site/SiteFooter/SiteFooter.type.js";
 
 export { ArticleContent } from "./molecules/article/ArticleContent/ArticleContent.js";
 export type { ArticleContentProps } from "./molecules/article/ArticleContent/ArticleContent.type.js";

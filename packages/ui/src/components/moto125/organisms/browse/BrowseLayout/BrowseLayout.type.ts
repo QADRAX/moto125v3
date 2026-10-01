@@ -30,6 +30,14 @@ export type BrowseLayoutProps = {
   filtersLabel?: string;
   filtersBadge?: number;
   stickyTop?: string;
+  /**
+   * How the sticky dock enters view.
+   * - `always` (default): in-flow sticky chrome.
+   * - `past-sentinel`: fixed overlay that slides in after `dockRevealSentinelRef` leaves the viewport.
+   */
+  dockReveal?: "always" | "past-sentinel";
+  /** Element watched when `dockReveal="past-sentinel"` (e.g. article hero). */
+  dockRevealSentinelRef?: React.RefObject<Element | null>;
   elevation?: boolean;
   children?: React.ReactNode;
   pagination?: React.ReactNode;

@@ -36,3 +36,22 @@ export const SITE = {
   ],
   social: [{ href: "https://www.youtube.com/@moto125", label: "YouTube" }],
 } as const;
+
+/** Shared labels for site-shell Storybook / isolated molecule stories. */
+export const SITE_SHELL_LABELS = {
+  searchLabels: {
+    open: "Buscar",
+    dialog: "Buscar",
+    field: "Buscar",
+    submit: "Buscar",
+    close: "Cerrar",
+    placeholder: "Buscar artículos…",
+  },
+  navLabels: { empty: "Sin tipos disponibles" },
+  mobileLabels: { openMenu: "Abrir menú" },
+  drawerLabels: {
+    mainMenu: "Menú principal",
+    closeMenu: "Cerrar menú",
+    search: "Buscar",
+  },
+} as const;

@@ -2,7 +2,7 @@
 
 import type { Meta, StoryObj } from "@storybook/react";
 import { PageFrame } from "./PageFrame.js";
-import { StickyChrome } from "../StickyChrome/StickyChrome.js";
+import { StickyDock } from "../StickyDock/StickyDock.js";
 import { PaginationDock } from "../../navigation/PaginationDock/PaginationDock.js";
 import { Box } from "../../../atoms/layout/Box/Box.js";
 import { Text as UiText } from "../../../atoms/typography/Text/Text.js";
@@ -21,7 +21,7 @@ export const WithChromeAndPagination: Story = {
     <PageFrame
       title="Demo page"
       chrome={
-        <StickyChrome
+        <StickyDock
           leading={
             <UiText component="span" variant="label" weight="bold">
               PageFrame

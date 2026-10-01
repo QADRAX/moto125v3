@@ -6,7 +6,7 @@ import { buildNavFromArticleTypes, mediaUrl } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import { buildSiteMetadataFromConfig } from "@/server/seo";
 import { UiAppProvider } from "@/components/providers/UiAppProvider";
-import SiteChrome from "@/components/chrome/SiteChrome";
+import SiteShell from "@/components/site/SiteShell";
 import GATag from "@/components/googleAnalytics/GATag";
 import GAListener from "@/components/googleAnalytics/GAListener";
 import ConsentDialog from "@/components/googleAnalytics/ConsentDialog";
@@ -89,7 +89,7 @@ export default async function RootLayout({
         <ConsentBootstrap />
 
         <UiAppProvider>
-          <SiteChrome
+          <SiteShell
             siteName={siteName}
             logoUrl={logoSrc}
             logoAlt={cfg?.logo?.alternativeText ?? siteName}
@@ -104,7 +104,7 @@ export default async function RootLayout({
             }}
           >
             {children}
-          </SiteChrome>
+          </SiteShell>
         </UiAppProvider>
 
         {gaId ? (

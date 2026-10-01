@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
 import { BrowseLayout } from "./BrowseLayout.js";
-import { SiteLayout } from "../../chrome/SiteLayout/SiteLayout.js";
+import { SiteLayout } from "../../site/SiteLayout/SiteLayout.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import { normalizeCatalogBreadcrumbs } from "../../../../../utils/catalog/breadcrumbs.js";

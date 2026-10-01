@@ -3,7 +3,7 @@ import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { PageFrameSlotMap } from "./PageFrame.styles.js";
 
 export type PageFrameOwnProps = {
-  /** Sticky top chrome (e.g. StickyChrome). */
+  /** Sticky top dock (e.g. StickyDock). */
   chrome?: React.ReactNode;
   /** Page body. */
   children?: React.ReactNode;
