@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 
-/** Compact facet / filter trigger chrome (IconFacetMenu). */
+/** Compact facet / filter trigger chrome (Select / filter bars). */
 export const menuTriggerVariants = cva(
   "inline-flex h-9 items-center gap-1 rounded-none border px-2 text-xs font-medium",
   {

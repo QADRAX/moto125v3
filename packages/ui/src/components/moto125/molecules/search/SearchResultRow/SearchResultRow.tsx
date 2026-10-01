@@ -16,7 +16,8 @@ export function SearchResultRow({
   const href = `/${article.slug}`;
   const cover = mediaUrl(article.coverImage?.url);
   const title = article.title || article.slug;
-  const date = article.publicationDate || article.publishedAt || article.createdAt;
+  const date =
+    article.publicationDate || article.publishedAt || article.createdAt;
 
   return (
     <ListItem>
@@ -29,7 +30,13 @@ export function SearchResultRow({
           group
         >
           <Stack direction="row" gap="md">
-            <MediaThumb src={cover} alt={title} size="sm" variant="cover" rounded={false} />
+            <MediaThumb
+              src={cover}
+              alt={title}
+              size="sm"
+              variant="cover"
+              rounded={false}
+            />
             <Stack direction="column" minWidthZero>
               <Heading level={2} appearance="card">
                 {title}

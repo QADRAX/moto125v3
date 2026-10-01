@@ -9,7 +9,12 @@ import type { EffectsSx } from "./effects.js";
  * Semantic style tokens (MUI-like `sx`).
  * Named by form/scale — never by feature/domain role.
  */
-export type Sx = LayoutSx & SpaceSx & ColorSx & TypographySx & GridSx & EffectsSx;
+export type Sx = LayoutSx &
+  SpaceSx &
+  ColorSx &
+  TypographySx &
+  GridSx &
+  EffectsSx;
 
 export type { LayoutSx, SpaceSx, ColorSx, TypographySx, GridSx, EffectsSx };
 export type { SpaceScale } from "./space.js";

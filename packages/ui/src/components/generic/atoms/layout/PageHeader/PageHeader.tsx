@@ -17,9 +17,7 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <header
-      className={cn(
-        sxToClassName({ mt, mb, pt, pb, mx, maxWidth, width }),
-      )}
+      className={cn(sxToClassName({ mt, mb, pt, pb, mx, maxWidth, width }))}
     >
       {children}
     </header>

@@ -14,10 +14,7 @@ describe("normalizeCatalogBreadcrumbs", () => {
         { label: "Motos", href: "/motos" },
         { label: "Scooter" },
       ]),
-    ).toEqual([
-      { label: "Motos", href: "/motos" },
-      { label: "Scooter" },
-    ]);
+    ).toEqual([{ label: "Motos", href: "/motos" }, { label: "Scooter" }]);
   });
 });
 
@@ -25,10 +22,7 @@ describe("CatalogBrowseLayout", () => {
   it("keeps title sr-only and trail in the top chrome by default", () => {
     renderWithUi(
       <CatalogBrowseLayout
-        breadcrumbs={[
-          { label: "Inicio", href: "/" },
-          { label: "Scooter" },
-        ]}
+        breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Scooter" }]}
         title="Scooter"
         filters={<div>Facetas</div>}
         summary="12 resultados"
@@ -46,7 +40,9 @@ describe("CatalogBrowseLayout", () => {
     expect(
       document.querySelector("[data-catalog-browse-chrome='top']"),
     ).toBeTruthy();
-    expect(screen.getByRole("navigation", { name: /breadcrumb/i })).toBeTruthy();
+    expect(
+      screen.getByRole("navigation", { name: /breadcrumb/i }),
+    ).toBeTruthy();
     expect(screen.queryByRole("link", { name: "Inicio" })).toBeNull();
   });
 

@@ -10,7 +10,5 @@ export type TableRowOwnProps = {
   variant?: VariantProps<typeof tableRowVariants>["variant"];
 };
 
-export type TableRowProps<C extends React.ElementType = "tr"> = PolymorphicProps<
-  C,
-  TableRowOwnProps
->;
+export type TableRowProps<C extends React.ElementType = "tr"> =
+  PolymorphicProps<C, TableRowOwnProps>;

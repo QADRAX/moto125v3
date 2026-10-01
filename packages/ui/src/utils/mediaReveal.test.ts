@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  computeMediaDisplaySize,
-  provisionalMediaBox,
-} from "./mediaReveal.js";
+import { computeMediaDisplaySize, provisionalMediaBox } from "./mediaReveal.js";
 
 describe("provisionalMediaBox", () => {
   it("uses full max width and 3:2 height", () => {

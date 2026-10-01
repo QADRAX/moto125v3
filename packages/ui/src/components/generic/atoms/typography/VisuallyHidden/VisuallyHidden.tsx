@@ -8,19 +8,12 @@ export const VisuallyHidden = React.forwardRef(function VisuallyHidden(
   props: VisuallyHiddenProps,
   ref: React.Ref<Element>,
 ) {
-  const {
-    component: Component = "span",
-    sx,
-    children,
-    ...rest
-  } = props;
+  const { component: Component = "span", sx, children, ...rest } = props;
 
   return (
     <Component
       ref={ref as never}
-      className={cn(
-        sxToClassName({ visibility: "srOnly", ...sx }),
-      )}
+      className={cn(sxToClassName({ visibility: "srOnly", ...sx }))}
       {...rest}
     >
       {children}

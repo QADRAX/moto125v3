@@ -8,10 +8,7 @@ import {
   listMotos,
   requireCompanyByName,
 } from "@moto125/ui-fixtures/loaders";
-import {
-  companyNameControl,
-  fixtureDefaults,
-} from "../fixtureControls";
+import { companyNameControl, fixtureDefaults } from "../fixtureControls";
 
 type StoryArgs = { companyName: string };
 

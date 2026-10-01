@@ -11,10 +11,7 @@ type Story = StoryObj<typeof Breadcrumbs>;
 
 export const Default: Story = {
   args: {
-    items: [
-      { label: "Marcas", href: "/marcas" },
-      { label: "SYM" },
-    ],
+    items: [{ label: "Marcas", href: "/marcas" }, { label: "SYM" }],
   },
   decorators: [
     (Story) => (

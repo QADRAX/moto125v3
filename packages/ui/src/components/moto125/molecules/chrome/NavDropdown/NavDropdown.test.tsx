@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderWithUi, screen, userEvent } from '@/__test__/renderWithUi.js';
+import { renderWithUi, screen, userEvent } from "@/__test__/renderWithUi.js";
 import { NavDropdown } from "./NavDropdown.js";
 
 describe("NavDropdown", () => {
@@ -10,7 +10,9 @@ describe("NavDropdown", () => {
         items={[{ key: "all", label: "Todos", href: "/articulos" }]}
       />,
     );
-    expect(screen.getByRole("button", { name: "ARTÍCULOS" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "ARTÍCULOS" }),
+    ).toBeInTheDocument();
   });
 
   it("pins open on click so items stay reachable", async () => {

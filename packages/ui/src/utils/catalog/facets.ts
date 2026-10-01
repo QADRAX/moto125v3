@@ -15,10 +15,7 @@ import {
   powertrainLabel,
   powertrainValueForMoto,
 } from "./powertrain.js";
-import {
-  enrichFacetIcons,
-  type CatalogIconIndex,
-} from "./catalogIcons.js";
+import { enrichFacetIcons, type CatalogIconIndex } from "./catalogIcons.js";
 
 function bump(
   map: Map<string, FacetOption>,
@@ -55,16 +52,22 @@ function resolveIcon(url?: string | null): string | undefined {
 }
 
 /** Fixed price buckets in EUR for facet UI. */
-const PRICE_BUCKETS: Array<{ value: string; label: string; min?: number; max?: number }> = [
+const PRICE_BUCKETS: Array<{
+  value: string;
+  label: string;
+  min?: number;
+  max?: number;
+}> = [
   { value: "0-2000", label: "Hasta 2.000 €", min: 0, max: 2000 },
   { value: "2000-3000", label: "2.000 – 3.000 €", min: 2000, max: 3000 },
   { value: "3000-4000", label: "3.000 – 4.000 €", min: 3000, max: 4000 },
   { value: "4000+", label: "Más de 4.000 €", min: 4000 },
 ];
 
-export function priceBucketToRange(
-  value: string,
-): { priceMin?: number; priceMax?: number } {
+export function priceBucketToRange(value: string): {
+  priceMin?: number;
+  priceMax?: number;
+} {
   const b = PRICE_BUCKETS.find((x) => x.value === value);
   if (!b) return {};
   return { priceMin: b.min, priceMax: b.max };
@@ -122,12 +125,7 @@ export function buildMotoFacetOptions(
   for (const m of filterMotos(list, baseWithout("marcas"))) {
     const name = m.company?.name;
     if (name) {
-      bump(
-        marcas,
-        catalogSlug(name),
-        name,
-        resolveIcon(m.company?.image?.url),
-      );
+      bump(marcas, catalogSlug(name), name, resolveIcon(m.company?.image?.url));
     }
   }
   for (const m of filterMotos(list, baseWithout("tipos"))) {
@@ -214,7 +212,9 @@ export function buildArticleFacetOptions(
   const list = (universe ?? []).filter((a) => a && a.visible !== false);
   const results = filterArticles(list, query);
 
-  const baseWithout = (omit: keyof ArticleCatalogQuery): ArticleCatalogQuery => {
+  const baseWithout = (
+    omit: keyof ArticleCatalogQuery,
+  ): ArticleCatalogQuery => {
     const next = { ...query };
     if (omit === "tipos") next.tipos = undefined;
     if (omit === "marcas") next.marcas = undefined;
@@ -233,12 +233,7 @@ export function buildArticleFacetOptions(
   for (const a of filterArticles(list, baseWithout("marcas"))) {
     for (const c of a.relatedCompanies ?? []) {
       if (c?.name) {
-        bump(
-          marcas,
-          catalogSlug(c.name),
-          c.name,
-          resolveIcon(c.image?.url),
-        );
+        bump(marcas, catalogSlug(c.name), c.name, resolveIcon(c.image?.url));
       }
     }
   }

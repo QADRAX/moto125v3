@@ -57,7 +57,10 @@ export function Pagination({
   const end = Math.min(totalPages, start + windowSize - 1);
   const pages = Array.from({ length: end - start + 1 }, (_, i) => start + i);
 
-  const pageLinkProps = (opts?: { current?: boolean; extra?: Partial<AnchorProps> }) =>
+  const pageLinkProps = (opts?: {
+    current?: boolean;
+    extra?: Partial<AnchorProps>;
+  }) =>
     mergeSlotProps(slot.pageLink.props as AnchorProps, {
       variant: opts?.current ? "catalogPaginationCurrent" : "catalogPagination",
       ...(opts?.extra ?? {}),
@@ -106,10 +109,7 @@ export function Pagination({
               …
             </slot.ellipsis.Component>
           ) : null}
-          <slot.pageLink.Component
-            href={href(totalPages)}
-            {...pageLinkProps()}
-          >
+          <slot.pageLink.Component href={href(totalPages)} {...pageLinkProps()}>
             {totalPages}
           </slot.pageLink.Component>
         </>

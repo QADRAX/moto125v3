@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { renderWithUi, screen, userEvent } from '@/__test__/renderWithUi.js';
+import { renderWithUi, screen, userEvent } from "@/__test__/renderWithUi.js";
 import { ButtonBase } from "./ButtonBase.js";
 
 describe("ButtonBase", () => {
@@ -24,6 +24,8 @@ describe("ButtonBase", () => {
 
   it("applies primary focus ring variant", () => {
     renderWithUi(<ButtonBase focusRing="primary">Tap</ButtonBase>);
-    expect(screen.getByRole("button").className).toContain("var(--color-primary)");
+    expect(screen.getByRole("button").className).toContain(
+      "var(--color-primary)",
+    );
   });
 });

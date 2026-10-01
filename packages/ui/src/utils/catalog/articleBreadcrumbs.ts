@@ -2,7 +2,9 @@ import type { BreadcrumbItem } from "../../components/generic/molecules/navigati
 import { catalogHref } from "./searchParams.js";
 
 /** `/articulos` — index crumb only. */
-export function buildArticlesIndexTrail(articlesLabel: string): BreadcrumbItem[] {
+export function buildArticlesIndexTrail(
+  articlesLabel: string,
+): BreadcrumbItem[] {
   return [{ label: articlesLabel }];
 }
 

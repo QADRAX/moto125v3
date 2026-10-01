@@ -1,0 +1,28 @@
+import type * as React from "react";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
+import type { MenuSurfaceOwnProps } from "../../../atoms/navigation/MenuSurface/MenuSurface.type.js";
+import type { MenuSlotMap } from "./Menu.styles.js";
+
+export type MenuOwnProps = {
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  placement?: MenuSurfaceOwnProps["placement"];
+  align?: MenuSurfaceOwnProps["align"];
+  size?: MenuSurfaceOwnProps["size"];
+  /** Accessible name for the menu surface. */
+  "aria-label"?: string;
+  /** Close when an option inside the list is activated (click). Default true. */
+  closeOnSelect?: boolean;
+  /** `default` IconButton ghost; content via `triggerChildren`. */
+  triggerVariant?: "iconButton";
+  /** Emphasize trigger as active/custom. */
+  triggerActive?: boolean;
+  /** Accessible name for the trigger button. */
+  triggerLabel?: string;
+  /** Trigger content (icon + label). */
+  triggerChildren?: React.ReactNode;
+  children?: React.ReactNode;
+};
+
+export type MenuProps = MenuOwnProps & SlotableComponentProps<MenuSlotMap>;

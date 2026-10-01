@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
  * Distinct from hover {@link MenuPanel}: shown only when open (no opacity bridge).
  */
 export const menuSurfaceVariants = cva(
-  "absolute z-[60] flex flex-col overflow-auto rounded-none border border-[var(--color-border)] bg-[var(--color-surface)] shadow-md py-1",
+  "absolute z-[60] flex flex-col overflow-hidden rounded-none border border-[var(--color-border)] bg-[var(--color-surface)] shadow-md py-1",
   {
     variants: {
       placement: {

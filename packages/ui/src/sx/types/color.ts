@@ -13,7 +13,13 @@ export type ColorSx = {
     | "success"
     | "danger";
   hoverBg?: "subtle" | "white" | "none";
-  border?: "none" | "default" | "primaryThick" | "primaryTop" | "bDefault" | "rDefault";
+  border?:
+    | "none"
+    | "default"
+    | "primaryThick"
+    | "primaryTop"
+    | "bDefault"
+    | "rDefault";
   borderLeft?: "primary";
   color?:
     | "text"

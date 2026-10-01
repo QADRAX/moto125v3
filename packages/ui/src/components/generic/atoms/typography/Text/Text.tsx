@@ -111,9 +111,7 @@ export const Text = React.forwardRef(function Text(
         textVariants({ variant }),
         tone ? textColorOverride({ color: tone }) : null,
         weight ? textWeightVariants({ weight }) : null,
-        textUnderline
-          ? anchorVariants({ underline: textUnderline })
-          : null,
+        textUnderline ? anchorVariants({ underline: textUnderline }) : null,
         minWidthZero && "min-w-0",
         sxToClassName({
           mt,

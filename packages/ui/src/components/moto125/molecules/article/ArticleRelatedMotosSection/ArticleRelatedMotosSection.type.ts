@@ -9,4 +9,5 @@ export type ArticleRelatedMotosSectionOwnProps = {
   heading?: string;
 };
 
-export type ArticleRelatedMotosSectionProps = ArticleRelatedMotosSectionOwnProps;
+export type ArticleRelatedMotosSectionProps =
+  ArticleRelatedMotosSectionOwnProps;

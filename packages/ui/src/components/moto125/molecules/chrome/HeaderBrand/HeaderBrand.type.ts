@@ -1,4 +1,3 @@
-
 /**
  * Props for {@link HeaderBrand}: site logo + name link used in headers.
  */

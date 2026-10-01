@@ -1,7 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { useUi, useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import {
+  useUi,
+  useUiMessages,
+} from "../../../../../contexts/UiProvider/UiProvider.js";
 import { formatMessage } from "../../../../../messages/merge.js";
 import type {
   BrandCatalogQuery,
@@ -13,11 +16,15 @@ import {
 } from "../../../../../utils/catalog/brandCatalog.js";
 import { legacyToPowertrain } from "../../../../../utils/catalog/powertrain.js";
 import { brandCatalogHref } from "../../../../../utils/catalog/searchParams.js";
-import { IconFacetMenu } from "../IconFacetMenu/IconFacetMenu.js";
-import { CatalogFilterShell } from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
-import { CatalogFilterClear } from "../../../../generic/molecules/forms/CatalogFilterClear/CatalogFilterClear.js";
-import { CatalogFilterField } from "../../../../generic/molecules/forms/CatalogFilterField/CatalogFilterField.js";
-import { CatalogFilterToggle } from "../../../../generic/molecules/forms/CatalogFilterToggle/CatalogFilterToggle.js";
+import { Select } from "../../../../generic/molecules/forms/Select/Select.js";
+import { facetTriggerStart, mapFacetSelectOptions } from "../facetSelect.js";
+import {
+  FilterBarPanel,
+  FilterField,
+  FilterClearButton,
+  MOTO125_FILTER_STICKY_TOP,
+} from "../FilterBarChrome/FilterBarChrome.js";
+import { MenuTrigger } from "../../../../generic/atoms/navigation/MenuTrigger/MenuTrigger.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 
@@ -56,7 +63,9 @@ export function BrandCatalogFilterBar({
   const { navigate } = useUi();
   const interactive = Boolean(onQueryChange);
   const powertrain =
-    query.powertrain ?? legacyToPowertrain({ engineType: query.engineType }) ?? [];
+    query.powertrain ??
+    legacyToPowertrain({ engineType: query.engineType }) ??
+    [];
   const histOn = query.includeHistorical === true;
 
   const apply = (next: Partial<BrandCatalogQuery>) => {
@@ -81,10 +90,16 @@ export function BrandCatalogFilterBar({
   };
 
   return (
-    <CatalogFilterShell embedded={embedded} aria-label={m.catalog.filtersAria}>
+    <FilterBarPanel
+      {...(embedded
+        ? { embedded: true as const }
+        : { stickyTop: MOTO125_FILTER_STICKY_TOP })}
+      aria-label={m.catalog.filtersAria}
+    >
+      {" "}
       <Stack gap="sm">
         {facets.historicalOnlyCount > 0 || histOn ? (
-          <CatalogFilterToggle
+          <MenuTrigger
             active={histOn}
             title={m.catalog.showDiscontinued}
             aria-pressed={histOn}
@@ -97,57 +112,106 @@ export function BrandCatalogFilterBar({
             }
           >
             {m.catalog.showDiscontinued}
-          </CatalogFilterToggle>
+          </MenuTrigger>
         ) : null}
 
         {facets.clases.length > 0 ? (
-          <CatalogFilterField label={m.catalog.facetClase}>
-            <IconFacetMenu
+          <FilterField label={m.catalog.facetClase}>
+            <Select
               label={m.catalog.facetClase}
-              options={facets.clases}
-              selected={query.clases}
-              placement={menuPlacement}
+              options={mapFacetSelectOptions(facets.clases, {
+                showIcons: true,
+                iconVariant: "plain",
+              })}
+              value={query.clases}
+              multiple
               fullWidth
-              showIcons
-              iconVariant="plain"
-              onChange={(clases) => apply({ clases })}
-            />
-          </CatalogFilterField>
-        ) : null}
-        {facets.tipos.length > 0 ? (
-          <CatalogFilterField label={m.catalog.facetTipo}>
-            <IconFacetMenu
-              label={m.catalog.facetTipo}
-              options={facets.tipos}
-              selected={query.tipos}
+              triggerLayout="full"
               placement={menuPlacement}
-              fullWidth
-              showIcons
-              iconVariant="plain"
-              onChange={(tipos) => apply({ tipos })}
-            />
-          </CatalogFilterField>
-        ) : null}
-        {facets.powertrain.length > 0 ? (
-          <CatalogFilterField label={m.catalog.facetEngine}>
-            <IconFacetMenu
-              label={m.catalog.facetEngine}
-              options={facets.powertrain}
-              selected={powertrain}
-              powertrainIcons
-              placement={menuPlacement}
-              fullWidth
-              onChange={(vals) =>
-                apply({ powertrain: vals, engineType: undefined })
+              labels={{
+                openAria: m.catalog.openFacet,
+                selectedCount: m.catalog.selectedCount,
+              }}
+              renderTriggerStart={() =>
+                facetTriggerStart(facets.clases, query.clases, {
+                  showIcons: true,
+                  iconVariant: "plain",
+                })
+              }
+              onChange={(clases) =>
+                apply({
+                  clases: Array.isArray(clases) ? clases : undefined,
+                })
               }
             />
-          </CatalogFilterField>
+          </FilterField>
+        ) : null}
+        {facets.tipos.length > 0 ? (
+          <FilterField label={m.catalog.facetTipo}>
+            <Select
+              label={m.catalog.facetTipo}
+              options={mapFacetSelectOptions(facets.tipos, {
+                showIcons: true,
+                iconVariant: "plain",
+              })}
+              value={query.tipos}
+              multiple
+              fullWidth
+              triggerLayout="full"
+              placement={menuPlacement}
+              labels={{
+                openAria: m.catalog.openFacet,
+                selectedCount: m.catalog.selectedCount,
+              }}
+              renderTriggerStart={() =>
+                facetTriggerStart(facets.tipos, query.tipos, {
+                  showIcons: true,
+                  iconVariant: "plain",
+                })
+              }
+              onChange={(tipos) =>
+                apply({
+                  tipos: Array.isArray(tipos) ? tipos : undefined,
+                })
+              }
+            />
+          </FilterField>
+        ) : null}
+        {facets.powertrain.length > 0 ? (
+          <FilterField label={m.catalog.facetEngine}>
+            <Select
+              label={m.catalog.facetEngine}
+              options={mapFacetSelectOptions(facets.powertrain, {
+                powertrainIcons: true,
+              })}
+              value={powertrain}
+              multiple
+              fullWidth
+              triggerLayout="full"
+              placement={menuPlacement}
+              labels={{
+                openAria: m.catalog.openFacet,
+                selectedCount: m.catalog.selectedCount,
+              }}
+              renderTriggerStart={() =>
+                facetTriggerStart(facets.powertrain, powertrain, {
+                  powertrainIcons: true,
+                })
+              }
+              onChange={(vals) =>
+                apply({
+                  powertrain: Array.isArray(vals) ? vals : undefined,
+                  engineType: undefined,
+                })
+              }
+            />
+          </FilterField>
         ) : null}
 
         {hasActiveBrandFilters(query) ? (
-          <CatalogFilterClear type="button" onClick={navigateClear}>
+          <FilterClearButton type="button" onClick={navigateClear}>
             {m.catalog.clearFilters}
-          </CatalogFilterClear>
+          </FilterClearButton>
         ) : null}
 
         {variant === "full" && !embedded ? (
@@ -158,6 +222,6 @@ export function BrandCatalogFilterBar({
           </Text>
         ) : null}
       </Stack>
-    </CatalogFilterShell>
+    </FilterBarPanel>
   );
 }

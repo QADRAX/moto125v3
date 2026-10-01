@@ -247,10 +247,7 @@ export function sxToClassName(sx?: Sx | null): string | undefined {
     sx.m && `m-${spaceMap[sx.m]}`,
     sx.mx === "auto" && "mx-auto",
     sx.mx === "pull" && "-mx-4 px-4",
-    sx.mx &&
-      sx.mx !== "auto" &&
-      sx.mx !== "pull" &&
-      `mx-${spaceMap[sx.mx]}`,
+    sx.mx && sx.mx !== "auto" && sx.mx !== "pull" && `mx-${spaceMap[sx.mx]}`,
     sx.my && `my-${spaceMap[sx.my]}`,
     sx.mt && `mt-${spaceMap[sx.mt]}`,
     sx.mb && `mb-${spaceMap[sx.mb]}`,
@@ -269,7 +266,8 @@ export function sxToClassName(sx?: Sx | null): string | undefined {
     sx.hoverBg === "subtle" && "hover:bg-black/5",
     sx.hoverBg === "white" && "hover:bg-white",
     sx.border === "default" && "border border-[var(--color-border)]",
-    sx.border === "primaryThick" && "border-b-[3px] border-[var(--color-primary)]",
+    sx.border === "primaryThick" &&
+      "border-b-[3px] border-[var(--color-primary)]",
     sx.border === "primaryTop" && "border-t-2 border-[var(--color-primary)]",
     sx.border === "bDefault" && "border-b border-[var(--color-border)]",
     sx.border === "rDefault" && "border-r border-[var(--color-border)]",
@@ -357,8 +355,10 @@ export function sxToClassName(sx?: Sx | null): string | undefined {
     sx.outline === "none" && "outline-none",
     sx.focusRing === "primary" &&
       "focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]",
-    sx.focusRing === "light" && "focus-visible:ring-2 focus-visible:ring-white/70",
-    sx.focusRing === "dark" && "focus-visible:ring-2 focus-visible:ring-black/20",
+    sx.focusRing === "light" &&
+      "focus-visible:ring-2 focus-visible:ring-white/70",
+    sx.focusRing === "dark" &&
+      "focus-visible:ring-2 focus-visible:ring-black/20",
     sx.hoverScale === "subtle" &&
       "transition-transform duration-200 ease-out hover:scale-[1.01] hover:shadow-md hover:-translate-y-0.5",
     sx.dropShadow && "drop-shadow",

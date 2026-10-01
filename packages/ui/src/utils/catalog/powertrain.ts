@@ -1,4 +1,8 @@
-import type { Moto, MotoEngineType, MotoNormativa } from "@moto125/domain-types";
+import type {
+  Moto,
+  MotoEngineType,
+  MotoNormativa,
+} from "@moto125/domain-types";
 
 /**
  * Coarse motor facet values (no Euro/normativa granularity).
@@ -59,7 +63,10 @@ export function powertrainNormativaTooltip(
   return n === "Euro 5plus" ? "Euro 5+" : n;
 }
 
-function formatSpecNum(value: number | null | undefined, unit: string): string | null {
+function formatSpecNum(
+  value: number | null | undefined,
+  unit: string,
+): string | null {
   if (value == null || !Number.isFinite(value) || value === 0) return null;
   const n = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2 }).format(
     value,

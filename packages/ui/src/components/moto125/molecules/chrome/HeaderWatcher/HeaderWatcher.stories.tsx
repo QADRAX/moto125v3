@@ -18,10 +18,17 @@ export const WithTargetHeader: Story = {
       <HeaderWatcher targetId="main-header" />
       <Box
         id="main-header"
-        sx={{ bg: "surface", border: "bDefault", p: "md", position: "sticky", top: 0 }}
+        sx={{
+          bg: "surface",
+          border: "bDefault",
+          p: "md",
+          position: "sticky",
+          top: 0,
+        }}
       >
         <Text sx={{ m: "none", fontWeight: "semibold" }}>
-          #main-header — al salir del viewport se activa body.show-compact-header
+          #main-header — al salir del viewport se activa
+          body.show-compact-header
         </Text>
       </Box>
       {Array.from({ length: 30 }).map((_, i) => (

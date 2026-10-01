@@ -1,7 +1,4 @@
-import type {
-  MotoEngineType,
-  MotoNormativa,
-} from "@moto125/domain-types";
+import type { MotoEngineType, MotoNormativa } from "@moto125/domain-types";
 import type {
   ArticleCatalogQuery,
   ArticleCatalogSort,
@@ -13,25 +10,15 @@ import type {
   MotoCatalogSort,
   SearchTab,
 } from "./types.js";
-import {
-  joinCsvParam,
-  parseCsvParam,
-  parseOptionalInt,
-} from "./normalize.js";
+import { joinCsvParam, parseCsvParam, parseOptionalInt } from "./normalize.js";
 import { legacyToPowertrain } from "./powertrain.js";
-import {
-  normalizeCatalogGroup,
-  normalizeCatalogView,
-} from "./viewOptions.js";
+import { normalizeCatalogGroup, normalizeCatalogView } from "./viewOptions.js";
 
 export type SearchParamsLike = {
   get(name: string): string | null;
 };
 
-export type SearchParamsRecord = Record<
-  string,
-  string | string[] | undefined
->;
+export type SearchParamsRecord = Record<string, string | string[] | undefined>;
 
 const NORMATIVA_VALUES: MotoNormativa[] = [
   "Euro 1",
@@ -42,11 +29,7 @@ const NORMATIVA_VALUES: MotoNormativa[] = [
   "Euro 5plus",
 ];
 
-const ENGINE_VALUES: MotoEngineType[] = [
-  "combustión",
-  "eléctrico",
-  "hibrido",
-];
+const ENGINE_VALUES: MotoEngineType[] = ["combustión", "eléctrico", "hibrido"];
 
 function first(
   params: SearchParamsLike | SearchParamsRecord,
@@ -237,8 +220,7 @@ export function serializeMotoCatalogQuery(
 ): Record<string, string> {
   const out: Record<string, string> = {};
   const hasExplicit =
-    query.includeActive !== undefined ||
-    query.includeHistorical !== undefined;
+    query.includeActive !== undefined || query.includeHistorical !== undefined;
 
   let includeActive: boolean;
   let includeHistorical: boolean;

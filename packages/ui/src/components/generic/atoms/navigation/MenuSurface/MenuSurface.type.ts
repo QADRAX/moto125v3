@@ -11,4 +11,5 @@ export type MenuSurfaceOwnProps = {
   "aria-multiselectable"?: boolean;
 };
 
-export type MenuSurfaceProps = MenuSurfaceOwnProps;
+export type MenuSurfaceProps = MenuSurfaceOwnProps &
+  Omit<React.ComponentProps<"div">, keyof MenuSurfaceOwnProps | "children">;

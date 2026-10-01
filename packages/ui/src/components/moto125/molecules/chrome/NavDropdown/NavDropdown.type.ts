@@ -1,14 +1,7 @@
 import type { NavMenuLink } from "../../../../../moto125/nav/navModel.js";
-import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import type { Menu } from "../../../../generic/atoms/navigation/Menu/Menu.js";
-import type { MenuButton } from "../../../../generic/atoms/navigation/MenuButton/MenuButton.js";
-import type { MenuPanel } from "../../../../generic/atoms/navigation/MenuPanel/MenuPanel.js";
-import type { MenuList } from "../../../../generic/atoms/navigation/MenuList/MenuList.js";
-import type { MenuItem } from "../../../../generic/atoms/navigation/MenuItem/MenuItem.js";
-import type { MenuItemText } from "../../../../generic/atoms/navigation/MenuItemText/MenuItemText.js";
 
 /**
- * Props for {@link NavDropdown}: desktop nav flyout built from generic Menu atoms.
+ * Props for {@link NavDropdown}: desktop nav flyout built from generic menu atoms.
  */
 export type NavDropdownOwnProps = {
   /** Trigger label (shown uppercase). */

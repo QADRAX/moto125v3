@@ -13,8 +13,7 @@ type Story = StoryObj<typeof VisuallyHidden>;
 export const Default: Story = {
   render: () => (
     <Button variant="contained">
-      ×
-      <VisuallyHidden>Cerrar</VisuallyHidden>
+      ×<VisuallyHidden>Cerrar</VisuallyHidden>
     </Button>
   ),
 };

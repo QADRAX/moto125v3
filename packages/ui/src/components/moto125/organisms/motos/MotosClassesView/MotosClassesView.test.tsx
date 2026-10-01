@@ -15,9 +15,7 @@ const sample: MotoClass[] = [
 
 describe("MotosClassesView", () => {
   it("renders class cards", () => {
-    renderWithUi(
-      <MotosClassesView motoClasses={sample} counts={{ c1: 5 }} />,
-    );
+    renderWithUi(<MotosClassesView motoClasses={sample} counts={{ c1: 5 }} />);
     expect(
       screen.getByRole("heading", {
         level: 1,

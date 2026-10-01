@@ -21,7 +21,15 @@ export const Default: Story = {
 
 export const Overlay: Story = {
   render: () => (
-    <Box sx={{ position: "relative", aspectRatio: "video", maxWidth: "md", width: "full", bg: "placeholder" }}>
+    <Box
+      sx={{
+        position: "relative",
+        aspectRatio: "video",
+        maxWidth: "md",
+        width: "full",
+        bg: "placeholder",
+      }}
+    >
       <CardContent overlay>
         <Text>Overlay content anchored to bottom.</Text>
       </CardContent>

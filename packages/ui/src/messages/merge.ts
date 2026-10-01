@@ -17,7 +17,9 @@ function deepMerge<T>(base: T, over: DeepPartial<T>): T {
   if (!isPlainObject(base) || !isPlainObject(over)) {
     return (over === undefined ? base : over) as T;
   }
-  const result: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  const result: Record<string, unknown> = {
+    ...(base as Record<string, unknown>),
+  };
   for (const key of Object.keys(over)) {
     const o = (over as Record<string, unknown>)[key];
     if (o === undefined) continue;

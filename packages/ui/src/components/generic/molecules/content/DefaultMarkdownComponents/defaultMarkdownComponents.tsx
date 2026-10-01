@@ -170,7 +170,11 @@ export function createDefaultMarkdownComponents(
       <Box sx={{ my: "md", overflow: "xAuto" }}>
         <Box
           component="table"
-          sx={{ width: "full", tableLayout: "fixed", borderCollapse: "collapse" }}
+          sx={{
+            width: "full",
+            tableLayout: "fixed",
+            borderCollapse: "collapse",
+          }}
           {...(props as object)}
         >
           {children}
@@ -210,7 +214,11 @@ export function createDefaultMarkdownComponents(
       const url = src ? mediaUrl(String(src)) : null;
       if (!url) return null;
       return (
-        <Image src={url} alt={alt ?? ""} sx={{ width: "full", rounded: "md" }} />
+        <Image
+          src={url}
+          alt={alt ?? ""}
+          sx={{ width: "full", rounded: "md" }}
+        />
       );
     },
     code: ({ className, children }) => {
@@ -219,7 +227,13 @@ export function createDefaultMarkdownComponents(
       return (
         <Box
           component="pre"
-          sx={{ my: "md", overflow: "xAuto", bg: "code", p: "md", color: "code" }}
+          sx={{
+            my: "md",
+            overflow: "xAuto",
+            bg: "code",
+            p: "md",
+            color: "code",
+          }}
         >
           <Box component="code" {...(lang ? { "data-language": lang } : {})}>
             {txt}

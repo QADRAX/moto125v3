@@ -37,11 +37,11 @@ export const FromMirror: StoryObj<StoryArgs> = {
     const facets = buildArticleFacetOptions(universe, query);
     const filtered = filterArticles(universe, query);
     const pageSize = 12;
-    const { slice, page: safePage, totalPages } = paginateItems(
-      filtered,
-      page,
-      pageSize,
-    );
+    const {
+      slice,
+      page: safePage,
+      totalPages,
+    } = paginateItems(filtered, page, pageSize);
     const pathname = "/articulos";
     return (
       <ArticlesListView

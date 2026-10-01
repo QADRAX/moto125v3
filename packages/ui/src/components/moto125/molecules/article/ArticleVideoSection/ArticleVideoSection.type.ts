@@ -1,4 +1,3 @@
-
 /**
  * Props for {@link ArticleVideoSection}.
  */

@@ -13,6 +13,7 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
       sx,
       endAdornment,
       adornment,
+      density = "comfortable",
       mb,
       maxWidth,
       width,
@@ -38,7 +39,10 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
         <input
           ref={ref}
           className={cn(
-            textFieldVariants({ adornment: hasEnd ? "end" : "none" }),
+            textFieldVariants({
+              adornment: hasEnd ? "end" : "none",
+              density,
+            }),
             sxToClassName({ minWidth, border, bg, fontSize, ...sx }),
           )}
           {...rest}

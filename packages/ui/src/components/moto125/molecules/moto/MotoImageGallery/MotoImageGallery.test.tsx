@@ -6,6 +6,8 @@ import { motoDetailFull } from "@moto125/ui-fixtures/loaders.js";
 describe("MotoImageGallery", () => {
   it("renders gallery heading when images exist", () => {
     renderWithUi(<MotoImageGallery moto={motoDetailFull} />);
-    expect(screen.getByRole("heading", { name: "Galería de fotos" })).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { name: "Galería de fotos" }),
+    ).toBeTruthy();
   });
 });

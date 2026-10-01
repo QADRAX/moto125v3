@@ -12,9 +12,7 @@ import { mediaUrl } from "../../../../../utils/mediaUrl.js";
 import type { RelatedArticleRowProps } from "./RelatedArticleRow.type.js";
 
 /** Horizontal related-article row (thumbnail + title + type + date). */
-export function RelatedArticleRow({
-  article,
-}: RelatedArticleRowProps) {
+export function RelatedArticleRow({ article }: RelatedArticleRowProps) {
   useUiMessages();
   const href = `/${article.slug}`;
   const cover = mediaUrl(article.coverImage?.url);
@@ -36,8 +34,20 @@ export function RelatedArticleRow({
         group
       >
         <Stack direction="row" align="center" gap="sm">
-          <MediaThumb src={cover} alt={title} size="md" variant="cover" rounded={false} />
-          <Stack direction="column" justify="center" gap="none" grow minWidthZero>
+          <MediaThumb
+            src={cover}
+            alt={title}
+            size="md"
+            variant="cover"
+            rounded={false}
+          />
+          <Stack
+            direction="column"
+            justify="center"
+            gap="none"
+            grow
+            minWidthZero
+          >
             <Heading level={3} appearance="card" lineClamp={2}>
               <Text component="span" textUnderline="hover">
                 {title}

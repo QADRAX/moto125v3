@@ -16,14 +16,7 @@ const sizePx = {
  */
 export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
   function Switch(
-    {
-      checked,
-      onChange,
-      size = "medium",
-      disabled,
-      sx,
-      ...rest
-    },
+    { checked, onChange, size = "medium", disabled, sx, ...rest },
     ref,
   ) {
     const dims = sizePx[size ?? "medium"];

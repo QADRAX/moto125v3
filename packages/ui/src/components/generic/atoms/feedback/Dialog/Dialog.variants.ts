@@ -6,7 +6,8 @@ export const dialogVariants = cva(
     variants: {
       placement: {
         topCenter: "left-1/2 -translate-x-1/2 top-6 w-[min(680px,92vw)]",
-        center: "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(680px,92vw)]",
+        center:
+          "left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(680px,92vw)]",
       },
     },
     defaultVariants: {

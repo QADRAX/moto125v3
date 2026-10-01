@@ -46,7 +46,12 @@ export function FortalezasDebilidadesBlock({
                     bg="success"
                     aria-hidden
                   >
-                    <Text component="span" variant="caption" tone="white" weight="bold">
+                    <Text
+                      component="span"
+                      variant="caption"
+                      tone="white"
+                      weight="bold"
+                    >
                       ✓
                     </Text>
                   </Stack>
@@ -75,7 +80,12 @@ export function FortalezasDebilidadesBlock({
                     bg="danger"
                     aria-hidden
                   >
-                    <Text component="span" variant="caption" tone="white" weight="bold">
+                    <Text
+                      component="span"
+                      variant="caption"
+                      tone="white"
+                      weight="bold"
+                    >
                       ✕
                     </Text>
                   </Stack>

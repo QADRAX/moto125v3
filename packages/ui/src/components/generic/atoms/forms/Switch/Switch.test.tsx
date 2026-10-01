@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { renderWithUi, screen, userEvent } from '@/__test__/renderWithUi.js';
+import { renderWithUi, screen, userEvent } from "@/__test__/renderWithUi.js";
 import { Switch } from "./Switch.js";
 
 describe("Switch", () => {
@@ -11,24 +11,24 @@ describe("Switch", () => {
   });
 
   it("reflects checked state in aria-checked", () => {
-    renderWithUi(
-      <Switch checked onChange={vi.fn()} aria-label="Toggle" />,
-    );
+    renderWithUi(<Switch checked onChange={vi.fn()} aria-label="Toggle" />);
     expect(screen.getByRole("switch")).toHaveAttribute("aria-checked", "true");
   });
 
   it("applies checked track color", () => {
-    renderWithUi(
-      <Switch checked onChange={vi.fn()} aria-label="Toggle" />,
+    renderWithUi(<Switch checked onChange={vi.fn()} aria-label="Toggle" />);
+    expect(screen.getByRole("switch").className).toContain(
+      "var(--color-primary)",
     );
-    expect(screen.getByRole("switch").className).toContain("var(--color-primary)");
   });
 
   it("applies unchecked track color", () => {
     renderWithUi(
       <Switch checked={false} onChange={vi.fn()} aria-label="Toggle" />,
     );
-    expect(screen.getByRole("switch").className).toContain("var(--color-surface-2)");
+    expect(screen.getByRole("switch").className).toContain(
+      "var(--color-surface-2)",
+    );
   });
 
   it("toggles via click", async () => {

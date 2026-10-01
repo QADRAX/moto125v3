@@ -8,9 +8,7 @@ export function articlePublicationTime(a: Article): number {
   return Number.isNaN(t) ? 0 : t;
 }
 
-export function isVisibleArticle(
-  a: Article | null | undefined,
-): a is Article {
+export function isVisibleArticle(a: Article | null | undefined): a is Article {
   return Boolean(a && a.visible !== false);
 }
 

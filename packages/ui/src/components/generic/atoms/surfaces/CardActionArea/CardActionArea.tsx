@@ -3,11 +3,7 @@ import { Anchor } from "../../actions/Anchor/Anchor.js";
 import type { CardActionAreaProps } from "./CardActionArea.type.js";
 
 /** Full-bleed interactive overlay link for an entire card. */
-export function CardActionArea({
-  children,
-  sx,
-  ...rest
-}: CardActionAreaProps) {
+export function CardActionArea({ children, sx, ...rest }: CardActionAreaProps) {
   return (
     <Anchor
       variant="inherit"

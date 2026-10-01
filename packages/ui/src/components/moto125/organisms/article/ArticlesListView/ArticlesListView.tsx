@@ -11,6 +11,8 @@ import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBr
 import { ArticleMediaCard } from "../../../molecules/media/ArticleMediaCard/ArticleMediaCard.js";
 import { RelatedArticleRow } from "../../../molecules/article/RelatedArticleRow/RelatedArticleRow.js";
 import { ArticleCatalogFilterBar } from "../../../molecules/catalog/ArticleCatalogFilterBar/ArticleCatalogFilterBar.js";
+import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
+import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import {
   useUi,
   useUiMessages,
@@ -126,26 +128,28 @@ export function ArticlesListView({
       }
       filtersBadge={showFilters ? countArticleFiltersBadge(query) : undefined}
       sort={
-        showFilters
-          ? {
-              value: asArticleSort(query.sort ?? "date-desc"),
-              options: articleSortOptions(m.catalog),
-              defaultValue: "date-desc",
-              onChange: (value) =>
-                patchQuery({ sort: asArticleSort(value) }),
-            }
-          : undefined
+        showFilters ? (
+          <SortMenu
+            label={m.catalog.sortToggle}
+            value={asArticleSort(query.sort ?? "date-desc")}
+            options={articleSortOptions(m.catalog)}
+            defaultValue="date-desc"
+            onChange={(value) => patchQuery({ sort: asArticleSort(value) })}
+          />
+        ) : undefined
       }
       view={
-        showFilters
-          ? {
-              value: viewMode,
-              options: articleViewOptions(m.catalog),
-              defaultValue: "grid-3",
-              onChange: (value) =>
-                patchQuery({ view: normalizeCatalogView(value) }),
+        showFilters ? (
+          <ViewMenu
+            label={m.catalog.viewToggle}
+            value={viewMode}
+            options={articleViewOptions(m.catalog)}
+            defaultValue="grid-3"
+            onChange={(value) =>
+              patchQuery({ view: normalizeCatalogView(value) })
             }
-          : undefined
+          />
+        ) : undefined
       }
       pagination={
         pagination && !interactive && pagination.totalPages > 1 ? (

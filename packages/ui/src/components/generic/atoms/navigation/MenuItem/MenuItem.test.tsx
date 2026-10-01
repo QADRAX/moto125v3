@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderWithUi, screen, waitFor } from '@/__test__/renderWithUi.js';
+import { renderWithUi, screen, waitFor } from "@/__test__/renderWithUi.js";
 import { MenuItem } from "./MenuItem.js";
 
 describe("MenuItem", () => {
@@ -9,6 +9,9 @@ describe("MenuItem", () => {
 
   it("renders navigation link", () => {
     renderWithUi(<MenuItem href="/a">Item</MenuItem>);
-    expect(screen.getByRole("link", { name: "Item" })).toHaveAttribute("href", "/a");
+    expect(screen.getByRole("link", { name: "Item" })).toHaveAttribute(
+      "href",
+      "/a",
+    );
   });
 });

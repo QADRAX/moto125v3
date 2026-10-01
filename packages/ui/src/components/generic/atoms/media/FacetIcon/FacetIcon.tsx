@@ -10,7 +10,11 @@ import {
 } from "../../icons/PowertrainIcon.js";
 import type { FacetIconProps } from "./FacetIcon.type.js";
 
-export type { FacetIconProps, FacetIconVariant, FacetIconSize } from "./FacetIcon.type.js";
+export type {
+  FacetIconProps,
+  FacetIconVariant,
+  FacetIconSize,
+} from "./FacetIcon.type.js";
 
 const SIZE_BOX = {
   sm: "2xs" as const,

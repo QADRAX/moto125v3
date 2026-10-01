@@ -1,9 +1,12 @@
 import { Box } from "../../../atoms/layout/Box/Box.js";
+import { Text } from "../../../atoms/typography/Text/Text.js";
 import type { SlotPropsOf } from "../../../../../types/slots.js";
 import type { SlotStyleConfig } from "../../../../../types/useSlots.js";
 
 export const filterChipSlotComponents = {
   root: Box,
+  label: Box,
+  count: Text,
 } as const;
 
 export type FilterChipSlotMap = typeof filterChipSlotComponents;
@@ -25,6 +28,15 @@ export const filterChipSlotPropsDefaults = {
       cursor: "pointer",
       select: "none",
     },
+  },
+  label: {
+    component: "span" as const,
+  },
+  count: {
+    component: "span" as const,
+    variant: "meta" as const,
+    mb: "none" as const,
+    sx: { opacity: "muted" },
   },
 } satisfies SlotPropsOf<FilterChipSlotMap>;
 

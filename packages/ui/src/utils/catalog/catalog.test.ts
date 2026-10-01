@@ -11,7 +11,9 @@ import {
   findMotoGenerations,
 } from "./index.js";
 
-function moto(partial: Partial<Moto> & Pick<Moto, "documentId" | "modelName" | "moto125Id">): Moto {
+function moto(
+  partial: Partial<Moto> & Pick<Moto, "documentId" | "modelName" | "moto125Id">,
+): Moto {
   return {
     id: 1,
     active: true,

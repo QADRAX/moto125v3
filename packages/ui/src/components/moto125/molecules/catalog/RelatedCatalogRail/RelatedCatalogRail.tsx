@@ -1,6 +1,9 @@
 "use client";
 
-import { useUi, useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import {
+  useUi,
+  useUiMessages,
+} from "../../../../../contexts/UiProvider/UiProvider.js";
 import type { Moto } from "@moto125/domain-types";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";

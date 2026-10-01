@@ -8,20 +8,11 @@ export const TableRow = React.forwardRef(function TableRow(
   props: TableRowProps,
   ref: React.Ref<Element>,
 ) {
-  const {
-    component: Component = "tr",
-    sx,
-    variant,
-    children,
-    ...rest
-  } = props;
+  const { component: Component = "tr", sx, variant, children, ...rest } = props;
   return (
     <Component
       ref={ref as never}
-      className={cn(
-        tableRowVariants({ variant }),
-        sxToClassName(sx),
-      )}
+      className={cn(tableRowVariants({ variant }), sxToClassName(sx))}
       {...rest}
     >
       {children}

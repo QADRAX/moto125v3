@@ -80,10 +80,7 @@ export {
   hydrateMotoCatalogImages,
 } from "./catalogIcons.js";
 export type { CatalogIconIndex } from "./catalogIcons.js";
-export {
-  filterArticles,
-  makeArticleSnippet,
-} from "./filterArticles.js";
+export { filterArticles, makeArticleSnippet } from "./filterArticles.js";
 
 export {
   buildMotoFacetOptions,
@@ -148,10 +145,7 @@ export {
   normalizeBrandSort,
   normalizeArticleSort,
 } from "./sortOptions.js";
-export type {
-  CatalogSortOption,
-  CatalogSortDirection,
-} from "./sortOptions.js";
+export type { CatalogSortOption, CatalogSortDirection } from "./sortOptions.js";
 
 export {
   normalizeCatalogView,
@@ -192,7 +186,4 @@ export {
   clearMotoCatalogQuery,
   clearArticleCatalogQuery,
 } from "./searchParams.js";
-export type {
-  SearchParamsLike,
-  SearchParamsRecord,
-} from "./searchParams.js";
+export type { SearchParamsLike, SearchParamsRecord } from "./searchParams.js";

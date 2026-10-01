@@ -136,10 +136,7 @@ export function filterMotos(
     if (!matchesText(m, query.q ?? "")) return false;
     if (!matchesSlugList(m.company?.name, query.marcas)) return false;
     if (
-      !matchesSlugList(
-        m.motoType?.name ?? m.motoType?.fullName,
-        query.tipos,
-      )
+      !matchesSlugList(m.motoType?.name ?? m.motoType?.fullName, query.tipos)
     ) {
       return false;
     }
@@ -168,9 +165,7 @@ export function filterMotos(
     return true;
   });
 
-  return filtered
-    .slice()
-    .sort((a, b) => compareMotos(a, b, sort, popularity));
+  return filtered.slice().sort((a, b) => compareMotos(a, b, sort, popularity));
 }
 
 export function findMotoGenerations(
@@ -215,8 +210,7 @@ export function findRelatedByType(
     { popularityByMotoId: opts?.popularityByMotoId },
   ).filter(
     (m) =>
-      m.documentId !== current.documentId &&
-      m.motoType?.documentId === typeId,
+      m.documentId !== current.documentId && m.motoType?.documentId === typeId,
   );
   return opts?.limit != null ? list.slice(0, opts.limit) : list;
 }

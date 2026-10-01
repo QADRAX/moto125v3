@@ -65,14 +65,22 @@ function compareArticles(
   sort: ArticleCatalogSort,
 ): number {
   if (sort === "title" || sort === "title-asc") {
-    return (a.title || a.slug || "").localeCompare(b.title || b.slug || "", "es", {
-      sensitivity: "base",
-    });
+    return (a.title || a.slug || "").localeCompare(
+      b.title || b.slug || "",
+      "es",
+      {
+        sensitivity: "base",
+      },
+    );
   }
   if (sort === "title-desc") {
-    return (b.title || b.slug || "").localeCompare(a.title || a.slug || "", "es", {
-      sensitivity: "base",
-    });
+    return (b.title || b.slug || "").localeCompare(
+      a.title || a.slug || "",
+      "es",
+      {
+        sensitivity: "base",
+      },
+    );
   }
   if (sort === "date-asc") {
     return getPublicationTime(a) - getPublicationTime(b);
@@ -90,12 +98,7 @@ export function filterArticles(
 
   const filtered = list.filter((a) => {
     if (!matchesText(a, query.q ?? "")) return false;
-    if (
-      !matchesSlugList(
-        [a.articleType?.name],
-        query.tipos,
-      )
-    ) {
+    if (!matchesSlugList([a.articleType?.name], query.tipos)) {
       return false;
     }
     if (

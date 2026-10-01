@@ -4,8 +4,10 @@
  */
 .ui-media-box {
   transition:
-    width var(--duration-media, 700ms) var(--ease-media-out, cubic-bezier(0.16, 1, 0.3, 1)),
-    height var(--duration-media, 700ms) var(--ease-media-out, cubic-bezier(0.16, 1, 0.3, 1));
+    width var(--duration-media, 700ms)
+      var(--ease-media-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    height var(--duration-media, 700ms)
+      var(--ease-media-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .ui-media-fade {
@@ -27,8 +29,8 @@
   );
   background-size: 240% 100%;
   background-repeat: no-repeat;
-  animation: ui-media-skeleton-shimmer calc(var(--duration-media, 700ms) * 2) linear
-    infinite;
+  animation: ui-media-skeleton-shimmer calc(var(--duration-media, 700ms) * 2)
+    linear infinite;
 }
 
 @keyframes ui-media-skeleton-shimmer {

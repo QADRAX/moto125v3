@@ -32,7 +32,8 @@ function walk(
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (entry.name === "node_modules" || entry.name === "__stories__") continue;
+      if (entry.name === "node_modules" || entry.name === "__stories__")
+        continue;
       walk(full, filter, out);
     } else if (filter(entry.name)) {
       out.push(full);
@@ -64,15 +65,15 @@ function hasTwOutsideAtoms(text: string): boolean {
 
 describe("classname / Tailwind API guardrails", () => {
   it("does not expand Tailwind/cn/class strings outside generic/atoms", () => {
-    const files = walk(path.join(componentsRoot, "generic"), isProductTs).filter(
-      (f) => {
-        const r = relComp(f);
-        return (
-          r.startsWith("generic/molecules/") ||
-          r.startsWith("generic/organisms/")
-        );
-      },
-    );
+    const files = walk(
+      path.join(componentsRoot, "generic"),
+      isProductTs,
+    ).filter((f) => {
+      const r = relComp(f);
+      return (
+        r.startsWith("generic/molecules/") || r.startsWith("generic/organisms/")
+      );
+    });
     const offenders: string[] = [];
     for (const file of files) {
       const r = relComp(file);
@@ -127,9 +128,8 @@ describe("classname / Tailwind API guardrails", () => {
   });
 
   it("moto125 type.ts does not declare className?: (sealed)", () => {
-    const motoTypes = walk(
-      path.join(componentsRoot, "moto125"),
-      (n) => n.endsWith(".type.ts"),
+    const motoTypes = walk(path.join(componentsRoot, "moto125"), (n) =>
+      n.endsWith(".type.ts"),
     );
     const offenders: string[] = [];
     for (const file of motoTypes) {

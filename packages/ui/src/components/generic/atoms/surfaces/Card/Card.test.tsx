@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderWithUi, screen } from '@/__test__/renderWithUi.js';
+import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
 import { Card } from "./Card.js";
 
 describe("Card", () => {
@@ -10,7 +10,9 @@ describe("Card", () => {
 
   it("applies outlined variant border", () => {
     renderWithUi(<Card variant="outlined">Body</Card>);
-    expect(screen.getByRole("article").className).toContain("var(--color-border)");
+    expect(screen.getByRole("article").className).toContain(
+      "var(--color-border)",
+    );
   });
 
   it("applies elevation variant shadow", () => {

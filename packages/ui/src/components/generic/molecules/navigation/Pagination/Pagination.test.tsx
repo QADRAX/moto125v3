@@ -4,9 +4,7 @@ import { Pagination } from "./Pagination.js";
 
 describe("Pagination", () => {
   it("renders page links", () => {
-    renderWithUi(
-      <Pagination baseHref="/articulos" page={2} totalPages={5} />,
-    );
+    renderWithUi(<Pagination baseHref="/articulos" page={2} totalPages={5} />);
     expect(screen.getByLabelText("Pagination")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Previous" })).toBeTruthy();
   });

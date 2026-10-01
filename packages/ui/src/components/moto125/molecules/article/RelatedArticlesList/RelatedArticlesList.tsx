@@ -49,7 +49,9 @@ export function RelatedArticlesList({
   const [visibleCount, setVisibleCount] = React.useState(safeInitial);
 
   React.useEffect(() => {
-    setVisibleCount((prev) => Math.min(Math.max(prev, safeInitial), list.length));
+    setVisibleCount((prev) =>
+      Math.min(Math.max(prev, safeInitial), list.length),
+    );
   }, [list.length, safeInitial]);
 
   if (!list.length) return null;
@@ -62,10 +64,7 @@ export function RelatedArticlesList({
       <Box mx="auto" p="sm">
         <List gap="sm">
           {visibleItems.map((a) => (
-            <RelatedArticleRow
-              key={a.documentId ?? a.id}
-              article={a}
-            />
+            <RelatedArticleRow key={a.documentId ?? a.id} article={a} />
           ))}
         </List>
         {hasMore ? (

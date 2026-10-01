@@ -13,8 +13,6 @@ describe("MotoMediaListItem", () => {
     expect(screen.getByRole("listitem")).toBeTruthy();
     const link = screen.getByRole("link");
     expect(link.getAttribute("href")).toContain(`/moto/${moto.moto125Id}`);
-    expect(link.textContent).toMatch(
-      new RegExp(moto.modelName ?? "", "i"),
-    );
+    expect(link.textContent).toMatch(new RegExp(moto.modelName ?? "", "i"));
   });
 });

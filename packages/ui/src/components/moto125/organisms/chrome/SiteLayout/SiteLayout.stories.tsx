@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { SiteLayout } from "./SiteLayout";
-import { SITE } from '@/__stories__/site';
+import { SITE } from "@/__stories__/site";
 import { Container } from "../../../../generic/atoms/layout/Container/Container";
 import { Heading } from "../../../../generic/atoms/typography/Heading/Heading";
 import { Text } from "../../../../generic/atoms/typography/Text/Text";
@@ -34,9 +34,9 @@ export const Base: Story = {
           Layout base
         </Heading>
         <Text>
-          Header sticky + main + footer. Todas las páginas de Storybook usan este
-          organismo vía PageShell. Baja para comprobar que el header permanece
-          visible.
+          Header sticky + main + footer. Todas las páginas de Storybook usan
+          este organismo vía PageShell. Baja para comprobar que el header
+          permanece visible.
         </Text>
         {Array.from({ length: 20 }).map((_, i) => (
           <Text key={i} className="mb-6">

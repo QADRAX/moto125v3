@@ -13,11 +13,7 @@ function company(id: string, name: string): Company {
   return { documentId: id, name } as Company;
 }
 
-function moto(
-  id: string,
-  companyId: string,
-  active: boolean,
-): Moto {
+function moto(id: string, companyId: string, active: boolean): Moto {
   return {
     documentId: id,
     active,

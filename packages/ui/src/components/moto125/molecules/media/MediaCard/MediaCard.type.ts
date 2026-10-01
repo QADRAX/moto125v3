@@ -1,4 +1,3 @@
-
 /** Normalized card payload for moto125 media tiles. */
 export type MediaCardItem = {
   href: string;

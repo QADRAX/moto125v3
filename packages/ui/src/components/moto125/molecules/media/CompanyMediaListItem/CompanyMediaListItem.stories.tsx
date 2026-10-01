@@ -18,9 +18,7 @@ export const Single: Story = {
   render: () => {
     const company = companies[0];
     if (!company) return <p>Sin marcas en el mirror</p>;
-    return (
-      <CompanyMediaListItem company={company} badgeLabel="12 modelos" />
-    );
+    return <CompanyMediaListItem company={company} badgeLabel="12 modelos" />;
   },
 };
 

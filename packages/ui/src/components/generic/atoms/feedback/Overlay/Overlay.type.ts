@@ -20,7 +20,5 @@ export type OverlayOwnProps = {
   children?: React.ReactNode;
 };
 
-export type OverlayProps<C extends React.ElementType = "div"> = PolymorphicProps<
-  C,
-  OverlayOwnProps
->;
+export type OverlayProps<C extends React.ElementType = "div"> =
+  PolymorphicProps<C, OverlayOwnProps>;

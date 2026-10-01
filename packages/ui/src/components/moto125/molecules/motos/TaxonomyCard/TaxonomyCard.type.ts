@@ -1,4 +1,3 @@
-
 /** Props for {@link TaxonomyCard}: class or type explorer tile. */
 export type TaxonomyCardOwnProps = {
   variant?: "class" | "type";

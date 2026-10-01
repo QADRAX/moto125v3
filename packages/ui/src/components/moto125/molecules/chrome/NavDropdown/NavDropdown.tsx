@@ -3,7 +3,7 @@
 import * as React from "react";
 import { ListItem } from "../../../../generic/atoms/layout/ListItem/ListItem.js";
 import { ChevronDownIcon } from "../../../../generic/atoms/icons/ChevronDownIcon.js";
-import { Menu } from "../../../../generic/atoms/navigation/Menu/Menu.js";
+import { MenuAnchor } from "../../../../generic/atoms/navigation/MenuAnchor/MenuAnchor.js";
 import { MenuButton } from "../../../../generic/atoms/navigation/MenuButton/MenuButton.js";
 import { MenuPanel } from "../../../../generic/atoms/navigation/MenuPanel/MenuPanel.js";
 import { MenuList } from "../../../../generic/atoms/navigation/MenuList/MenuList.js";
@@ -41,7 +41,7 @@ export function NavDropdown({ label, items }: NavDropdownProps) {
 
   return (
     <ListItem ref={rootRef} position="relative" textTransform="uppercase">
-      <Menu
+      <MenuAnchor
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
       >
@@ -67,7 +67,7 @@ export function NavDropdown({ label, items }: NavDropdownProps) {
             )}
           </MenuList>
         </MenuPanel>
-      </Menu>
+      </MenuAnchor>
     </ListItem>
   );
 }

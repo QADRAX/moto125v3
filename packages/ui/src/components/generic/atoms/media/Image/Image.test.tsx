@@ -41,7 +41,8 @@ beforeEach(() => {
   mockIntersectionObserverImmediate();
   vi.stubGlobal(
     "requestAnimationFrame",
-    (cb: FrameRequestCallback) => setTimeout(() => cb(0), 0) as unknown as number,
+    (cb: FrameRequestCallback) =>
+      setTimeout(() => cb(0), 0) as unknown as number,
   );
   vi.stubGlobal("cancelAnimationFrame", (id: number) => clearTimeout(id));
 });

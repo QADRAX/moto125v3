@@ -33,9 +33,27 @@ export type LayoutSx = {
     | "icon"
     | "auto";
   minWidth?: 0 | "sm" | "md";
-  height?: "full" | "auto" | "2xs" | "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "thumb";
+  height?:
+    | "full"
+    | "auto"
+    | "2xs"
+    | "xs"
+    | "sm"
+    | "md"
+    | "lg"
+    | "xl"
+    | "2xl"
+    | "thumb";
   minHeight?: "screen" | "none";
-  maxHeight?: "full" | "viewport" | "sm" | "md" | "lg" | "icon" | "12" | "70pct";
+  maxHeight?:
+    | "full"
+    | "viewport"
+    | "sm"
+    | "md"
+    | "lg"
+    | "icon"
+    | "12"
+    | "70pct";
   flex?: 1 | "none";
   flexDirection?: "row" | "column";
   flexWrap?: "wrap" | "nowrap";

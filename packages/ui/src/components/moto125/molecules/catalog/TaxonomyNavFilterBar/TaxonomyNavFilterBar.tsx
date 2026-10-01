@@ -1,7 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { useUi, useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import {
+  useUi,
+  useUiMessages,
+} from "../../../../../contexts/UiProvider/UiProvider.js";
 import { formatMessage } from "../../../../../messages/merge.js";
 import type {
   TaxonomyNavFacetOptions,
@@ -14,11 +17,15 @@ import {
 import { resolveQueryPowertrain } from "../../../../../utils/catalog/filterMotos.js";
 import { motoCatalogHref } from "../../../../../utils/catalog/searchParams.js";
 import type { MotoCatalogQuery } from "../../../../../utils/catalog/types.js";
-import { IconFacetMenu } from "../IconFacetMenu/IconFacetMenu.js";
-import { CatalogFilterShell } from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
-import { CatalogFilterClear } from "../../../../generic/molecules/forms/CatalogFilterClear/CatalogFilterClear.js";
-import { CatalogFilterField } from "../../../../generic/molecules/forms/CatalogFilterField/CatalogFilterField.js";
-import { CatalogFilterToggle } from "../../../../generic/molecules/forms/CatalogFilterToggle/CatalogFilterToggle.js";
+import { Select } from "../../../../generic/molecules/forms/Select/Select.js";
+import { facetTriggerStart, mapFacetSelectOptions } from "../facetSelect.js";
+import {
+  FilterBarPanel,
+  FilterField,
+  FilterClearButton,
+  MOTO125_FILTER_STICKY_TOP,
+} from "../FilterBarChrome/FilterBarChrome.js";
+import { MenuTrigger } from "../../../../generic/atoms/navigation/MenuTrigger/MenuTrigger.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 
@@ -92,9 +99,15 @@ export function TaxonomyNavFilterBar({
   };
 
   return (
-    <CatalogFilterShell embedded={embedded} aria-label={m.catalog.filtersAria}>
+    <FilterBarPanel
+      {...(embedded
+        ? { embedded: true as const }
+        : { stickyTop: MOTO125_FILTER_STICKY_TOP })}
+      aria-label={m.catalog.filtersAria}
+    >
+      {" "}
       <Stack gap="sm">
-        <CatalogFilterToggle
+        <MenuTrigger
           active={histOn}
           title={m.catalog.showDiscontinued}
           aria-pressed={histOn}
@@ -107,47 +120,78 @@ export function TaxonomyNavFilterBar({
           }
         >
           {m.catalog.showDiscontinued}
-        </CatalogFilterToggle>
+        </MenuTrigger>
 
         {facets.marcas.length > 0 ? (
-          <CatalogFilterField label={m.catalog.facetMarca}>
-            <IconFacetMenu
+          <FilterField label={m.catalog.facetMarca}>
+            <Select
               label={m.catalog.facetMarca}
-              options={facets.marcas}
-              selected={query.marcas}
-              placement={menuPlacement}
+              options={mapFacetSelectOptions(facets.marcas, {
+                showIcons: true,
+                iconVariant: "plain",
+              })}
+              value={query.marcas}
+              multiple
               searchable
               fullWidth
-              showIcons
-              iconVariant="plain"
-              onChange={(marcas) => apply({ marcas })}
+              triggerLayout="full"
+              placement={menuPlacement}
+              labels={{
+                openAria: m.catalog.openFacet,
+                selectedCount: m.catalog.selectedCount,
+                searchPlaceholder: m.catalog.facetSearchPlaceholder,
+                searchEmpty: m.catalog.facetSearchEmpty,
+              }}
+              renderTriggerStart={() =>
+                facetTriggerStart(facets.marcas, query.marcas, {
+                  showIcons: true,
+                  iconVariant: "plain",
+                })
+              }
+              onChange={(marcas) =>
+                apply({
+                  marcas: Array.isArray(marcas) ? marcas : undefined,
+                })
+              }
             />
-          </CatalogFilterField>
+          </FilterField>
         ) : null}
         {facets.powertrain.length > 0 ? (
-          <CatalogFilterField label={m.catalog.facetEngine}>
-            <IconFacetMenu
+          <FilterField label={m.catalog.facetEngine}>
+            <Select
               label={m.catalog.facetEngine}
-              options={facets.powertrain}
-              selected={powertrain}
-              powertrainIcons
-              placement={menuPlacement}
+              options={mapFacetSelectOptions(facets.powertrain, {
+                powertrainIcons: true,
+              })}
+              value={powertrain}
+              multiple
               fullWidth
+              triggerLayout="full"
+              placement={menuPlacement}
+              labels={{
+                openAria: m.catalog.openFacet,
+                selectedCount: m.catalog.selectedCount,
+              }}
+              renderTriggerStart={() =>
+                facetTriggerStart(facets.powertrain, powertrain, {
+                  powertrainIcons: true,
+                })
+              }
               onChange={(vals) =>
                 apply({
-                  powertrain: vals,
+                  powertrain: Array.isArray(vals) ? vals : undefined,
                   normativa: undefined,
                   engineType: undefined,
                 })
               }
             />
-          </CatalogFilterField>
+          </FilterField>
         ) : null}
 
         {hasActiveTaxonomyNavFilters(query) ? (
-          <CatalogFilterClear type="button" onClick={navigateClear}>
+          <FilterClearButton type="button" onClick={navigateClear}>
             {m.catalog.clearFilters}
-          </CatalogFilterClear>
+          </FilterClearButton>
         ) : null}
 
         {variant === "full" && !embedded ? (
@@ -159,7 +203,6 @@ export function TaxonomyNavFilterBar({
           </Text>
         ) : null}
       </Stack>
-    </CatalogFilterShell>
+    </FilterBarPanel>
   );
 }
-

@@ -26,6 +26,8 @@ describe("MotosTypesView", () => {
     renderWithUi(
       <MotosTypesView title="Scooter" motoTypes={sample} counts={{ t1: 3 }} />,
     );
-    expect(screen.getByRole("heading", { level: 1, name: "Scooter" })).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Scooter" }),
+    ).toBeTruthy();
   });
 });

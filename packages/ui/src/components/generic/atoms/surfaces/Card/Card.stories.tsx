@@ -30,7 +30,13 @@ export const FeaturedMedia: Story = {
     <Card variant="elevation" sx={{ maxWidth: "sm", overflow: "hidden" }}>
       <CardActionArea href="/moto/ejemplo">
         <CardMedia>
-          <Image src={sampleSrc} alt="Moto de ejemplo" fullWidth aspectRatio="video" fit="cover" />
+          <Image
+            src={sampleSrc}
+            alt="Moto de ejemplo"
+            fullWidth
+            aspectRatio="video"
+            fit="cover"
+          />
           <CardOverlay gradient="linear-gradient(transparent, rgba(0,0,0,.6))" />
           <CardContent overlay>
             <Heading level={3} sx={{ color: "white" }}>

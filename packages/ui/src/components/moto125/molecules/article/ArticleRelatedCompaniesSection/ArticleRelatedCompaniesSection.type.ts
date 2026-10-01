@@ -9,4 +9,5 @@ export type ArticleRelatedCompaniesSectionOwnProps = {
   heading?: string;
 };
 
-export type ArticleRelatedCompaniesSectionProps = ArticleRelatedCompaniesSectionOwnProps;
+export type ArticleRelatedCompaniesSectionProps =
+  ArticleRelatedCompaniesSectionOwnProps;

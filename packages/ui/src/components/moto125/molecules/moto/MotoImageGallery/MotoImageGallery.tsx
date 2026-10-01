@@ -7,9 +7,7 @@ import { MotoGalleryItem } from "../../../atoms/MotoGalleryItem/MotoGalleryItem.
 import type { MotoImageGalleryProps } from "./MotoImageGallery.type.js";
 
 /** Moto photo gallery with zoomable thumbs. */
-export function MotoImageGallery({
-  moto,
-}: MotoImageGalleryProps) {
+export function MotoImageGallery({ moto }: MotoImageGalleryProps) {
   const m = useUiMessages();
   const images = moto.images ?? [];
   if (!images.length) return null;
@@ -17,10 +15,7 @@ export function MotoImageGallery({
   const motoName = moto.fullName ?? moto.modelName ?? "";
 
   return (
-    <Section
-      title={m.motos.galleryTitle}
-      mt="xl"
-    >
+    <Section title={m.motos.galleryTitle} mt="xl">
       <AutoFillGrid min="md" gap="sm">
         {images.map((img, i) => (
           <MotoGalleryItem

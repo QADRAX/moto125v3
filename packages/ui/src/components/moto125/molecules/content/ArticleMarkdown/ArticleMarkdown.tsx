@@ -23,7 +23,5 @@ export function ArticleMarkdown({ source, components }: ArticleMarkdownProps) {
     [components],
   );
 
-  return (
-    <Markdown source={prepared} components={resolved} />
-  );
+  return <Markdown source={prepared} components={resolved} />;
 }

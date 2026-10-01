@@ -29,7 +29,11 @@ export function HeaderNav({
       >
         {items.map((item) =>
           item.children?.length ? (
-            <NavDropdown key={item.key} label={item.label} items={item.children} />
+            <NavDropdown
+              key={item.key}
+              label={item.label}
+              items={item.children}
+            />
           ) : (
             <ListItem key={item.key}>
               <Anchor

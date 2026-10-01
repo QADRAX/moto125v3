@@ -12,12 +12,16 @@ export type HeaderWatcherProps = {
  * Toggles `body.show-compact-header` when `#main-header` leaves the viewport.
  * Uses a small rootMargin + state guard to avoid edge flicker.
  */
-export function HeaderWatcher({ targetId = "main-header" }: HeaderWatcherProps) {
+export function HeaderWatcher({
+  targetId = "main-header",
+}: HeaderWatcherProps) {
   React.useEffect(() => {
     const el = document.getElementById(targetId);
     if (!el) return;
 
-    let showingCompact = document.body.classList.contains("show-compact-header");
+    let showingCompact = document.body.classList.contains(
+      "show-compact-header",
+    );
     let frame = 0;
 
     const apply = (next: boolean) => {

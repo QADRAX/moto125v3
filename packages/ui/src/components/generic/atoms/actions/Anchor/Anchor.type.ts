@@ -5,7 +5,10 @@ import type { AnchorVariantProps } from "./Anchor.variants.js";
 import type { SpaceScale } from "../../../../../sx/types/space.js";
 import type { LayoutSx } from "../../../../../sx/types/layout.js";
 import type { ColorSx } from "../../../../../sx/types/color.js";
-import type { TypeColor, TypeScale } from "../../typography/shared/typeScale.js";
+import type {
+  TypeColor,
+  TypeScale,
+} from "../../typography/shared/typeScale.js";
 
 /** Props for inline and standalone text links. */
 export type AnchorOwnProps = ControlOwnProps & {

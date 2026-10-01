@@ -56,15 +56,19 @@ export function resolveSlots<Slots extends SlotMap>(
 
   for (const key of keys) {
     const DefaultComp = styles.slots[key];
-    const Component = (options.slots?.[key] ??
-      DefaultComp) as SlotComponentOf<Slots[typeof key]>;
+    const Component = (options.slots?.[key] ?? DefaultComp) as SlotComponentOf<
+      Slots[typeof key]
+    >;
 
-    const styleDefaults = (styles.slotProps?.[key] ??
-      {}) as Partial<PropsOfSlot<Slots[typeof key]>>;
-    const extraDefaults = (options.extras?.[key] ??
-      {}) as Partial<PropsOfSlot<Slots[typeof key]>>;
-    const consumer = (options.slotProps?.[key] ??
-      {}) as Partial<PropsOfSlot<Slots[typeof key]>>;
+    const styleDefaults = (styles.slotProps?.[key] ?? {}) as Partial<
+      PropsOfSlot<Slots[typeof key]>
+    >;
+    const extraDefaults = (options.extras?.[key] ?? {}) as Partial<
+      PropsOfSlot<Slots[typeof key]>
+    >;
+    const consumer = (options.slotProps?.[key] ?? {}) as Partial<
+      PropsOfSlot<Slots[typeof key]>
+    >;
 
     const base = mergeSlotProps(
       styleDefaults as Record<string, unknown>,

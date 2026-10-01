@@ -8,7 +8,11 @@ import { mediaUrl } from "../../../../utils/mediaUrl.js";
 import type { MotoGalleryItemProps } from "./MotoGalleryItem.type.js";
 
 /** Single zoomable thumb in a moto photo gallery. */
-export function MotoGalleryItem({ image, motoName, index }: MotoGalleryItemProps) {
+export function MotoGalleryItem({
+  image,
+  motoName,
+  index,
+}: MotoGalleryItemProps) {
   const m = useUiMessages();
   if (!image?.url) return null;
   const src = mediaUrl(image.url);
@@ -23,10 +27,7 @@ export function MotoGalleryItem({ image, motoName, index }: MotoGalleryItemProps
 
   return (
     <Relative>
-      <ZoomableImage
-        src={src}
-        alt={alt}
-      />
+      <ZoomableImage src={src} alt={alt} />
     </Relative>
   );
 }

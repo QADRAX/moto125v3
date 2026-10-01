@@ -29,8 +29,7 @@ export function MotoMediaListItem({ moto, hrefQuery }: MotoMediaListItemProps) {
     : moto.priece != null
       ? formatMotoPrice(moto.priece)
       : null;
-  const typeLabel =
-    moto.motoType?.fullName ?? moto.motoType?.name ?? null;
+  const typeLabel = moto.motoType?.fullName ?? moto.motoType?.name ?? null;
 
   const metaParts = [
     year != null ? String(year) : null,

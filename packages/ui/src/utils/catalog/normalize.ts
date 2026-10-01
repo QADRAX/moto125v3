@@ -28,7 +28,9 @@ export function joinCsvParam(values: string[] | undefined): string | undefined {
   return values.join(",");
 }
 
-export function parseOptionalInt(raw: string | null | undefined): number | undefined {
+export function parseOptionalInt(
+  raw: string | null | undefined,
+): number | undefined {
   if (raw == null || raw === "") return undefined;
   const n = Number(raw);
   return Number.isFinite(n) ? Math.trunc(n) : undefined;

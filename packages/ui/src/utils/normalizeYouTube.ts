@@ -106,10 +106,7 @@ function buildEmbedUrl(
 /** Normalize any YouTube input into canonical watch and embed URLs. */
 export function normalizeYouTube(
   input: string,
-  {
-    privacyEnhanced = false,
-    preserveSiInWatch = true,
-  }: NormalizeOptions = {},
+  { privacyEnhanced = false, preserveSiInWatch = true }: NormalizeOptions = {},
 ): NormalizedYouTube {
   const { id, list, start, si } = extractIdAndParams(input);
   const watchUrl = buildWatchUrl(id, {

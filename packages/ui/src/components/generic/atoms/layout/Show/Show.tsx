@@ -4,15 +4,7 @@ import type { ShowProps } from "./Show.type.js";
 /**
  * Responsive visibility wrapper (maps to `visibleFrom` / `visibleUntil` sx tokens).
  */
-export function Show({
-  children,
-  from,
-  until,
-  pt,
-  pb,
-  py,
-  width,
-}: ShowProps) {
+export function Show({ children, from, until, pt, pb, py, width }: ShowProps) {
   return (
     <Box
       pt={pt ?? py}

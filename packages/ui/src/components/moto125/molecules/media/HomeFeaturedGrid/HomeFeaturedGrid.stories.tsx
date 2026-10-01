@@ -33,10 +33,7 @@ export const FromMirror: Story = {
       .slice(0, 3)
       .map(mapArticleToFeaturedItem);
     return (
-      <HomeFeaturedGrid
-        hero={mapArticleToFeaturedItem(hero)}
-        items={items}
-      />
+      <HomeFeaturedGrid hero={mapArticleToFeaturedItem(hero)} items={items} />
     );
   },
 };

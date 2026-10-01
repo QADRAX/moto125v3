@@ -14,7 +14,5 @@ export type TableCellOwnProps = {
   align?: "left" | "center" | "right";
 };
 
-export type TableCellProps<C extends React.ElementType = "td"> = PolymorphicProps<
-  C,
-  TableCellOwnProps
->;
+export type TableCellProps<C extends React.ElementType = "td"> =
+  PolymorphicProps<C, TableCellOwnProps>;

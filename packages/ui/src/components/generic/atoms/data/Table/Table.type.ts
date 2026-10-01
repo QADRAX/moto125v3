@@ -12,7 +12,5 @@ export type TableOwnProps = {
   maxWidth?: LayoutSx["maxWidth"];
 };
 
-export type TableProps<C extends React.ElementType = "table"> = PolymorphicProps<
-  C,
-  TableOwnProps
->;
+export type TableProps<C extends React.ElementType = "table"> =
+  PolymorphicProps<C, TableOwnProps>;

@@ -23,10 +23,7 @@ export function CompanyMediaListItem({
 }: CompanyMediaListItemProps) {
   const title = company.name;
   const imageUrl = mediaUrl(company.image?.url);
-  const href = catalogHref(
-    `/marcas/${slugify(company.name)}`,
-    hrefQuery ?? {},
-  );
+  const href = catalogHref(`/marcas/${slugify(company.name)}`, hrefQuery ?? {});
   const metaLabel = meta ?? badgeLabel ?? null;
 
   return (

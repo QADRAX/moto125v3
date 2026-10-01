@@ -14,13 +14,7 @@ export function ArticleEmphasisGrid({
   allEmphasis = false,
 }: ArticleEmphasisGridProps) {
   return (
-    <EntityGrid
-      columns={1}
-      columnsSm={2}
-      columnsLg={4}
-      gap="lg"
-      itemsStretch
-    >
+    <EntityGrid columns={1} columnsSm={2} columnsLg={4} gap="lg" itemsStretch>
       {articles.map((article, i) => {
         const emphasis = allEmphasis || i < 2;
         return (

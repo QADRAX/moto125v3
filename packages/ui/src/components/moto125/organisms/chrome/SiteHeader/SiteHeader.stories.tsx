@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import type { ReactNode } from "react";
 import { SiteHeader } from "./SiteHeader";
-import { SITE } from '@/__stories__/site';
+import { SITE } from "@/__stories__/site";
 import { Container } from "../../../../generic/atoms/layout/Container/Container";
 import { Text } from "../../../../generic/atoms/typography/Text/Text";
 import { Heading } from "../../../../generic/atoms/typography/Heading/Heading";

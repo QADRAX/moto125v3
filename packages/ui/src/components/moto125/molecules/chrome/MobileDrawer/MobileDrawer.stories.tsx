@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { MobileDrawer } from "./MobileDrawer";
 import { Button } from "../../../../generic/atoms/actions/Button/Button";
-import { SITE } from '@/__stories__/site';
+import { SITE } from "@/__stories__/site";
 
 const meta: Meta<typeof MobileDrawer> = {
   title: "Moto125/Molecules/Chrome/MobileDrawer",

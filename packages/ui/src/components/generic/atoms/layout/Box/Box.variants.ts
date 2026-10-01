@@ -7,8 +7,7 @@ export const boxShellVariants = cva("", {
       none: "",
       compactHeader:
         "compact-header z-50 border-b-[3px] border-[var(--color-primary)] bg-white",
-      stickyChrome:
-        "sticky z-40 w-full rounded-none",
+      stickyChrome: "sticky z-40 w-full rounded-none",
       stickyDock:
         "sticky z-40 w-full rounded-none border-t-[3px] border-[var(--color-primary)] bg-white",
       stickyDockElevated:

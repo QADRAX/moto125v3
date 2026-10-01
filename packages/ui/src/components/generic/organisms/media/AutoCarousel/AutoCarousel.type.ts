@@ -13,7 +13,7 @@ export type AutoCarouselOwnProps = {
   pauseOnTouchDrag?: boolean;
   snap?: boolean;
   /** Accessible name for the carousel region. */
-  ariaLabel?: string;
+  ariaLabel?: string;
 };
 
 export type AutoCarouselProps = AutoCarouselOwnProps &

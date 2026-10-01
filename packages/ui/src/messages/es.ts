@@ -74,7 +74,8 @@ export const esMessages: UiMessages = {
   },
   fichaTecnica: {
     title: "Ficha técnica",
-    empty: "No hay datos disponibles para esta moto. Muy pronto los añadiremos.",
+    empty:
+      "No hay datos disponibles para esta moto. Muy pronto los añadiremos.",
     sections: {
       dimensions: "Dimensiones y chasis",
       combustion: "Motor de combustión",

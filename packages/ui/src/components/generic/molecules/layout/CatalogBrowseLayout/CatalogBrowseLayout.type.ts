@@ -60,10 +60,10 @@ export type CatalogBrowseLayoutProps = {
   search?: React.ReactNode;
   /** Facet controls rendered in the collapsible overlay panel. */
   filters?: React.ReactNode;
-  /** Sort menu in the chrome strip. */
-  sort?: CatalogBrowseSortConfig;
-  /** Display menu; omit or empty options to hide (e.g. `/motos`). */
-  view?: CatalogBrowseViewConfig;
+  /** Sort control in the chrome strip (e.g. moto125 `SortMenu`). */
+  sort?: React.ReactNode;
+  /** Display control in the chrome strip (e.g. moto125 `ViewMenu`). */
+  view?: React.ReactNode;
   summary?: React.ReactNode;
   filtersOpen?: boolean;
   defaultFiltersOpen?: boolean;
@@ -111,8 +111,7 @@ export const CATALOG_BROWSE_DOCK_HEIGHT_PX = 56;
 export const CATALOG_BROWSE_PAGINATION_HEIGHT_PX = 56;
 
 /** Bottom dock footprint including the 3px primary rule (same as AppHeader). */
-export const CATALOG_BROWSE_DOCK_OFFSET =
-  "calc(3.5rem + 3px)" as const;
+export const CATALOG_BROWSE_DOCK_OFFSET = "calc(3.5rem + 3px)" as const;
 
 /** Spacer when pagination dock is fixed. */
 export const CATALOG_BROWSE_PAGINATION_OFFSET = "3.5rem" as const;

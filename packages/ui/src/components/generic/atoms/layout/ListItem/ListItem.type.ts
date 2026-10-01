@@ -10,7 +10,5 @@ export type ListItemOwnProps = {
   textTransform?: import("../../../../../sx/types/typography.js").TypographySx["textTransform"];
 };
 
-export type ListItemProps<C extends React.ElementType = "li"> = PolymorphicProps<
-  C,
-  ListItemOwnProps
->;
+export type ListItemProps<C extends React.ElementType = "li"> =
+  PolymorphicProps<C, ListItemOwnProps>;

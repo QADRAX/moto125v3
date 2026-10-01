@@ -27,9 +27,9 @@ describe("taxonomyTypeCrumbLabel", () => {
   });
 
   it("keeps the raw label when nothing to strip", () => {
-    expect(
-      taxonomyTypeCrumbLabel({ fullName: "Custom" }, "Scooter"),
-    ).toBe("Custom");
+    expect(taxonomyTypeCrumbLabel({ fullName: "Custom" }, "Scooter")).toBe(
+      "Custom",
+    );
   });
 });
 
@@ -37,9 +37,7 @@ describe("buildMotosTaxonomy trails", () => {
   const copy = { classes: "Clases de moto" };
 
   it("keeps the hub only on the class picker", () => {
-    expect(buildMotosClassesTrail(copy)).toEqual([
-      { label: "Clases de moto" },
-    ]);
+    expect(buildMotosClassesTrail(copy)).toEqual([{ label: "Clases de moto" }]);
   });
 
   it("shows only the resolved class on the type picker", () => {
@@ -58,10 +56,7 @@ describe("buildMotosTaxonomy trails", () => {
         classSlug: "moto",
         type: { name: "deportiva", fullName: "Moto deportiva" },
       }),
-    ).toEqual([
-      { label: "Moto", href: "/motos/moto" },
-      { label: "Deportiva" },
-    ]);
+    ).toEqual([{ label: "Moto", href: "/motos/moto" }, { label: "Deportiva" }]);
   });
 
   it("builds a detail trail without the classes hub", () => {

@@ -6,6 +6,8 @@ import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { List } from "../../../../generic/atoms/layout/List/List.js";
 import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
 import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
+import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
+import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
 import { CompanyMediaListItem } from "../../../molecules/media/CompanyMediaListItem/CompanyMediaListItem.js";
 import { BrandCatalogFilterBar } from "../../../molecules/catalog/BrandCatalogFilterBar/BrandCatalogFilterBar.js";
@@ -131,19 +133,26 @@ export function BrandsListView({
         ) : undefined
       }
       filtersBadge={showFilters ? countBrandFiltersBadge(query) : undefined}
-      sort={{
-        value: asBrandSort(query.sort ?? "default"),
-        options: brandSortOptions(m.catalog),
-        defaultValue: "default",
-        onChange: (value) => patchQuery({ sort: asBrandSort(value) }),
-      }}
-      view={{
-        value: viewMode,
-        options: brandIndexViewOptions(m.catalog),
-        defaultValue: "grid-3",
-        onChange: (value) =>
-          patchQuery({ view: normalizeCatalogView(value) }),
-      }}
+      sort={
+        <SortMenu
+          label={m.catalog.sortToggle}
+          value={asBrandSort(query.sort ?? "default")}
+          options={brandSortOptions(m.catalog)}
+          defaultValue="default"
+          onChange={(value) => patchQuery({ sort: asBrandSort(value) })}
+        />
+      }
+      view={
+        <ViewMenu
+          label={m.catalog.viewToggle}
+          value={viewMode}
+          options={brandIndexViewOptions(m.catalog)}
+          defaultValue="grid-3"
+          onChange={(value) =>
+            patchQuery({ view: normalizeCatalogView(value) })
+          }
+        />
+      }
     >
       {filtered.length === 0 ? (
         <Text component="p" variant="muted" opacity="muted">
@@ -157,9 +166,7 @@ export function BrandsListView({
               company={item.company}
               hrefQuery={hrefQuery}
               badgeLabel={brandModelCountLabel(
-                query.includeHistorical
-                  ? item.totalCount
-                  : item.activeCount,
+                query.includeHistorical ? item.totalCount : item.activeCount,
                 m.motos.noModels,
                 m.motos.modelCount,
               )}
@@ -174,9 +181,7 @@ export function BrandsListView({
               company={item.company}
               hrefQuery={hrefQuery}
               badgeLabel={brandModelCountLabel(
-                query.includeHistorical
-                  ? item.totalCount
-                  : item.activeCount,
+                query.includeHistorical ? item.totalCount : item.activeCount,
                 m.motos.noModels,
                 m.motos.modelCount,
               )}

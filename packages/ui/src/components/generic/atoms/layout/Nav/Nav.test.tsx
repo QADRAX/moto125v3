@@ -9,6 +9,8 @@ describe("Nav", () => {
         <a href="/">Home</a>
       </Nav>,
     );
-    expect(screen.getByRole("navigation", { name: "Primary" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("navigation", { name: "Primary" }),
+    ).toBeInTheDocument();
   });
 });

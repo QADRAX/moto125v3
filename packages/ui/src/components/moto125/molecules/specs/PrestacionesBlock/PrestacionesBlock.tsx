@@ -12,9 +12,7 @@ import { PrestacionesMetricCard } from "../../../atoms/PrestacionesMetricCard/Pr
 import type { PrestacionesBlockProps } from "./PrestacionesBlock.type.js";
 
 /** Bench-test metrics from moto125 telemetry, shown as cards (mobile) or table (desktop). */
-export function PrestacionesBlock({
-  prestaciones,
-}: PrestacionesBlockProps) {
+export function PrestacionesBlock({ prestaciones }: PrestacionesBlockProps) {
   const m = useUiMessages();
   const rows = Object.entries(prestaciones).filter(
     ([, v]) => v != null && String(v).trim() !== "",
@@ -28,7 +26,13 @@ export function PrestacionesBlock({
     <Section title={m.prestaciones.title} mt="lg">
       <Text variant="caption" my="sm" italic tone="muted">
         Los datos de esta prueba han sido medidos en{" "}
-        <Text component="strong" variant="body" tone="heading" mb="none" weight="semibold">
+        <Text
+          component="strong"
+          variant="body"
+          tone="heading"
+          mb="none"
+          weight="semibold"
+        >
           moto125.cc
         </Text>{" "}
         con nuestro propio equipo de telemetría y no proceden de terceros.
@@ -37,7 +41,11 @@ export function PrestacionesBlock({
       <Show until="md" py="md">
         <AutoFillGrid min="md" gap="sm">
           {rows.map(([k, v]) => (
-            <PrestacionesMetricCard key={k} label={labelFor(k)} value={String(v)} />
+            <PrestacionesMetricCard
+              key={k}
+              label={labelFor(k)}
+              value={String(v)}
+            />
           ))}
         </AutoFillGrid>
       </Show>

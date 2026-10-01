@@ -82,7 +82,9 @@ export type MotoDetailTrailOpts = {
 /**
  * Detail trail (no hub): {class} → {type} → {brand} → {moto}.
  */
-export function buildMotoDetailTrail(opts: MotoDetailTrailOpts): BreadcrumbItem[] {
+export function buildMotoDetailTrail(
+  opts: MotoDetailTrailOpts,
+): BreadcrumbItem[] {
   const q = opts.hrefQuery ?? {};
   const crumbs: BreadcrumbItem[] = [];
 

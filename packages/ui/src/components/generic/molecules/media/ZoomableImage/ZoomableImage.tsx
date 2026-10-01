@@ -24,11 +24,8 @@ export function ZoomableImage({
   const [open, setOpen] = React.useState(false);
   const hostRef = React.useRef<HTMLElement | null>(null);
 
-  const { displaySrc, frameStyle, imageStyle, skeletonStyle } = useMediaBoxReveal(
-    src,
-    hostRef,
-    { priority },
-  );
+  const { displaySrc, frameStyle, imageStyle, skeletonStyle } =
+    useMediaBoxReveal(src, hostRef, { priority });
 
   const openLightbox = React.useCallback(() => {
     setOpen(true);

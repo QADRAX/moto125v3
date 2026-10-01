@@ -8,7 +8,7 @@ export type FilterChipOwnProps = {
   selected?: boolean;
   /** Optional count suffix. */
   count?: number;
-  /** When set, renders as a link (see `Link`). */
+  /** When set, root renders as a link (`Link` / `a`). */
   href?: string;
   /** Host link component when `href` is set. Defaults to `"a"`. */
   Link?: UiLinkComponent | "a";

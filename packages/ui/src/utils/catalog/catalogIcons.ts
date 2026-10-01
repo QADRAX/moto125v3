@@ -100,7 +100,7 @@ export function hydrateMotoCatalogImages(
   return motos.map((m) => {
     const company =
       m.company && !m.company.image?.url
-        ? companyById.get(m.company.documentId) ?? m.company
+        ? (companyById.get(m.company.documentId) ?? m.company)
         : m.company;
     const catalogType = m.motoType?.documentId
       ? typeById.get(m.motoType.documentId)
@@ -110,15 +110,15 @@ export function hydrateMotoCatalogImages(
           ...m.motoType,
           image: m.motoType.image?.url
             ? m.motoType.image
-            : catalogType?.image ?? m.motoType.image,
+            : (catalogType?.image ?? m.motoType.image),
           motoClass: m.motoType.motoClass
             ? {
                 ...m.motoType.motoClass,
                 image: m.motoType.motoClass.image?.url
                   ? m.motoType.motoClass.image
-                  : catalogType?.motoClass?.image ??
+                  : (catalogType?.motoClass?.image ??
                     classById.get(m.motoType.motoClass.documentId)?.image ??
-                    m.motoType.motoClass.image,
+                    m.motoType.motoClass.image),
               }
             : m.motoType.motoClass,
         }

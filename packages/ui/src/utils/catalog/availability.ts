@@ -37,7 +37,9 @@ export function matchesAvailability(
 }
 
 /** Bridge legacy `activeOnly` boolean. */
-export function availabilityFromActiveOnly(activeOnly: boolean): MotoAvailability {
+export function availabilityFromActiveOnly(
+  activeOnly: boolean,
+): MotoAvailability {
   return activeOnly
     ? { includeActive: true, includeHistorical: false }
     : { includeActive: true, includeHistorical: true };

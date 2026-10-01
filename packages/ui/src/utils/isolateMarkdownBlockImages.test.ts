@@ -27,9 +27,11 @@ describe("isolateMarkdownBlockImages", () => {
   });
 
   it("does not touch fenced code", () => {
-    const input = ["```md", "text ![x](https://cdn.example/x.jpg) more", "```"].join(
-      "\n",
-    );
+    const input = [
+      "```md",
+      "text ![x](https://cdn.example/x.jpg) more",
+      "```",
+    ].join("\n");
     expect(isolateMarkdownBlockImages(input)).toBe(input);
   });
 
@@ -43,13 +45,9 @@ describe("isolateMarkdownBlockImages", () => {
       "\n",
     );
     expect(isolateMarkdownBlockImages(input)).toBe(
-      [
-        "Intro",
-        "",
-        "![solo](https://cdn.example/s.jpg)",
-        "",
-        "Outro",
-      ].join("\n"),
+      ["Intro", "", "![solo](https://cdn.example/s.jpg)", "", "Outro"].join(
+        "\n",
+      ),
     );
   });
 });

@@ -28,8 +28,7 @@ function article(
       (documentId) => ({ documentId, name: documentId }) as Company,
     ),
     relatedMotos: (opts.motos ?? []).map(
-      (moto125Id) =>
-        ({ documentId: moto125Id, moto125Id }) as Moto,
+      (moto125Id) => ({ documentId: moto125Id, moto125Id }) as Moto,
     ),
   } as Article;
 }

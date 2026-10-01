@@ -15,7 +15,10 @@ const sampleSrc =
 
 export const WithCaption: Story = {
   render: () => (
-    <Figure caption="Zontes 125V en prueba de carretera" sx={{ maxWidth: "md" }}>
+    <Figure
+      caption="Zontes 125V en prueba de carretera"
+      sx={{ maxWidth: "md" }}
+    >
       <Image
         src={sampleSrc}
         alt="Moto en carretera"

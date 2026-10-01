@@ -23,10 +23,7 @@ export function MotoPageHeader({ moto }: MotoPageHeaderProps) {
       {company ? (
         <Stack direction="row" align="center" gap="sm" mt="sm">
           {company.image?.url ? (
-            <Anchor
-              href={`/marcas/${slugify(company.name)}`}
-              shrink={0}
-            >
+            <Anchor href={`/marcas/${slugify(company.name)}`} shrink={0}>
               <Image
                 src={mediaUrl(company.image.url) ?? ""}
                 alt={company.name}

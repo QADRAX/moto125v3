@@ -262,7 +262,11 @@ export function MediaRevealDemo() {
 }
 
 /** @deprecated kept for Image.stories imports that still reference bust helpers */
-export function bustMediaUrl(url: string, runId: number, index: number): string {
+export function bustMediaUrl(
+  url: string,
+  runId: number,
+  index: number,
+): string {
   const u = new URL(url);
   u.searchParams.set("revealDemo", String(runId));
   u.searchParams.set("n", String(index));

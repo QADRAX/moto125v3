@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import * as React from "react";
 import { resolveSlots } from "./useSlots.js";
 
-function RootDefault(props: { className?: string; sx?: { gap?: string }; id?: string }) {
+function RootDefault(props: {
+  className?: string;
+  sx?: { gap?: string };
+  id?: string;
+}) {
   return React.createElement("div", props);
 }
 function TitleDefault(props: { level?: number; className?: string }) {

@@ -47,9 +47,7 @@ export function normalizeCatalogView(
   return DEFAULT_CATALOG_VIEW;
 }
 
-export function isListView(
-  view: CatalogViewMode | null | undefined,
-): boolean {
+export function isListView(view: CatalogViewMode | null | undefined): boolean {
   return normalizeCatalogView(view) === "list";
 }
 

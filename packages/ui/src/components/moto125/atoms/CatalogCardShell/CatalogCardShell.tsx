@@ -6,13 +6,7 @@ import type { CatalogCardShellProps } from "./CatalogCardShell.type.js";
  */
 export function CatalogCardShell({ children }: CatalogCardShellProps) {
   return (
-    <Card
-      variant="outlined"
-      group
-      rounded="none"
-      height="full"
-      bg="surface"
-    >
+    <Card variant="outlined" group rounded="none" height="full" bg="surface">
       {children}
     </Card>
   );

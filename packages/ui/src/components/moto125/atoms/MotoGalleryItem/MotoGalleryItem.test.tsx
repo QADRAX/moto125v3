@@ -14,6 +14,8 @@ describe("MotoGalleryItem", () => {
         index={0}
       />,
     );
-    expect(screen.getByRole("img", { name: "Vista lateral" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("img", { name: "Vista lateral" }),
+    ).toBeInTheDocument();
   });
 });

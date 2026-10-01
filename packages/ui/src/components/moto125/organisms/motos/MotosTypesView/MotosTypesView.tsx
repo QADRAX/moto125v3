@@ -59,8 +59,8 @@ export function MotosTypesView({
 }: MotosTypesViewProps) {
   const m = useUiMessages();
   const { navigate } = useUi();
-  const [internalQuery, setInternalQuery] = React.useState<TaxonomyNavQuery>(() =>
-    clearTaxonomyNavQuery(),
+  const [internalQuery, setInternalQuery] = React.useState<TaxonomyNavQuery>(
+    () => clearTaxonomyNavQuery(),
   );
 
   const isControlled = controlledQuery !== undefined;
@@ -145,10 +145,7 @@ export function MotosTypesView({
                 key={type.documentId}
                 variant="type"
                 name={label}
-                href={catalogHref(
-                  `/motos/${classSlug}/${typeSlug}`,
-                  hrefQuery,
-                )}
+                href={catalogHref(`/motos/${classSlug}/${typeSlug}`, hrefQuery)}
                 imageUrl={mediaUrl(type.image?.url) ?? undefined}
                 count={type.matchCount || counts?.[type.documentId]}
               />

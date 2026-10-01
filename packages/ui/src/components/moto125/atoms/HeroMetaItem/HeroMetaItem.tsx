@@ -4,11 +4,7 @@ import type { HeroMetaItemProps } from "./HeroMetaItem.type.js";
 /** Single meta line in article hero (date, author, …). */
 export function HeroMetaItem({ children }: HeroMetaItemProps) {
   return (
-    <Text
-      component="span"
-      variant="caption"
-      tone="whiteMuted"
-    >
+    <Text component="span" variant="caption" tone="whiteMuted">
       {children}
     </Text>
   );

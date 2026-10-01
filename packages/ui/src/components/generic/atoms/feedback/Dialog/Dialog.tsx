@@ -25,10 +25,7 @@ export function Dialog({
       <Component
         role="dialog"
         aria-modal="true"
-        className={cn(
-          dialogVariants({ placement }),
-          sxToClassName(sx),
-        )}
+        className={cn(dialogVariants({ placement }), sxToClassName(sx))}
         {...rest}
       >
         {children}

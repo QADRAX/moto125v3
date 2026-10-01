@@ -27,9 +27,7 @@ export const FromMirror: Story = {
   render: ({ articleSlug, clearTags }) => {
     const article = requireArticleBySlug(articleSlug);
     return (
-      <ArticleFooter
-        article={clearTags ? { ...article, tags: [] } : article}
-      />
+      <ArticleFooter article={clearTags ? { ...article, tags: [] } : article} />
     );
   },
 };

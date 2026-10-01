@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { CompactHeader } from "./CompactHeader";
-import { SITE } from '@/__stories__/site';
+import { SITE } from "@/__stories__/site";
 
 /**
  * Legacy dual-header piece. Prefer SiteHeader sticky header.

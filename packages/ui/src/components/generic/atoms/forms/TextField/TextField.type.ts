@@ -18,6 +18,8 @@ export type TextFieldOwnProps = Omit<ControlOwnProps, "size"> & {
   fontSize?: TypographySx["fontSize"];
   /** Extra right padding when `endAdornment` is present. */
   adornment?: TextFieldVariantProps["adornment"];
+  /** Comfortable (default) vs compact (menus / facet search). */
+  density?: TextFieldVariantProps["density"];
   /** Content rendered inside the field (e.g. trailing icon). */
   endAdornment?: React.ReactNode;
   /** Reserved for future inner-part overrides. */

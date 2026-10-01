@@ -11,7 +11,9 @@ const preloadMock = vi.fn();
 
 vi.mock("../../../../../utils/mediaReveal.js", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("../../../../../utils/mediaReveal.js")>();
+    await importOriginal<
+      typeof import("../../../../../utils/mediaReveal.js")
+    >();
   return {
     ...actual,
     MEDIA_REVEAL_MIN_MS: 0,

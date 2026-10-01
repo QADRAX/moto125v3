@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { NavDropdown } from "./NavDropdown";
-import { SITE } from '@/__stories__/site';
+import { SITE } from "@/__stories__/site";
 
 const meta: Meta<typeof NavDropdown> = {
   title: "Moto125/Molecules/Chrome/NavDropdown",

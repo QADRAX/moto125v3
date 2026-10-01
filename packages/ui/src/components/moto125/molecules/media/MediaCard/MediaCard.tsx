@@ -56,7 +56,11 @@ function MediaCardCopy({
   item: MediaCardItem;
   tone: CopyTone;
   titleLevel: 2 | 3;
-  titleAppearance: "hero" | "heroCompact" | "cardEmphasis" | "cardEmphasisLarge";
+  titleAppearance:
+    | "hero"
+    | "heroCompact"
+    | "cardEmphasis"
+    | "cardEmphasisLarge";
   badgeWeight?: "bold" | "semibold";
   badgeMb?: "sm";
 }) {

@@ -28,10 +28,7 @@ export const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
         checked={checked}
         defaultChecked={defaultChecked}
         disabled={disabled}
-        className={cn(
-          checkboxVariants({ size }),
-          sxToClassName(sx),
-        )}
+        className={cn(checkboxVariants({ size }), sxToClassName(sx))}
         onChange={(e) => onChange?.(e.target.checked)}
         {...rest}
       />

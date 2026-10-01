@@ -4,6 +4,8 @@ import * as React from "react";
 import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
 import { BrandMotoSections } from "../../../molecules/brand/BrandMotoSections/BrandMotoSections.js";
 import { MotoCatalogFilterBar } from "../../../molecules/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
+import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
+import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import { RelatedArticlesList } from "../../../molecules/article/RelatedArticlesList/RelatedArticlesList.js";
 import {
   useUi,
@@ -122,29 +124,37 @@ export function BrandView({
         />
       }
       filtersBadge={countMotoFiltersBadge(query)}
-      sort={{
-        value: asMotoSort(query.sort ?? "default"),
-        options: motoSortOptions(m.catalog),
-        defaultValue: "default",
-        onChange: (value) => patchQuery({ sort: asMotoSort(value) }),
-      }}
-      view={{
-        value: viewMode,
-        options: brandDetailViewOptions(m.catalog),
-        defaultValue: "grid-3",
-        onChange: (value) =>
-          patchQuery({ view: normalizeCatalogView(value) }),
-        secondary: {
-          value: groupValue,
-          options: brandDetailGroupOptions(m.catalog),
-          defaultValue: "none",
-          sectionLabel: m.catalog.viewGroupSection,
-          onChange: (value) =>
-            patchQuery({
-              group: value === "type" ? "type" : undefined,
-            }),
-        },
-      }}
+      sort={
+        <SortMenu
+          label={m.catalog.sortToggle}
+          value={asMotoSort(query.sort ?? "default")}
+          options={motoSortOptions(m.catalog)}
+          defaultValue="default"
+          onChange={(value) => patchQuery({ sort: asMotoSort(value) })}
+        />
+      }
+      view={
+        <ViewMenu
+          label={m.catalog.viewToggle}
+          value={viewMode}
+          options={brandDetailViewOptions(m.catalog)}
+          defaultValue="grid-3"
+          onChange={(value) =>
+            patchQuery({ view: normalizeCatalogView(value) })
+          }
+          layoutSectionLabel={m.catalog.viewLayoutSection}
+          secondary={{
+            value: groupValue,
+            options: brandDetailGroupOptions(m.catalog),
+            defaultValue: "none",
+            sectionLabel: m.catalog.viewGroupSection,
+            onChange: (value) =>
+              patchQuery({
+                group: value === "type" ? "type" : undefined,
+              }),
+          }}
+        />
+      }
     >
       <BrandMotoSections
         motos={motos}

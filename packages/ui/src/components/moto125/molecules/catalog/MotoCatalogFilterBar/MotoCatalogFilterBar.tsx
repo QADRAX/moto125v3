@@ -19,11 +19,15 @@ import {
 } from "../../../../../utils/catalog/facets.js";
 import { resolveQueryAvailability } from "../../../../../utils/catalog/resolveAvailability.js";
 import { resolveQueryPowertrain } from "../../../../../utils/catalog/filterMotos.js";
-import { IconFacetMenu } from "../IconFacetMenu/IconFacetMenu.js";
-import { CatalogFilterShell } from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
-import { CatalogFilterClear } from "../../../../generic/molecules/forms/CatalogFilterClear/CatalogFilterClear.js";
-import { CatalogFilterField } from "../../../../generic/molecules/forms/CatalogFilterField/CatalogFilterField.js";
-import { CatalogFilterToggle } from "../../../../generic/molecules/forms/CatalogFilterToggle/CatalogFilterToggle.js";
+import { Select } from "../../../../generic/molecules/forms/Select/Select.js";
+import { facetTriggerStart, mapFacetSelectOptions } from "../facetSelect.js";
+import {
+  FilterBarPanel,
+  FilterField,
+  FilterClearButton,
+  MOTO125_FILTER_STICKY_TOP,
+} from "../FilterBarChrome/FilterBarChrome.js";
+import { MenuTrigger } from "../../../../generic/atoms/navigation/MenuTrigger/MenuTrigger.js";
 import { Form } from "../../../../generic/atoms/layout/Form/Form.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
@@ -127,7 +131,13 @@ export function MotoCatalogFilterBar({
   const { q: _q, ...restHidden } = serialized;
 
   return (
-    <CatalogFilterShell embedded={embedded} aria-label={m.catalog.filtersAria}>
+    <FilterBarPanel
+      {...(embedded
+        ? { embedded: true as const }
+        : { stickyTop: MOTO125_FILTER_STICKY_TOP })}
+      aria-label={m.catalog.filtersAria}
+    >
+      {" "}
       {!interactive && pathname ? (
         <VisuallyHidden aria-hidden>
           <Form action={pathname} method="get">
@@ -137,11 +147,10 @@ export function MotoCatalogFilterBar({
           </Form>
         </VisuallyHidden>
       ) : null}
-
       <Stack gap="sm">
-        {(facets.inactiveCount > 0 || avail.includeHistorical) ? (
+        {facets.inactiveCount > 0 || avail.includeHistorical ? (
           interactive ? (
-            <CatalogFilterToggle
+            <MenuTrigger
               active={avail.includeHistorical}
               title={m.catalog.showDiscontinued}
               aria-pressed={avail.includeHistorical}
@@ -154,9 +163,9 @@ export function MotoCatalogFilterBar({
               }
             >
               {m.catalog.showDiscontinued}
-            </CatalogFilterToggle>
+            </MenuTrigger>
           ) : (
-            <CatalogFilterToggle
+            <MenuTrigger
               component={Link}
               href={motoCatalogHref(
                 pathname,
@@ -172,69 +181,119 @@ export function MotoCatalogFilterBar({
               aria-label={m.catalog.showDiscontinued}
             >
               {m.catalog.showDiscontinued}
-            </CatalogFilterToggle>
+            </MenuTrigger>
           )
         ) : null}
 
         {showMarca && facets.marcas.length > 0 ? (
-          <CatalogFilterField label={m.catalog.facetMarca}>
-            <IconFacetMenu
+          <FilterField label={m.catalog.facetMarca}>
+            <Select
               label={m.catalog.facetMarca}
-              options={facets.marcas}
-              selected={query.marcas}
-              placement={menuPlacement}
+              options={mapFacetSelectOptions(facets.marcas, {
+                showIcons: true,
+                iconVariant: "plain",
+              })}
+              value={query.marcas}
+              multiple
               searchable
               fullWidth
-              showIcons
-              iconVariant="plain"
-              onChange={(marcas) => apply({ marcas })}
+              triggerLayout="full"
+              placement={menuPlacement}
+              labels={{
+                openAria: m.catalog.openFacet,
+                selectedCount: m.catalog.selectedCount,
+                searchPlaceholder: m.catalog.facetSearchPlaceholder,
+                searchEmpty: m.catalog.facetSearchEmpty,
+              }}
+              renderTriggerStart={() =>
+                facetTriggerStart(facets.marcas, query.marcas, {
+                  showIcons: true,
+                  iconVariant: "plain",
+                })
+              }
+              onChange={(marcas) =>
+                apply({
+                  marcas: Array.isArray(marcas) ? marcas : undefined,
+                })
+              }
             />
-          </CatalogFilterField>
+          </FilterField>
         ) : null}
         {showTipo && facets.tipos.length > 0 ? (
-          <CatalogFilterField label={m.catalog.facetTipo}>
-            <IconFacetMenu
+          <FilterField label={m.catalog.facetTipo}>
+            <Select
               label={m.catalog.facetTipo}
-              options={facets.tipos}
-              selected={query.tipos}
-              placement={menuPlacement}
+              options={mapFacetSelectOptions(facets.tipos, {
+                showIcons: true,
+                iconVariant: "plain",
+              })}
+              value={query.tipos}
+              multiple
               fullWidth
-              showIcons
-              iconVariant="plain"
-              onChange={(tipos) => apply({ tipos })}
+              triggerLayout="full"
+              placement={menuPlacement}
+              labels={{
+                openAria: m.catalog.openFacet,
+                selectedCount: m.catalog.selectedCount,
+              }}
+              renderTriggerStart={() =>
+                facetTriggerStart(facets.tipos, query.tipos, {
+                  showIcons: true,
+                  iconVariant: "plain",
+                })
+              }
+              onChange={(tipos) =>
+                apply({
+                  tipos: Array.isArray(tipos) ? tipos : undefined,
+                })
+              }
             />
-          </CatalogFilterField>
+          </FilterField>
         ) : null}
         {facets.powertrain.length > 0 ? (
-          <CatalogFilterField label={m.catalog.facetEngine}>
-            <IconFacetMenu
+          <FilterField label={m.catalog.facetEngine}>
+            <Select
               label={m.catalog.facetEngine}
-              options={facets.powertrain}
-              selected={powertrain}
-              powertrainIcons
-              placement={menuPlacement}
+              options={mapFacetSelectOptions(facets.powertrain, {
+                powertrainIcons: true,
+              })}
+              value={powertrain}
+              multiple
               fullWidth
+              triggerLayout="full"
+              placement={menuPlacement}
+              labels={{
+                openAria: m.catalog.openFacet,
+                selectedCount: m.catalog.selectedCount,
+              }}
+              renderTriggerStart={() =>
+                facetTriggerStart(facets.powertrain, powertrain, {
+                  powertrainIcons: true,
+                })
+              }
               onChange={(vals) =>
                 apply({
-                  powertrain: vals,
+                  powertrain: Array.isArray(vals) ? vals : undefined,
                   normativa: undefined,
                   engineType: undefined,
                 })
               }
             />
-          </CatalogFilterField>
+          </FilterField>
         ) : null}
         {facets.years.length > 0 ? (
-          <CatalogFilterField label={m.catalog.facetYear}>
-            <IconFacetMenu
+          <FilterField label={m.catalog.facetYear}>
+            <Select
               label={m.catalog.facetYear}
-              options={facets.years}
-              selected={yearSelected}
-              single
-              placement={menuPlacement}
+              options={mapFacetSelectOptions(facets.years)}
+              value={yearSelected[0]}
               fullWidth
+              triggerLayout="full"
+              placement={menuPlacement}
+              labels={{ openAria: m.catalog.openFacet }}
               onChange={(vals) => {
-                const y = vals?.[0] ? Number(vals[0]) : undefined;
+                const raw = Array.isArray(vals) ? vals[0] : vals;
+                const y = raw ? Number(raw) : undefined;
                 apply(
                   y != null
                     ? { yearMin: y, yearMax: y }
@@ -242,19 +301,20 @@ export function MotoCatalogFilterBar({
                 );
               }}
             />
-          </CatalogFilterField>
+          </FilterField>
         ) : null}
         {facets.prices.length > 0 ? (
-          <CatalogFilterField label={m.catalog.facetPrice}>
-            <IconFacetMenu
+          <FilterField label={m.catalog.facetPrice}>
+            <Select
               label={m.catalog.facetPrice}
-              options={facets.prices}
-              selected={priceBucket ? [priceBucket] : []}
-              single
-              placement={menuPlacement}
+              options={mapFacetSelectOptions(facets.prices)}
+              value={priceBucket}
               fullWidth
+              triggerLayout="full"
+              placement={menuPlacement}
+              labels={{ openAria: m.catalog.openFacet }}
               onChange={(vals) => {
-                const bucket = vals?.[0];
+                const bucket = Array.isArray(vals) ? vals[0] : vals;
                 apply(
                   bucket
                     ? priceBucketToRange(bucket)
@@ -262,13 +322,13 @@ export function MotoCatalogFilterBar({
                 );
               }}
             />
-          </CatalogFilterField>
+          </FilterField>
         ) : null}
 
         {hasActiveMotoFilters(query) ? (
-          <CatalogFilterClear type="button" onClick={navigateClear}>
+          <FilterClearButton type="button" onClick={navigateClear}>
             {m.catalog.clearFilters}
-          </CatalogFilterClear>
+          </FilterClearButton>
         ) : null}
 
         {variant === "full" && !embedded ? (
@@ -277,6 +337,6 @@ export function MotoCatalogFilterBar({
           </Text>
         ) : null}
       </Stack>
-    </CatalogFilterShell>
+    </FilterBarPanel>
   );
 }

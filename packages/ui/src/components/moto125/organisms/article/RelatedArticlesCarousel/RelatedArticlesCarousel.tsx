@@ -49,11 +49,7 @@ export function RelatedArticlesCarousel({
           snap
         >
           {articles.map((a) => (
-            <ArticleMediaCard
-              key={a.documentId ?? a.id}
-              article={a}
-              emphasis
-            />
+            <ArticleMediaCard key={a.documentId ?? a.id} article={a} emphasis />
           ))}
         </AutoCarousel>
       </Container>

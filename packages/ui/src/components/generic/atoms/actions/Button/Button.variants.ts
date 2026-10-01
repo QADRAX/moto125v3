@@ -42,8 +42,7 @@ export const buttonVariants = cva(
       {
         variant: "contained",
         color: "inherit",
-        class:
-          "bg-transparent text-inherit hover:bg-[var(--color-surface-2)]",
+        class: "bg-transparent text-inherit hover:bg-[var(--color-surface-2)]",
       },
       {
         variant: "outlined",
@@ -60,7 +59,8 @@ export const buttonVariants = cva(
       {
         variant: "outlined",
         color: "inherit",
-        class: "border-current text-inherit hover:border-[var(--color-primary)]",
+        class:
+          "border-current text-inherit hover:border-[var(--color-primary)]",
       },
       {
         variant: "text",
@@ -71,8 +71,7 @@ export const buttonVariants = cva(
       {
         variant: "text",
         color: "default",
-        class:
-          "text-[var(--color-heading)] hover:text-[var(--color-primary)]",
+        class: "text-[var(--color-heading)] hover:text-[var(--color-primary)]",
       },
       {
         variant: "text",

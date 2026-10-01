@@ -49,11 +49,11 @@ export const Listado: StoryObj<StoryArgs> = {
     const query = {};
     const facets = buildArticleFacetOptions(universe, query);
     const filtered = filterArticles(universe, query);
-    const { slice, page: safePage, totalPages } = paginateItems(
-      filtered,
-      page,
-      PAGE_SIZE,
-    );
+    const {
+      slice,
+      page: safePage,
+      totalPages,
+    } = paginateItems(filtered, page, PAGE_SIZE);
     const pathname = "/articulos";
     return (
       <PageShell>
@@ -92,11 +92,11 @@ export const PorTipo: StoryObj<StoryArgs> = {
     const filterQuery = { ...baseQuery, tipos: [tipoSlug] };
     const facets = buildArticleFacetOptions(universe, filterQuery);
     const filtered = filterArticles(universe, filterQuery);
-    const { slice, page: safePage, totalPages } = paginateItems(
-      filtered,
-      page,
-      PAGE_SIZE,
-    );
+    const {
+      slice,
+      page: safePage,
+      totalPages,
+    } = paginateItems(filtered, page, PAGE_SIZE);
     const pathname = `/articulos/tipo/${tipoSlug}`;
     return (
       <PageShell>

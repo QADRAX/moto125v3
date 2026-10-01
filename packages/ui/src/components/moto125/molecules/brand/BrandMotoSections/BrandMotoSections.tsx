@@ -67,7 +67,7 @@ function groupByType(
 
     const href = `/motos/${slugify(cls)}/${slugify(tname)}`;
     const iconUrl = t?.image?.url ?? m.motoType?.image?.url ?? undefined;
-    const icon = iconUrl ? mediaUrl(iconUrl) ?? undefined : undefined;
+    const icon = iconUrl ? (mediaUrl(iconUrl) ?? undefined) : undefined;
 
     const existing = groupsMap.get(typeId);
     if (existing) {
@@ -161,9 +161,9 @@ export function BrandMotoSections({
   const facets = React.useMemo(() => {
     if (controlledFacets) return controlledFacets;
     const icons = buildCatalogIconIndex({
-      companies: universe
-        .map((x) => x.company)
-        .filter(Boolean) as NonNullable<Moto["company"]>[],
+      companies: universe.map((x) => x.company).filter(Boolean) as NonNullable<
+        Moto["company"]
+      >[],
       motoTypes: [
         ...(motoTypes ?? []),
         ...universe.map((x) => x.motoType).filter(Boolean),

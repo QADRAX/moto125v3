@@ -12,7 +12,10 @@ const meta: Meta<typeof ButtonBase> = {
     children: "Interactive root",
   },
   argTypes: {
-    focusRing: { control: "select", options: ["dark", "light", "primary", "none"] },
+    focusRing: {
+      control: "select",
+      options: ["dark", "light", "primary", "none"],
+    },
   },
 };
 export default meta;
@@ -23,7 +26,10 @@ export const Default: Story = {
   render: (args) => (
     <Box sx={{ p: "lg" }}>
       <Stack gap="md">
-        <ButtonBase {...args} sx={{ rounded: "md", px: "md", py: "sm", hoverBg: "subtle" }}>
+        <ButtonBase
+          {...args}
+          sx={{ rounded: "md", px: "md", py: "sm", hoverBg: "subtle" }}
+        >
           <Text component="span">Unstyled interactive root</Text>
         </ButtonBase>
         <ButtonBase disabled sx={{ rounded: "md", px: "md", py: "sm" }}>

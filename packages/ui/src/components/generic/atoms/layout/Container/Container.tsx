@@ -20,10 +20,7 @@ export const Container = React.forwardRef(function Container(
   return (
     <Component
       ref={ref as never}
-      className={cn(
-        containerVariants({ variant }),
-        sxToClassName(sx),
-      )}
+      className={cn(containerVariants({ variant }), sxToClassName(sx))}
       {...rest}
     >
       {children}

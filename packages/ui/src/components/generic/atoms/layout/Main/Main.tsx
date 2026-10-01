@@ -4,7 +4,5 @@ import type { MainProps } from "./Main.type.js";
 
 /** Semantic `<main>` landmark. Prefer over Box component="main". */
 export function Main({ children, flex }: MainProps) {
-  return (
-    <main className={cn(sxToClassName({ flex }))}>{children}</main>
-  );
+  return <main className={cn(sxToClassName({ flex }))}>{children}</main>;
 }

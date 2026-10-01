@@ -14,9 +14,7 @@ describe("ArticleMediaCard", () => {
     const article =
       articlesCardGrid.find((a) => a.articleType?.name) ?? articlesCardGrid[0]!;
     const mapped = mapArticleToMediaCardItem(article);
-    const { container } = renderWithUi(
-      <ArticleMediaCard article={article} />,
-    );
+    const { container } = renderWithUi(<ArticleMediaCard article={article} />);
 
     if (mapped.badgeLabel) {
       expect(screen.getByText(mapped.badgeLabel)).toBeInTheDocument();

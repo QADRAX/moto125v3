@@ -41,11 +41,19 @@ export function useAutoRotation(
 
     const start = () => {
       if (timer) window.clearInterval(timer);
-      timer = window.setInterval(() => {
-        if (!document.hidden && !paused && !draggingMouse && !inertiaRunning) {
-          tick();
-        }
-      }, Math.max(1500, intervalMs));
+      timer = window.setInterval(
+        () => {
+          if (
+            !document.hidden &&
+            !paused &&
+            !draggingMouse &&
+            !inertiaRunning
+          ) {
+            tick();
+          }
+        },
+        Math.max(1500, intervalMs),
+      );
     };
 
     const stop = () => {

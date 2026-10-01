@@ -1,7 +1,4 @@
-import type {
-  MotoEngineType,
-  MotoNormativa,
-} from "@moto125/domain-types";
+import type { MotoEngineType, MotoNormativa } from "@moto125/domain-types";
 import type { MotoAvailability } from "./availability.js";
 import { DEFAULT_AVAILABILITY } from "./availability.js";
 
@@ -23,11 +20,7 @@ export type ArticleCatalogSort =
   | "title-desc";
 
 /** Sort modes for brand index. `default` = popularidad por artículos. */
-export type BrandCatalogSort =
-  | "default"
-  | "name"
-  | "name-asc"
-  | "name-desc";
+export type BrandCatalogSort = "default" | "name" | "name-asc" | "name-desc";
 
 /**
  * Catalog list presentation.
@@ -38,8 +31,7 @@ export type BrandCatalogSort =
 export type CatalogViewMode = "list" | "grid-2" | "grid-3" | "grid-4" | "grid";
 
 /** Default grid density (1 / sm:2 / lg:3). */
-export const DEFAULT_CATALOG_VIEW: Exclude<CatalogViewMode, "grid"> =
-  "grid-3";
+export const DEFAULT_CATALOG_VIEW: Exclude<CatalogViewMode, "grid"> = "grid-3";
 
 /** Brand moto grouping. Absent = flat list (default). */
 export type CatalogGroupMode = "type";

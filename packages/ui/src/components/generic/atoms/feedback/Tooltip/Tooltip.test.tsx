@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderWithUi, screen, userEvent } from '@/__test__/renderWithUi.js';
+import { renderWithUi, screen, userEvent } from "@/__test__/renderWithUi.js";
 import { Tooltip } from "./Tooltip.js";
 
 describe("Tooltip", () => {

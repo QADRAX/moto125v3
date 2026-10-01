@@ -2,10 +2,7 @@ import type * as React from "react";
 import type { IconProps } from "./Icon.type.js";
 
 /** Combustion engine (piston) silhouette. */
-export function PowertrainCombustionIcon({
-  size = 20,
-  ...props
-}: IconProps) {
+export function PowertrainCombustionIcon({ size = 20, ...props }: IconProps) {
   return (
     <svg
       width={size}
@@ -27,10 +24,7 @@ export function PowertrainCombustionIcon({
 }
 
 /** Electric motor / bolt mark. */
-export function PowertrainElectricIcon({
-  size = 20,
-  ...props
-}: IconProps) {
+export function PowertrainElectricIcon({ size = 20, ...props }: IconProps) {
   return (
     <svg
       width={size}
@@ -49,10 +43,7 @@ export function PowertrainElectricIcon({
 }
 
 /** Hybrid: leaf + bolt combo. */
-export function PowertrainHybridIcon({
-  size = 20,
-  ...props
-}: IconProps) {
+export function PowertrainHybridIcon({ size = 20, ...props }: IconProps) {
   return (
     <svg
       width={size}

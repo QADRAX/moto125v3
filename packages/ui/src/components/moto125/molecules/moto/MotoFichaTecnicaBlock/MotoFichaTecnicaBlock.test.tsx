@@ -5,9 +5,7 @@ import { motoDetailFull } from "@moto125/ui-fixtures/loaders.js";
 
 describe("MotoFichaTecnicaBlock", () => {
   it("renders ficha section title", () => {
-    renderWithUi(
-      <MotoFichaTecnicaBlock ficha={motoDetailFull.fichaTecnica} />,
-    );
+    renderWithUi(<MotoFichaTecnicaBlock ficha={motoDetailFull.fichaTecnica} />);
     expect(screen.getByRole("heading", { name: "Ficha técnica" })).toBeTruthy();
   });
 });

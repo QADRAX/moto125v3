@@ -7,7 +7,8 @@ import type { ZoomableImageSlotMap } from "./ZoomableImage.styles.js";
  */
 export type ZoomableImageOwnProps = {
   src: string;
-  alt?: string;
+  alt?: string;
+
   sx?: Sx;
   /**
    * Load immediately (skip IntersectionObserver preload gate).

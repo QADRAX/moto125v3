@@ -61,11 +61,20 @@ function ChassisTable({ f, title }: { f: MotoFichaTecnica; title: string }) {
     { label: "Altura del asiento", value: fmtNum(f.seatHeight, "mm") },
     { label: "Peso total", value: fmtNum(f.totalWeight, "kg") },
     { label: "Capacidad del depósito", value: fmtNum(f.depositCapacity, "L") },
-    { label: "Neumático delantero (balón)", value: fmtText(f.frontWheelBallon) },
+    {
+      label: "Neumático delantero (balón)",
+      value: fmtText(f.frontWheelBallon),
+    },
     { label: "Neumático trasero (balón)", value: fmtText(f.rearWheelBallon) },
-    { label: "Diámetro freno delantero", value: fmtNum(f.frontBreakDiameter, "mm") },
+    {
+      label: "Diámetro freno delantero",
+      value: fmtNum(f.frontBreakDiameter, "mm"),
+    },
     { label: "Tipo freno delantero", value: fmtText(f.frontBreakTypeName) },
-    { label: "Diámetro freno trasero", value: fmtNum(f.rearBreakDiameter, "mm") },
+    {
+      label: "Diámetro freno trasero",
+      value: fmtNum(f.rearBreakDiameter, "mm"),
+    },
     { label: "Tipo freno trasero", value: fmtText(f.rearBreakTypeName) },
     {
       label: "Nº suspensiones traseras",
@@ -74,8 +83,14 @@ function ChassisTable({ f, title }: { f: MotoFichaTecnica; title: string }) {
           ? String(f.rearNumSuspensions)
           : noData,
     },
-    { label: "Recorrido suspensión delantera", value: fmtNum(f.frontSuspensionTravel, "mm") },
-    { label: "Recorrido suspensión trasera", value: fmtNum(f.rearSuspensionTravel, "mm") },
+    {
+      label: "Recorrido suspensión delantera",
+      value: fmtNum(f.frontSuspensionTravel, "mm"),
+    },
+    {
+      label: "Recorrido suspensión trasera",
+      value: fmtNum(f.rearSuspensionTravel, "mm"),
+    },
     {
       label: "Reparto tren delantero",
       value:
@@ -90,9 +105,15 @@ function ChassisTable({ f, title }: { f: MotoFichaTecnica; title: string }) {
           ? `${f.rearTrainDistribution} %`
           : noData,
     },
-    { label: "Tipo de suspensión delantera", value: fmtText(f.frontSuspensionTypeName) },
+    {
+      label: "Tipo de suspensión delantera",
+      value: fmtText(f.frontSuspensionTypeName),
+    },
     { label: "Tipo de chasis", value: fmtText(f.motorcycleFrameTypeName) },
-    { label: "Material del chasis", value: fmtText(f.motorcycleFrameMaterialName) },
+    {
+      label: "Material del chasis",
+      value: fmtText(f.motorcycleFrameMaterialName),
+    },
   ];
   return (
     <Box mt="xl">
@@ -104,7 +125,13 @@ function ChassisTable({ f, title }: { f: MotoFichaTecnica; title: string }) {
   );
 }
 
-function CombustionTable({ e, title }: { e: CombustionEngineSpec; title: string }) {
+function CombustionTable({
+  e,
+  title,
+}: {
+  e: CombustionEngineSpec;
+  title: string;
+}) {
   const m = useUiMessages();
   const noData = m.common.noData;
   const potenciaBase =
@@ -189,9 +216,7 @@ function ElectricTable({ e, title }: { e: ElectricEngineSpec; title: string }) {
 }
 
 /** Ficha técnica tables (MotoSpecs parity). */
-export function MotoFichaTecnicaBlock({
-  ficha,
-}: MotoFichaTecnicaBlockProps) {
+export function MotoFichaTecnicaBlock({ ficha }: MotoFichaTecnicaBlockProps) {
   const m = useUiMessages();
   const noData =
     !ficha ||
@@ -208,13 +233,7 @@ export function MotoFichaTecnicaBlock({
   if (noData) {
     return (
       <Section title={m.fichaTecnica.title} mt="xl">
-        <Text
-          component="p"
-          variant="caption"
-          mt="sm"
-          textAlign="center"
-          italic
-        >
+        <Text component="p" variant="caption" mt="sm" textAlign="center" italic>
           {m.fichaTecnica.empty}
         </Text>
       </Section>
@@ -231,7 +250,10 @@ export function MotoFichaTecnicaBlock({
         />
       ) : null}
       {ficha?.electricEngine ? (
-        <ElectricTable e={ficha.electricEngine} title={m.fichaTecnica.sections.electric} />
+        <ElectricTable
+          e={ficha.electricEngine}
+          title={m.fichaTecnica.sections.electric}
+        />
       ) : null}
     </Section>
   );

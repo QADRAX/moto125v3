@@ -43,9 +43,7 @@ export function mapArticleToFeaturedItem(article: Article): MediaCardItem {
 export function mapMotoToMediaCardItem(moto: Moto): MediaCardItem {
   const image = moto.images?.[0];
   const normativa =
-    moto.normativa === "Euro 5plus"
-      ? "Euro 5+"
-      : (moto.normativa ?? undefined);
+    moto.normativa === "Euro 5plus" ? "Euro 5+" : (moto.normativa ?? undefined);
   return {
     href: `/moto/${moto.moto125Id}`,
     title: moto.fullName ?? moto.modelName,

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { HeaderBar } from "./HeaderBar";
-import { SITE } from '@/__stories__/site';
+import { SITE } from "@/__stories__/site";
 import { Box } from "../../../../generic/atoms/layout/Box/Box";
 
 const meta: Meta<typeof HeaderBar> = {

@@ -40,7 +40,9 @@ function revealDurationMs(): number {
 }
 
 function revealMinMs(): number {
-  return prefersReducedMotion() ? Math.min(200, MEDIA_REVEAL_MIN_MS) : MEDIA_REVEAL_MIN_MS;
+  return prefersReducedMotion()
+    ? Math.min(200, MEDIA_REVEAL_MIN_MS)
+    : MEDIA_REVEAL_MIN_MS;
 }
 
 /**

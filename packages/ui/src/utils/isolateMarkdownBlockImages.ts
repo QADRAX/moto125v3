@@ -84,5 +84,8 @@ export function isolateMarkdownBlockImages(markdown: string): string {
     }
   }
 
-  return out.join("\n").replace(/\n{3,}/g, "\n\n").replace(/^\n+|\n+$/g, "");
+  return out
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/^\n+|\n+$/g, "");
 }

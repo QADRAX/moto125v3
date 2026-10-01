@@ -36,7 +36,8 @@ function walkFiles(
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      if (entry.name === "node_modules" || entry.name === "__stories__") continue;
+      if (entry.name === "node_modules" || entry.name === "__stories__")
+        continue;
       walkFiles(full, filter, out);
     } else if (filter(entry.name)) {
       out.push(full);
@@ -158,7 +159,8 @@ describe("layout atom reuse guardrails", () => {
 
       const normalized = path.normalize(path.dirname(rel));
       if (SX_TYPO_ALLOW_DIRS.has(normalized)) continue;
-      if (normalized.includes(path.normalize("generic/atoms/typography"))) continue;
+      if (normalized.includes(path.normalize("generic/atoms/typography")))
+        continue;
 
       const text = fs.readFileSync(file, "utf8");
       if (/\bsx=\{\{[\s\S]*?\}\}/.test(text) && TYPO_SX_KEY_RE.test(text)) {

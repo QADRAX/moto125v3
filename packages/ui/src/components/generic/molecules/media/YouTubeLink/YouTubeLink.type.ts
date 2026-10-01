@@ -8,7 +8,8 @@ export type YouTubeLinkOwnProps = {
   /** Raw YouTube URL (watch, youtu.be, embed, etc.). */
   href: string;
   /** Accessible name for the icon control. */
-  ariaLabel?: string;
+  ariaLabel?: string;
+
   /** Width and height of the hit target in pixels. */
   size?: number;
   /** Render as `<button>` (opens via script) or `<a>` (native navigation). */

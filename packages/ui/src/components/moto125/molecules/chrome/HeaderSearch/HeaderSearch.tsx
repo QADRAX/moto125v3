@@ -65,79 +65,75 @@ export function HeaderSearch({
   return (
     <ListItem position="relative">
       <Stack direction="row" align="center" gap="none">
-      <IconButton
-        type="button"
-        variant="ghost"
-        size="comfortable"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        aria-controls="header-search-dialog"
-        onClick={() => setOpen(true)}
-      >
-        <SearchIcon />
-        <VisuallyHidden>Buscar</VisuallyHidden>
-      </IconButton>
+        <IconButton
+          type="button"
+          variant="ghost"
+          size="comfortable"
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          aria-controls="header-search-dialog"
+          onClick={() => setOpen(true)}
+        >
+          <SearchIcon />
+          <VisuallyHidden>Buscar</VisuallyHidden>
+        </IconButton>
 
-      {open ? (
-        <>
-          <Overlay
-            variant="backdrop"
-            open
-            onClose={() => setOpen(false)}
-            aria-hidden="true"
-          />
-          <Dialog
-            id="header-search-dialog"
-            open
-            placement="topCenter"
-            aria-label="Buscar"
-          >
-            <Form onSubmit={submit}>
-            <Stack
-              direction="row"
-              align="center"
-              gap="sm"
+        {open ? (
+          <>
+            <Overlay
+              variant="backdrop"
+              open
+              onClose={() => setOpen(false)}
+              aria-hidden="true"
+            />
+            <Dialog
+              id="header-search-dialog"
+              open
+              placement="topCenter"
+              aria-label="Buscar"
             >
-              <TextField
-                ref={inputRef}
-                type="search"
-                name="q"
-                placeholder={placeholder}
-                autoComplete="off"
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                aria-label="Buscar"
-                endAdornment={<SearchIcon />}
-              />
-              <Button
-                type="submit"
-                variant="outlined"
-                size="small"
-                font="body"
-                fontSize="sm"
-                fontWeight="normal"
-                textTransform="normalCase"
-              >
-                Buscar
-              </Button>
-              <Button
-                type="button"
-                variant="outlined"
-                size="small"
-                font="body"
-                fontSize="sm"
-                fontWeight="normal"
-                textTransform="normalCase"
-                onClick={() => setOpen(false)}
-                aria-label="Cerrar"
-              >
-                Cerrar
-              </Button>
-            </Stack>
-            </Form>
-          </Dialog>
-        </>
-      ) : null}
+              <Form onSubmit={submit}>
+                <Stack direction="row" align="center" gap="sm">
+                  <TextField
+                    ref={inputRef}
+                    type="search"
+                    name="q"
+                    placeholder={placeholder}
+                    autoComplete="off"
+                    value={q}
+                    onChange={(e) => setQ(e.target.value)}
+                    aria-label="Buscar"
+                    endAdornment={<SearchIcon />}
+                  />
+                  <Button
+                    type="submit"
+                    variant="outlined"
+                    size="small"
+                    font="body"
+                    fontSize="sm"
+                    fontWeight="normal"
+                    textTransform="normalCase"
+                  >
+                    Buscar
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outlined"
+                    size="small"
+                    font="body"
+                    fontSize="sm"
+                    fontWeight="normal"
+                    textTransform="normalCase"
+                    onClick={() => setOpen(false)}
+                    aria-label="Cerrar"
+                  >
+                    Cerrar
+                  </Button>
+                </Stack>
+              </Form>
+            </Dialog>
+          </>
+        ) : null}
       </Stack>
     </ListItem>
   );

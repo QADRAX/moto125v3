@@ -1,11 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
-import { renderWithUi, screen, userEvent } from '@/__test__/renderWithUi.js';
+import { renderWithUi, screen, userEvent } from "@/__test__/renderWithUi.js";
 import { Checkbox } from "./Checkbox.js";
 
 describe("Checkbox", () => {
   it("renders checkbox with accessible name", () => {
     renderWithUi(<Checkbox aria-label="Accept" />);
-    expect(screen.getByRole("checkbox", { name: "Accept" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("checkbox", { name: "Accept" }),
+    ).toBeInTheDocument();
   });
 
   it("fires onChange when clicked", async () => {

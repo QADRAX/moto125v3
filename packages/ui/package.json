@@ -35,6 +35,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "typecheck": "tsc -p tsconfig.json --noEmit",
+    "format": "prettier --write \"src/**/*.{ts,tsx,js,mjs,css,md}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,js,mjs,css,md}\"",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -71,6 +73,7 @@
     "autoprefixer": "^10.4.21",
     "jsdom": "^26.1.0",
     "postcss": "^8.5.15",
+    "prettier": "3.3.3",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "rimraf": "^6.0.1",

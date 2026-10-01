@@ -13,7 +13,10 @@ const meta: Meta<typeof Badge> = {
   },
   argTypes: {
     variant: { control: "select", options: ["filled", "outlined"] },
-    color: { control: "select", options: ["primary", "default", "success", "danger"] },
+    color: {
+      control: "select",
+      options: ["primary", "default", "success", "danger"],
+    },
   },
 };
 export default meta;

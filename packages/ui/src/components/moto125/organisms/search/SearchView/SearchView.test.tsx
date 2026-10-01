@@ -5,10 +5,10 @@ import { listArticles } from "@moto125/ui-fixtures/loaders.js";
 
 describe("SearchView", () => {
   it("renders form", () => {
-    renderWithUi(
-      <SearchView query="" tab="articulos" />,
-    );
-    expect(screen.getByRole("heading", { level: 1, name: "Buscar" })).toBeTruthy();
+    renderWithUi(<SearchView query="" tab="articulos" />);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Buscar" }),
+    ).toBeTruthy();
     expect(screen.getByRole("search")).toBeTruthy();
   });
 
@@ -28,9 +28,7 @@ describe("SearchView", () => {
   });
 
   it("shows empty message", () => {
-    renderWithUi(
-      <SearchView query="zzzz" tab="articulos" articleTotal={0} />,
-    );
+    renderWithUi(<SearchView query="zzzz" tab="articulos" articleTotal={0} />);
     expect(screen.getByText(/No hay resultados/)).toBeTruthy();
   });
 });

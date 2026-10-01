@@ -1,10 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
 import { BrandMotoSections } from "./BrandMotoSections.js";
-import {
-  brandDetailFull,
-  listMotos,
-} from "@moto125/ui-fixtures/loaders.js";
+import { brandDetailFull, listMotos } from "@moto125/ui-fixtures/loaders.js";
 
 describe("BrandMotoSections", () => {
   const motos = listMotos({ companyName: brandDetailFull.name, limit: 6 });

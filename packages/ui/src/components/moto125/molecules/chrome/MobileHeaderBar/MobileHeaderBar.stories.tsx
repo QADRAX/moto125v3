@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { MobileHeaderBar } from "./MobileHeaderBar";
-import { SITE } from '@/__stories__/site';
+import { SITE } from "@/__stories__/site";
 
 const meta: Meta<typeof MobileHeaderBar> = {
   title: "Moto125/Molecules/Chrome/MobileHeaderBar",

@@ -17,4 +17,5 @@ export type FortalezasDebilidadesBlockOwnProps = {
   title?: string;
 };
 
-export type FortalezasDebilidadesBlockProps = FortalezasDebilidadesBlockOwnProps;
+export type FortalezasDebilidadesBlockProps =
+  FortalezasDebilidadesBlockOwnProps;

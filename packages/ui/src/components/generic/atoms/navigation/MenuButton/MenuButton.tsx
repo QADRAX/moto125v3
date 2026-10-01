@@ -6,11 +6,7 @@ import { ButtonBase } from "../../actions/ButtonBase/ButtonBase.js";
 import type { MenuButtonProps } from "./MenuButton.type.js";
 
 /** Trigger control for menus — padding matches header `navItem` anchors. */
-export function MenuButton({
-  children,
-  sx,
-  ...rest
-}: MenuButtonProps) {
+export function MenuButton({ children, sx, ...rest }: MenuButtonProps) {
   return (
     <Stack
       component={ButtonBase}

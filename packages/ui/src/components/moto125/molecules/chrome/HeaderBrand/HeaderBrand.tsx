@@ -60,7 +60,9 @@ export function HeaderBrand({
           <Text
             component="span"
             variant={
-              wordmarkSize === "bar" ? "brandWordmarkBar" : "brandWordmarkCompact"
+              wordmarkSize === "bar"
+                ? "brandWordmarkBar"
+                : "brandWordmarkCompact"
             }
           >
             {siteName}

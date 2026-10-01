@@ -5,11 +5,7 @@ const GRADIENT =
   "linear-gradient(180deg, rgba(0,0,0,0.00) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.75) 100%)";
 
 /** Cover image + gradient overlay shell for article hero. */
-export function HeroBackdrop({
-  title,
-  imageUrl,
-  children,
-}: HeroBackdropProps) {
+export function HeroBackdrop({ title, imageUrl, children }: HeroBackdropProps) {
   return (
     <Box
       position="relative"

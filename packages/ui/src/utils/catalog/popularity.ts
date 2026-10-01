@@ -141,7 +141,10 @@ export function buildCatalogPopularityIndex(
 
   for (const moto of opts?.motos ?? []) {
     if (!moto) continue;
-    const score = scoreArticlesPopularity(articlesForMoto(all, moto), now).score;
+    const score = scoreArticlesPopularity(
+      articlesForMoto(all, moto),
+      now,
+    ).score;
     if (moto.documentId) byMotoDocumentId[moto.documentId] = score;
     if (moto.moto125Id) byMoto125Id[moto.moto125Id] = score;
   }

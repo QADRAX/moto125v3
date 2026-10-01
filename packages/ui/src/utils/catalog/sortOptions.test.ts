@@ -44,21 +44,21 @@ describe("catalog sort options", () => {
   });
 
   it("round-trips name-desc and title-asc in search params", () => {
-    expect(
-      serializeMotoCatalogQuery({ sort: "name-desc" }).sort,
-    ).toBe("name-desc");
+    expect(serializeMotoCatalogQuery({ sort: "name-desc" }).sort).toBe(
+      "name-desc",
+    );
     expect(parseMotoCatalogSearchParams({ sort: "name" }).sort).toBe(
       "name-asc",
     );
-    expect(
-      serializeBrandCatalogQuery({ sort: "name-asc" }).sort,
-    ).toBe("name-asc");
+    expect(serializeBrandCatalogQuery({ sort: "name-asc" }).sort).toBe(
+      "name-asc",
+    );
     expect(parseBrandCatalogSearchParams({ sort: "name-desc" }).sort).toBe(
       "name-desc",
     );
-    expect(
-      serializeArticleCatalogQuery({ sort: "title-asc" }).sort,
-    ).toBe("title-asc");
+    expect(serializeArticleCatalogQuery({ sort: "title-asc" }).sort).toBe(
+      "title-asc",
+    );
     expect(parseArticleCatalogSearchParams({ sort: "title" }).sort).toBe(
       "title-asc",
     );

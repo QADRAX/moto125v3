@@ -57,8 +57,8 @@ export function MotosClassesView({
   const m = useUiMessages();
   const { navigate } = useUi();
   const title = titleProp ?? m.motos.classesTitle;
-  const [internalQuery, setInternalQuery] = React.useState<TaxonomyNavQuery>(() =>
-    clearTaxonomyNavQuery(),
+  const [internalQuery, setInternalQuery] = React.useState<TaxonomyNavQuery>(
+    () => clearTaxonomyNavQuery(),
   );
 
   const isControlled = controlledQuery !== undefined;

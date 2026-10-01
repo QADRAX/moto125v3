@@ -57,7 +57,10 @@ describe("mergeSlotProps", () => {
 describe("mergeRootSlotProps", () => {
   it("merges host className/sx then slotProps.root", () => {
     const result = mergeRootSlotProps(
-      { sx: { display: "flex" as const, gap: "md" as const }, className: "root" },
+      {
+        sx: { display: "flex" as const, gap: "md" as const },
+        className: "root",
+      },
       { className: "host", sx: { gap: "lg" as const } },
       { sx: { alignItems: "center" as const }, className: "override" },
     );

@@ -3,7 +3,8 @@
 @source "../**/*.{ts,tsx}";
 
 @theme {
-  --font-heading: "Roboto Condensed", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-heading: "Roboto Condensed", system-ui, -apple-system, "Segoe UI",
+    Arial, sans-serif;
   --font-body: "Lato", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
   --color-bg: #fafafa;
@@ -13,7 +14,7 @@
   --color-text: #444444;
   --color-muted: #6b7280;
   --color-heading: #111111;
-  --color-primary: #F39C12;
+  --color-primary: #f39c12;
   --color-primary-dark: #d35400;
   --color-success: #15803d;
   --color-danger: #b91c1c;
@@ -21,8 +22,8 @@
   --max-width-page: 1200px;
   --max-w-content: 72ch;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .05);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, .1);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
 
   --text-base: clamp(0.95rem, 0.35vw + 0.85rem, 1.05rem);
   --text-lg: clamp(1.05rem, 0.45vw + 0.95rem, 1.2rem);
@@ -56,7 +57,13 @@
   }
 
   body {
-    font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-family:
+      var(--font-body),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
     font-size: var(--text-base);
     line-height: 1.6;
   }
@@ -67,7 +74,13 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-heading), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-family:
+      var(--font-heading),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
     color: var(--color-heading);
     letter-spacing: var(--tracking-wide-1);
     line-height: 1.25;
@@ -93,7 +106,13 @@
   }
 
   .prose :where(h1, h2, h3, h4, h5, h6) {
-    font-family: var(--font-heading), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-family:
+      var(--font-heading),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
     color: var(--color-heading);
   }
 
@@ -111,7 +130,13 @@
   }
 
   .prose :where(p, li) {
-    font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-family:
+      var(--font-body),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
     font-size: var(--text-base);
   }
 
@@ -158,11 +183,23 @@
 
 @layer utilities {
   .font-heading {
-    font-family: var(--font-heading), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-family:
+      var(--font-heading),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
   }
 
   .font-body {
-    font-family: var(--font-body), system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-family:
+      var(--font-body),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
   }
 
   .focus-primary {
@@ -228,8 +265,10 @@
    */
   .ui-media-box {
     transition:
-      width var(--duration-media, 700ms) var(--ease-media-out, cubic-bezier(0.16, 1, 0.3, 1)),
-      height var(--duration-media, 700ms) var(--ease-media-out, cubic-bezier(0.16, 1, 0.3, 1));
+      width var(--duration-media, 700ms)
+        var(--ease-media-out, cubic-bezier(0.16, 1, 0.3, 1)),
+      height var(--duration-media, 700ms)
+        var(--ease-media-out, cubic-bezier(0.16, 1, 0.3, 1));
   }
 
   .ui-media-fade {
@@ -251,8 +290,8 @@
     );
     background-size: 240% 100%;
     background-repeat: no-repeat;
-    animation: ui-media-skeleton-shimmer calc(var(--duration-media, 700ms) * 2) linear
-      infinite;
+    animation: ui-media-skeleton-shimmer calc(var(--duration-media, 700ms) * 2)
+      linear infinite;
   }
 
   @keyframes ui-media-skeleton-shimmer {

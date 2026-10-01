@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { renderWithUi, screen, waitFor } from '@/__test__/renderWithUi.js';
+import { renderWithUi, screen, waitFor } from "@/__test__/renderWithUi.js";
 import { Dialog } from "./Dialog.js";
 
 describe("Dialog", () => {
@@ -29,7 +29,9 @@ describe("Dialog", () => {
       </Dialog>,
     );
     await waitFor(() => {
-      expect(screen.getByRole("dialog").className).toContain("-translate-y-1/2");
+      expect(screen.getByRole("dialog").className).toContain(
+        "-translate-y-1/2",
+      );
     });
   });
 });

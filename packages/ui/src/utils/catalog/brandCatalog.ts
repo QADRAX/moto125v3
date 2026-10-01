@@ -129,51 +129,61 @@ export function filterBrandListItems(
 ): BrandListItem[] {
   const nq = normalizeSearchText(query.q ?? "");
   const tokens = nq.split(/\s+/).filter(Boolean);
-  const powertrain =
-    query.powertrain?.length
-      ? query.powertrain
-      : legacyToPowertrain({ engineType: query.engineType });
+  const powertrain = query.powertrain?.length
+    ? query.powertrain
+    : legacyToPowertrain({ engineType: query.engineType });
   const includeHistorical = query.includeHistorical === true;
 
   return items
     .filter((item) => {
-    if (!brandMatchesAvailability(item, query)) return false;
+      if (!brandMatchesAvailability(item, query)) return false;
 
-    if (tokens.length) {
-      const hay = normalizeSearchText(
-        [item.company.name, ...item.typeLabels, ...item.classLabels].join(" "),
-      );
-      if (!tokens.every((t) => hay.includes(t))) return false;
-    }
-    if (query.tipos?.length) {
-      if (!query.tipos.some((t) => item.typeSlugs.includes(t))) return false;
-    }
-    if (query.clases?.length) {
-      if (!query.clases.some((c) => item.classSlugs.includes(c))) return false;
-    }
-    if (powertrain?.length) {
-      const companyMotos = (motos ?? []).filter(
-        (m) =>
-          m.company?.documentId === item.company.documentId &&
-          (includeHistorical || m.active),
-      );
-      const ok = companyMotos.some((m) => matchesPowertrain(m, powertrain));
-      if (!ok) return false;
-    }
-    return true;
-  })
+      if (tokens.length) {
+        const hay = normalizeSearchText(
+          [item.company.name, ...item.typeLabels, ...item.classLabels].join(
+            " ",
+          ),
+        );
+        if (!tokens.every((t) => hay.includes(t))) return false;
+      }
+      if (query.tipos?.length) {
+        if (!query.tipos.some((t) => item.typeSlugs.includes(t))) return false;
+      }
+      if (query.clases?.length) {
+        if (!query.clases.some((c) => item.classSlugs.includes(c)))
+          return false;
+      }
+      if (powertrain?.length) {
+        const companyMotos = (motos ?? []).filter(
+          (m) =>
+            m.company?.documentId === item.company.documentId &&
+            (includeHistorical || m.active),
+        );
+        const ok = companyMotos.some((m) => matchesPowertrain(m, powertrain));
+        if (!ok) return false;
+      }
+      return true;
+    })
     .slice()
     .sort((a, b) => {
       const sort = query.sort ?? "default";
       if (sort === "name" || sort === "name-asc") {
-        return (a.company.name ?? "").localeCompare(b.company.name ?? "", "es", {
-          sensitivity: "base",
-        });
+        return (a.company.name ?? "").localeCompare(
+          b.company.name ?? "",
+          "es",
+          {
+            sensitivity: "base",
+          },
+        );
       }
       if (sort === "name-desc") {
-        return (b.company.name ?? "").localeCompare(a.company.name ?? "", "es", {
-          sensitivity: "base",
-        });
+        return (b.company.name ?? "").localeCompare(
+          a.company.name ?? "",
+          "es",
+          {
+            sensitivity: "base",
+          },
+        );
       }
       // Popularidad: article recency + consistency, then active models, then name.
       if (b.popularityScore !== a.popularityScore) {

@@ -10,8 +10,7 @@ export const typeScale = cva("", {
       body: "font-body text-base",
       muted: "font-body text-base",
       caption: "font-body text-sm",
-      overline:
-        "font-body text-xs uppercase tracking-[var(--tracking-wide-1)]",
+      overline: "font-body text-xs uppercase tracking-[var(--tracking-wide-1)]",
       meta: "font-body text-xs",
       /** Compact heading-font label (links, section actions, chips). */
       label: "font-heading text-sm uppercase",

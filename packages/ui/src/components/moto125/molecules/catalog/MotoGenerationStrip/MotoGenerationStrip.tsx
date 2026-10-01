@@ -40,7 +40,7 @@ export function MotoGenerationStrip({
             moto.year != null ? String(moto.year) : null,
             moto.normativa === "Euro 5plus"
               ? "Euro 5+"
-              : moto.normativa ?? null,
+              : (moto.normativa ?? null),
             moto.active ? m.catalog.inStores : m.catalog.historical,
           ]
             .filter(Boolean)

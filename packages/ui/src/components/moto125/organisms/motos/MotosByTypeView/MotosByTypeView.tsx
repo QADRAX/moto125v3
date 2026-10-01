@@ -6,6 +6,8 @@ import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBr
 import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
 import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
 import { MotoCatalogFilterBar } from "../../../molecules/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
+import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
+import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import {
   useUi,
   useUiMessages,
@@ -80,10 +82,14 @@ export function MotosByTypeView({
         : buildCatalogIconIndex({
             companies: universe
               .map((x) => x.company)
-              .filter(Boolean) as NonNullable<(typeof universe)[0]["company"]>[],
+              .filter(Boolean) as NonNullable<
+              (typeof universe)[0]["company"]
+            >[],
             motoTypes: universe
               .map((x) => x.motoType)
-              .filter(Boolean) as NonNullable<(typeof universe)[0]["motoType"]>[],
+              .filter(Boolean) as NonNullable<
+              (typeof universe)[0]["motoType"]
+            >[],
             motoClasses: universe
               .map((x) => x.motoType?.motoClass)
               .filter(Boolean) as NonNullable<
@@ -141,19 +147,26 @@ export function MotosByTypeView({
         ) : undefined
       }
       filtersBadge={enableFilters ? countMotoFiltersBadge(query) : undefined}
-      sort={{
-        value: asMotoSort(query.sort ?? "default"),
-        options: motoSortOptions(m.catalog),
-        defaultValue: "default",
-        onChange: (value) => patchQuery({ sort: asMotoSort(value) }),
-      }}
-      view={{
-        value: viewMode === "list" ? "grid-3" : viewMode,
-        options: motoTypeViewOptions(m.catalog),
-        defaultValue: "grid-3",
-        onChange: (value) =>
-          patchQuery({ view: normalizeCatalogView(value) }),
-      }}
+      sort={
+        <SortMenu
+          label={m.catalog.sortToggle}
+          value={asMotoSort(query.sort ?? "default")}
+          options={motoSortOptions(m.catalog)}
+          defaultValue="default"
+          onChange={(value) => patchQuery({ sort: asMotoSort(value) })}
+        />
+      }
+      view={
+        <ViewMenu
+          label={m.catalog.viewToggle}
+          value={viewMode === "list" ? "grid-3" : viewMode}
+          options={motoTypeViewOptions(m.catalog)}
+          defaultValue="grid-3"
+          onChange={(value) =>
+            patchQuery({ view: normalizeCatalogView(value) })
+          }
+        />
+      }
     >
       {visible.length === 0 ? (
         <Text component="p" variant="muted" opacity="muted">

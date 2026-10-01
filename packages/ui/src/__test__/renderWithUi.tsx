@@ -1,5 +1,9 @@
 import * as React from "react";
-import { render, type RenderOptions, type RenderResult } from "@testing-library/react";
+import {
+  render,
+  type RenderOptions,
+  type RenderResult,
+} from "@testing-library/react";
 import { UiProvider } from "../contexts/UiProvider/UiProvider.js";
 
 function Wrapper({ children }: { children: React.ReactNode }) {

@@ -14,9 +14,7 @@ export type CatalogSortOption = {
   direction?: CatalogSortDirection;
 };
 
-export function motoSortOptions(
-  m: UiMessages["catalog"],
-): CatalogSortOption[] {
+export function motoSortOptions(m: UiMessages["catalog"]): CatalogSortOption[] {
   return [
     { value: "default", label: m.sortPopularidad, direction: "neutral" },
     { value: "name-asc", label: m.sortNameAsc, direction: "asc" },

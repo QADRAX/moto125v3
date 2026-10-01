@@ -9,7 +9,5 @@ export type MenuListOwnProps = {
   sx?: Sx;
 };
 
-export type MenuListProps<C extends React.ElementType = "ul"> = PolymorphicProps<
-  C,
-  MenuListOwnProps
->;
+export type MenuListProps<C extends React.ElementType = "ul"> =
+  PolymorphicProps<C, MenuListOwnProps>;
