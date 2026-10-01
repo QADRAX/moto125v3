@@ -103,6 +103,7 @@ export {
   buildMotoDetailTrail,
   buildArticlesIndexTrail,
   buildArticlesByTypeTrail,
+  buildArticleDetailTrail,
   paginateItems,
   parseMotoCatalogSearchParams,
   parseArticleCatalogSearchParams,

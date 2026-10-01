@@ -129,8 +129,7 @@ export function BrowseLayout({
       {summary ? (
         <Text
           component="span"
-          variant="micro"
-          weight="bold"
+          variant="dockAction"
           visibleFrom="sm"
           ml="sm"
           mr="sm"

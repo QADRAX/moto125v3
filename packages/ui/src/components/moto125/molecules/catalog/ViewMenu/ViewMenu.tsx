@@ -54,10 +54,11 @@ export function ViewMenu({
           <TriggerIcon size={VIEW_MENU_ICON_SIZE} />
           <Text
             component="span"
-            variant="micro"
+            variant="dockAction"
             truncate
             maxWidth="sm"
             visibleFrom="sm"
+            mb="none"
             opacity={active ? "full" : "muted"}
           >
             {label}

@@ -34,10 +34,11 @@ export const filterPanelControlSlotPropsDefaults = {
   },
   triggerLabel: {
     component: "span" as const,
-    variant: "micro" as const,
+    variant: "dockAction" as const,
     truncate: true as const,
     maxWidth: "sm" as const,
     visibleFrom: "sm" as const,
+    mb: "none" as const,
   },
   badge: {
     variant: "filled" as const,

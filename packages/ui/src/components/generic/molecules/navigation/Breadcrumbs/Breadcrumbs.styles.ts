@@ -1,7 +1,6 @@
 import { Text } from "../../../atoms/typography/Text/Text.js";
 import { Stack } from "../../../atoms/layout/Stack/Stack.js";
 import { Anchor } from "../../../atoms/actions/Anchor/Anchor.js";
-import { Box } from "../../../atoms/layout/Box/Box.js";
 import type { SlotPropsOf } from "../../../../../types/slots.js";
 import type { SlotStyleConfig } from "../../../../../types/useSlots.js";
 
@@ -9,7 +8,8 @@ export const breadcrumbsSlotComponents = {
   root: Text,
   list: Stack,
   link: Anchor,
-  current: Box,
+  current: Text,
+  separator: Text,
 } as const;
 
 export type BreadcrumbsSlotMap = typeof breadcrumbsSlotComponents;
@@ -45,8 +45,20 @@ export const breadcrumbsSlotPropsDefaults = {
   },
   current: {
     component: "span" as const,
+    variant: "breadcrumbCurrent" as const,
+    truncate: true as const,
     shrink: 1,
-    nowrap: true,
+    minWidthZero: true as const,
+    mb: "none" as const,
+  },
+  separator: {
+    component: "span" as const,
+    variant: "breadcrumbNav" as const,
+    opacity: "muted" as const,
+    select: "none" as const,
+    shrink: 0 as const,
+    mb: "none" as const,
+    "aria-hidden": true as const,
   },
 } satisfies SlotPropsOf<BreadcrumbsSlotMap>;
 

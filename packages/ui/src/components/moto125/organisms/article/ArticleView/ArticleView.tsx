@@ -9,6 +9,7 @@ import { ArticleContent } from "../../../molecules/article/ArticleContent/Articl
 import { ArticleFooter } from "../../../molecules/article/ArticleFooter/ArticleFooter.js";
 import { RelatedArticlesCarousel } from "../../../molecules/article/RelatedArticlesCarousel/RelatedArticlesCarousel.js";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { buildArticleDetailTrail } from "../../../../../utils/catalog/articleBreadcrumbs.js";
 import type { ArticleViewProps } from "./ArticleView.type.js";
 
 /**
@@ -24,10 +25,17 @@ export function ArticleView({
   const m = useUiMessages();
   const title = article.title ?? article.slug;
   const heroRef = React.useRef<HTMLDivElement>(null);
+  const trail =
+    breadcrumbs ??
+    buildArticleDetailTrail({
+      articlesLabel: m.nav.articulos,
+      typeLabel: article.articleType?.name,
+      articleLabel: title,
+    });
 
   return (
     <BrowseLayout
-      breadcrumbs={breadcrumbs}
+      breadcrumbs={trail}
       title={title}
       titleAppearance="page"
       dockReveal="past-sentinel"

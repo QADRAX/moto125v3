@@ -43,10 +43,11 @@ export function SortMenu({
           <SortIcon size={SORT_MENU_ICON_SIZE} direction={direction} />
           <Text
             component="span"
-            variant="micro"
+            variant="dockAction"
             truncate
             maxWidth="sm"
             visibleFrom="sm"
+            mb="none"
             opacity={isCustom ? "full" : "muted"}
           >
             {label}

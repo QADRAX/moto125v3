@@ -131,6 +131,7 @@ export type {
 export {
   buildArticlesIndexTrail,
   buildArticlesByTypeTrail,
+  buildArticleDetailTrail,
 } from "./articleBreadcrumbs.js";
 
 export { paginateItems } from "./paginateItems.js";

@@ -41,6 +41,7 @@ export const stickyDockSlotPropsDefaults = {
     gap: "md" as const,
     height: "lg" as const,
     minWidthZero: true as const,
+    nowrap: true as const,
     justify: "between" as const,
   },
   leading: {
@@ -49,6 +50,7 @@ export const stickyDockSlotPropsDefaults = {
     gap: "md" as const,
     minWidthZero: true as const,
     grow: true as const,
+    nowrap: true as const,
   },
   actions: {
     direction: "row" as const,
@@ -56,6 +58,7 @@ export const stickyDockSlotPropsDefaults = {
     gap: "none" as const,
     minWidthZero: true as const,
     shrink: 0 as const,
+    nowrap: true as const,
     "data-page-chrome-actions": true as const,
   },
   toolbar: {

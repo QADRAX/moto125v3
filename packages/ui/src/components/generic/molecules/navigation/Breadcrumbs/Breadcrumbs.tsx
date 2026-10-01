@@ -1,7 +1,6 @@
 "use client";
 
 import { Stack } from "../../../atoms/layout/Stack/Stack.js";
-import { Text } from "../../../atoms/typography/Text/Text.js";
 import { useSlots } from "../../../../../types/useSlots.js";
 import type { BreadcrumbsProps } from "./Breadcrumbs.type.js";
 import { breadcrumbsStyles } from "./Breadcrumbs.styles.js";
@@ -31,18 +30,12 @@ export function Breadcrumbs({
               align="center"
               gap="xs"
               minWidthZero
-              shrink={0}
+              shrink={isLast ? 1 : 0}
             >
               {index > 0 ? (
-                <Text
-                  component="span"
-                  variant="micro"
-                  opacity="muted"
-                  select="none"
-                  aria-hidden
-                >
+                <slot.separator.Component {...slot.separator.props}>
                   /
-                </Text>
+                </slot.separator.Component>
               ) : null}
               {item.href && !isLast ? (
                 <slot.link.Component href={item.href} {...slot.link.props}>
