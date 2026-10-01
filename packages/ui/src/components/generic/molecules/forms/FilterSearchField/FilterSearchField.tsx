@@ -5,27 +5,11 @@ import { Stack } from "../../../atoms/layout/Stack/Stack.js";
 import { Text } from "../../../atoms/typography/Text/Text.js";
 import { TextField } from "../../../atoms/forms/TextField/TextField.js";
 import { Button } from "../../../atoms/actions/Button/Button.js";
-import { FacetIcon } from "../FacetIcon/FacetIcon.js";
+import { FacetIcon } from "../../../atoms/media/FacetIcon/FacetIcon.js";
 
-export type FilterSearchChip = {
-  key: string;
-  label: string;
-  iconUrl?: string;
-  /** Powertrain value for SVG icon. */
-  powertrainValue?: string;
-  onRemove?: () => void;
-};
+import type { FilterSearchFieldProps } from "./FilterSearchField.type.js";
 
-export type FilterSearchFieldProps = {
-  value: string;
-  onChange: (value: string) => void;
-  onSubmit?: (value: string) => void;
-  chips?: FilterSearchChip[];
-  placeholder?: string;
-  ariaLabel?: string;
-  onClearAll?: () => void;
-  clearAllLabel?: string;
-};
+export type { FilterSearchChip, FilterSearchFieldProps } from "./FilterSearchField.type.js";
 
 /**
  * Compact search field with selected-filter chips rendered inside the control.

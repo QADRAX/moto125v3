@@ -14,11 +14,9 @@ import {
   serializeArticleCatalogQuery,
 } from "../../../../../utils/catalog/searchParams.js";
 import { IconFacetMenu } from "../IconFacetMenu/IconFacetMenu.js";
-import {
-  CatalogFilterClear,
-  CatalogFilterField,
-  CatalogFilterShell,
-} from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
+import { CatalogFilterShell } from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
+import { CatalogFilterClear } from "../../../../generic/molecules/forms/CatalogFilterClear/CatalogFilterClear.js";
+import { CatalogFilterField } from "../../../../generic/molecules/forms/CatalogFilterField/CatalogFilterField.js";
 import { Form } from "../../../../generic/atoms/layout/Form/Form.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";

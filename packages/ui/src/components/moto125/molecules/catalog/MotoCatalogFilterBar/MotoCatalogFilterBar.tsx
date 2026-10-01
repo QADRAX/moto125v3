@@ -20,12 +20,10 @@ import {
 import { resolveQueryAvailability } from "../../../../../utils/catalog/resolveAvailability.js";
 import { resolveQueryPowertrain } from "../../../../../utils/catalog/filterMotos.js";
 import { IconFacetMenu } from "../IconFacetMenu/IconFacetMenu.js";
-import {
-  CatalogFilterClear,
-  CatalogFilterField,
-  CatalogFilterShell,
-  CatalogFilterToggle,
-} from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
+import { CatalogFilterShell } from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
+import { CatalogFilterClear } from "../../../../generic/molecules/forms/CatalogFilterClear/CatalogFilterClear.js";
+import { CatalogFilterField } from "../../../../generic/molecules/forms/CatalogFilterField/CatalogFilterField.js";
+import { CatalogFilterToggle } from "../../../../generic/molecules/forms/CatalogFilterToggle/CatalogFilterToggle.js";
 import { Form } from "../../../../generic/atoms/layout/Form/Form.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";

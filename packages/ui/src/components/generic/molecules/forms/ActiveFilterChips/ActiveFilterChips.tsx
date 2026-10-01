@@ -5,32 +5,9 @@ import { Stack } from "../../../atoms/layout/Stack/Stack.js";
 import { Text } from "../../../atoms/typography/Text/Text.js";
 import { Anchor } from "../../../atoms/actions/Anchor/Anchor.js";
 import { Button } from "../../../atoms/actions/Button/Button.js";
-import type { UiLinkComponent } from "../../../../../types/link.js";
+import type { ActiveFilterChipsProps } from "./ActiveFilterChips.type.js";
 
-export type ActiveFilterChipItem = {
-  key: string;
-  label: string;
-  /** Href that removes this filter (URL mode). */
-  href?: string;
-  /** Interactive remove handler. */
-  onRemove?: () => void;
-};
-
-export type ActiveFilterChipsProps = {
-  items: ActiveFilterChipItem[];
-  clearHref?: string;
-  onClear?: () => void;
-  clearLabel?: string;
-  /**
-   * `chip` — bordered removable pills (standalone bars).
-   * `plain` — text badges without box/radius (chrome strip).
-   */
-  variant?: "chip" | "plain";
-  /** Host link when hrefs are used. Defaults to `"a"`. */
-  Link?: UiLinkComponent | "a";
-  /** Aria prefix for remove actions. Default: "Remove". */
-  removeLabelPrefix?: string;
-};
+export type { ActiveFilterChipItem, ActiveFilterChipsProps } from "./ActiveFilterChips.type.js";
 
 /** Removable chips summarizing applied filters. */
 export function ActiveFilterChips({

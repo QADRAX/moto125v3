@@ -1,21 +1,12 @@
-import type * as React from "react";
-import { Stack } from "../../../atoms/layout/Stack/Stack.js";
-import { Text } from "../../../atoms/typography/Text/Text.js";
-import { Box } from "../../../atoms/layout/Box/Box.js";
-import type { FacetOption } from "../../../../../utils/catalog/types.js";
+"use client";
 
-export type FacetSelectProps = {
-  label: string;
-  name: string;
-  options: FacetOption[];
-  value?: string;
-  /** Placeholder / “all” option label. */
-  allLabel?: string;
-  /** When provided with form GET, native submit works; else onChange. */
-  onChange?: (value: string) => void;
-};
+import * as React from "react";
+import { useSlots } from "../../../../../types/useSlots.js";
+import { Option } from "../../../atoms/forms/Option/Option.js";
+import type { FacetSelectProps } from "./FacetSelect.type.js";
+import { facetSelectStyles } from "./FacetSelect.styles.js";
 
-/** Native select for a single-value facet (GET forms or controlled). */
+/** Single-value facet select — Open molecule over {@link Select} + {@link Option}. */
 export function FacetSelect({
   label,
   name,
@@ -23,34 +14,35 @@ export function FacetSelect({
   value = "",
   allLabel = "Todas",
   onChange,
+  slots,
+  slotProps,
 }: FacetSelectProps) {
+  const slot = useSlots(facetSelectStyles, {
+    slots,
+    slotProps,
+    extras: {
+      label: { children: label },
+      select: {
+        name,
+        value,
+        "aria-label": label,
+        onChange: (e: React.ChangeEvent<HTMLSelectElement>) =>
+          onChange?.(e.target.value),
+      },
+    },
+  });
+
   return (
-    <Stack component="label" gap="xs" display="inlineFlex">
-      <Text component="span" variant="overline" weight="medium">
-        {label}
-      </Text>
-      <Box
-        component="select"
-        name={name}
-        value={value}
-        rounded="md"
-        border="default"
-        bg="surface"
-        px="sm"
-        py="xs"
-        color="heading"
-        fontSize="sm"
-        onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
-          onChange?.(e.target.value)
-        }
-      >
-        <option value="">{allLabel}</option>
+    <slot.root.Component {...slot.root.props}>
+      <slot.label.Component {...slot.label.props} />
+      <slot.select.Component {...slot.select.props}>
+        <Option value="">{allLabel}</Option>
         {options.map((o) => (
-          <option key={o.value} value={o.value} disabled={o.count === 0}>
+          <Option key={o.value} value={o.value} disabled={o.count === 0}>
             {o.label} ({o.count})
-          </option>
+          </Option>
         ))}
-      </Box>
-    </Stack>
+      </slot.select.Component>
+    </slot.root.Component>
   );
 }

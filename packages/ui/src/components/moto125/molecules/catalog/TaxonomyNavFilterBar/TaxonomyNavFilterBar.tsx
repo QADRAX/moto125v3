@@ -15,12 +15,10 @@ import { resolveQueryPowertrain } from "../../../../../utils/catalog/filterMotos
 import { motoCatalogHref } from "../../../../../utils/catalog/searchParams.js";
 import type { MotoCatalogQuery } from "../../../../../utils/catalog/types.js";
 import { IconFacetMenu } from "../IconFacetMenu/IconFacetMenu.js";
-import {
-  CatalogFilterClear,
-  CatalogFilterField,
-  CatalogFilterShell,
-  CatalogFilterToggle,
-} from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
+import { CatalogFilterShell } from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
+import { CatalogFilterClear } from "../../../../generic/molecules/forms/CatalogFilterClear/CatalogFilterClear.js";
+import { CatalogFilterField } from "../../../../generic/molecules/forms/CatalogFilterField/CatalogFilterField.js";
+import { CatalogFilterToggle } from "../../../../generic/molecules/forms/CatalogFilterToggle/CatalogFilterToggle.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 

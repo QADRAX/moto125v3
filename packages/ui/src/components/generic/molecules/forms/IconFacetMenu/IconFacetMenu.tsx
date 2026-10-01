@@ -10,7 +10,7 @@ import { ChevronDownIcon } from "../../../atoms/icons/ChevronDownIcon.js";
 import { MenuSurface } from "../../../atoms/navigation/MenuSurface/MenuSurface.js";
 import { MenuTrigger } from "../../../atoms/navigation/MenuTrigger/MenuTrigger.js";
 import { MenuOption } from "../../../atoms/navigation/MenuOption/MenuOption.js";
-import { FacetIcon } from "../FacetIcon/FacetIcon.js";
+import { FacetIcon } from "../../../atoms/media/FacetIcon/FacetIcon.js";
 import type { IconFacetMenuProps } from "./IconFacetMenu.type.js";
 
 export type { IconFacetMenuProps } from "./IconFacetMenu.type.js";

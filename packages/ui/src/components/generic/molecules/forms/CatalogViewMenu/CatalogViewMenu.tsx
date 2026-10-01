@@ -15,12 +15,9 @@ import { GroupFlatIcon } from "../../../atoms/icons/GroupFlatIcon.js";
 import { GroupTypeIcon } from "../../../atoms/icons/GroupTypeIcon.js";
 import type { CatalogViewIconId } from "../../../../../utils/catalog/viewOptions.js";
 import type { CatalogBrowseViewConfig } from "../../layout/CatalogBrowseLayout/CatalogBrowseLayout.type.js";
+import type { CatalogViewMenuProps } from "./CatalogViewMenu.type.js";
 
-type CatalogViewMenuProps = CatalogBrowseViewConfig & {
-  label: string;
-  layoutSectionLabel?: string;
-  menuPlacement?: "up" | "down";
-};
+export type { CatalogViewMenuProps } from "./CatalogViewMenu.type.js";
 
 const DOCK_ICON_SIZE = 18;
 

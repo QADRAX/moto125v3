@@ -1,5 +1,5 @@
 import type { FacetOption } from "../../../../../utils/catalog/types.js";
-import type { FacetIconVariant } from "../FacetIcon/FacetIcon.js";
+import type { FacetIconVariant } from "../../../atoms/media/FacetIcon/FacetIcon.type.js";
 
 export type IconFacetMenuProps = {
   label: string;

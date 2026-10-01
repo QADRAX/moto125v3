@@ -16,6 +16,14 @@ export type { AnchorProps, AnchorOwnProps } from "./atoms/actions/Anchor/Anchor.
 export { Image } from "./atoms/media/Image/Image.js";
 export type { ImageProps, ImageOwnProps } from "./atoms/media/Image/Image.type.js";
 
+export { FacetIcon } from "./atoms/media/FacetIcon/FacetIcon.js";
+export type {
+  FacetIconProps,
+  FacetIconOwnProps,
+  FacetIconVariant,
+  FacetIconSize,
+} from "./atoms/media/FacetIcon/FacetIcon.type.js";
+
 export { Badge } from "./atoms/feedback/Badge/Badge.js";
 export type { BadgeProps, BadgeOwnProps } from "./atoms/feedback/Badge/Badge.type.js";
 
@@ -112,6 +120,12 @@ export type {
   CheckboxProps,
   CheckboxOwnProps,
 } from "./atoms/forms/Checkbox/Checkbox.type.js";
+
+export { Select } from "./atoms/forms/Select/Select.js";
+export type { SelectProps, SelectOwnProps } from "./atoms/forms/Select/Select.type.js";
+
+export { Option } from "./atoms/forms/Option/Option.js";
+export type { OptionProps, OptionOwnProps } from "./atoms/forms/Option/Option.type.js";
 
 export { Dialog } from "./atoms/feedback/Dialog/Dialog.js";
 export type { DialogProps, DialogOwnProps } from "./atoms/feedback/Dialog/Dialog.type.js";
@@ -247,39 +261,37 @@ export { FilterChipGroup } from "./molecules/forms/FilterChipGroup/FilterChipGro
 export type { FilterChipGroupProps } from "./molecules/forms/FilterChipGroup/FilterChipGroup.type.js";
 
 export { FacetSelect } from "./molecules/forms/FacetSelect/FacetSelect.js";
-export type { FacetSelectProps } from "./molecules/forms/FacetSelect/FacetSelect.js";
+export type { FacetSelectProps } from "./molecules/forms/FacetSelect/FacetSelect.type.js";
 
 export { ActiveFilterChips } from "./molecules/forms/ActiveFilterChips/ActiveFilterChips.js";
 export type {
   ActiveFilterChipsProps,
   ActiveFilterChipItem,
-} from "./molecules/forms/ActiveFilterChips/ActiveFilterChips.js";
+} from "./molecules/forms/ActiveFilterChips/ActiveFilterChips.type.js";
 
 export { CatalogFilterBar } from "./molecules/forms/CatalogFilterBar/CatalogFilterBar.js";
-export type { CatalogFilterBarProps } from "./molecules/forms/CatalogFilterBar/CatalogFilterBar.js";
+export type { CatalogFilterBarProps } from "./molecules/forms/CatalogFilterBar/CatalogFilterBar.type.js";
 
-export {
-  CatalogFilterShell,
-  CatalogFilterField,
-  CatalogFilterToggle,
-  CatalogFilterClear,
-} from "./molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
-export type { CatalogFilterShellProps } from "./molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
+export { CatalogFilterShell } from "./molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
+export type { CatalogFilterShellProps } from "./molecules/forms/CatalogFilterShell/CatalogFilterShell.type.js";
+
+export { CatalogFilterField } from "./molecules/forms/CatalogFilterField/CatalogFilterField.js";
+export type { CatalogFilterFieldProps } from "./molecules/forms/CatalogFilterField/CatalogFilterField.type.js";
+
+export { CatalogFilterToggle } from "./molecules/forms/CatalogFilterToggle/CatalogFilterToggle.js";
+export type { CatalogFilterToggleProps } from "./molecules/forms/CatalogFilterToggle/CatalogFilterToggle.type.js";
+
+export { CatalogFilterClear } from "./molecules/forms/CatalogFilterClear/CatalogFilterClear.js";
+export type { CatalogFilterClearProps } from "./molecules/forms/CatalogFilterClear/CatalogFilterClear.type.js";
 
 export { FilterSearchField } from "./molecules/forms/FilterSearchField/FilterSearchField.js";
 export type {
   FilterSearchFieldProps,
   FilterSearchChip,
-} from "./molecules/forms/FilterSearchField/FilterSearchField.js";
+} from "./molecules/forms/FilterSearchField/FilterSearchField.type.js";
 
 export { IconFacetMenu } from "./molecules/forms/IconFacetMenu/IconFacetMenu.js";
 export type { IconFacetMenuProps } from "./molecules/forms/IconFacetMenu/IconFacetMenu.type.js";
-
-export { FacetIcon } from "./molecules/forms/FacetIcon/FacetIcon.js";
-export type {
-  FacetIconProps,
-  FacetIconVariant,
-} from "./molecules/forms/FacetIcon/FacetIcon.js";
 
 export { Markdown } from "./organisms/content/Markdown/Markdown.js";
 export type { MarkdownProps } from "./organisms/content/Markdown/Markdown.type.js";
@@ -321,7 +333,9 @@ export {
   normalizeCatalogBreadcrumbs,
 } from "./molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.type.js";
 export { CatalogSortMenu } from "./molecules/forms/CatalogSortMenu/CatalogSortMenu.js";
+export type { CatalogSortMenuProps } from "./molecules/forms/CatalogSortMenu/CatalogSortMenu.type.js";
 export { CatalogViewMenu } from "./molecules/forms/CatalogViewMenu/CatalogViewMenu.js";
+export type { CatalogViewMenuProps } from "./molecules/forms/CatalogViewMenu/CatalogViewMenu.type.js";
 
 export { AutoCarousel } from "./organisms/media/AutoCarousel/AutoCarousel.js";
 export type { AutoCarouselProps } from "./organisms/media/AutoCarousel/AutoCarousel.type.js";
