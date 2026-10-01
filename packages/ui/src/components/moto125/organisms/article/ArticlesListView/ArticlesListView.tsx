@@ -4,7 +4,6 @@ import * as React from "react";
 import type { Article } from "@moto125/domain-types";
 import { List } from "../../../../generic/atoms/layout/List/List.js";
 import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
-import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
 import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
@@ -99,7 +98,6 @@ export function ArticlesListView({
   };
 
   const trail = breadcrumbs ?? [{ label: m.nav.articulos }];
-  const pageTitle = titleVisuallyHidden ? title : title;
 
   const summary = !showFilters
     ? undefined
@@ -114,7 +112,7 @@ export function ArticlesListView({
   return (
     <CatalogBrowseLayout
       breadcrumbs={trail}
-      title={pageTitle}
+      title={title}
       titleAppearance="page"
       summary={summary}
       filters={
@@ -163,11 +161,6 @@ export function ArticlesListView({
         ) : undefined
       }
     >
-      {titleVisuallyHidden ? (
-        <Heading level={1} appearance="page" visibility="srOnly" mb="none">
-          {title}
-        </Heading>
-      ) : null}
       {visible.length === 0 ? (
         <Text component="p" variant="muted" opacity="muted">
           {emptyMessage ?? m.catalog.emptyFiltered}

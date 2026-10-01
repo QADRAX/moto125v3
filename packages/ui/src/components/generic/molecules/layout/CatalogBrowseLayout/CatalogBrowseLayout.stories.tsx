@@ -41,6 +41,8 @@ import { formatMessage } from "../../../../../messages/merge";
 import { esMessages } from "../../../../../messages/es";
 import { catalogSlug } from "../../../../../utils/catalog/normalize";
 import { Section } from "../../content/Section/Section";
+import { SortMenu } from "../../../../moto125/molecules/catalog/SortMenu/SortMenu";
+import { ViewMenu } from "../../../../moto125/molecules/catalog/ViewMenu/ViewMenu";
 
 function Tile({ label }: { label: string }) {
   return (
@@ -122,66 +124,76 @@ function MotosByTypeDemo() {
           />
         }
         filtersBadge={countMotoFiltersBadge(query)}
-        sort={{
-          value: query.sort ?? "default",
-          options: [
-            {
-              value: "default",
-              label: esMessages.catalog.sortPopularidad,
-              direction: "neutral" as const,
-            },
-            {
-              value: "name-asc",
-              label: esMessages.catalog.sortNameAsc,
-              direction: "asc" as const,
-            },
-            {
-              value: "name-desc",
-              label: esMessages.catalog.sortNameDesc,
-              direction: "desc" as const,
-            },
-            {
-              value: "year-desc",
-              label: esMessages.catalog.sortYearDesc,
-              direction: "desc" as const,
-            },
-            {
-              value: "year-asc",
-              label: esMessages.catalog.sortYearAsc,
-              direction: "asc" as const,
-            },
-          ],
-          onChange: (value) =>
-            setQuery({ ...query, sort: value as MotoCatalogQuery["sort"] }),
-        }}
-        view={{
-          value: query.view === "list" ? "list" : (query.view ?? "grid-3"),
-          options: [
-            {
-              value: "list",
-              label: esMessages.catalog.viewList,
-              icon: "list" as const,
-            },
-            {
-              value: "grid-2",
-              label: esMessages.catalog.viewGrid2,
-              icon: "grid-2" as const,
-            },
-            {
-              value: "grid-3",
-              label: esMessages.catalog.viewGrid3,
-              icon: "grid-3" as const,
-            },
-            {
-              value: "grid-4",
-              label: esMessages.catalog.viewGrid4,
-              icon: "grid-4" as const,
-            },
-          ],
-          defaultValue: "grid-3",
-          onChange: (view) =>
-            setQuery({ ...query, view: view as MotoCatalogQuery["view"] }),
-        }}
+        sort={
+          <SortMenu
+            label={esMessages.catalog.sortToggle}
+            {...{
+              value: query.sort ?? "default",
+              options: [
+                {
+                  value: "default",
+                  label: esMessages.catalog.sortPopularidad,
+                  direction: "neutral" as const,
+                },
+                {
+                  value: "name-asc",
+                  label: esMessages.catalog.sortNameAsc,
+                  direction: "asc" as const,
+                },
+                {
+                  value: "name-desc",
+                  label: esMessages.catalog.sortNameDesc,
+                  direction: "desc" as const,
+                },
+                {
+                  value: "year-desc",
+                  label: esMessages.catalog.sortYearDesc,
+                  direction: "desc" as const,
+                },
+                {
+                  value: "year-asc",
+                  label: esMessages.catalog.sortYearAsc,
+                  direction: "asc" as const,
+                },
+              ],
+              onChange: (value) =>
+                setQuery({ ...query, sort: value as MotoCatalogQuery["sort"] }),
+            }}
+          />
+        }
+        view={
+          <ViewMenu
+            label={esMessages.catalog.viewToggle}
+            {...{
+              value: query.view === "list" ? "list" : (query.view ?? "grid-3"),
+              options: [
+                {
+                  value: "list",
+                  label: esMessages.catalog.viewList,
+                  icon: "list" as const,
+                },
+                {
+                  value: "grid-2",
+                  label: esMessages.catalog.viewGrid2,
+                  icon: "grid-2" as const,
+                },
+                {
+                  value: "grid-3",
+                  label: esMessages.catalog.viewGrid3,
+                  icon: "grid-3" as const,
+                },
+                {
+                  value: "grid-4",
+                  label: esMessages.catalog.viewGrid4,
+                  icon: "grid-4" as const,
+                },
+              ],
+              defaultValue: "grid-3",
+              onChange: (view) =>
+                setQuery({ ...query, view: view as MotoCatalogQuery["view"] }),
+            }}
+          />
+        }
       >
         <LongGrid count={Math.max(visible.length, 12)} prefix="Moto" />
       </CatalogBrowseLayout>
@@ -218,7 +230,6 @@ export const ChromeTopUnderHeader: Story = {
     return (
       <PageShell>
         <CatalogBrowseLayout
-          chromePlacement="top"
           breadcrumbs={[
             { label: "Scooter", href: "/motos/scooter" },
             { label: "Aventura" },
@@ -236,57 +247,74 @@ export const ChromeTopUnderHeader: Story = {
             />
           }
           filtersBadge={countMotoFiltersBadge(query)}
-          sort={{
-            value: query.sort ?? "default",
-            options: [
-              {
-                value: "default",
-                label: esMessages.catalog.sortPopularidad,
-                direction: "neutral" as const,
-              },
-              {
-                value: "name-asc",
-                label: esMessages.catalog.sortNameAsc,
-                direction: "asc" as const,
-              },
-              {
-                value: "name-desc",
-                label: esMessages.catalog.sortNameDesc,
-                direction: "desc" as const,
-              },
-            ],
-            defaultValue: "default",
-            onChange: (value) =>
-              setQuery({ ...query, sort: value as MotoCatalogQuery["sort"] }),
-          }}
-          view={{
-            value: query.view === "list" ? "list" : (query.view ?? "grid-3"),
-            options: [
-              {
-                value: "list",
-                label: esMessages.catalog.viewList,
-                icon: "list" as const,
-              },
-              {
-                value: "grid-2",
-                label: esMessages.catalog.viewGrid2,
-                icon: "grid-2" as const,
-              },
-              {
-                value: "grid-3",
-                label: esMessages.catalog.viewGrid3,
-                icon: "grid-3" as const,
-              },
-              {
-                value: "grid-4",
-                label: esMessages.catalog.viewGrid4,
-                icon: "grid-4" as const,
-              },
-            ],
-            defaultValue: "grid-3",
-            onChange: (view) =>
-              setQuery({ ...query, view: view as MotoCatalogQuery["view"] }),
-          }}
+          sort={
+            <SortMenu
+              label={esMessages.catalog.sortToggle}
+              {...{
+                value: query.sort ?? "default",
+                options: [
+                  {
+                    value: "default",
+                    label: esMessages.catalog.sortPopularidad,
+                    direction: "neutral" as const,
+                  },
+                  {
+                    value: "name-asc",
+                    label: esMessages.catalog.sortNameAsc,
+                    direction: "asc" as const,
+                  },
+                  {
+                    value: "name-desc",
+                    label: esMessages.catalog.sortNameDesc,
+                    direction: "desc" as const,
+                  },
+                ],
+                defaultValue: "default",
+                onChange: (value) =>
+                  setQuery({
+                    ...query,
+                    sort: value as MotoCatalogQuery["sort"],
+                  }),
+              }}
+            />
+          }
+          view={
+            <ViewMenu
+              label={esMessages.catalog.viewToggle}
+              {...{
+                value:
+                  query.view === "list" ? "list" : (query.view ?? "grid-3"),
+                options: [
+                  {
+                    value: "list",
+                    label: esMessages.catalog.viewList,
+                    icon: "list" as const,
+                  },
+                  {
+                    value: "grid-2",
+                    label: esMessages.catalog.viewGrid2,
+                    icon: "grid-2" as const,
+                  },
+                  {
+                    value: "grid-3",
+                    label: esMessages.catalog.viewGrid3,
+                    icon: "grid-3" as const,
+                  },
+                  {
+                    value: "grid-4",
+                    label: esMessages.catalog.viewGrid4,
+                    icon: "grid-4" as const,
+                  },
+                ],
+                defaultValue: "grid-3",
+                onChange: (view) =>
+                  setQuery({
+                    ...query,
+                    view: view as MotoCatalogQuery["view"],
+                  }),
+              }}
+            />
+          }
         >
           <LongGrid count={24} prefix="Moto" />
         </CatalogBrowseLayout>
@@ -435,60 +463,70 @@ function BrandModelsDemo() {
           />
         }
         filtersBadge={countMotoFiltersBadge(query)}
-        sort={{
-          value: query.sort ?? "default",
-          options: [
-            {
-              value: "default",
-              label: esMessages.catalog.sortPopularidad,
-              direction: "neutral" as const,
-            },
-            {
-              value: "name-asc",
-              label: esMessages.catalog.sortNameAsc,
-              direction: "asc" as const,
-            },
-            {
-              value: "name-desc",
-              label: esMessages.catalog.sortNameDesc,
-              direction: "desc" as const,
-            },
-          ],
-          defaultValue: "default",
-          onChange: (value) =>
-            setQuery({
-              ...query,
-              sort: value as MotoCatalogQuery["sort"],
-            }),
-        }}
-        view={{
-          value: query.view === "list" ? "list" : (query.view ?? "grid-3"),
-          options: [
-            {
-              value: "list",
-              label: esMessages.catalog.viewList,
-              icon: "list" as const,
-            },
-            {
-              value: "grid-2",
-              label: esMessages.catalog.viewGrid2,
-              icon: "grid-2" as const,
-            },
-            {
-              value: "grid-3",
-              label: esMessages.catalog.viewGrid3,
-              icon: "grid-3" as const,
-            },
-            {
-              value: "grid-4",
-              label: esMessages.catalog.viewGrid4,
-              icon: "grid-4" as const,
-            },
-          ],
-          defaultValue: "grid-3",
-          onChange: (view) =>
-            setQuery({ ...query, view: view as MotoCatalogQuery["view"] }),
-        }}
+        sort={
+          <SortMenu
+            label={esMessages.catalog.sortToggle}
+            {...{
+              value: query.sort ?? "default",
+              options: [
+                {
+                  value: "default",
+                  label: esMessages.catalog.sortPopularidad,
+                  direction: "neutral" as const,
+                },
+                {
+                  value: "name-asc",
+                  label: esMessages.catalog.sortNameAsc,
+                  direction: "asc" as const,
+                },
+                {
+                  value: "name-desc",
+                  label: esMessages.catalog.sortNameDesc,
+                  direction: "desc" as const,
+                },
+              ],
+              defaultValue: "default",
+              onChange: (value) =>
+                setQuery({
+                  ...query,
+                  sort: value as MotoCatalogQuery["sort"],
+                }),
+            }}
+          />
+        }
+        view={
+          <ViewMenu
+            label={esMessages.catalog.viewToggle}
+            {...{
+              value: query.view === "list" ? "list" : (query.view ?? "grid-3"),
+              options: [
+                {
+                  value: "list",
+                  label: esMessages.catalog.viewList,
+                  icon: "list" as const,
+                },
+                {
+                  value: "grid-2",
+                  label: esMessages.catalog.viewGrid2,
+                  icon: "grid-2" as const,
+                },
+                {
+                  value: "grid-3",
+                  label: esMessages.catalog.viewGrid3,
+                  icon: "grid-3" as const,
+                },
+                {
+                  value: "grid-4",
+                  label: esMessages.catalog.viewGrid4,
+                  icon: "grid-4" as const,
+                },
+              ],
+              defaultValue: "grid-3",
+              onChange: (view) =>
+                setQuery({ ...query, view: view as MotoCatalogQuery["view"] }),
+            }}
+          />
+        }
       >
         <Stack gap="xl">
           {sectionDefs.map((s, idx) => (

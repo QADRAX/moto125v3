@@ -4,7 +4,9 @@ import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
 import { CatalogBrowseLayout } from "./CatalogBrowseLayout.js";
 import { CatalogBrowseLayout as MotoCatalogBrowseLayout } from "../../../../moto125/organisms/catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
 import { SiteLayout } from "../../../../moto125/organisms/chrome/SiteLayout/SiteLayout.js";
-import { normalizeCatalogBreadcrumbs } from "./CatalogBrowseLayout.type.js";
+import { SortMenu } from "../../../../moto125/molecules/catalog/SortMenu/SortMenu.js";
+import { ViewMenu } from "../../../../moto125/molecules/catalog/ViewMenu/ViewMenu.js";
+import { normalizeCatalogBreadcrumbs } from "../../../../../utils/catalog/breadcrumbs.js";
 
 describe("normalizeCatalogBreadcrumbs", () => {
   it("strips Inicio / home", () => {
@@ -46,7 +48,7 @@ describe("CatalogBrowseLayout", () => {
     expect(screen.queryByRole("link", { name: "Inicio" })).toBeNull();
   });
 
-  it("renders filter, sort, and view actions without section chips", async () => {
+  it("renders filter, sort, and view actions", async () => {
     const user = userEvent.setup();
     const onView = vi.fn();
     renderWithUi(
@@ -54,88 +56,41 @@ describe("CatalogBrowseLayout", () => {
         title="Marcas"
         filters={<div>Panel facets</div>}
         filtersBadge={2}
-        sort={{
-          value: "default",
-          options: [
-            { value: "default", label: "Popularidad" },
-            { value: "name", label: "Nombre" },
-          ],
-          onChange: () => undefined,
-        }}
-        view={{
-          value: "grid-3",
-          defaultValue: "grid-3",
-          options: [
-            { value: "list", label: "Lista", icon: "list" },
-            { value: "grid-2", label: "2 columnas", icon: "grid-2" },
-            { value: "grid-3", label: "3 columnas", icon: "grid-3" },
-            { value: "grid-4", label: "4 columnas", icon: "grid-4" },
-          ],
-          onChange: onView,
-        }}
+        sort={
+          <SortMenu
+            label="Sort"
+            value="default"
+            options={[
+              { value: "default", label: "Popularidad" },
+              { value: "name", label: "Nombre" },
+            ]}
+            onChange={() => undefined}
+          />
+        }
+        view={
+          <ViewMenu
+            label="View"
+            value="grid-3"
+            defaultValue="grid-3"
+            options={[
+              { value: "list", label: "Lista", icon: "list" },
+              { value: "grid-2", label: "2 columnas", icon: "grid-2" },
+              { value: "grid-3", label: "3 columnas", icon: "grid-3" },
+              { value: "grid-4", label: "4 columnas", icon: "grid-4" },
+            ]}
+            onChange={onView}
+          />
+        }
       >
         <p>grid</p>
       </CatalogBrowseLayout>,
     );
 
-    expect(document.querySelector("[data-catalog-browse-sections]")).toBeNull();
     expect(screen.getByRole("button", { name: /filters/i })).toBeTruthy();
     expect(screen.getByRole("button", { name: /sort/i })).toBeTruthy();
     await user.click(screen.getByRole("button", { name: /view/i }));
     await user.click(screen.getByRole("option", { name: /lista/i }));
     expect(onView).toHaveBeenCalledWith("list");
-  });
-
-  it("fuses SiteFooter under the dock when chrome is bottom (moto125 binder)", () => {
-    renderWithUi(
-      <SiteLayout siteName="Moto125.cc" siteDescription="Desc">
-        <MotoCatalogBrowseLayout
-          chromePlacement="bottom"
-          title="Marcas"
-          filters={<div>Facetas</div>}
-        >
-          <p>grid</p>
-        </MotoCatalogBrowseLayout>
-      </SiteLayout>,
-    );
-
-    expect(document.querySelector("[data-catalog-browse-footer]")).toBeTruthy();
-    expect(screen.getByText("Desc")).toBeTruthy();
-    const primaryTopRules = [
-      ...document.querySelectorAll("[class*='border-t-']"),
-    ].filter(
-      (el) =>
-        el.className.includes("--color-primary") &&
-        (el.className.includes("border-t-[3px]") ||
-          el.className.includes("border-t-2") ||
-          el.className.includes("border-t-3")),
-    );
-    expect(primaryTopRules).toHaveLength(1);
-  });
-
-  it("opens facet panel upward from bottom dock", async () => {
-    const user = userEvent.setup();
-    renderWithUi(
-      <CatalogBrowseLayout
-        chromePlacement="bottom"
-        title="Marcas"
-        filters={<div>Panel facets</div>}
-        filtersBadge={2}
-      >
-        <p>grid</p>
-      </CatalogBrowseLayout>,
-    );
-
-    const panelClosed = document.querySelector("[data-catalog-browse-filters]");
-    expect(panelClosed).toBeTruthy();
-    expect(panelClosed?.hasAttribute("hidden")).toBe(true);
-    await user.click(screen.getByRole("button", { name: /filters/i }));
-    const panel = document.querySelector("[data-catalog-browse-filters]");
-    expect(panel?.hasAttribute("hidden")).toBe(false);
-    expect(screen.getByText("Panel facets")).toBeTruthy();
-    expect(panel?.className).toMatch(/bottom-full/);
-    expect(panel?.className).toMatch(/right-0/);
-    expect(panel?.className).toMatch(/w-\[min\(18rem/);
   });
 
   it("keeps text search only when search slot is provided", () => {
@@ -165,11 +120,12 @@ describe("CatalogBrowseLayout", () => {
 
     await user.click(screen.getByRole("button", { name: /filters/i }));
     const panel = document.querySelector("[data-catalog-browse-filters]");
+    expect(panel?.hasAttribute("hidden")).toBe(false);
     expect(panel?.className).toMatch(/top-full/);
     expect(document.querySelector("[data-catalog-browse-fade]")).toBeTruthy();
   });
 
-  it("does not fuse footer with default top chrome", () => {
+  it("renders site footer with top chrome (no fusion)", () => {
     renderWithUi(
       <SiteLayout siteName="Moto125.cc" siteDescription="Desc">
         <MotoCatalogBrowseLayout title="Marcas" filters={<div>Facetas</div>}>
@@ -188,19 +144,21 @@ describe("CatalogBrowseLayout", () => {
       <CatalogBrowseLayout
         title="X"
         filters={<div>Panel facets</div>}
-        sort={{
-          value: "default",
-          options: [{ value: "default", label: "Popularidad" }],
-          onChange: () => undefined,
-        }}
+        sort={
+          <SortMenu
+            label="Sort"
+            value="default"
+            options={[{ value: "default", label: "Popularidad" }]}
+            onChange={() => undefined}
+          />
+        }
       >
         <p>c</p>
       </CatalogBrowseLayout>,
     );
     await user.click(screen.getByRole("button", { name: /sort/i }));
-    const listbox = screen.getByRole("listbox", { name: /sort/i });
-    expect(listbox.className).toMatch(/top-full/);
-    expect(listbox.className).toMatch(/z-\[60\]/);
+    const menu = screen.getByRole("menu", { name: /sort/i });
+    expect(menu.className).toMatch(/top-full/);
   });
 
   it("renders a sticky pagination dock with end sentinel", () => {

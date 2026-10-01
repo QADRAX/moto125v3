@@ -373,7 +373,6 @@ export type {
   CatalogBrowseSortOption,
   CatalogBrowseViewConfig,
   CatalogBrowseViewSecondary,
-  CatalogBrowseChromePlacement,
   CatalogViewMode as CatalogBrowseViewMode,
 } from "./molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.type.js";
 export {
@@ -383,8 +382,24 @@ export {
   CATALOG_BROWSE_HEADER_OFFSET,
   CATALOG_BROWSE_PAGINATION_HEIGHT_PX,
   CATALOG_BROWSE_PAGINATION_OFFSET,
+  PAGE_FRAME_CHROME_HEIGHT_PX,
+  PAGE_FRAME_DEFAULT_STICKY_TOP,
+  PAGINATION_DOCK_HEIGHT_PX,
+  PAGINATION_DOCK_OFFSET,
   normalizeCatalogBreadcrumbs,
 } from "./molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.type.js";
+
+export { StickyChrome } from "./molecules/layout/StickyChrome/StickyChrome.js";
+export type { StickyChromeProps } from "./molecules/layout/StickyChrome/StickyChrome.type.js";
+
+export { FilterPanelControl } from "./molecules/forms/FilterPanelControl/FilterPanelControl.js";
+export type { FilterPanelControlProps } from "./molecules/forms/FilterPanelControl/FilterPanelControl.type.js";
+
+export { PaginationDock } from "./molecules/navigation/PaginationDock/PaginationDock.js";
+export type { PaginationDockProps } from "./molecules/navigation/PaginationDock/PaginationDock.type.js";
+
+export { PageFrame } from "./organisms/layout/PageFrame/PageFrame.js";
+export type { PageFrameProps } from "./organisms/layout/PageFrame/PageFrame.type.js";
 
 export { AutoCarousel } from "./organisms/media/AutoCarousel/AutoCarousel.js";
 export type { AutoCarouselProps } from "./organisms/media/AutoCarousel/AutoCarousel.type.js";

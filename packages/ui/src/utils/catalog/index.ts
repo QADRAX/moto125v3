@@ -187,3 +187,13 @@ export {
   clearArticleCatalogQuery,
 } from "./searchParams.js";
 export type { SearchParamsLike, SearchParamsRecord } from "./searchParams.js";
+
+export type {
+  CatalogBrowseSortConfig,
+  CatalogBrowseSortOption,
+  CatalogBrowseViewConfig,
+  CatalogBrowseViewSecondary,
+  CatalogViewMode as CatalogBrowseChromeViewMode,
+} from "./browseChrome.js";
+
+export { normalizeCatalogBreadcrumbs } from "./breadcrumbs.js";

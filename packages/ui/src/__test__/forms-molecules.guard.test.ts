@@ -10,7 +10,7 @@ const formsRoot = path.resolve(
 );
 
 /** Living forms molecules — must not include Catalog* / IconFacet. */
-const LIVING_FORMS = ["FilterChip", "Select"] as const;
+const LIVING_FORMS = ["FilterChip", "FilterPanelControl", "Select"] as const;
 
 const TSX_PURITY_BASELINE = new Set<string>([]);
 const MISSING_STYLES_BASELINE = new Set<string>([]);
@@ -128,7 +128,12 @@ describe("generic forms molecules guardrails", () => {
   });
 
   it("forbids resurrected Catalog*/IconFacet folders", () => {
-    const banned = ["CatalogSortMenu", "CatalogViewMenu", "IconFacetMenu"];
+    const banned = [
+      "CatalogSortMenu",
+      "CatalogViewMenu",
+      "CatalogFilterShell",
+      "IconFacetMenu",
+    ];
     const found = listFormDirs().filter((d) => banned.includes(d));
     expect(found).toEqual([]);
   });
