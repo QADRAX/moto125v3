@@ -23,11 +23,13 @@ export function SiteFooter({
 }: SiteFooterProps) {
   const year = bottom?.year ?? new Date().getFullYear();
   const NavLink = Link ?? "a";
+  const hasLinks =
+    navLinks.length > 0 || socialLinks.length > 0 || extraNavSlot != null;
 
   return (
     <Footer variant={embedded ? "embedded" : "site"}>
       <Container variant="pageComfort">
-        <Stack direction="row" gap="lg" wrap justify="between">
+        <Stack gap="lg">
           <Box maxWidth="md">
             <Stack gap="sm">
               <Anchor
@@ -35,87 +37,98 @@ export function SiteFooter({
                 href="/"
                 variant="inherit"
                 tone="inherit"
+                aria-label={siteName}
               >
-                <Stack direction="row" align="center" gap="md">
-                  {logoUrl ? (
-                    <Image
-                      src={logoUrl}
-                      alt={logoAlt ?? siteName}
-                      boxHeight="sm"
-                      boxWidth="auto"
-                      reveal={false}
-                    />
-                  ) : null}
+                {logoUrl ? (
+                  <Image
+                    src={logoUrl}
+                    alt={logoAlt ?? siteName}
+                    boxHeight="sm"
+                    boxWidth="auto"
+                    reveal={false}
+                  />
+                ) : (
                   <Text component="span" variant="subtitle">
                     {siteName}
                   </Text>
-                </Stack>
+                )}
               </Anchor>
               {siteDescription ? (
                 <Text variant="caption">{siteDescription}</Text>
               ) : null}
             </Stack>
           </Box>
-          <Stack gap="sm">
-            {navLinks.map((link) => (
-              <Anchor
-                key={link.href}
-                component={NavLink}
-                href={link.href}
-                typography="caption"
-                tone="heading"
+
+          <Stack
+            direction="row"
+            gap="md"
+            wrap
+            align="center"
+            justify="between"
+          >
+            <Text component="span" variant="caption" mb="none" shrink={0}>
+              © {year} {siteName}
+            </Text>
+
+            {hasLinks ? (
+              <Stack
+                direction="row"
+                gap="md"
+                wrap
+                justify="center"
+                align="center"
+                grow
+                minWidthZero
               >
-                {link.label}
-              </Anchor>
-            ))}
-            {extraNavSlot}
-          </Stack>
-          <Stack gap="sm">
-            {socialLinks.map((link) => (
-              <Anchor
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                typography="caption"
-                tone="heading"
-              >
-                {link.label}
-              </Anchor>
-            ))}
-          </Stack>
-        </Stack>
-        <Stack
-          direction="row"
-          gap="md"
-          wrap
-          justify="between"
-          mt="xl"
-          pt="md"
-          border="bDefault"
-        >
-          <Text component="span" variant="caption">
-            © {year} {siteName}
-          </Text>
-          {bottom?.version ? (
-            <Text component="span" variant="caption">
-              v{bottom.version}
-              {bottom.repoUrl ? (
-                <>
-                  {" · "}
+                {navLinks.map((link) => (
                   <Anchor
-                    href={bottom.repoUrl}
+                    key={link.href}
+                    component={NavLink}
+                    href={link.href}
+                    typography="caption"
+                    tone="muted"
+                  >
+                    {link.label}
+                  </Anchor>
+                ))}
+                {socialLinks.map((link) => (
+                  <Anchor
+                    key={link.href}
+                    href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     typography="caption"
-                    tone="heading"
+                    tone="muted"
                   >
-                    GitHub
+                    {link.label}
                   </Anchor>
-                </>
-              ) : null}
-            </Text>
-          ) : null}
+                ))}
+                {extraNavSlot}
+              </Stack>
+            ) : null}
+
+            {bottom?.version ? (
+              <Text component="span" variant="caption" mb="none" shrink={0}>
+                v{bottom.version}
+                {bottom.repoUrl ? (
+                  <>
+                    {" · "}
+                    <Anchor
+                      href={bottom.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      typography="caption"
+                      tone="muted"
+                    >
+                      GitHub
+                    </Anchor>
+                  </>
+                ) : null}
+              </Text>
+            ) : (
+              <Box shrink={0} aria-hidden style={{ minWidth: "1px" }} />
+            )}
+          </Stack>
         </Stack>
       </Container>
     </Footer>

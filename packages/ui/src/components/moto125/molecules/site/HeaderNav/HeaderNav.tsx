@@ -10,7 +10,7 @@ import type { HeaderNavProps } from "./HeaderNav.type.js";
 
 export function HeaderNav({
   items,
-  align = "center",
+  align = "end",
   showSearch = true,
   onSearch,
   Link,
@@ -22,9 +22,11 @@ export function HeaderNav({
       <List
         gap="md"
         direction="row"
-        wrap
+        wrap={false}
         align="center"
-        justify={align === "center" ? "center" : "start"}
+        justify={
+          align === "center" ? "center" : align === "end" ? "end" : "start"
+        }
       >
         {items.map((item) =>
           item.children?.length ? (

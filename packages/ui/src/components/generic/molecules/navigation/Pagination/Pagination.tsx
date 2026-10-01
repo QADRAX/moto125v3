@@ -16,8 +16,29 @@ const DEFAULT_LABELS = {
   next: "Next",
 } as const;
 
+const WINDOW_SIZE = 5;
+
+/** Fixed-length sliding window — always `size` slots (null = empty spacer). */
+export function fixedPageWindow(
+  page: number,
+  totalPages: number,
+  size = WINDOW_SIZE,
+): Array<number | null> {
+  if (totalPages <= 0) return Array.from({ length: size }, () => null);
+  const window = Math.min(size, totalPages);
+  const start = Math.max(
+    1,
+    Math.min(page - Math.floor(window / 2), totalPages - window + 1),
+  );
+  return Array.from({ length: size }, (_, i) => {
+    const p = start + i;
+    return p <= totalPages ? p : null;
+  });
+}
+
 /**
  * Windowed pagination nav — dense chrome-style actions (no boxed links).
+ * Layout is fixed: Prev + N page slots + Next (empty slots keep width).
  */
 export function Pagination({
   page,
@@ -52,10 +73,9 @@ export function Pagination({
     return pageHrefFromBase(baseHref, p);
   };
 
-  const windowSize = 5;
-  const start = Math.max(1, page - Math.floor(windowSize / 2));
-  const end = Math.min(totalPages, start + windowSize - 1);
-  const pages = Array.from({ length: end - start + 1 }, (_, i) => start + i);
+  const pages = fixedPageWindow(page, totalPages, WINDOW_SIZE);
+  const canPrev = page > 1;
+  const canNext = page < totalPages;
 
   const pageLinkProps = (opts?: {
     current?: boolean;
@@ -66,9 +86,17 @@ export function Pagination({
       ...(opts?.extra ?? {}),
     });
 
+  const disabledChromeProps = mergeSlotProps(
+    slot.pageLink.props as AnchorProps,
+    {
+      variant: "catalogPagination",
+      sx: { opacity: "muted", pointerEvents: "none" },
+    },
+  );
+
   return (
     <slot.root.Component component="nav" {...slot.root.props}>
-      {page > 1 ? (
+      {canPrev ? (
         <slot.pageLink.Component
           href={href(page - 1)}
           rel="prev"
@@ -76,46 +104,36 @@ export function Pagination({
         >
           {l.previous}
         </slot.pageLink.Component>
-      ) : null}
-
-      {start > 1 ? (
-        <>
-          <slot.pageLink.Component href={href(1)} {...pageLinkProps()}>
-            1
-          </slot.pageLink.Component>
-          {start > 2 ? (
-            <slot.ellipsis.Component {...slot.ellipsis.props}>
-              …
-            </slot.ellipsis.Component>
-          ) : null}
-        </>
-      ) : null}
-
-      {pages.map((p) => (
+      ) : (
         <slot.pageLink.Component
-          key={p}
-          href={href(p)}
-          aria-current={p === page ? "page" : undefined}
-          {...pageLinkProps({ current: p === page })}
+          component="span"
+          aria-disabled="true"
+          {...disabledChromeProps}
         >
-          {p}
+          {l.previous}
         </slot.pageLink.Component>
-      ))}
+      )}
 
-      {end < totalPages ? (
-        <>
-          {end < totalPages - 1 ? (
-            <slot.ellipsis.Component {...slot.ellipsis.props}>
-              …
-            </slot.ellipsis.Component>
-          ) : null}
-          <slot.pageLink.Component href={href(totalPages)} {...pageLinkProps()}>
-            {totalPages}
+      {pages.map((p, i) =>
+        p == null ? (
+          <slot.pageSlot.Component
+            key={`empty-${i}`}
+            {...slot.pageSlot.props}
+            aria-hidden
+          />
+        ) : (
+          <slot.pageLink.Component
+            key={p}
+            href={href(p)}
+            aria-current={p === page ? "page" : undefined}
+            {...pageLinkProps({ current: p === page })}
+          >
+            {p}
           </slot.pageLink.Component>
-        </>
-      ) : null}
+        ),
+      )}
 
-      {page < totalPages ? (
+      {canNext ? (
         <slot.pageLink.Component
           href={href(page + 1)}
           rel="next"
@@ -123,7 +141,15 @@ export function Pagination({
         >
           {l.next}
         </slot.pageLink.Component>
-      ) : null}
+      ) : (
+        <slot.pageLink.Component
+          component="span"
+          aria-disabled="true"
+          {...disabledChromeProps}
+        >
+          {l.next}
+        </slot.pageLink.Component>
+      )}
     </slot.root.Component>
   );
 }

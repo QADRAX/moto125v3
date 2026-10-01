@@ -2,6 +2,7 @@
 
 import { Stack } from "../../../atoms/layout/Stack/Stack.js";
 import { useSlots } from "../../../../../types/useSlots.js";
+import { useFitText } from "../../../../../hooks/useFitText.js";
 import type { BreadcrumbsProps } from "./Breadcrumbs.type.js";
 import { breadcrumbsStyles } from "./Breadcrumbs.styles.js";
 
@@ -11,10 +12,17 @@ export function Breadcrumbs({
   slots,
   slotProps,
 }: BreadcrumbsProps) {
+  const fitKey = items.map((i) => `${i.label}:${i.href ?? ""}`).join("|");
+  const fitRef = useFitText<HTMLElement>({ deps: fitKey, minPx: 10 });
   const slot = useSlots(breadcrumbsStyles, {
     slots,
     slotProps,
-    extras: { root: { "aria-label": ariaLabel } },
+    extras: {
+      root: {
+        "aria-label": ariaLabel,
+        ref: fitRef,
+      },
+    },
   });
 
   return (

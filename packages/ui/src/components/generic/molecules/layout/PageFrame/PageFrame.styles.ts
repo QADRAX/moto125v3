@@ -23,6 +23,7 @@ export const pageFrameSlotPropsDefaults = {
     "data-page-frame-scope": true as const,
   },
   content: {
+    variant: "main" as const,
     "data-page-frame-content": true as const,
   },
   title: {

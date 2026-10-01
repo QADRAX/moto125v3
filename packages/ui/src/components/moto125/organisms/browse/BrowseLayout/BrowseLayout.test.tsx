@@ -126,6 +126,6 @@ describe("BrowseLayout", () => {
       </BrowseLayout>,
     );
     expect(document.querySelector("[data-pagination-dock]")).toBeTruthy();
-    expect(document.querySelector("[data-pagination-dock-end]")).toBeTruthy();
+    expect(screen.getByRole("navigation", { name: "Paginación" })).toBeTruthy();
   });
 });

@@ -93,9 +93,10 @@ export function BrowseLayout({
         ) : null}
         <Box
           minWidthZero
-          grow
           overflow="hidden"
           title={brandCaption ?? undefined}
+          style={hasTrail ? { maxWidth: "40%" } : undefined}
+          grow={!hasTrail}
         >
           {hasTrail ? (
             <Breadcrumbs items={trail} ariaLabel={crumbAria} />
@@ -129,7 +130,7 @@ export function BrowseLayout({
       {summary ? (
         <Text
           component="span"
-          variant="dockAction"
+          variant="dockMeta"
           visibleFrom="sm"
           ml="sm"
           mr="sm"

@@ -52,7 +52,7 @@ export function ArticleView({
             }}
           />
         </Box>
-        <Container>
+        <Container variant="main">
           <ArticleContent
             blocks={article.content}
             youtubeLink={article.youtubeLink}

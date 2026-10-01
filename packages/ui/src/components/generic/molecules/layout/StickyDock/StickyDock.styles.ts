@@ -3,6 +3,7 @@ import { Container } from "../../../atoms/layout/Container/Container.js";
 import { Stack } from "../../../atoms/layout/Stack/Stack.js";
 import type { SlotPropsOf } from "../../../../../types/slots.js";
 import type { SlotStyleConfig } from "../../../../../types/useSlots.js";
+import { DOCK_FADE_DOWN } from "../dockChrome.constants.js";
 
 export const stickyDockSlotComponents = {
   root: Box,
@@ -27,7 +28,7 @@ export const stickyDockSlotPropsDefaults = {
   },
   surface: {
     position: "relative" as const,
-    bg: "white" as const,
+    bg: "surface" as const,
   },
   container: {
     variant: "page" as const,
@@ -78,7 +79,14 @@ export const stickyDockSlotPropsDefaults = {
     position: "absolute" as const,
     width: "full" as const,
     height: "lg" as const,
-    style: { top: "100%", left: 0, right: 0 },
+    // 1px overlap kills the hairline between solid surface and fade.
+    style: {
+      top: "100%",
+      left: 0,
+      right: 0,
+      marginTop: -1,
+      background: DOCK_FADE_DOWN,
+    },
     "data-page-chrome-fade": true as const,
   },
 } satisfies SlotPropsOf<StickyDockSlotMap>;

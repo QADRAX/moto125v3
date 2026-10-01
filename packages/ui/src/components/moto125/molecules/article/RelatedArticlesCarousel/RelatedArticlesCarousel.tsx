@@ -26,7 +26,7 @@ export function RelatedArticlesCarousel({
   return (
     <Box>
       <Box mt="xl" spaceY="md">
-        <Container>
+        <Container variant="main">
           <SectionHeader
             action={
               <Show from="sm">

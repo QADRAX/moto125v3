@@ -14,9 +14,9 @@ export const anchorVariants = cva("transition-colors", {
       taxonomyCard:
         "group relative block w-full overflow-hidden rounded-2xl shadow-[var(--shadow-sm)] no-underline text-inherit focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]",
       catalogPagination:
-        "inline-flex min-w-9 items-center justify-center px-2.5 py-2 font-heading text-xs font-bold uppercase tracking-[var(--tracking-wide-1)] text-[var(--color-heading)] opacity-70 transition-opacity hover:opacity-100 hover:text-[var(--color-primary)]",
+        "inline-flex min-w-9 items-center justify-center px-2.5 py-2 font-heading text-[length:clamp(0.6875rem,1.6vw+0.45rem,0.9375rem)] font-bold uppercase tracking-[var(--tracking-wide-1)] leading-none text-[var(--color-heading)] opacity-70 transition-opacity hover:opacity-100 hover:text-[var(--color-primary)]",
       catalogPaginationCurrent:
-        "inline-flex min-w-9 items-center justify-center px-2.5 py-2 font-heading text-xs font-bold uppercase tracking-[var(--tracking-wide-1)] text-[var(--color-primary)] opacity-100",
+        "inline-flex min-w-9 items-center justify-center px-2.5 py-2 font-heading text-[length:clamp(0.6875rem,1.6vw+0.45rem,0.9375rem)] font-bold uppercase tracking-[var(--tracking-wide-1)] leading-none text-[var(--color-primary)] opacity-100",
     },
     underline: {
       none: "no-underline",

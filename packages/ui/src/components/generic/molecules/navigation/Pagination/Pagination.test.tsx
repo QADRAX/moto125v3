@@ -1,12 +1,26 @@
 import { describe, expect, it } from "vitest";
 import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
-import { Pagination } from "./Pagination.js";
+import { fixedPageWindow, Pagination } from "./Pagination.js";
+
+describe("fixedPageWindow", () => {
+  it("always returns a fixed-length window", () => {
+    expect(fixedPageWindow(1, 3, 5)).toEqual([1, 2, 3, null, null]);
+    expect(fixedPageWindow(5, 10, 5)).toEqual([3, 4, 5, 6, 7]);
+    expect(fixedPageWindow(10, 10, 5)).toEqual([6, 7, 8, 9, 10]);
+  });
+});
 
 describe("Pagination", () => {
   it("renders page links", () => {
     renderWithUi(<Pagination baseHref="/articulos" page={2} totalPages={5} />);
     expect(screen.getByLabelText("Pagination")).toBeTruthy();
     expect(screen.getByRole("link", { name: "Previous" })).toBeTruthy();
+  });
+
+  it("keeps prev/next slots when disabled", () => {
+    renderWithUi(<Pagination baseHref="/articulos" page={1} totalPages={5} />);
+    expect(screen.getByText("Previous")).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("link", { name: "Next" })).toBeTruthy();
   });
 
   it("merges slotProps on root", () => {

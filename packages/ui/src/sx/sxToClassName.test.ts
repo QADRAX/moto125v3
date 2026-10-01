@@ -16,6 +16,8 @@ describe("sxToClassName", () => {
     [{ width: "lg" as const }, "w-44"],
     [{ height: "sm" as const }, "h-8"],
     [{ maxWidth: "page" as const }, "max-w-page"],
+    [{ maxWidth: "main" as const }, "max-w-main"],
+    [{ maxWidth: "wide" as const }, "max-w-wide"],
     [{ aspectRatio: "wide" as const }, "aspect-[4/3]"],
     [{ gridAutoFill: "sm" as const }, "minmax(140px"],
     [{ colSpanLg: 2 as const }, "lg:col-span-2"],

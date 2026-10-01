@@ -20,17 +20,19 @@ export const textVariants = cva("", {
         "text-base font-heading text-[var(--color-heading)]",
       micro: `${typeScale({ scale: "micro" })} ${typeColor({ color: "heading" })}`,
       /**
-       * Sticky-dock / breadcrumb rail — responsive heading font (ancestors + sep).
-       * Scales down on narrow viewports; caps below header nav `text-lg`.
+       * Sticky-dock breadcrumb rail base — children scale with `em` so fit-text works.
        */
       breadcrumbNav:
         "font-heading text-[length:clamp(0.6875rem,1.6vw+0.45rem,0.9375rem)] font-bold uppercase leading-none tracking-[var(--tracking-wide-1)] text-[var(--color-heading)]",
-      /** Current crumb — closer to header nav (`text-lg`) with the same clamp family. */
+      /** Current crumb — ~20% larger than ancestors (inherits fit-text shrink). */
       breadcrumbCurrent:
-        "font-heading text-[length:clamp(0.8125rem,2vw+0.5rem,1.125rem)] font-bold uppercase leading-none tracking-[var(--tracking-wide-1)] text-[var(--color-heading)]",
+        "font-heading text-[1.2em] font-bold uppercase leading-none tracking-[var(--tracking-wide-1)] text-[var(--color-heading)]",
       /** Filter / sort / view dock trigger labels — matches breadcrumb ancestors. */
       dockAction:
         "font-heading text-[length:clamp(0.6875rem,1.6vw+0.45rem,0.9375rem)] font-bold uppercase tracking-[var(--tracking-wide-1)] text-[var(--color-heading)]",
+      /** Results count in the dock — one step smaller than dockAction. */
+      dockMeta:
+        "font-heading text-[length:clamp(0.625rem,1.4vw+0.4rem,0.8125rem)] font-bold uppercase tracking-[var(--tracking-wide-1)] text-[var(--color-heading)]",
     },
   },
   defaultVariants: {

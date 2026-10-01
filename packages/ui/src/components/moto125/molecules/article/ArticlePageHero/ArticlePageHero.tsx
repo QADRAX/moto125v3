@@ -113,7 +113,7 @@ export function ArticlePageHero({ article, labels }: ArticlePageHeroProps) {
   }
 
   return (
-    <PageHeader mx="auto" maxWidth="xl" width="full">
+    <PageHeader mx="auto" maxWidth="page" width="full">
       <HeroBackdrop title={title} imageUrl={imageUrl}>
         <HeroTitle>{title}</HeroTitle>
         {metaParts.length > 0 ? (

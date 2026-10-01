@@ -192,6 +192,8 @@ export function sxToClassName(sx?: Sx | null): string | undefined {
     sx.maxWidth === "full" && "max-w-full",
     sx.maxWidth === "prose" && "max-w-none",
     sx.maxWidth === "page" && "max-w-page",
+    sx.maxWidth === "main" && "max-w-main",
+    sx.maxWidth === "wide" && "max-w-wide",
     sx.maxWidth === "none" && "max-w-none",
     sx.maxWidth === "sm" && "max-w-[300px]",
     sx.maxWidth === "md" && "max-w-md",

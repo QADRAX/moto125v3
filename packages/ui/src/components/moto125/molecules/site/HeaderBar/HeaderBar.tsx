@@ -10,7 +10,7 @@ import type { HeaderBarProps } from "./HeaderBar.type.js";
 
 /**
  * Shared header bar content: mobile hamburger row + desktop brand/nav.
- * Shell positioning (sticky / spacer) lives on {@link SiteHeader}.
+ * Desktop: brand left, nav+search right (same shell max-width as sticky docks).
  */
 export function HeaderBar({
   siteName,
@@ -41,7 +41,14 @@ export function HeaderBar({
       </Show>
 
       <Show from="md" width="full">
-        <Stack direction="row" align="center" gap="md" height="lg">
+        <Stack
+          direction="row"
+          align="center"
+          justify="between"
+          gap="md"
+          height="lg"
+          width="full"
+        >
           <HeaderBrand
             siteName={siteName}
             logoUrl={logoUrl}
@@ -49,17 +56,15 @@ export function HeaderBar({
             size="bar"
             Link={Link}
           />
-          <Stack grow minWidthZero>
-            <HeaderNav
-              items={navItems}
-              align="center"
-              showSearch={showSearch}
-              onSearch={onSearch}
-              Link={Link}
-              searchLabels={searchLabels}
-              navLabels={navLabels}
-            />
-          </Stack>
+          <HeaderNav
+            items={navItems}
+            align="end"
+            showSearch={showSearch}
+            onSearch={onSearch}
+            Link={Link}
+            searchLabels={searchLabels}
+            navLabels={navLabels}
+          />
         </Stack>
       </Show>
     </Container>

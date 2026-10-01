@@ -26,6 +26,8 @@ export type LayoutSx = {
     | "none"
     | "prose"
     | "page"
+    | "main"
+    | "wide"
     | "md"
     | "lg"
     | "xl"

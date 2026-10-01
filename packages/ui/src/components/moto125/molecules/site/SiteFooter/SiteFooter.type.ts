@@ -9,7 +9,7 @@ export type SocialLink = {
 };
 
 /**
- * Props for {@link SiteFooter}: site footer with links, social, and legal strip.
+ * Props for {@link SiteFooter}: brand block + single meta row (© | links | version).
  */
 export type SiteFooterOwnProps = {
   siteName: string;
@@ -21,7 +21,7 @@ export type SiteFooterOwnProps = {
   bottom?: { year?: number; version?: string; repoUrl?: string };
   extraNavSlot?: React.ReactNode;
   /**
-   * Body-only footer for embedded chrome (no top primary rule / mt).
+   * Body-only footer for embedded chrome (no top primary rule).
    * Parent dock owns the chrome border.
    */
   embedded?: boolean;

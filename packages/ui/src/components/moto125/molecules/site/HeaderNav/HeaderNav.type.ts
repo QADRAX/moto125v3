@@ -6,8 +6,8 @@ import type { NavDropdownLabels } from "../NavDropdown/NavDropdown.type.js";
 /** Props for {@link HeaderNav}: horizontal primary navigation row. */
 export type HeaderNavOwnProps = {
   items: NavMenuItem[];
-  /** Align nav links when the header is logo-only. */
-  align?: "start" | "center";
+  /** Align nav links within the nav row. */
+  align?: "start" | "center" | "end";
   showSearch?: boolean;
   onSearch?: (query: string) => void;
   /** Host link component (default `<a>`). */

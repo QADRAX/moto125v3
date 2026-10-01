@@ -6,6 +6,7 @@ import type { PageFrameProps } from "./PageFrame.type.js";
 
 /**
  * Page frame molecule: optional sticky chrome + content + pagination dock.
+ * Pagination sits outside the main content column so shell width stays stable.
  */
 export function PageFrame({
   chrome,
@@ -38,8 +39,8 @@ export function PageFrame({
           {children != null ? (
             <slot.body.Component {...slot.body.props}>{children}</slot.body.Component>
           ) : null}
-          {pagination}
         </slot.content.Component>
+        {pagination}
       </slot.scope.Component>
     </slot.root.Component>
   );

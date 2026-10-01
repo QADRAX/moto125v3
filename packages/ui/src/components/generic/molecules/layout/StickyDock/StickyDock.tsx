@@ -1,18 +1,16 @@
 "use client";
 
-import { CardOverlay } from "../../../atoms/surfaces/CardOverlay/CardOverlay.js";
 import { useSlots } from "../../../../../types/useSlots.js";
 import { PAGE_FRAME_DEFAULT_STICKY_TOP } from "../PageFrame/PageFrame.constants.js";
+import { DOCK_OVERLAY_TRANSITION } from "../dockChrome.constants.js";
 import { stickyDockStyles } from "./StickyDock.styles.js";
 import type { StickyDockProps } from "./StickyDock.type.js";
-
-const OVERLAY_TRANSITION =
-  "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)" as const;
 
 /**
  * Sticky top browse dock: leading | actions, optional toolbar/search,
  * with an absolute fade under the bar (does not consume layout height).
  * Use `placement="overlay"` + `visible` to reveal without pushing page content.
+ * Fade always mounts with the chrome so overlay slide keeps the soft edge.
  */
 export function StickyDock({
   leading,
@@ -54,7 +52,7 @@ export function StickyDock({
               transform: shown
                 ? "translate3d(0, 0, 0)"
                 : "translate3d(0, -100%, 0)",
-              transition: OVERLAY_TRANSITION,
+              transition: DOCK_OVERLAY_TRANSITION,
               willChange: "transform",
             },
           }
@@ -95,11 +93,7 @@ export function StickyDock({
           </slot.content.Component>
         </slot.container.Component>
       </slot.surface.Component>
-      {shown ? (
-        <slot.fade.Component {...slot.fade.props}>
-          <CardOverlay gradient="linear-gradient(to bottom, white, transparent)" />
-        </slot.fade.Component>
-      ) : null}
+      <slot.fade.Component {...slot.fade.props} />
     </slot.root.Component>
   );
 }
