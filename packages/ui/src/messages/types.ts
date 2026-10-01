@@ -37,9 +37,6 @@ export type UiMessages = {
     articlesFallback: string;
     noTypes: string;
   };
-  sectionTypeHeader: {
-    otherModels: string;
-  };
   home: {
     featuredAria: string;
   };

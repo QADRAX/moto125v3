@@ -381,6 +381,18 @@ export type { YouTubeLinkProps } from "./molecules/media/YouTubeLink/YouTubeLink
 export { Grid } from "./molecules/layout/Grid/Grid.js";
 export type { GridProps } from "./molecules/layout/Grid/Grid.type.js";
 
+export { GroupLabel } from "./molecules/layout/GroupLabel/GroupLabel.js";
+export type { GroupLabelProps } from "./molecules/layout/GroupLabel/GroupLabel.type.js";
+
+export { GroupedList } from "./molecules/layout/GroupedList/GroupedList.js";
+export type {
+  GroupedListProps,
+  GroupedSection,
+} from "./molecules/layout/GroupedList/GroupedList.type.js";
+
+export { GroupedGrid } from "./molecules/layout/GroupedGrid/GroupedGrid.js";
+export type { GroupedGridProps } from "./molecules/layout/GroupedGrid/GroupedGrid.type.js";
+
 export { StickyDock } from "./molecules/layout/StickyDock/StickyDock.js";
 export type { StickyDockProps } from "./molecules/layout/StickyDock/StickyDock.type.js";
 

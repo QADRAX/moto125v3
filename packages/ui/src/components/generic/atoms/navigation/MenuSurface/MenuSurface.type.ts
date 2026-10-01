@@ -17,6 +17,8 @@ export type MenuSurfaceOwnProps = {
   "data-state"?: "open" | "closed";
   /** Nested flyout side — sets transform-origin for horizontal motion. */
   "data-flyout"?: "left" | "right";
+  /** Marks portaled cascade panels for outside-click ignore. */
+  "data-menu-flyout"?: string;
 };
 
 export type MenuSurfaceProps = MenuSurfaceOwnProps &

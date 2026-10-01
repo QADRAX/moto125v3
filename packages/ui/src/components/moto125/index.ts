@@ -120,9 +120,6 @@ export type { TaxonomyListItemProps } from "./molecules/motos/TaxonomyListItem/T
 export { BrandHeader } from "./organisms/brand/BrandHeader/BrandHeader.js";
 export type { BrandHeaderProps } from "./organisms/brand/BrandHeader/BrandHeader.type.js";
 
-export { SectionTypeHeader } from "./molecules/brand/SectionTypeHeader/SectionTypeHeader.js";
-export type { SectionTypeHeaderProps } from "./molecules/brand/SectionTypeHeader/SectionTypeHeader.type.js";
-
 export { BrandMotoSections } from "./organisms/brand/BrandMotoSections/BrandMotoSections.js";
 export type { BrandMotoSectionsProps } from "./organisms/brand/BrandMotoSections/BrandMotoSections.type.js";
 

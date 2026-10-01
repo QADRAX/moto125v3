@@ -4,13 +4,14 @@ import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { List } from "../../../../generic/atoms/layout/List/List.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
+import { GroupedList } from "../../../../generic/molecules/layout/GroupedList/GroupedList.js";
+import { GroupedGrid } from "../../../../generic/molecules/layout/GroupedGrid/GroupedGrid.js";
 import { MotoMediaGridItem } from "../../../molecules/media/MotoMediaGridItem/MotoMediaGridItem.js";
 import { MotoMediaListItem } from "../../../molecules/media/MotoMediaListItem/MotoMediaListItem.js";
-import { SectionTypeHeader } from "../../../molecules/brand/SectionTypeHeader/SectionTypeHeader.js";
 import { MotoCatalogFilterBar } from "../../catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { useBrowseQueryState } from "../../../../../hooks/useBrowseQueryState.js";
@@ -37,7 +38,7 @@ import {
 
 /**
  * Brand page moto list with catalog filters.
- * Default: flat list. Optional `group="type"` sections by moto type.
+ * Default: flat list. Optional `group="type"` sections by moto type (rail groups).
  */
 export function BrandMotoSections({
   motos,
@@ -114,28 +115,41 @@ export function BrandMotoSections({
   const showChrome = !embedded;
   const showFilters = showChrome && enableFilters;
 
-  const renderItems = (items: Moto[]) =>
-    listMode ? (
-      <List gap="sm">
-        {items.map((moto) => (
-          <MotoMediaListItem
-            key={moto.documentId}
-            moto={moto}
-            hrefQuery={hrefQuery}
-          />
-        ))}
-      </List>
-    ) : (
-      <Grid {...density} gap="md">
-        {items.map((moto) => (
-          <MotoMediaGridItem
-            key={moto.documentId}
-            moto={moto}
-            hrefQuery={hrefQuery}
-          />
-        ))}
-      </Grid>
-    );
+  const listItems = (items: Moto[]) =>
+    items.map((moto) => (
+      <MotoMediaListItem
+        key={moto.documentId}
+        moto={moto}
+        hrefQuery={hrefQuery}
+      />
+    ));
+
+  const gridItems = (items: Moto[]) =>
+    items.map((moto) => (
+      <MotoMediaGridItem
+        key={moto.documentId}
+        moto={moto}
+        hrefQuery={hrefQuery}
+      />
+    ));
+
+  const groupedSections = sections.map((section) => {
+    const typeHref = catalogHref(section.href, hrefQuery);
+    return {
+      id: `tipo-${slugify(section.label)}`,
+      label: section.label,
+      count: section.items.length,
+      href: typeHref,
+      action: (
+        <Anchor href={typeHref} typography="micro" tone="muted" underline="hover">
+          {m.catalog.viewAllFiltered}
+        </Anchor>
+      ),
+      children: listMode
+        ? listItems(section.items)
+        : gridItems(section.items),
+    };
+  });
 
   return (
     <Stack gap="xl">
@@ -156,33 +170,22 @@ export function BrandMotoSections({
           {m.catalog.emptyFiltered}
         </Text>
       ) : grouped ? (
-        <Stack
-          gap="xl"
-          mt={showChrome ? "md" : "none"}
-          p={showChrome ? "sm" : undefined}
-        >
-          {sections.map((section) => (
-            <Section
-              key={section.href}
-              id={`tipo-${slugify(section.label)}`}
-              mt="none"
-              scrollMargin
-            >
-              <Box mb="xl">
-                <SectionTypeHeader
-                  icon={section.icon}
-                  label={section.label}
-                  count={section.items.length}
-                  href={catalogHref(section.href, hrefQuery)}
-                />
-              </Box>
-              {renderItems(section.items)}
-            </Section>
-          ))}
-        </Stack>
+        <Box mt={showChrome ? "md" : "none"} p={showChrome ? "sm" : undefined}>
+          {listMode ? (
+            <GroupedList groups={groupedSections} />
+          ) : (
+            <GroupedGrid groups={groupedSections} gridProps={density} />
+          )}
+        </Box>
       ) : (
         <Box mt={showChrome ? "md" : "none"} p={showChrome ? "sm" : undefined}>
-          {renderItems(filtered)}
+          {listMode ? (
+            <List gap="sm">{listItems(filtered)}</List>
+          ) : (
+            <Grid {...density} gap="md">
+              {gridItems(filtered)}
+            </Grid>
+          )}
         </Box>
       )}
     </Stack>

@@ -30,9 +30,6 @@ export const esMessages: UiMessages = {
     articlesFallback: "Artículos",
     noTypes: "Sin tipos disponibles",
   },
-  sectionTypeHeader: {
-    otherModels: "Ver otros modelos del tipo {label}",
-  },
   home: {
     featuredAria: "Destacados",
   },
