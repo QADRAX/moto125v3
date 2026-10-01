@@ -8,7 +8,6 @@ import type { MenuButtonProps } from "./MenuButton.type.js";
 /** Trigger control for menus — padding matches header `navItem` anchors. */
 export function MenuButton({
   children,
-  className,
   sx,
   ...rest
 }: MenuButtonProps) {
@@ -30,7 +29,6 @@ export function MenuButton({
         cursor: "pointer",
         ...sx,
       }}
-      className={className}
       {...rest}
     >
       {children}

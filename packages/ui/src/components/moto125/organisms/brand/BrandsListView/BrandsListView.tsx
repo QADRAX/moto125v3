@@ -5,7 +5,7 @@ import type { Moto } from "@moto125/domain-types";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { List } from "../../../../generic/atoms/layout/List/List.js";
 import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
-import { CatalogBrowseLayout } from "../../../../generic/molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.js";
+import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
 import { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
 import { CompanyMediaListItem } from "../../../molecules/media/CompanyMediaListItem/CompanyMediaListItem.js";
 import { BrandCatalogFilterBar } from "../../../molecules/catalog/BrandCatalogFilterBar/BrandCatalogFilterBar.js";

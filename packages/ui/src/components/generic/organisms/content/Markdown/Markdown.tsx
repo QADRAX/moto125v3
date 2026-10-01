@@ -19,7 +19,6 @@ import { markdownStyles } from "./Markdown.styles.js";
  */
 export function Markdown({
   source,
-  className,
   sx,
   components,
   slots,
@@ -33,7 +32,6 @@ export function Markdown({
   const slot = useSlots(markdownStyles, {
     slots,
     slotProps,
-    className,
     sx,
   });
 

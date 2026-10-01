@@ -16,12 +16,17 @@ export const iconButtonVariants = cva("transition-colors", {
       medium: "h-10 w-10 !p-0",
       large: "h-12 w-12 !p-0",
       /** Padding chrome for icon+label nav triggers. */
-      comfortable: "px-3 py-1.5 h-auto w-auto gap-2",
+      comfortable: "px-3 py-1.5 h-auto w-auto gap-1.5 overflow-visible",
+    },
+    active: {
+      true: "text-[var(--color-primary)]",
+      false: "",
     },
   },
   defaultVariants: {
     variant: "standard",
     size: "medium",
+    active: false,
   },
 });
 

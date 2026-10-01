@@ -5,7 +5,6 @@ export type CatalogCardMediaBadgeOwnProps = {
   children: React.ReactNode;
   /** Corner placement on the media. */
   placement?: "topLeft" | "topRight";
-  className?: string;
 };
 
 export type CatalogCardMediaBadgeProps = CatalogCardMediaBadgeOwnProps;

@@ -9,7 +9,6 @@ export type SectionOwnProps = {
   action?: React.ReactNode;
   /** Accessible name when title is absent or not text. */
   "aria-label"?: string;
-  className?: string;
   mt?: SpaceScale;
   mb?: SpaceScale;
   pt?: SpaceScale;

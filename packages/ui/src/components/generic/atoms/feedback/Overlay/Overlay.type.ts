@@ -9,7 +9,6 @@ export type OverlayOwnProps = {
   /** Dark scrim with centered content vs lighter dismissible backdrop. */
   variant?: OverlayVariantProps["variant"];
   /** Additional CSS class names on the overlay root. */
-  className?: string;
   /** Theme-aware layout and color overrides. */
   sx?: Sx;
   zIndex?: LayoutSx["zIndex"];

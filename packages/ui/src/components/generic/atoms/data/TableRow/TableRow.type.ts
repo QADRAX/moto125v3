@@ -5,7 +5,6 @@ import type { tableRowVariants } from "./TableRow.variants.js";
 import type { VariantProps } from "class-variance-authority";
 
 export type TableRowOwnProps = {
-  className?: string;
   sx?: Sx;
   /** Zebra / header background. */
   variant?: VariantProps<typeof tableRowVariants>["variant"];

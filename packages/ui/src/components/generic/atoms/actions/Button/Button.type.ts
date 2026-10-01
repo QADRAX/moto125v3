@@ -3,6 +3,7 @@ import type { ButtonBaseOwnProps } from "../ButtonBase/ButtonBase.type.js";
 import type { PolymorphicProps } from "../../../../../types/polymorphic.js";
 import type { ButtonVariantProps } from "./Button.variants.js";
 import type { TypographySx } from "../../../../../sx/types/typography.js";
+import type { EffectsSx } from "../../../../../sx/types/effects.js";
 
 /**
  * Props for primary themed actions (contained, outlined, text).
@@ -21,6 +22,7 @@ export type ButtonOwnProps = ButtonBaseOwnProps & {
   fontSize?: TypographySx["fontSize"];
   fontWeight?: TypographySx["fontWeight"];
   textTransform?: TypographySx["textTransform"];
+  rounded?: EffectsSx["rounded"];
 };
 
 export type ButtonProps<C extends React.ElementType = "button"> =

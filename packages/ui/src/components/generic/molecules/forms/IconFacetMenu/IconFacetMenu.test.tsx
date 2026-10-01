@@ -24,7 +24,7 @@ describe("IconFacetMenu", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: /abrir marca/i }));
+    await user.click(screen.getByRole("button", { name: /open marca/i }));
     expect(screen.getByRole("option", { name: /yamaha/i })).toBeTruthy();
     expect(screen.getByRole("option", { name: /honda/i })).toBeTruthy();
 
@@ -45,7 +45,7 @@ describe("IconFacetMenu", () => {
       />,
     );
 
-    await user.click(screen.getByRole("button", { name: /abrir marca/i }));
+    await user.click(screen.getByRole("button", { name: /open marca/i }));
     const input = screen.getByRole("searchbox");
     await user.type(input, "zon");
     expect(screen.getByRole("option", { name: /zontes/i })).toBeTruthy();
@@ -54,7 +54,7 @@ describe("IconFacetMenu", () => {
     await user.keyboard("{Escape}");
     expect(input).toHaveValue("");
     expect(screen.getByRole("option", { name: /yamaha/i })).toBeTruthy();
-    expect(screen.getByRole("button", { name: /abrir marca/i })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: /open marca/i })).toHaveAttribute(
       "aria-expanded",
       "true",
     );

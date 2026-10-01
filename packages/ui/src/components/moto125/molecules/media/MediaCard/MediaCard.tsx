@@ -159,7 +159,9 @@ export function MediaCard({
                 level={3}
                 appearance="cardLogoTitle"
                 component="span"
-                className="truncate leading-none text-inherit"
+                truncate
+                leading="none"
+                tone="inherit"
               >
                 {item.title}
               </Heading>

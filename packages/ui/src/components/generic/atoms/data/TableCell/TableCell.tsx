@@ -10,7 +10,6 @@ export const TableCell = React.forwardRef(function TableCell(
 ) {
   const {
     component,
-    className,
     sx,
     variant = "body",
     verticalAlign,
@@ -28,7 +27,6 @@ export const TableCell = React.forwardRef(function TableCell(
       className={cn(
         tableCellVariants({ variant, align }),
         sxToClassName({ verticalAlign, ...sx }),
-        className,
       )}
       {...rest}
     >

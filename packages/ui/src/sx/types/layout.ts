@@ -6,7 +6,7 @@ export type LayoutSx = {
   top?: "full" | "0" | "sm" | "3";
   left?: "0" | "full" | "center" | "3";
   right?: "0" | "sm";
-  bottom?: "0";
+  bottom?: "0" | "full";
   translate?: "centerX" | "centerY" | "nFullX";
   overflow?: "auto" | "hidden" | "visible" | "xAuto" | "yAuto";
   width?:
@@ -19,7 +19,8 @@ export type LayoutSx = {
     | "sm"
     | "md"
     | "lg"
-    | "xl";
+    | "xl"
+    | "filterPanel";
   maxWidth?:
     | "full"
     | "none"
@@ -66,4 +67,10 @@ export type LayoutSx = {
   breakWords?: boolean;
   lineClamp?: 2 | 3;
   itemsStretch?: boolean;
+  /** Single-line ellipsis (`truncate` utility). */
+  truncate?: boolean;
+  /** Hide horizontal scrollbar while keeping overflow scroll (chip rails). */
+  scrollbarNone?: boolean;
+  /** Nowrap + horizontal scroll for sticky breadcrumb rails. */
+  nowrap?: boolean;
 };

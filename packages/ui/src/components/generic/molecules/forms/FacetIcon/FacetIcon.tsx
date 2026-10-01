@@ -1,6 +1,9 @@
 "use client";
 
-import { cn } from "../../../../../utils/cn.js";
+import { Box } from "../../../atoms/layout/Box/Box.js";
+import { Stack } from "../../../atoms/layout/Stack/Stack.js";
+import { Image } from "../../../atoms/media/Image/Image.js";
+import { Text } from "../../../atoms/typography/Text/Text.js";
 import {
   PowertrainIcon,
   powertrainIconKind,
@@ -21,14 +24,20 @@ export type FacetIconProps = {
    * `plain` — transparent PNG, no box (marcas / clases / tipos).
    */
   variant?: FacetIconVariant;
-  className?: string;
+};
+
+const SIZE_BOX = {
+  sm: "2xs" as const,
+  md: "xs" as const,
+  lg: "sm" as const,
 };
 
 const SIZE_PX = { sm: 16, md: 20, lg: 28 } as const;
-const BOX = {
-  sm: "h-5 w-5",
-  md: "h-6 w-6",
-  lg: "h-8 w-8",
+
+const POWERTRAIN_COLOR = {
+  electric: "#0369a1",
+  hybrid: "#047857",
+  combustion: "#92400e",
 } as const;
 
 /**
@@ -40,74 +49,80 @@ export function FacetIcon({
   label,
   size = "md",
   variant = "tile",
-  className,
 }: FacetIconProps) {
   const px = SIZE_PX[size];
-  const box = BOX[size];
+  const box = SIZE_BOX[size];
 
   if (iconUrl) {
     if (variant === "plain") {
       return (
-        <span
-          className={cn(
-            "inline-flex shrink-0 items-center justify-center overflow-visible bg-transparent",
-            box,
-            className,
-          )}
+        <Stack
+          component="span"
+          direction="row"
+          align="center"
+          justify="center"
+          shrink={0}
+          width={box}
+          height={box}
+          overflow="visible"
+          bg="transparent"
         >
-          <img
+          <Image
             src={iconUrl}
             alt=""
+            fit="contain"
+            boxWidth="full"
+            boxHeight="full"
             width={px}
             height={px}
-            className="h-full w-full object-contain"
-            loading="lazy"
-            decoding="async"
+            reveal={false}
           />
-        </span>
+        </Stack>
       );
     }
     return (
-      <span
-        className={cn(
-          "inline-flex shrink-0 items-center justify-center overflow-hidden rounded-md border border-[var(--color-border)] bg-white p-0.5",
-          box,
-          className,
-        )}
+      <Box
+        display="inlineFlex"
+        shrink={0}
+        width={box}
+        height={box}
+        overflow="hidden"
+        rounded="md"
+        border="default"
+        bg="white"
+        p="xs"
       >
-        <img
+        <Image
           src={iconUrl}
           alt=""
+          fit="contain"
+          boxWidth="full"
+          boxHeight="full"
           width={px}
           height={px}
-          className="h-full w-full object-contain"
-          loading="lazy"
-          decoding="async"
+          reveal={false}
         />
-      </span>
+      </Box>
     );
   }
 
   if (powertrainValue) {
     const kind = powertrainIconKind(powertrainValue);
-    const tone =
-      kind === "electric"
-        ? "text-sky-700"
-        : kind === "hybrid"
-          ? "text-emerald-700"
-          : "text-amber-800";
-
     return (
-      <span
-        className={cn(
-          "relative inline-flex shrink-0 items-center justify-center bg-transparent",
-          box,
-          tone,
-          className,
-        )}
+      <Stack
+        component="span"
+        direction="row"
+        align="center"
+        justify="center"
+        shrink={0}
+        width={box}
+        height={box}
+        position="relative"
+        bg="transparent"
+        style={{ color: POWERTRAIN_COLOR[kind] }}
       >
         <PowertrainIcon kind={kind} size={Math.round(px * 0.9)} />
-      </span>
+      </Stack>
     );
   }
 
@@ -117,14 +132,21 @@ export function FacetIcon({
 
   const initials = (label ?? "?").trim().slice(0, 2).toUpperCase() || "?";
   return (
-    <span
-      className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-md border border-[var(--color-border)] bg-[var(--color-surface-2)] text-[9px] font-semibold uppercase text-[var(--color-muted)]",
-        box,
-        className,
-      )}
+    <Stack
+      component="span"
+      direction="row"
+      align="center"
+      justify="center"
+      shrink={0}
+      width={box}
+      height={box}
+      rounded="md"
+      border="default"
+      bg="surface2"
     >
-      {initials}
-    </span>
+      <Text component="span" variant="meta" mb="none">
+        {initials}
+      </Text>
+    </Stack>
   );
 }

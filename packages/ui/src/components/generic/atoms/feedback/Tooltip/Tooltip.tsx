@@ -10,7 +10,7 @@ import type { TooltipProps } from "./Tooltip.type.js";
  * Hover tooltip rendered in a portal so it escapes overflow clipping
  * (cards, grids, sticky chrome).
  */
-export function Tooltip({ label, children, className }: TooltipProps) {
+export function Tooltip({ label, children }: TooltipProps) {
   const triggerRef = React.useRef<HTMLSpanElement>(null);
   const [open, setOpen] = React.useState(false);
   const [coords, setCoords] = React.useState({ top: 0, left: 0 });
@@ -39,7 +39,7 @@ export function Tooltip({ label, children, className }: TooltipProps) {
   return (
     <span
       ref={triggerRef}
-      className={cn("inline-flex", className)}
+      className={cn("inline-flex")}
       onMouseEnter={show}
       onMouseLeave={hide}
     >

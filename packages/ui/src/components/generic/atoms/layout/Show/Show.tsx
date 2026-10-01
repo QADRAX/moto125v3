@@ -8,7 +8,6 @@ export function Show({
   children,
   from,
   until,
-  className,
   pt,
   pb,
   py,
@@ -16,7 +15,6 @@ export function Show({
 }: ShowProps) {
   return (
     <Box
-      className={className}
       pt={pt ?? py}
       pb={pb ?? py}
       width={width}

@@ -9,6 +9,11 @@ import type { TypeColor, TypeScale } from "../../typography/shared/typeScale.js"
 
 /** Props for inline and standalone text links. */
 export type AnchorOwnProps = ControlOwnProps & {
+  /**
+   * Atom composition only (Text composes link styling onto Anchor).
+   * Not for product or moto125 code.
+   */
+  className?: string;
   /** Heading-colored link with primary hover, or inherit parent color. */
   variant?: AnchorVariantProps["variant"];
   /** Underline visibility and interaction pattern. */
@@ -22,6 +27,7 @@ export type AnchorOwnProps = ControlOwnProps & {
   typography?: TypeScale;
   /** Text color token (prefer over sx color/opacity). */
   tone?: TypeColor;
+  weight?: import("../../typography/Text/Text.variants.js").TextVariantProps["weight"];
   /** Break long unbroken strings (URLs). */
   breakWords?: boolean;
   px?: SpaceScale;

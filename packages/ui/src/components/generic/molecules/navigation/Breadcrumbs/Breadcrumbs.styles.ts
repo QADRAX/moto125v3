@@ -1,18 +1,12 @@
-import { Box } from "../../../atoms/layout/Box/Box.js";
+import { Text } from "../../../atoms/typography/Text/Text.js";
 import { Stack } from "../../../atoms/layout/Stack/Stack.js";
 import { Anchor } from "../../../atoms/actions/Anchor/Anchor.js";
+import { Box } from "../../../atoms/layout/Box/Box.js";
 import type { SlotPropsOf } from "../../../../../types/slots.js";
 import type { SlotStyleConfig } from "../../../../../types/useSlots.js";
 
-/**
- * Matches header nav chrome, scaled down on narrow viewports so long trails
- * (class / type / brand / model) still fit in the sticky strip.
- */
-export const breadcrumbsNavClassName =
-  "font-heading text-[length:clamp(0.7rem,2.6vw+0.45rem,1.125rem)] font-bold uppercase leading-none tracking-[var(--tracking-wide-1)] text-[var(--color-heading)]";
-
 export const breadcrumbsSlotComponents = {
-  root: Box,
+  root: Text,
   list: Stack,
   link: Anchor,
   current: Box,
@@ -22,7 +16,11 @@ export type BreadcrumbsSlotMap = typeof breadcrumbsSlotComponents;
 
 export const breadcrumbsSlotPropsDefaults = {
   root: {
-    className: `${breadcrumbsNavClassName} min-w-0 max-w-full`,
+    component: "nav" as const,
+    variant: "breadcrumbNav" as const,
+    mb: "none" as const,
+    minWidthZero: true,
+    maxWidth: "full" as const,
   },
   list: {
     component: "ol" as const,
@@ -30,8 +28,11 @@ export const breadcrumbsSlotPropsDefaults = {
     wrap: false,
     align: "center" as const,
     gap: "xs" as const,
-    className:
-      "min-w-0 max-w-full flex-nowrap overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden",
+    minWidthZero: true,
+    maxWidth: "full" as const,
+    nowrap: true,
+    overflow: "xAuto" as const,
+    scrollbarNone: true,
     sx: {
       listStyle: "none",
       m: "none",
@@ -39,12 +40,13 @@ export const breadcrumbsSlotPropsDefaults = {
     },
   },
   link: {
-    variant: "inherit" as const,
+    variant: "breadcrumbCrumb" as const,
     tone: "inherit" as const,
-    className: "shrink-0 whitespace-nowrap hover:opacity-70",
   },
   current: {
-    className: "shrink-0 whitespace-nowrap",
+    component: "span" as const,
+    shrink: 1,
+    nowrap: true,
   },
 } satisfies SlotPropsOf<BreadcrumbsSlotMap>;
 

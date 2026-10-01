@@ -5,6 +5,11 @@ import type { ButtonBaseVariantProps } from "./ButtonBase.variants.js";
 
 /** Props for the unstyled interactive root used by buttons and menu triggers. */
 export type ButtonBaseOwnProps = Omit<ControlOwnProps, "size"> & {
+  /**
+   * Atom composition only (Button / IconButton CVA onto ButtonBase).
+   * Not for product or moto125 code.
+   */
+  className?: string;
   /** Focus ring color preset for keyboard users. */
   focusRing?: ButtonBaseVariantProps["focusRing"];
   /** Disables pointer interaction and sets aria-disabled. */

@@ -24,10 +24,6 @@ export function ArticleMarkdown({ source, components }: ArticleMarkdownProps) {
   );
 
   return (
-    <Markdown
-      source={prepared}
-      components={resolved}
-      className="prose max-w-none"
-    />
+    <Markdown source={prepared} components={resolved} />
   );
 }

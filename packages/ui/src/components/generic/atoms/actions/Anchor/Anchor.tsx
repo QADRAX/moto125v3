@@ -3,13 +3,13 @@
 import * as React from "react";
 import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
-import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
 import {
   typeColor,
   typeScale,
   type TypeColor,
   type TypeScale,
 } from "../../typography/shared/typeScale.js";
+import { textWeightVariants } from "../../typography/Text/Text.variants.js";
 import { anchorVariants } from "./Anchor.variants.js";
 import type { AnchorProps } from "./Anchor.type.js";
 
@@ -21,6 +21,7 @@ const defaultToneForTypography: Record<TypeScale, TypeColor | undefined> = {
   meta: "muted",
   label: "primary",
   subtitle: "heading",
+  micro: "heading",
 };
 
 /** Themed text link with typography presets (MUI Link-like). */
@@ -28,15 +29,14 @@ export const Anchor = React.forwardRef(function Anchor(
   props: AnchorProps,
   ref: React.Ref<Element>,
 ) {
-  const { Link } = useUi();
   const {
     component,
-    className,
     sx,
     variant = "default",
     underline = "none",
     typography,
     tone,
+    weight,
     breakWords,
     px,
     py,
@@ -45,13 +45,14 @@ export const Anchor = React.forwardRef(function Anchor(
     transition,
     group,
     shrink,
+    className,
     children,
     href,
     ...rest
   } = props;
 
-  const Component = (component ??
-    (href != null ? Link : "a")) as React.ElementType;
+  /** Default native `<a>`; pass `component={Link}` from host/moto125. */
+  const Component = (component ?? "a") as React.ElementType;
 
   const resolvedTone: TypeColor | undefined =
     tone ??
@@ -69,6 +70,7 @@ export const Anchor = React.forwardRef(function Anchor(
         anchorVariants({ variant, underline }),
         typography ? typeScale({ scale: typography }) : null,
         resolvedTone ? typeColor({ color: resolvedTone }) : null,
+        weight ? textWeightVariants({ weight }) : null,
         sxToClassName({
           breakWords: breakWords || undefined,
           px,

@@ -8,8 +8,7 @@ import type { MarkdownSlotMap } from "./Markdown.styles.js";
  */
 export type MarkdownOwnProps = {
   /** Markdown source string; empty/null renders nothing. */
-  source?: string | null;
-  className?: string;
+  source?: string | null;
   sx?: Sx;
   /**
    * Partial override of the default tag→React map.

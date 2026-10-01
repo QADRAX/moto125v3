@@ -47,7 +47,7 @@ export function MotoPageHeader({ moto }: MotoPageHeaderProps) {
         </Stack>
       ) : null}
       {img ? (
-        <Box mt="md" className="ui-media-skeleton" overflow="hidden" rounded="md">
+        <Box mt="md" overflow="hidden" rounded="md">
           <Image src={img} alt={title} fit="cover" fullWidth />
         </Box>
       ) : null}

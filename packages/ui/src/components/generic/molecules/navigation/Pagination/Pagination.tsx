@@ -1,7 +1,5 @@
 "use client";
 
-import { cn } from "../../../../../utils/cn.js";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { mergeSlotProps } from "../../../../../types/slots.js";
 import { useSlots } from "../../../../../types/useSlots.js";
 import type { AnchorProps } from "../../../atoms/actions/Anchor/Anchor.type.js";
@@ -10,11 +8,13 @@ import {
   hrefFromPaginationSpec,
   type PaginationProps,
 } from "./Pagination.type.js";
-import {
-  paginationActionClassName,
-  paginationActionCurrentClassName,
-  paginationStyles,
-} from "./Pagination.styles.js";
+import { paginationStyles } from "./Pagination.styles.js";
+
+const DEFAULT_LABELS = {
+  ariaLabel: "Pagination",
+  previous: "Previous",
+  next: "Next",
+} as const;
 
 /**
  * Windowed pagination nav — dense chrome-style actions (no boxed links).
@@ -25,22 +25,22 @@ export function Pagination({
   hrefForPage,
   hrefSpec,
   baseHref = "",
-  className,
+  labels,
   sx,
   slots,
   slotProps,
 }: PaginationProps) {
-  const m = useUiMessages();
   if (totalPages <= 1) return null;
+
+  const l = { ...DEFAULT_LABELS, ...labels };
 
   const slot = useSlots(paginationStyles, {
     slots,
     slotProps,
-    className,
     sx,
     extras: {
       root: {
-        "aria-label": m.pagination.ariaLabel,
+        "aria-label": l.ariaLabel,
         "data-catalog-pagination": "",
       },
     },
@@ -57,17 +57,10 @@ export function Pagination({
   const end = Math.min(totalPages, start + windowSize - 1);
   const pages = Array.from({ length: end - start + 1 }, (_, i) => start + i);
 
-  const pageLinkProps = (opts?: {
-    current?: boolean;
-    extra?: Partial<AnchorProps>;
-  }) =>
+  const pageLinkProps = (opts?: { current?: boolean; extra?: Partial<AnchorProps> }) =>
     mergeSlotProps(slot.pageLink.props as AnchorProps, {
+      variant: opts?.current ? "catalogPaginationCurrent" : "catalogPagination",
       ...(opts?.extra ?? {}),
-      className: cn(
-        paginationActionClassName,
-        opts?.current && paginationActionCurrentClassName,
-        (opts?.extra as { className?: string } | undefined)?.className,
-      ),
     });
 
   return (
@@ -78,7 +71,7 @@ export function Pagination({
           rel="prev"
           {...pageLinkProps()}
         >
-          {m.pagination.previous}
+          {l.previous}
         </slot.pageLink.Component>
       ) : null}
 
@@ -128,7 +121,7 @@ export function Pagination({
           rel="next"
           {...pageLinkProps()}
         >
-          {m.pagination.next}
+          {l.next}
         </slot.pageLink.Component>
       ) : null}
     </slot.root.Component>

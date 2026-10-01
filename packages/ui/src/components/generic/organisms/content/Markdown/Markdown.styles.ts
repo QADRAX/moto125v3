@@ -11,7 +11,6 @@ export type MarkdownSlotMap = typeof markdownSlotComponents;
 export const markdownSlotPropsDefaults = {
   root: {
     component: "section" as const,
-    className: "prose max-w-none",
     sx: { maxWidth: "prose", width: "full", mx: "auto" },
   },
 } satisfies SlotPropsOf<MarkdownSlotMap>;

@@ -8,7 +8,6 @@ export type ContainerOwnProps = {
   /** Max-width and padding preset for page regions. */
   variant?: ContainerVariantProps["variant"];
   /** Additional CSS class names on the root element. */
-  className?: string;
   /** Theme-aware layout and color overrides. */
   sx?: Sx;
 };

@@ -13,14 +13,16 @@ import {
   hasActiveArticleFilters,
   serializeArticleCatalogQuery,
 } from "../../../../../utils/catalog/searchParams.js";
-import { IconFacetMenu } from "../../../../generic/molecules/forms/IconFacetMenu/IconFacetMenu.js";
+import { IconFacetMenu } from "../IconFacetMenu/IconFacetMenu.js";
 import {
+  CatalogFilterClear,
   CatalogFilterField,
   CatalogFilterShell,
-  catalogFilterClearClass,
 } from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
+import { Form } from "../../../../generic/atoms/layout/Form/Form.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { VisuallyHidden } from "../../../../generic/atoms/typography/VisuallyHidden/VisuallyHidden.js";
 
 /** @deprecated `search` treated as facets (no text filter). */
 export type ArticleCatalogFilterBarVariant = "full" | "search" | "facets";
@@ -31,7 +33,6 @@ export type ArticleCatalogFilterBarProps = {
   showTipo?: boolean;
   onQueryChange?: (query: ArticleCatalogQuery) => void;
   pathname?: string;
-  className?: string;
   embedded?: boolean;
   variant?: ArticleCatalogFilterBarVariant;
   /** Dropdown opens above (`top`) or below (`bottom`, default). */
@@ -65,7 +66,6 @@ export function ArticleCatalogFilterBar({
   showTipo = true,
   onQueryChange,
   pathname = "",
-  className,
   embedded = false,
   variant = "full",
   menuPlacement = "bottom",
@@ -104,17 +104,15 @@ export function ArticleCatalogFilterBar({
   const { q: _q, ...hiddenFields } = serialized;
 
   return (
-    <CatalogFilterShell
-      className={className}
-      embedded={embedded}
-      aria-label={m.catalog.filtersAria}
-    >
+    <CatalogFilterShell embedded={embedded} aria-label={m.catalog.filtersAria}>
       {!interactive && pathname ? (
-        <form action={pathname} method="get" className="sr-only" aria-hidden>
-          {Object.entries(hiddenFields).map(([k, v]) =>
-            v ? <input key={k} type="hidden" name={k} value={v} /> : null,
-          )}
-        </form>
+        <VisuallyHidden aria-hidden>
+          <Form action={pathname} method="get">
+            {Object.entries(hiddenFields).map(([k, v]) =>
+              v ? <input key={k} type="hidden" name={k} value={v} /> : null,
+            )}
+          </Form>
+        </VisuallyHidden>
       ) : null}
 
       <Stack gap="sm">
@@ -159,13 +157,9 @@ export function ArticleCatalogFilterBar({
         ) : null}
 
         {hasActiveArticleFilters(query) ? (
-          <button
-            type="button"
-            onClick={navigateClear}
-            className={catalogFilterClearClass()}
-          >
+          <CatalogFilterClear type="button" onClick={navigateClear}>
             {m.catalog.clearFilters}
-          </button>
+          </CatalogFilterClear>
         ) : null}
 
         {variant === "full" && !embedded ? (

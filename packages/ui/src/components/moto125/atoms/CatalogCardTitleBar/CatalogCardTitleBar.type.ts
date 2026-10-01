@@ -5,7 +5,6 @@ export type CatalogCardTitleBarOwnProps = {
   children: React.ReactNode;
   /** Optional trailing control (icon, etc.). */
   endAdornment?: React.ReactNode;
-  className?: string;
 };
 
 export type CatalogCardTitleBarProps = CatalogCardTitleBarOwnProps;

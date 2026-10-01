@@ -82,12 +82,26 @@ export type CatalogBrowseLayoutProps = {
   stickyTop?: string;
   elevation?: boolean;
   children?: React.ReactNode;
-  className?: string;
   /**
    * Sticky bottom pagination dock (articles / search).
    * Pinned while browsing; unpins when the end sentinel enters the viewport.
    */
   pagination?: React.ReactNode;
+  /** Labels for dock chrome (pass from moto125). */
+  sortLabel?: string;
+  viewLabel?: string;
+  viewLayoutSectionLabel?: string;
+  /** Close filters panel aria-label. */
+  closeFiltersLabel?: string;
+  /** Breadcrumbs nav aria-label. */
+  breadcrumbAriaLabel?: string;
+  /**
+   * Optional footer fusion (bottom chrome). Pass from SiteLayout / moto125 —
+   * generic does not read SiteLayoutChrome Context.
+   */
+  fusedFooter?: React.ReactNode;
+  onClaimFooter?: () => void;
+  onReleaseFooter?: () => void;
 };
 
 /** Chrome bar height — matches header bar (`height="lg"` / h-14). */

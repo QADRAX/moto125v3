@@ -3,14 +3,14 @@ import { cn } from "../../../../utils/cn.js";
 import type { IconProps } from "./Icon.type.js";
 
 /** Chevron pointing down (menus, disclosures). */
-export function ChevronDownIcon({ size = 16, className, ...props }: IconProps) {
+export function ChevronDownIcon({ size = 16, ...props }: IconProps) {
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 20 20"
       aria-hidden="true"
-      className={cn("shrink-0", className)}
+      className={cn("shrink-0")}
       {...props}
     >
       <path

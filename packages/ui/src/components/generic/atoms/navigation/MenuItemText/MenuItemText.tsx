@@ -6,11 +6,10 @@ import { Text } from "../../typography/Text/Text.js";
 import type { MenuItemTextProps } from "./MenuItemText.type.js";
 
 /** Non-interactive placeholder row inside a MenuList. */
-export function MenuItemText({ children, className }: MenuItemTextProps) {
+export function MenuItemText({ children }: MenuItemTextProps) {
   return (
     <Box
       component="li"
-      className={className}
       sx={{
         px: "sm",
         py: "sm",

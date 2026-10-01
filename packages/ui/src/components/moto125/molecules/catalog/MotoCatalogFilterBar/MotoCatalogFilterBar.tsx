@@ -19,17 +19,18 @@ import {
 } from "../../../../../utils/catalog/facets.js";
 import { resolveQueryAvailability } from "../../../../../utils/catalog/resolveAvailability.js";
 import { resolveQueryPowertrain } from "../../../../../utils/catalog/filterMotos.js";
-import { IconFacetMenu } from "../../../../generic/molecules/forms/IconFacetMenu/IconFacetMenu.js";
+import { IconFacetMenu } from "../IconFacetMenu/IconFacetMenu.js";
 import {
+  CatalogFilterClear,
   CatalogFilterField,
   CatalogFilterShell,
-  catalogFilterClearClass,
-  catalogFilterToggleClass,
+  CatalogFilterToggle,
 } from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
+import { Form } from "../../../../generic/atoms/layout/Form/Form.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { VisuallyHidden } from "../../../../generic/atoms/typography/VisuallyHidden/VisuallyHidden.js";
 import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { cn } from "../../../../../utils/cn.js";
 
 /** @deprecated `search` is treated as `facets` (no text filter). */
 export type MotoCatalogFilterBarVariant = "full" | "search" | "facets";
@@ -42,7 +43,6 @@ export type MotoCatalogFilterBarProps = {
   onQueryChange?: (query: MotoCatalogQuery) => void;
   pathname?: string;
   extraParams?: Record<string, string | undefined>;
-  className?: string;
   embedded?: boolean;
   /** Facet menus + active chips. `search` is ignored (no text input). */
   variant?: MotoCatalogFilterBarVariant;
@@ -69,7 +69,6 @@ export function MotoCatalogFilterBar({
   onQueryChange,
   pathname = "",
   extraParams,
-  className,
   embedded = false,
   variant = "full",
   menuPlacement = "bottom",
@@ -130,24 +129,22 @@ export function MotoCatalogFilterBar({
   const { q: _q, ...restHidden } = serialized;
 
   return (
-    <CatalogFilterShell
-      className={className}
-      embedded={embedded}
-      aria-label={m.catalog.filtersAria}
-    >
+    <CatalogFilterShell embedded={embedded} aria-label={m.catalog.filtersAria}>
       {!interactive && pathname ? (
-        <form action={pathname} method="get" className="sr-only" aria-hidden>
-          {Object.entries({ ...restHidden, ...extraParams }).map(([k, v]) =>
-            v ? <input key={k} type="hidden" name={k} value={v} /> : null,
-          )}
-        </form>
+        <VisuallyHidden aria-hidden>
+          <Form action={pathname} method="get">
+            {Object.entries({ ...restHidden, ...extraParams }).map(([k, v]) =>
+              v ? <input key={k} type="hidden" name={k} value={v} /> : null,
+            )}
+          </Form>
+        </VisuallyHidden>
       ) : null}
 
       <Stack gap="sm">
         {(facets.inactiveCount > 0 || avail.includeHistorical) ? (
           interactive ? (
-            <button
-              type="button"
+            <CatalogFilterToggle
+              active={avail.includeHistorical}
               title={m.catalog.showDiscontinued}
               aria-pressed={avail.includeHistorical}
               aria-label={m.catalog.showDiscontinued}
@@ -157,15 +154,12 @@ export function MotoCatalogFilterBar({
                   includeHistorical: !avail.includeHistorical,
                 })
               }
-              className={cn(
-                catalogFilterToggleClass(avail.includeHistorical),
-                "w-full justify-center",
-              )}
             >
               {m.catalog.showDiscontinued}
-            </button>
+            </CatalogFilterToggle>
           ) : (
-            <Link
+            <CatalogFilterToggle
+              component={Link}
               href={motoCatalogHref(
                 pathname,
                 query,
@@ -175,15 +169,12 @@ export function MotoCatalogFilterBar({
                 },
                 extraParams,
               )}
+              active={avail.includeHistorical}
               title={m.catalog.showDiscontinued}
               aria-label={m.catalog.showDiscontinued}
-              className={cn(
-                catalogFilterToggleClass(avail.includeHistorical),
-                "w-full justify-center no-underline",
-              )}
             >
               {m.catalog.showDiscontinued}
-            </Link>
+            </CatalogFilterToggle>
           )
         ) : null}
 
@@ -277,13 +268,9 @@ export function MotoCatalogFilterBar({
         ) : null}
 
         {hasActiveMotoFilters(query) ? (
-          <button
-            type="button"
-            onClick={navigateClear}
-            className={catalogFilterClearClass()}
-          >
+          <CatalogFilterClear type="button" onClick={navigateClear}>
             {m.catalog.clearFilters}
-          </button>
+          </CatalogFilterClear>
         ) : null}
 
         {variant === "full" && !embedded ? (

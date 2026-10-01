@@ -4,7 +4,6 @@ import type { FormProps } from "./Form.type.js";
 /** Semantic `<form>` landmark. Prefer over Stack component="form". */
 export function Form({
   children,
-  className,
   action,
   method,
   onSubmit,
@@ -12,7 +11,7 @@ export function Form({
 }: FormProps) {
   return (
     <form
-      className={cn(className)}
+      className={cn()}
       action={action}
       method={method}
       onSubmit={onSubmit}

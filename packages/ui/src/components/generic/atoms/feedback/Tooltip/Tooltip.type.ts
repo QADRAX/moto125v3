@@ -5,7 +5,6 @@ export type TooltipOwnProps = {
   /** Visible tooltip copy. */
   label: string;
   children: React.ReactNode;
-  className?: string;
 };
 
 export type TooltipProps = TooltipOwnProps;

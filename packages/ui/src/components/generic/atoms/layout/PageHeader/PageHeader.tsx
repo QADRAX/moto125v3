@@ -7,7 +7,6 @@ import type { PageHeaderProps } from "./PageHeader.type.js";
  */
 export function PageHeader({
   children,
-  className,
   mt,
   mb,
   pt,
@@ -20,7 +19,6 @@ export function PageHeader({
     <header
       className={cn(
         sxToClassName({ mt, mb, pt, pb, mx, maxWidth, width }),
-        className,
       )}
     >
       {children}

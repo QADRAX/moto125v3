@@ -7,6 +7,8 @@ export const footerVariants = cva("", {
       site: "mt-8 border-t-2 border-[var(--color-primary)] bg-[var(--color-surface)]",
       /** Landmark only — no site chrome. */
       plain: "",
+      /** Embedded chrome: surface fill without site top rule. */
+      embedded: "bg-[var(--color-surface)]",
     },
   },
   defaultVariants: {

@@ -145,6 +145,7 @@ const widthMap = {
   md: "w-32",
   lg: "w-44",
   xl: "w-72 max-w-[85vw]",
+  filterPanel: "w-[min(18rem,calc(100vw-1.5rem))]",
 } as const;
 
 const heightMap = {
@@ -182,6 +183,7 @@ export function sxToClassName(sx?: Sx | null): string | undefined {
     sx.right === "0" && "right-0",
     sx.right === "sm" && "right-2",
     sx.bottom === "0" && "bottom-0",
+    sx.bottom === "full" && "bottom-full",
     sx.translate === "centerX" && "-translate-x-1/2",
     sx.translate === "centerY" && "-translate-y-1/2",
     sx.translate === "nFullX" && "-translate-x-full",
@@ -231,6 +233,10 @@ export function sxToClassName(sx?: Sx | null): string | undefined {
     sx.breakWords && "break-all",
     sx.lineClamp === 2 && "line-clamp-2",
     sx.lineClamp === 3 && "line-clamp-3",
+    sx.truncate && "truncate",
+    sx.nowrap && "whitespace-nowrap",
+    sx.scrollbarNone &&
+      "[scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden",
     sx.p && `p-${spaceMap[sx.p]}`,
     sx.px && `px-${spaceMap[sx.px]}`,
     sx.py && `py-${spaceMap[sx.py]}`,

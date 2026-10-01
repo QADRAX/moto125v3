@@ -8,7 +8,6 @@ import type { MenuProps } from "./Menu.type.js";
 /** Relative anchor for a dropdown menu. */
 export function Menu({
   component: Component = "div",
-  className,
   sx,
   children,
   ...rest
@@ -21,7 +20,6 @@ export function Menu({
           display: "inlineBlock",
           ...sx,
         }),
-        className,
       )}
       {...rest}
     >

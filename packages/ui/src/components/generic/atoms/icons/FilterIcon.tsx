@@ -3,14 +3,14 @@ import { cn } from "../../../../utils/cn.js";
 import type { IconProps } from "./Icon.type.js";
 
 /** Funnel filter icon. */
-export function FilterIcon({ size = 18, className, ...props }: IconProps) {
+export function FilterIcon({ size = 18, ...props }: IconProps) {
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
       aria-hidden="true"
-      className={cn(className)}
+      className={cn()}
       {...props}
     >
       <path

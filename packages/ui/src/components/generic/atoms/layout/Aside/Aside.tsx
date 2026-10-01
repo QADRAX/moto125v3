@@ -7,12 +7,11 @@ export function Aside({
   children,
   variant = "default",
   open = false,
-  className,
   ...rest
 }: AsideProps) {
   return (
     <aside
-      className={cn(asideVariants({ variant, open }), className)}
+      className={cn(asideVariants({ variant, open }))}
       {...rest}
     >
       {children}

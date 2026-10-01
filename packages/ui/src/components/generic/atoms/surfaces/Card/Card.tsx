@@ -11,12 +11,12 @@ export const Card = React.forwardRef(function Card(
 ) {
   const {
     component: Component = "article",
-    className,
     sx,
     variant = "flat",
     height,
     group,
     rounded,
+    bg,
     children,
     ...rest
   } = props;
@@ -31,9 +31,9 @@ export const Card = React.forwardRef(function Card(
           height,
           group,
           rounded,
+          bg,
           ...sx,
         }),
-        className,
       )}
       {...rest}
     >

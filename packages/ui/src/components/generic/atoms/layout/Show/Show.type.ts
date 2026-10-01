@@ -10,7 +10,6 @@ export type ShowOwnProps = {
   from?: ShowBreakpoint;
   /** Show below this breakpoint only (hidden from breakpoint up). */
   until?: ShowBreakpoint;
-  className?: string;
   pt?: SpaceScale;
   pb?: SpaceScale;
   py?: SpaceScale;

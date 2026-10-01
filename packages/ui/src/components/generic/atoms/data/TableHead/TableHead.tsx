@@ -9,7 +9,6 @@ export const TableHead = React.forwardRef(function TableHead(
 ) {
   const {
     component: Component = "thead",
-    className,
     sx,
     children,
     ...rest
@@ -17,7 +16,7 @@ export const TableHead = React.forwardRef(function TableHead(
   return (
     <Component
       ref={ref as never}
-      className={cn(sxToClassName(sx), className)}
+      className={cn(sxToClassName(sx))}
       {...rest}
     >
       {children}

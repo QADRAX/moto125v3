@@ -8,7 +8,7 @@ import {
 } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { CatalogBrowseLayout } from "../../../../generic/molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.js";
+import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
 import { TaxonomyCard } from "../../../molecules/motos/TaxonomyCard/TaxonomyCard.js";
 import { TaxonomyNavFilterBar } from "../../../molecules/catalog/TaxonomyNavFilterBar/TaxonomyNavFilterBar.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";

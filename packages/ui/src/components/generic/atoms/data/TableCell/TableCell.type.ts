@@ -6,7 +6,6 @@ import type { tableCellVariants } from "./TableCell.variants.js";
 import type { VariantProps } from "class-variance-authority";
 
 export type TableCellOwnProps = {
-  className?: string;
   sx?: Sx;
   /** Header (`th`) vs data (`td`) — also sets default element. */
   variant?: VariantProps<typeof tableCellVariants>["variant"];

@@ -10,7 +10,6 @@ export const TableRow = React.forwardRef(function TableRow(
 ) {
   const {
     component: Component = "tr",
-    className,
     sx,
     variant,
     children,
@@ -22,7 +21,6 @@ export const TableRow = React.forwardRef(function TableRow(
       className={cn(
         tableRowVariants({ variant }),
         sxToClassName(sx),
-        className,
       )}
       {...rest}
     >

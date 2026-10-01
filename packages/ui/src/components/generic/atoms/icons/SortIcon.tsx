@@ -10,7 +10,6 @@ export type SortIconProps = IconProps & {
 /** Sort control icon — list bars + up/down arrows. */
 export function SortIcon({
   size = 18,
-  className,
   direction = "neutral",
   ...props
 }: SortIconProps) {
@@ -25,7 +24,7 @@ export function SortIcon({
       height={size}
       viewBox="0 0 24 24"
       aria-hidden="true"
-      className={cn(className)}
+      className={cn()}
       {...props}
     >
       <path

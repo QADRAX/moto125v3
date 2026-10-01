@@ -4,9 +4,9 @@ import type { Sx } from "../../../../../utils/sx.js";
 import type { LayoutSx } from "../../../../../sx/types/layout.js";
 
 export type ListItemOwnProps = {
-  className?: string;
   sx?: Sx;
   position?: LayoutSx["position"];
+  width?: LayoutSx["width"];
   textTransform?: import("../../../../../sx/types/typography.js").TypographySx["textTransform"];
 };
 

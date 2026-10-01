@@ -1,30 +1,8 @@
 import * as React from "react";
 import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
+import { listVariants } from "./List.variants.js";
 import type { ListProps } from "./List.type.js";
-
-const gapClass = {
-  none: "gap-0",
-  xs: "gap-1",
-  sm: "gap-2",
-  md: "gap-4",
-  lg: "gap-6",
-  xl: "gap-8",
-} as const;
-
-const justifyClass = {
-  start: "justify-start",
-  center: "justify-center",
-  between: "justify-between",
-  end: "justify-end",
-} as const;
-
-const alignClass = {
-  start: "items-start",
-  center: "items-center",
-  end: "items-end",
-  stretch: "items-stretch",
-} as const;
 
 /** Semantic list (`ul`) — prefer over Stack/Box component="ul". */
 export const List = React.forwardRef(function List(
@@ -33,7 +11,6 @@ export const List = React.forwardRef(function List(
 ) {
   const {
     component: Component = "ul",
-    className,
     sx,
     gap = "sm",
     direction = "column",
@@ -49,14 +26,14 @@ export const List = React.forwardRef(function List(
       ref={ref as never}
       role="list"
       className={cn(
-        "flex list-none m-0 p-0",
-        direction === "row" ? "flex-row" : "flex-col",
+        listVariants({
+          direction,
+          gap: gap as "none" | "xs" | "sm" | "md" | "lg" | "xl",
+          align,
+          justify,
+        }),
         wrap && "flex-wrap",
-        gapClass[gap],
-        align && alignClass[align],
-        justify && justifyClass[justify],
         sxToClassName(sx),
-        className,
       )}
       {...rest}
     >

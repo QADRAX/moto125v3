@@ -7,7 +7,6 @@ export function AutoFillGrid({
   min = "md",
   gap = "md",
   mt,
-  className,
   sx,
   slots,
   slotProps,
@@ -15,7 +14,6 @@ export function AutoFillGrid({
   const slot = useSlots(autoFillGridStyles, {
     slots,
     slotProps,
-    className,
     sx: { gap, gridAutoFill: min, ...(mt ? { mt } : {}), ...sx },
   });
 

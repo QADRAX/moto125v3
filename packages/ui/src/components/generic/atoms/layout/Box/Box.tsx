@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
+import { boxShellVariants } from "./Box.variants.js";
 import type { BoxProps } from "./Box.type.js";
 
 /** Polymorphic layout box styled via design tokens. */
@@ -10,8 +11,8 @@ export const Box = React.forwardRef(function Box(
 ) {
   const {
     component: Component = "div",
-    className,
     sx,
+    shell,
     mt,
     mb,
     pt,
@@ -33,11 +34,14 @@ export const Box = React.forwardRef(function Box(
     grow,
     border,
     bg,
+    color,
+    fontSize,
     opacity,
     visibility,
     position,
     inset,
     bottom,
+    top,
     overflow,
     pointerEvents,
     select,
@@ -56,16 +60,24 @@ export const Box = React.forwardRef(function Box(
     colSpanSm,
     colSpanMd,
     colSpanLg,
+    truncate,
+    minWidthZero,
+    cursor,
+    scrollbarNone,
+    nowrap,
     children,
     ...rest
   } = props;
+
+  const resolvedShell =
+    shell ?? (compactHeaderShell ? "compactHeader" : "none");
 
   return (
     <Component
       ref={ref as never}
       className={cn(
-        compactHeaderShell &&
-          "compact-header z-50 border-b-[3px] border-[var(--color-primary)] bg-white",
+        boxShellVariants({ shell: resolvedShell }),
+        minWidthZero && "min-w-0",
         sxToClassName({
           mt,
           mb,
@@ -88,11 +100,14 @@ export const Box = React.forwardRef(function Box(
           grow,
           border,
           bg,
+          color,
+          fontSize,
           opacity,
           visibility,
           position,
           inset,
           bottom,
+          top,
           overflow,
           pointerEvents,
           select,
@@ -110,9 +125,12 @@ export const Box = React.forwardRef(function Box(
           colSpanSm,
           colSpanMd,
           colSpanLg,
+          truncate,
+          cursor,
+          scrollbarNone,
+          nowrap,
           ...sx,
         }),
-        className,
       )}
       {...rest}
     >

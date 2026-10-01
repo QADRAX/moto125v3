@@ -5,7 +5,6 @@ import type { Sx } from "../../../../../utils/sx.js";
 /** Props for the scrollable list container inside a menu panel. */
 export type MenuListOwnProps = {
   /** Additional CSS class names on the list element. */
-  className?: string;
   /** Theme-aware layout overrides. */
   sx?: Sx;
 };

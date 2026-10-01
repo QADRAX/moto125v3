@@ -2,14 +2,13 @@ import * as React from "react";
 import type { IconProps } from "./Icon.type.js";
 
 /** YouTube play-button brand mark. */
-export function YouTubeIcon({ size = 20, className, ...props }: IconProps) {
+export function YouTubeIcon({ size = 20, ...props }: IconProps) {
   return (
     <svg
       viewBox="0 0 24 24"
       width={size}
       height={size}
       aria-hidden="true"
-      className={className}
       fill="currentColor"
       focusable="false"
       {...props}

@@ -1,7 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "../../../../../utils/cn.js";
+import { Stack } from "../../../atoms/layout/Stack/Stack.js";
+import { Text } from "../../../atoms/typography/Text/Text.js";
+import { TextField } from "../../../atoms/forms/TextField/TextField.js";
+import { Button } from "../../../atoms/actions/Button/Button.js";
 import { FacetIcon } from "../FacetIcon/FacetIcon.js";
 
 export type FilterSearchChip = {
@@ -22,7 +25,6 @@ export type FilterSearchFieldProps = {
   ariaLabel?: string;
   onClearAll?: () => void;
   clearAllLabel?: string;
-  className?: string;
 };
 
 /**
@@ -37,29 +39,38 @@ export function FilterSearchField({
   ariaLabel,
   onClearAll,
   clearAllLabel = "Quitar todos",
-  className,
 }: FilterSearchFieldProps) {
   const inputRef = React.useRef<HTMLInputElement>(null);
 
   return (
-    <div
-      className={cn(
-        "flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-none border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-1.5",
-        "focus-within:ring-2 focus-within:ring-[var(--color-primary)]",
-        className,
-      )}
+    <Stack
+      direction="row"
+      wrap
+      align="center"
+      gap="xs"
+      border="default"
+      bg="surface"
+      p="sm"
+      minWidthZero
+      width="full"
+      style={{ minHeight: "2.5rem" }}
       onClick={() => inputRef.current?.focus()}
     >
       {chips.map((chip) => (
-        <button
+        <Stack
           key={chip.key}
+          component="button"
           type="button"
-          className={cn(
-            "inline-flex max-w-[11rem] items-center gap-1.5 rounded-none border border-[var(--color-border)]",
-            "bg-[var(--color-surface-2)] py-0.5 pl-0.5 pr-2 text-xs font-medium text-[var(--color-heading)]",
-            "hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)]/5",
-          )}
-          onClick={(e) => {
+          direction="row"
+          align="center"
+          gap="xs"
+          maxWidth="lg"
+          border="default"
+          bg="surface2"
+          py="xs"
+          px="sm"
+          shrink={0}
+          onClick={(e: React.MouseEvent) => {
             e.stopPropagation();
             chip.onRemove?.();
           }}
@@ -71,16 +82,23 @@ export function FilterSearchField({
             label={chip.label}
             size="sm"
           />
-          <span className="min-w-0 truncate">{chip.label}</span>
-          <span
+          <Text component="span" variant="meta" weight="medium" truncate minWidthZero mb="none">
+            {chip.label}
+          </Text>
+          <Text
+            component="span"
+            variant="meta"
+            weight="medium"
+            opacity="muted"
+            ml="xs"
+            mb="none"
             aria-hidden
-            className="ml-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center text-[10px] leading-none text-[var(--color-muted)]"
           >
             ×
-          </span>
-        </button>
+          </Text>
+        </Stack>
       ))}
-      <input
+      <TextField
         ref={inputRef}
         type="search"
         value={value}
@@ -96,20 +114,29 @@ export function FilterSearchField({
         }}
         placeholder={chips.length ? undefined : placeholder}
         aria-label={ariaLabel ?? placeholder}
-        className="min-w-[6rem] flex-1 border-0 bg-transparent px-1 py-1 text-sm text-[var(--color-text)] outline-none placeholder:text-[var(--color-muted)]"
+        mb="none"
+        flex={1}
+        minWidth="sm"
+        border="none"
+        bg="transparent"
+        fontSize="sm"
       />
       {(chips.length > 0 || value) && onClearAll ? (
-        <button
+        <Button
           type="button"
-          className="shrink-0 px-1.5 py-0.5 text-xs text-[var(--color-muted)] hover:text-[var(--color-heading)]"
+          variant="text"
+          color="default"
           onClick={(e) => {
             e.stopPropagation();
             onClearAll();
           }}
+          fontSize="xs"
+          textTransform="normalCase"
+          sx={{ shrink: 0, px: "sm", py: "xs" }}
         >
           {clearAllLabel}
-        </button>
+        </Button>
       ) : null}
-    </div>
+    </Stack>
   );
 }

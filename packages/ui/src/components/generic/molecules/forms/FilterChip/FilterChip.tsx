@@ -1,8 +1,7 @@
 "use client";
 
-import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { useSlots } from "../../../../../types/useSlots.js";
-import { cn } from "../../../../../utils/cn.js";
+import { Text } from "../../../atoms/typography/Text/Text.js";
 import type { FilterChipProps } from "./FilterChip.type.js";
 import { filterChipStyles } from "./FilterChip.styles.js";
 
@@ -13,44 +12,56 @@ export function FilterChip({
   selected = false,
   count,
   href,
+  Link: LinkComponent = "a",
   onClick,
   children,
-  className,
   disabled,
   slots,
   slotProps,
 }: FilterChipProps) {
-  const { Link } = useUi();
   const slot = useSlots(filterChipStyles, {
     slots,
     slotProps,
-    className: cn(
-      selected
-        ? "border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)]"
-        : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-heading)] hover:border-[var(--color-primary)]",
-      disabled ? "opacity-50 pointer-events-none" : null,
-      className,
-    ),
+    sx: disabled ? { opacity: "muted" } : undefined,
+    extras: {
+      root: {
+        border: "default",
+        bg: "surface",
+        style: selected
+          ? {
+              borderColor: "var(--color-primary)",
+              backgroundColor: "color-mix(in srgb, var(--color-primary) 10%, transparent)",
+              color: "var(--color-primary)",
+            }
+          : undefined,
+      },
+    },
   });
 
   const content = (
     <>
       <span>{children}</span>
       {count != null ? (
-        <span className="opacity-60 tabular-nums">({count})</span>
+        <Text component="span" variant="meta" mb="none" sx={{ opacity: "muted" }}>
+          ({count})
+        </Text>
       ) : null}
     </>
   );
 
   if (href) {
+    const Link = LinkComponent;
     return (
-      <Link
-        href={href}
-        aria-pressed={selected}
-        className={slot.root.props.className}
-        onClick={onClick}
-      >
-        {content}
+      <Link href={href} aria-pressed={selected} onClick={onClick}>
+        <slot.root.Component
+          {...slot.root.props}
+          component="span"
+          type={undefined}
+          aria-pressed={undefined}
+          disabled={undefined}
+        >
+          {content}
+        </slot.root.Component>
       </Link>
     );
   }

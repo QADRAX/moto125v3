@@ -20,17 +20,18 @@ export const Text = React.forwardRef(function Text(
 ) {
   const {
     component,
-    className,
     sx,
     variant = "body",
     tone,
     weight,
+    textTransform,
     mt,
     mb,
     my,
     ml,
     mr,
     px,
+    py,
     pt,
     pb,
     opacity,
@@ -39,6 +40,13 @@ export const Text = React.forwardRef(function Text(
     lineClamp,
     leading,
     textAlign,
+    truncate,
+    maxWidth,
+    grow,
+    shrink,
+    minWidthZero,
+    display,
+    visibleFrom,
     href,
     underline,
     textUnderline,
@@ -60,6 +68,7 @@ export const Text = React.forwardRef(function Text(
         rel={rel}
         className={cn(
           weight ? textWeightVariants({ weight }) : null,
+          minWidthZero && "min-w-0",
           sxToClassName({
             mt,
             mb,
@@ -67,6 +76,7 @@ export const Text = React.forwardRef(function Text(
             ml,
             mr,
             px,
+            py,
             pt,
             pb,
             opacity,
@@ -75,9 +85,15 @@ export const Text = React.forwardRef(function Text(
             lineClamp,
             leading,
             textAlign,
+            truncate,
+            maxWidth,
+            grow,
+            shrink,
+            display,
+            visibleFrom,
+            textTransform,
             ...sx,
           }),
-          className,
         )}
         {...(rest as object)}
       >
@@ -98,6 +114,7 @@ export const Text = React.forwardRef(function Text(
         textUnderline
           ? anchorVariants({ underline: textUnderline })
           : null,
+        minWidthZero && "min-w-0",
         sxToClassName({
           mt,
           mb,
@@ -105,6 +122,7 @@ export const Text = React.forwardRef(function Text(
           ml,
           mr,
           px,
+          py,
           pt,
           pb,
           opacity,
@@ -113,9 +131,15 @@ export const Text = React.forwardRef(function Text(
           lineClamp,
           leading,
           textAlign,
+          truncate,
+          maxWidth,
+          grow,
+          shrink,
+          display,
+          visibleFrom,
+          textTransform,
           ...sx,
         }),
-        className,
       )}
       {...rest}
     >

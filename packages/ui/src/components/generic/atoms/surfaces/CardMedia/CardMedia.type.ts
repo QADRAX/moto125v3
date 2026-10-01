@@ -7,7 +7,6 @@ import type { LayoutSx } from "../../../../../sx/types/layout.js";
 /** Props for the media slot (image, video) at the top of a card. */
 export type CardMediaOwnProps = {
   /** Additional CSS class names on the media wrapper. */
-  className?: string;
   /** Theme-aware layout and color overrides. */
   sx?: Sx;
   bg?: ColorSx["bg"];

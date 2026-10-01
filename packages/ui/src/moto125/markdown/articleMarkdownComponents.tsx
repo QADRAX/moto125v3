@@ -4,7 +4,8 @@ import { ZoomableImage } from "../../components/generic/molecules/media/Zoomable
 import { Text } from "../../components/generic/atoms/typography/Text/Text.js";
 import { mediaUrl } from "../../utils/mediaUrl.js";
 import { createMarkdownComponents } from "../../utils/createMarkdownComponents.js";
-import { defaultMarkdownComponents } from "../../components/generic/molecules/content/DefaultMarkdownComponents/defaultMarkdownComponents.js";
+import { createDefaultMarkdownComponents } from "../../components/generic/molecules/content/DefaultMarkdownComponents/defaultMarkdownComponents.js";
+import { esMessages } from "../../messages/es.js";
 
 function isZoomableImageElement(
   node: React.ReactNode,
@@ -18,12 +19,20 @@ function isZoomableImageElement(
  * `priority` loads every body image immediately (no IntersectionObserver gate).
  */
 export const articleMarkdownComponents: Components = createMarkdownComponents(
-  defaultMarkdownComponents,
+  createDefaultMarkdownComponents(),
   {
     img: ({ src, alt }) => {
       const url = src ? mediaUrl(String(src)) : null;
       if (!url) return null;
-      return <ZoomableImage src={url} alt={alt ?? ""} priority />;
+      return (
+        <ZoomableImage
+          src={url}
+          alt={alt ?? ""}
+          priority
+          zoomDialogAria={esMessages.media.zoomDialogAria}
+          zoomCloseAria={esMessages.media.zoomCloseAria}
+        />
+      );
     },
     p: ({ children, ...props }) => {
       const kids = React.Children.toArray(children).filter(

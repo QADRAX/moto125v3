@@ -3,12 +3,9 @@
 import * as React from "react";
 import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
-import {
-  MEDIA_PRELOAD_ROOT_MARGIN,
-  MEDIA_REVEAL_MIN_MS,
-  getMediaRevealStyle,
-  prepareMediaReveal,
-} from "../../../../../utils/mediaReveal.js";
+import { MEDIA_REVEAL_MIN_MS } from "../../../../../utils/mediaReveal.js";
+import { useMediaInView } from "../../../../../hooks/useMediaInView.js";
+import { useMediaReveal } from "../../../../../hooks/useMediaReveal.js";
 import { imageVariants } from "./Image.variants.js";
 import type { ImageProps } from "./Image.type.js";
 
@@ -23,7 +20,7 @@ function assignRef<T>(ref: React.Ref<T> | undefined, value: T | null) {
 
 /**
  * Responsive image with object-fit / aspect helpers.
- * Reveal uses inline opacity + transition (not CSS classes) so it always animates.
+ * Reveal/IO live in hooks — this atom paints.
  */
 export const Image = React.forwardRef(function Image(
   props: ImageProps,
@@ -31,7 +28,6 @@ export const Image = React.forwardRef(function Image(
 ) {
   const {
     component: Component = "img",
-    className,
     sx,
     alt = "",
     fit,
@@ -55,83 +51,35 @@ export const Image = React.forwardRef(function Image(
 
   const isImg = Component === "img" || Component === undefined;
   const shouldReveal = Boolean(reveal && isImg);
-  const [inRange, setInRange] = React.useState(!shouldReveal);
-  const [revealed, setRevealed] = React.useState(!shouldReveal);
-  const localRef = React.useRef<HTMLImageElement | null>(null);
-  const cancelRevealRef = React.useRef<(() => void) | null>(null);
-  const startedAtRef = React.useRef(0);
 
-  const beginReveal = React.useCallback(
-    (img: HTMLImageElement) => {
-      if (!img.naturalWidth) return;
-      cancelRevealRef.current?.();
-      cancelRevealRef.current = prepareMediaReveal(
-        img,
-        () => setRevealed(true),
-        {
-          minMs: revealMinMs,
-          startedAt: startedAtRef.current || performance.now(),
-        },
-      );
-    },
-    [revealMinMs],
-  );
+  const {
+    ref: localRef,
+    inRange,
+    enteredAtRef,
+  } = useMediaInView<HTMLImageElement>({
+    enabled: shouldReveal,
+    resetKey: src,
+  });
 
-  React.useEffect(() => {
-    if (!shouldReveal) {
-      setInRange(true);
-      setRevealed(true);
-      return;
-    }
-    setInRange(false);
-    setRevealed(false);
-    startedAtRef.current = 0;
-    cancelRevealRef.current?.();
-    cancelRevealRef.current = null;
-  }, [src, shouldReveal]);
-
-  React.useEffect(() => {
-    if (!shouldReveal) return;
-    const el = localRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      startedAtRef.current = performance.now();
-      setInRange(true);
-      return;
-    }
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          startedAtRef.current = performance.now();
-          setInRange(true);
-          io.disconnect();
-        }
-      },
-      { root: null, rootMargin: MEDIA_PRELOAD_ROOT_MARGIN, threshold: 0 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [src, shouldReveal]);
+  const { revealStyle, beginReveal } = useMediaReveal({
+    enabled: shouldReveal,
+    resetKey: src,
+    minMs: revealMinMs,
+    startedAtRef: enteredAtRef,
+  });
 
   React.useEffect(() => {
     if (!shouldReveal || !inRange) return;
     const img = localRef.current;
     if (img?.complete) beginReveal(img);
-  }, [src, shouldReveal, inRange, beginReveal]);
-
-  React.useEffect(
-    () => () => {
-      cancelRevealRef.current?.();
-    },
-    [],
-  );
+  }, [src, shouldReveal, inRange, beginReveal, localRef]);
 
   const setRefs = React.useCallback(
     (node: Element | null) => {
       localRef.current = node as HTMLImageElement | null;
       assignRef(ref, node);
     },
-    [ref],
+    [ref, localRef],
   );
 
   const handleLoad = React.useCallback(
@@ -143,7 +91,6 @@ export const Image = React.forwardRef(function Image(
   );
 
   const activeSrc = shouldReveal ? (inRange ? src : undefined) : src;
-  const revealStyle = shouldReveal ? getMediaRevealStyle(revealed) : undefined;
 
   return (
     <Component
@@ -166,7 +113,6 @@ export const Image = React.forwardRef(function Image(
           display,
           ...sx,
         }),
-        className,
       )}
       {...rest}
       style={{ ...style, ...revealStyle }}

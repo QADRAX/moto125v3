@@ -5,12 +5,18 @@ export const anchorVariants = cva("transition-colors", {
     variant: {
       default: "hover-primary focus-primary",
       inherit: "no-underline",
+      breadcrumbCrumb:
+        "shrink-0 whitespace-nowrap no-underline text-inherit transition-opacity hover:opacity-70",
       navItem:
         "px-4 py-1 no-underline text-inherit leading-none hover:bg-black/5",
       menuItem:
         "block px-4 py-2 no-underline text-inherit transition-colors hover:bg-black/5",
       taxonomyCard:
         "group relative block w-full overflow-hidden rounded-2xl shadow-[var(--shadow-sm)] no-underline text-inherit focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]",
+      catalogPagination:
+        "inline-flex min-w-9 items-center justify-center px-2.5 py-2 font-heading text-xs font-bold uppercase tracking-[var(--tracking-wide-1)] text-[var(--color-heading)] opacity-70 transition-opacity hover:opacity-100 hover:text-[var(--color-primary)]",
+      catalogPaginationCurrent:
+        "inline-flex min-w-9 items-center justify-center px-2.5 py-2 font-heading text-xs font-bold uppercase tracking-[var(--tracking-wide-1)] text-[var(--color-primary)] opacity-100",
     },
     underline: {
       none: "no-underline",

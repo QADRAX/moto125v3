@@ -9,7 +9,6 @@ export type AutoFillGridOwnProps = {
   min?: NonNullable<Sx["gridAutoFill"]>;
   gap?: Sx["gap"];
   mt?: NonNullable<Sx["mt"]>;
-  className?: string;
   sx?: Sx;
 };
 

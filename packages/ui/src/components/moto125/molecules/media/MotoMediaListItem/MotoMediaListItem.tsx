@@ -62,11 +62,16 @@ export function MotoMediaListItem({ moto, hrefQuery }: MotoMediaListItemProps) {
             grow
             minWidthZero
           >
-            <Heading level={3} appearance="card" lineClamp={2} className="min-w-0">
+            <Heading level={3} appearance="card" lineClamp={2} minWidthZero>
               <Text component="span" textUnderline="hover">
-                <span className="font-semibold">{brandModel || model}</span>
+                <Text component="span" weight="semibold" mb="none">
+                  {brandModel || model}
+                </Text>
                 {year != null ? (
-                  <span className="font-normal"> {year}</span>
+                  <Text component="span" weight="normal" mb="none">
+                    {" "}
+                    {year}
+                  </Text>
                 ) : null}
               </Text>
             </Heading>

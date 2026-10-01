@@ -1,4 +1,8 @@
 import { cn } from "../../../../../utils/cn.js";
+import {
+  mediaThumbImageVariants,
+  mediaThumbVariants,
+} from "./MediaThumb.variants.js";
 import type { MediaThumbProps } from "./MediaThumb.type.js";
 
 /** Square moto photo (cover). */
@@ -29,7 +33,6 @@ export function MediaThumb({
   variant = "photo",
   rounded = true,
   loading = "lazy",
-  className,
 }: MediaThumbProps) {
   const dims =
     variant === "logo"
@@ -38,8 +41,7 @@ export function MediaThumb({
         ? COVER_PX[size]
         : { w: PHOTO_PX[size], h: PHOTO_PX[size] };
 
-  const fitClass = variant === "logo" ? "object-contain" : "object-cover";
-  const roundedClass = rounded ? "rounded-md" : "rounded-none";
+  const fit = variant === "logo" ? "contain" : "cover";
   const boxStyle = {
     width: dims.w,
     height: dims.h,
@@ -52,10 +54,11 @@ export function MediaThumb({
       <span
         aria-hidden
         className={cn(
-          variant === "logo" ? "bg-transparent" : "ui-media-skeleton block",
-          roundedClass,
-          "shrink-0 overflow-hidden",
-          className,
+          mediaThumbVariants({
+            variant,
+            rounded,
+            skeleton: variant !== "logo",
+          }),
         )}
         style={boxStyle}
       />
@@ -64,12 +67,7 @@ export function MediaThumb({
 
   return (
     <span
-      className={cn(
-        variant === "logo" ? "bg-transparent" : "bg-[var(--color-surface-2)]",
-        roundedClass,
-        "relative block shrink-0 overflow-hidden",
-        className,
-      )}
+      className={cn(mediaThumbVariants({ variant, rounded, skeleton: false }))}
       style={boxStyle}
     >
       <img
@@ -79,10 +77,7 @@ export function MediaThumb({
         height={dims.h}
         loading={loading}
         decoding="async"
-        className={cn(
-          "absolute inset-0 block h-full w-full max-w-none",
-          fitClass,
-        )}
+        className={cn(mediaThumbImageVariants({ fit }))}
         draggable={false}
       />
     </span>

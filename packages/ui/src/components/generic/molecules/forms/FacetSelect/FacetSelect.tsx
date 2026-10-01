@@ -1,4 +1,7 @@
 import type * as React from "react";
+import { Stack } from "../../../atoms/layout/Stack/Stack.js";
+import { Text } from "../../../atoms/typography/Text/Text.js";
+import { Box } from "../../../atoms/layout/Box/Box.js";
 import type { FacetOption } from "../../../../../utils/catalog/types.js";
 
 export type FacetSelectProps = {
@@ -8,7 +11,6 @@ export type FacetSelectProps = {
   value?: string;
   /** Placeholder / “all” option label. */
   allLabel?: string;
-  className?: string;
   /** When provided with form GET, native submit works; else onChange. */
   onChange?: (value: string) => void;
 };
@@ -20,18 +22,24 @@ export function FacetSelect({
   options,
   value = "",
   allLabel = "Todas",
-  className,
   onChange,
 }: FacetSelectProps) {
   return (
-    <label className={className ?? "inline-flex flex-col gap-1 text-xs"}>
-      <span className="font-medium uppercase tracking-wide text-[var(--color-muted)]">
+    <Stack component="label" gap="xs" display="inlineFlex">
+      <Text component="span" variant="overline" weight="medium">
         {label}
-      </span>
-      <select
+      </Text>
+      <Box
+        component="select"
         name={name}
         value={value}
-        className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-1.5 text-sm text-[var(--color-heading)]"
+        rounded="md"
+        border="default"
+        bg="surface"
+        px="sm"
+        py="xs"
+        color="heading"
+        fontSize="sm"
         onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
           onChange?.(e.target.value)
         }
@@ -42,7 +50,7 @@ export function FacetSelect({
             {o.label} ({o.count})
           </option>
         ))}
-      </select>
-    </label>
+      </Box>
+    </Stack>
   );
 }

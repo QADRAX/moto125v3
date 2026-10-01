@@ -33,7 +33,6 @@ export type ImageOwnProps = {
    */
   revealMinMs?: number;
   /** Additional CSS class names on the root element. */
-  className?: string;
   /** Theme-aware layout and color overrides. */
   sx?: Sx;
   /** Image URL (required). */

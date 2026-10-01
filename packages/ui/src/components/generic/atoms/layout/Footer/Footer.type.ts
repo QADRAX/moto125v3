@@ -6,7 +6,6 @@ export type FooterOwnProps = {
   children: React.ReactNode;
   /** Visual preset for footer chrome. */
   variant?: FooterVariantProps["variant"];
-  className?: string;
   mt?: SpaceScale;
   mb?: SpaceScale;
   pt?: SpaceScale;

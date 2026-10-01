@@ -1,16 +1,17 @@
 "use client";
 
 import * as React from "react";
-import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { Form } from "../../../atoms/layout/Form/Form.js";
 import { Stack } from "../../../atoms/layout/Stack/Stack.js";
 import { Box } from "../../../atoms/layout/Box/Box.js";
 import { Text } from "../../../atoms/typography/Text/Text.js";
 import { TextField } from "../../../atoms/forms/TextField/TextField.js";
 import { Button } from "../../../atoms/actions/Button/Button.js";
+import { Anchor } from "../../../atoms/actions/Anchor/Anchor.js";
 import { ActiveFilterToggle } from "../ActiveFilterToggle/ActiveFilterToggle.js";
 import { ActiveFilterChips } from "../ActiveFilterChips/ActiveFilterChips.js";
 import type { ActiveFilterChipItem } from "../ActiveFilterChips/ActiveFilterChips.js";
+import type { UiLinkComponent } from "../../../../../types/link.js";
 
 export type CatalogFilterBarProps = {
   /** Form GET action (pathname). Ignored in interactive mode. */
@@ -38,7 +39,8 @@ export type CatalogFilterBarProps = {
   clearLabel?: string;
   resultSummary?: string;
   children?: React.ReactNode;
-  className?: string;
+  /** Host link for toggle href mode. Defaults to `"a"`. */
+  Link?: UiLinkComponent | "a";
 };
 
 /**
@@ -63,9 +65,9 @@ export function CatalogFilterBar({
   clearLabel,
   resultSummary,
   children,
-  className,
+  Link: LinkComponent = "a",
 }: CatalogFilterBarProps) {
-  const { Link } = useUi();
+  const Link = LinkComponent;
   const interactive = Boolean(onSearchSubmit || onSearchValueChange);
   const [draft, setDraft] = React.useState(searchDefaultValue);
 
@@ -83,7 +85,6 @@ export function CatalogFilterBar({
 
   return (
     <Box
-      className={className}
       mb="lg"
       position="sticky"
       border="default"
@@ -134,15 +135,23 @@ export function CatalogFilterBar({
                   label={activeToggle.label}
                 />
               ) : activeToggle.href ? (
-                <Link href={activeToggle.href} className="shrink-0 no-underline">
-                  <span className="pointer-events-none inline-flex">
+                <Anchor
+                  component={Link}
+                  href={activeToggle.href}
+                  variant="inherit"
+                  underline="none"
+                  shrink={0}
+                  display="inlineFlex"
+                  sx={{ pointerEvents: "auto" }}
+                >
+                  <Stack sx={{ display: "inlineFlex", pointerEvents: "none" }}>
                     <ActiveFilterToggle
                       checked={activeToggle.checked}
                       onChange={() => undefined}
                       label={activeToggle.label}
                     />
-                  </span>
-                </Link>
+                  </Stack>
+                </Anchor>
               ) : null
             ) : null}
           </Stack>
@@ -156,6 +165,7 @@ export function CatalogFilterBar({
             clearHref={clearHref}
             onClear={onClear}
             clearLabel={clearLabel}
+            Link={Link}
           />
         ) : null}
 

@@ -4,7 +4,6 @@ import type { IconProps } from "./Icon.type.js";
 /** Combustion engine (piston) silhouette. */
 export function PowertrainCombustionIcon({
   size = 20,
-  className,
   ...props
 }: IconProps) {
   return (
@@ -14,7 +13,6 @@ export function PowertrainCombustionIcon({
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
-      className={className}
       {...props}
     >
       <path
@@ -31,7 +29,6 @@ export function PowertrainCombustionIcon({
 /** Electric motor / bolt mark. */
 export function PowertrainElectricIcon({
   size = 20,
-  className,
   ...props
 }: IconProps) {
   return (
@@ -41,7 +38,6 @@ export function PowertrainElectricIcon({
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
-      className={className}
       {...props}
     >
       <path
@@ -55,7 +51,6 @@ export function PowertrainElectricIcon({
 /** Hybrid: leaf + bolt combo. */
 export function PowertrainHybridIcon({
   size = 20,
-  className,
   ...props
 }: IconProps) {
   return (
@@ -65,7 +60,6 @@ export function PowertrainHybridIcon({
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
-      className={className}
       {...props}
     >
       <path
@@ -109,14 +103,13 @@ export function powertrainEuroBadge(value: string): string | undefined {
 export function PowertrainIcon({
   kind,
   size = 20,
-  className,
   ...props
 }: IconProps & { kind: PowertrainIconKind }) {
   if (kind === "electric") {
-    return <PowertrainElectricIcon size={size} className={className} {...props} />;
+    return <PowertrainElectricIcon size={size} {...props} />;
   }
   if (kind === "hybrid") {
-    return <PowertrainHybridIcon size={size} className={className} {...props} />;
+    return <PowertrainHybridIcon size={size} {...props} />;
   }
-  return <PowertrainCombustionIcon size={size} className={className} {...props} />;
+  return <PowertrainCombustionIcon size={size} {...props} />;
 }

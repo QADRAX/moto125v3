@@ -6,12 +6,11 @@ import type { NavProps } from "./Nav.type.js";
 export function Nav({
   children,
   variant = "default",
-  className,
   "aria-label": ariaLabel,
 }: NavProps) {
   return (
     <nav
-      className={cn(navVariants({ variant }), className)}
+      className={cn(navVariants({ variant }))}
       aria-label={ariaLabel}
     >
       {children}

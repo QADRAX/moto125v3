@@ -4,7 +4,6 @@ import type { SpaceScale } from "../../../../../sx/types/space.js";
 import type { Sx } from "../../../../../utils/sx.js";
 
 export type ListOwnProps = {
-  className?: string;
   sx?: Sx;
   /** Spacing between items (applied via flex gap). */
   gap?: SpaceScale;

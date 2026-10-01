@@ -18,6 +18,9 @@ export const textVariants = cva("", {
       brandWordmarkBar: "text-lg font-heading text-[var(--color-heading)]",
       brandWordmarkCompact:
         "text-base font-heading text-[var(--color-heading)]",
+      micro: `${typeScale({ scale: "micro" })} ${typeColor({ color: "heading" })}`,
+      breadcrumbNav:
+        "font-heading text-[length:clamp(0.7rem,2.6vw+0.45rem,1.125rem)] font-bold uppercase leading-none tracking-[var(--tracking-wide-1)] text-[var(--color-heading)]",
     },
   },
   defaultVariants: {

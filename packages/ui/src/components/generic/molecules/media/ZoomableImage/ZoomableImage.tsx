@@ -1,9 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { useSlots } from "../../../../../types/useSlots.js";
-import { cn } from "../../../../../utils/cn.js";
 import { useMediaBoxReveal } from "../../../../../utils/useMediaBoxReveal.js";
 import type { ZoomableImageProps } from "./ZoomableImage.type.js";
 import { zoomableImageStyles } from "./ZoomableImage.styles.js";
@@ -16,13 +14,13 @@ import { zoomableImageStyles } from "./ZoomableImage.styles.js";
 export function ZoomableImage({
   src,
   alt = "",
-  className,
   onZoom,
   priority = false,
+  zoomDialogAria = "Zoomed image",
+  zoomCloseAria = "Close",
   slots,
   slotProps,
 }: ZoomableImageProps) {
-  const m = useUiMessages();
   const [open, setOpen] = React.useState(false);
   const hostRef = React.useRef<HTMLElement | null>(null);
 
@@ -60,7 +58,7 @@ export function ZoomableImage({
       overlay: {
         open,
         onClose: closeLightbox,
-        "aria-label": m.media.zoomDialogAria,
+        "aria-label": zoomDialogAria,
       },
       figure: {
         caption: alt || undefined,
@@ -69,7 +67,7 @@ export function ZoomableImage({
       lightboxImage: { src, alt, reveal: false },
       closeButton: {
         onClick: closeLightbox,
-        "aria-label": m.media.zoomCloseAria,
+        "aria-label": zoomCloseAria,
       },
     },
   });
@@ -81,10 +79,7 @@ export function ZoomableImage({
         <span
           role="button"
           tabIndex={0}
-          className={cn(
-            "ui-media-box relative mx-auto my-4 block cursor-zoom-in overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-white/70",
-            className,
-          )}
+          className="ui-media-box relative mx-auto my-4 block cursor-zoom-in overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-white/70"
           style={frameStyle}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {

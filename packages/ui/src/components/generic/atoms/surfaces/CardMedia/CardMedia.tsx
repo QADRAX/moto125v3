@@ -6,7 +6,6 @@ import type { CardMediaProps } from "./CardMedia.type.js";
 /** Top media slot wrapper for images or video in a card. */
 export function CardMedia({
   component: Component = "div",
-  className,
   sx,
   bg,
   aspectRatio,
@@ -28,7 +27,6 @@ export function CardMedia({
         }),
         "isolate",
         skeleton && "ui-media-skeleton",
-        className,
       )}
       {...rest}
     >

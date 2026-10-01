@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
 import {
-  menuPanelSurfaceClassName,
+  menuPanelSurfaceStyles,
   menuPanelVariants,
 } from "./MenuPanel.variants.js";
 import type { MenuPanelProps } from "./MenuPanel.type.js";
@@ -12,7 +12,6 @@ import type { MenuPanelProps } from "./MenuPanel.type.js";
 /** Dropdown panel positioned under a menu trigger. */
 export function MenuPanel({
   component: Component = "div",
-  className,
   sx,
   open = false,
   children,
@@ -21,10 +20,10 @@ export function MenuPanel({
   return (
     <Component
       tabIndex={-1}
-      className={cn(menuPanelVariants({ open }), className)}
+      className={cn(menuPanelVariants({ open }))}
       {...rest}
     >
-      <div className={cn(menuPanelSurfaceClassName, sxToClassName(sx))}>
+      <div className={cn(menuPanelSurfaceStyles, sxToClassName(sx))}>
         {children}
       </div>
     </Component>

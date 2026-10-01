@@ -4,7 +4,7 @@ import * as React from "react";
 import type { Moto } from "@moto125/domain-types";
 import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { CatalogBrowseLayout } from "../../../../generic/molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.js";
+import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
 import { TaxonomyCard } from "../../../molecules/motos/TaxonomyCard/TaxonomyCard.js";
 import { TaxonomyNavFilterBar } from "../../../molecules/catalog/TaxonomyNavFilterBar/TaxonomyNavFilterBar.js";
 import {

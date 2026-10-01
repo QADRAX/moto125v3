@@ -10,10 +10,10 @@ export const IconButton = React.forwardRef(function IconButton(
   ref: React.Ref<Element>,
 ) {
   const {
-    className,
     sx,
     variant = "standard",
     size = "medium",
+    active = false,
     focusRing = "dark",
     children,
     ...rest
@@ -24,7 +24,7 @@ export const IconButton = React.forwardRef(function IconButton(
       ref={ref as never}
       focusRing={focusRing}
       sx={sx}
-      className={cn(iconButtonVariants({ variant, size }), className)}
+      className={cn(iconButtonVariants({ variant, size, active }))}
       {...rest}
     >
       {children}

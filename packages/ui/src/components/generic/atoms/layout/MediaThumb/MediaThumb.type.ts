@@ -12,7 +12,6 @@ export type MediaThumbOwnProps = {
   variant?: MediaThumbVariant;
   rounded?: boolean;
   loading?: "lazy" | "eager";
-  className?: string;
 };
 
 export type MediaThumbProps = MediaThumbOwnProps;

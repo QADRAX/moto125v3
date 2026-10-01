@@ -7,8 +7,7 @@ import type { ZoomableImageSlotMap } from "./ZoomableImage.styles.js";
  */
 export type ZoomableImageOwnProps = {
   src: string;
-  alt?: string;
-  className?: string;
+  alt?: string;
   sx?: Sx;
   /**
    * Load immediately (skip IntersectionObserver preload gate).
@@ -17,6 +16,10 @@ export type ZoomableImageOwnProps = {
   priority?: boolean;
   /** Invoked when the user requests zoom; host app opens overlay. */
   onZoom?: (payload: { src: string; alt: string }) => void;
+  /** Lightbox dialog aria-label. */
+  zoomDialogAria?: string;
+  /** Close button aria-label. */
+  zoomCloseAria?: string;
 };
 
 export type ZoomableImageProps = ZoomableImageOwnProps &

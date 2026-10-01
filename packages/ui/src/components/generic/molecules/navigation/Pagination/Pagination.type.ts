@@ -31,6 +31,13 @@ export function hrefFromPaginationSpec(
   });
 }
 
+/** Chrome copy for pagination (pass from moto125 / host; no Context in generic). */
+export type PaginationLabels = {
+  ariaLabel?: string;
+  previous?: string;
+  next?: string;
+};
+
 /** Props for {@link Pagination}. */
 export type PaginationOwnProps = {
   page: number;
@@ -44,7 +51,8 @@ export type PaginationOwnProps = {
   hrefSpec?: PaginationHrefSpec;
   /** Articles-style fallback: page 1 = baseHref, else `${baseHref}/p/${n}`. */
   baseHref?: string;
-  className?: string;
+  /** i18n strings — defaults are neutral English. */
+  labels?: PaginationLabels;
   sx?: Sx;
 };
 

@@ -10,7 +10,6 @@ import type { FooterProps } from "./Footer.type.js";
 export function Footer({
   children,
   variant = "site",
-  className,
   mt,
   mb,
   pt,
@@ -21,7 +20,6 @@ export function Footer({
       className={cn(
         footerVariants({ variant }),
         sxToClassName({ mt, mb, pt, pb }),
-        className,
       )}
     >
       {children}

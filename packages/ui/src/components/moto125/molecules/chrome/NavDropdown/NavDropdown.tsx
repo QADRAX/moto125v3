@@ -58,7 +58,7 @@ export function NavDropdown({ label, items }: NavDropdownProps) {
           <MenuList>
             {items.length > 0 ? (
               items.map((link) => (
-                <ListItem key={link.key} sx={{ width: "full" }}>
+                <ListItem key={link.key} width="full">
                   <MenuItem href={link.href}>{link.label}</MenuItem>
                 </ListItem>
               ))

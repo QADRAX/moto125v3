@@ -2,7 +2,7 @@
 
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { formatMessage } from "../../../../../messages/merge.js";
-import { CatalogBrowseLayout } from "../../../../generic/molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.js";
+import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
 import { MotoPageHeader } from "../../../molecules/moto/MotoPageHeader/MotoPageHeader.js";
 import { MotoFichaTecnicaBlock } from "../../../molecules/moto/MotoFichaTecnicaBlock/MotoFichaTecnicaBlock.js";
 import { MotoImageGallery } from "../../../molecules/moto/MotoImageGallery/MotoImageGallery.js";

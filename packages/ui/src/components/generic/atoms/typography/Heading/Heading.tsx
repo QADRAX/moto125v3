@@ -1,6 +1,7 @@
 import * as React from "react";
 import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
+import { textColorOverride } from "../Text/Text.variants.js";
 import { headingVariants, levelToTag } from "./Heading.variants.js";
 import type { HeadingProps } from "./Heading.type.js";
 
@@ -11,13 +12,16 @@ export const Heading = React.forwardRef(function Heading(
 ) {
   const {
     component,
-    className,
     sx,
     level = 2,
     appearance = "default",
+    tone,
     mt,
     mb,
     lineClamp,
+    leading,
+    truncate,
+    minWidthZero,
     visibility,
     children,
     ...rest
@@ -42,8 +46,17 @@ export const Heading = React.forwardRef(function Heading(
           level: appearanceOwnsSize ? null : tagLevel,
           appearance,
         }),
-        sxToClassName({ mt, mb, lineClamp, visibility, ...sx }),
-        className,
+        tone ? textColorOverride({ color: tone }) : null,
+        minWidthZero && "min-w-0",
+        sxToClassName({
+          mt,
+          mb,
+          lineClamp,
+          leading,
+          truncate,
+          visibility,
+          ...sx,
+        }),
       )}
       {...rest}
     >

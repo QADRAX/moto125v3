@@ -6,7 +6,6 @@ import type { CardContentProps } from "./CardContent.type.js";
 /** Padded text block inside a card, optionally overlaid on media. */
 export function CardContent({
   component: Component = "div",
-  className,
   sx,
   overlay = false,
   p,
@@ -30,7 +29,6 @@ export function CardContent({
               }
             : { p: padding, flex: grow, textAlign, ...sx },
         ),
-        className,
       )}
       {...rest}
     >

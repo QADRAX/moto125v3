@@ -1,7 +1,8 @@
 import type * as React from "react";
 import type { DeepPartial, UiMessages } from "../../messages/types.js";
+import type { UiLinkProps } from "../../types/link.js";
 
-export type UiLinkProps = React.ComponentProps<"a"> & { href: string };
+export type { UiLinkProps } from "../../types/link.js";
 
 /** Host navigation for query-string updates (defaults to hard assign). */
 export type UiNavigate = (href: string) => void;

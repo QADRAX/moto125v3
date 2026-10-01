@@ -11,11 +11,11 @@ export const ButtonBase = React.forwardRef(function ButtonBase(
 ) {
   const {
     component: Component = "button",
-    className,
     sx,
     focusRing = "dark",
     disabled,
     type = "button",
+    className,
     children,
     ...rest
   } = props;

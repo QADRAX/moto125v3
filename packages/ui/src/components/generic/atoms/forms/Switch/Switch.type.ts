@@ -16,9 +16,9 @@ export type SwitchOwnProps = Omit<ControlOwnProps, "size"> & {
   "aria-label"?: string;
   /** Prevents interaction and dims the control. */
   disabled?: boolean;
-  /** Class names for inner parts (e.g. thumb). */
+  /** Reserved for future inner-part overrides. */
   slotProps?: {
-    thumb?: { className?: string };
+    thumb?: Record<string, never>;
   };
 };
 

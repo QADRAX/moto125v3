@@ -12,7 +12,8 @@ export type BreadcrumbItem = {
  */
 export type BreadcrumbsOwnProps = {
   items: BreadcrumbItem[];
-  className?: string;
+  /** Nav aria-label (pass from moto125). Default: "Breadcrumb". */
+  ariaLabel?: string;
 };
 
 export type BreadcrumbsProps = BreadcrumbsOwnProps &

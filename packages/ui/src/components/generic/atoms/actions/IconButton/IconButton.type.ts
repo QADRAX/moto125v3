@@ -12,6 +12,8 @@ export type IconButtonOwnProps = ButtonBaseOwnProps & {
   variant?: IconButtonVariantProps["variant"];
   /** Hit target and padding scale. */
   size?: IconButtonVariantProps["size"];
+  /** Emphasize as active/custom selection (primary tone). */
+  active?: boolean;
   /** @default "dark" */
   focusRing?: ButtonBaseOwnProps["focusRing"];
 };

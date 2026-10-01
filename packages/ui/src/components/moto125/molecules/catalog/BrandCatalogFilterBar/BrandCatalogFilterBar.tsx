@@ -13,16 +13,15 @@ import {
 } from "../../../../../utils/catalog/brandCatalog.js";
 import { legacyToPowertrain } from "../../../../../utils/catalog/powertrain.js";
 import { brandCatalogHref } from "../../../../../utils/catalog/searchParams.js";
-import { IconFacetMenu } from "../../../../generic/molecules/forms/IconFacetMenu/IconFacetMenu.js";
+import { IconFacetMenu } from "../IconFacetMenu/IconFacetMenu.js";
 import {
+  CatalogFilterClear,
   CatalogFilterField,
   CatalogFilterShell,
-  catalogFilterClearClass,
-  catalogFilterToggleClass,
+  CatalogFilterToggle,
 } from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { cn } from "../../../../../utils/cn.js";
 
 /** @deprecated `search` treated as facets (no text filter). */
 export type BrandCatalogFilterBarVariant = "full" | "search" | "facets";
@@ -32,7 +31,6 @@ export type BrandCatalogFilterBarProps = {
   facets: BrandFacetOptions;
   onQueryChange?: (query: BrandCatalogQuery) => void;
   pathname?: string;
-  className?: string;
   embedded?: boolean;
   variant?: BrandCatalogFilterBarVariant;
   /** Dropdown opens above (`top`) or below (`bottom`, default). */
@@ -52,7 +50,6 @@ export function BrandCatalogFilterBar({
   facets,
   onQueryChange,
   pathname = "",
-  className,
   embedded = false,
   variant = "full",
   menuPlacement = "bottom",
@@ -86,15 +83,11 @@ export function BrandCatalogFilterBar({
   };
 
   return (
-    <CatalogFilterShell
-      className={className}
-      embedded={embedded}
-      aria-label={m.catalog.filtersAria}
-    >
+    <CatalogFilterShell embedded={embedded} aria-label={m.catalog.filtersAria}>
       <Stack gap="sm">
         {facets.historicalOnlyCount > 0 || histOn ? (
-          <button
-            type="button"
+          <CatalogFilterToggle
+            active={histOn}
             title={m.catalog.showDiscontinued}
             aria-pressed={histOn}
             aria-label={m.catalog.showDiscontinued}
@@ -104,13 +97,9 @@ export function BrandCatalogFilterBar({
                 includeHistorical: !histOn,
               })
             }
-            className={cn(
-              catalogFilterToggleClass(histOn),
-              "w-full justify-center",
-            )}
           >
             {m.catalog.showDiscontinued}
-          </button>
+          </CatalogFilterToggle>
         ) : null}
 
         {facets.clases.length > 0 ? (
@@ -158,13 +147,9 @@ export function BrandCatalogFilterBar({
         ) : null}
 
         {hasActiveBrandFilters(query) ? (
-          <button
-            type="button"
-            onClick={navigateClear}
-            className={catalogFilterClearClass()}
-          >
+          <CatalogFilterClear type="button" onClick={navigateClear}>
             {m.catalog.clearFilters}
-          </button>
+          </CatalogFilterClear>
         ) : null}
 
         {variant === "full" && !embedded ? (

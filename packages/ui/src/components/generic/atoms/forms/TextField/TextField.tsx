@@ -10,14 +10,17 @@ import type { TextFieldProps } from "./TextField.type.js";
 export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
   function TextField(
     {
-      className,
       sx,
-      slotProps,
       endAdornment,
       adornment,
       mb,
       maxWidth,
       width,
+      flex,
+      minWidth,
+      border,
+      bg,
+      fontSize,
       ...rest
     },
     ref,
@@ -28,26 +31,21 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
       <Box
         mb={mb}
         maxWidth={maxWidth}
-        sx={{
-          position: "relative",
-          flex: 1,
-          ...(width ? { width } : { width: "full" }),
-        }}
-        className={cn(className)}
+        flex={flex ?? 1}
+        width={width ?? "full"}
+        sx={{ position: "relative" }}
       >
         <input
           ref={ref}
           className={cn(
             textFieldVariants({ adornment: hasEnd ? "end" : "none" }),
-            sxToClassName(sx),
-            slotProps?.input?.className,
+            sxToClassName({ minWidth, border, bg, fontSize, ...sx }),
           )}
           {...rest}
         />
         {endAdornment ? (
           <Stack
             component="span"
-            className={slotProps?.adornment?.className}
             align="center"
             sx={{
               pointerEvents: "none",

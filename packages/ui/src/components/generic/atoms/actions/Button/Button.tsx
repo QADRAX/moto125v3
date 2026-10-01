@@ -10,7 +10,6 @@ export const Button = React.forwardRef(function Button(
   ref: React.Ref<Element>,
 ) {
   const {
-    className,
     sx,
     variant,
     size,
@@ -20,6 +19,7 @@ export const Button = React.forwardRef(function Button(
     fontSize,
     fontWeight,
     textTransform,
+    rounded,
     children,
     ...rest
   } = props;
@@ -28,8 +28,8 @@ export const Button = React.forwardRef(function Button(
     <ButtonBase
       ref={ref as never}
       focusRing={focusRing}
-      sx={{ font, fontSize, fontWeight, textTransform, ...sx }}
-      className={cn(buttonVariants({ variant, size, color }), className)}
+      sx={{ font, fontSize, fontWeight, textTransform, rounded, ...sx }}
+      className={cn(buttonVariants({ variant, size, color }))}
       {...rest}
     >
       {children}

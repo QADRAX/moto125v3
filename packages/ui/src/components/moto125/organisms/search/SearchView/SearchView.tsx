@@ -10,7 +10,7 @@ import { TextField } from "../../../../generic/atoms/forms/TextField/TextField.j
 import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
 import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
 import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
-import { CatalogBrowseLayout } from "../../../../generic/molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.js";
+import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
 import { SearchResultRow } from "../../../molecules/search/SearchResultRow/SearchResultRow.js";
 import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
 import { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
@@ -101,7 +101,7 @@ export function SearchView({
               placeholder={m.catalog.searchPlaceholder}
               aria-label={m.search.title}
             />
-            <Button type="submit" variant="outlined" className="!rounded-none">
+            <Button type="submit" variant="outlined" rounded="none">
               {m.search.submit}
             </Button>
           </Stack>

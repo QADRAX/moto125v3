@@ -39,7 +39,6 @@ export function HeaderNav({
                 tone="inherit"
                 transition="colors"
                 display="inlineFlex"
-                sx={{ alignItems: "center" }}
               >
                 {item.label}
               </Anchor>

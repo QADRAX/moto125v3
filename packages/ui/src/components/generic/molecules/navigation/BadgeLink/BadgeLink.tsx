@@ -8,14 +8,12 @@ export function BadgeLink({
   children,
   variant,
   color,
-  className,
   slots,
   slotProps,
 }: BadgeLinkProps) {
   const slot = useSlots(badgeLinkStyles, {
     slots,
     slotProps,
-    extras: { link: { className } },
   });
 
   return (

@@ -20,7 +20,8 @@ export const menuPanelVariants = cva(
   },
 );
 
-export const menuPanelSurfaceClassName =
+/** Inner surface chrome — atom implementation detail (not exported). */
+export const menuPanelSurfaceStyles =
   "min-w-56 border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-md)] p-2";
 
 export type MenuPanelVariantProps = VariantProps<typeof menuPanelVariants>;

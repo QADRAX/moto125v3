@@ -10,7 +10,6 @@ import type { OverlayProps } from "./Overlay.type.js";
 /** Full-viewport scrim or backdrop portaled above page content. */
 export function Overlay({
   component: Component = "div",
-  className,
   sx,
   variant = "scrim",
   zIndex,
@@ -28,7 +27,6 @@ export function Overlay({
         className={cn(
           overlayVariants({ variant }),
           sxToClassName({ zIndex, ...sx }),
-          className,
         )}
         onClick={onClose}
         {...rest}

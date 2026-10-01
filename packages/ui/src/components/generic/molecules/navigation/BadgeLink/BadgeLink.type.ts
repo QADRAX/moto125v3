@@ -10,7 +10,6 @@ import type { BadgeLinkSlotMap } from "./BadgeLink.styles.js";
 export type BadgeLinkOwnProps = VariantProps<typeof badgeVariants> & {
   href: string;
   children: React.ReactNode;
-  className?: string;
 };
 
 export type BadgeLinkProps = BadgeLinkOwnProps &

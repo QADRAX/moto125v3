@@ -1,25 +1,23 @@
-import type * as React from "react";
-
-export type FilterChipGroupProps = {
-  label?: string;
-  children: React.ReactNode;
-  className?: string;
-};
+import { Box } from "../../../atoms/layout/Box/Box.js";
+import { Stack } from "../../../atoms/layout/Stack/Stack.js";
+import { Text } from "../../../atoms/typography/Text/Text.js";
+import type { FilterChipGroupProps } from "./FilterChipGroup.type.js";
 
 /** Labeled wrap row of filter chips. */
 export function FilterChipGroup({
   label,
   children,
-  className,
 }: FilterChipGroupProps) {
   return (
-    <div className={className}>
+    <Box>
       {label ? (
-        <div className="mb-1.5 text-xs font-medium uppercase tracking-wide text-[var(--color-muted)]">
+        <Text component="div" variant="overline" sx={{ mb: "xs" }} mb="none">
           {label}
-        </div>
+        </Text>
       ) : null}
-      <div className="flex flex-wrap gap-2">{children}</div>
-    </div>
+      <Stack direction="row" wrap gap="sm">
+        {children}
+      </Stack>
+    </Box>
   );
 }

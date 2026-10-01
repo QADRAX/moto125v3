@@ -4,6 +4,7 @@ import type { TypographyOwnProps } from "../../../../../types/typography.js";
 import type { SpaceScale } from "../../../../../sx/types/space.js";
 import type { LayoutSx } from "../../../../../sx/types/layout.js";
 import type { ColorSx } from "../../../../../sx/types/color.js";
+import type { TypographySx } from "../../../../../sx/types/typography.js";
 import type { TextVariantProps } from "./Text.variants.js";
 import type { AnchorVariantProps } from "../../actions/Anchor/Anchor.variants.js";
 
@@ -15,12 +16,14 @@ export type TextOwnProps = TypographyOwnProps & {
   tone?: TextVariantProps["color"];
   /** Font weight token (prefer over className utilities). */
   weight?: TextVariantProps["weight"];
+  textTransform?: TypographySx["textTransform"];
   mt?: SpaceScale;
   mb?: SpaceScale;
   my?: SpaceScale;
   ml?: SpaceScale;
   mr?: SpaceScale;
   px?: SpaceScale;
+  py?: SpaceScale;
   pt?: SpaceScale;
   pb?: SpaceScale;
   opacity?: ColorSx["opacity"];
@@ -29,6 +32,13 @@ export type TextOwnProps = TypographyOwnProps & {
   lineClamp?: LayoutSx["lineClamp"];
   leading?: "none" | "tight" | "relaxed";
   textAlign?: "left" | "center" | "right";
+  truncate?: boolean;
+  maxWidth?: LayoutSx["maxWidth"];
+  grow?: LayoutSx["grow"];
+  shrink?: LayoutSx["shrink"];
+  minWidthZero?: boolean;
+  display?: LayoutSx["display"];
+  visibleFrom?: LayoutSx["visibleFrom"];
   /** When set, renders as Anchor (MUI Typography+Link pattern). */
   href?: string;
   /** Underline pattern when `href` is set. */

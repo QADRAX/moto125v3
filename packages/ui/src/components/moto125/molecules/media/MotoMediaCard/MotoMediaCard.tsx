@@ -3,6 +3,7 @@
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Image } from "../../../../generic/atoms/media/Image/Image.js";
 import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
+import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { CardActionArea } from "../../../../generic/atoms/surfaces/CardActionArea/CardActionArea.js";
 import { CardMedia } from "../../../../generic/atoms/surfaces/CardMedia/CardMedia.js";
 import { CatalogCardShell } from "../../../atoms/CatalogCardShell/CatalogCardShell.js";
@@ -65,11 +66,18 @@ export function MotoMediaCard({ moto, hrefQuery }: MotoMediaCardProps) {
               level={4}
               appearance="cardLogoTitle"
               component="span"
-              className="truncate leading-none text-inherit"
+              truncate
+              leading="none"
+              tone="inherit"
             >
-              <span className="font-semibold">{brandModel || model}</span>
+              <Text component="span" weight="semibold" mb="none">
+                {brandModel || model}
+              </Text>
               {year != null ? (
-                <span className="font-normal"> {year}</span>
+                <Text component="span" weight="normal" mb="none">
+                  {" "}
+                  {year}
+                </Text>
               ) : null}
             </Heading>
           </CatalogCardTitleBar>

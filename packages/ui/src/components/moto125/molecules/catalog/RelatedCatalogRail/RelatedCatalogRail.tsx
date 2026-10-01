@@ -14,7 +14,6 @@ export type RelatedCatalogRailProps = {
   viewAllLabel?: string;
   /** Preserves catalog filters on moto cards. */
   hrefQuery?: Record<string, string>;
-  className?: string;
 };
 
 /** “More like this” moto grid with optional CTA to a filtered list. */
@@ -24,7 +23,6 @@ export function RelatedCatalogRail({
   viewAllHref,
   viewAllLabel,
   hrefQuery,
-  className,
 }: RelatedCatalogRailProps) {
   const m = useUiMessages();
   const { Link } = useUi();
@@ -34,7 +32,6 @@ export function RelatedCatalogRail({
     <Section
       title={title}
       mt="lg"
-      className={className}
       action={
         viewAllHref ? (
           <Button

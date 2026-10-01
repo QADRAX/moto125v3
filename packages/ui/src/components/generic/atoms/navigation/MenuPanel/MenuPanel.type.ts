@@ -8,7 +8,6 @@ export type MenuPanelOwnProps = {
   /** Visibility and pointer-events when the menu is open or closed. */
   open?: MenuPanelVariantProps["open"];
   /** Additional CSS class names on the panel. */
-  className?: string;
   /** Theme-aware layout overrides. */
   sx?: Sx;
 };

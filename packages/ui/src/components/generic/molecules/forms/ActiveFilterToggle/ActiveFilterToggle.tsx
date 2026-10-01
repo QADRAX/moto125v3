@@ -1,6 +1,5 @@
 "use client";
 
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { useSlots } from "../../../../../types/useSlots.js";
 import type { ActiveFilterToggleProps } from "./ActiveFilterToggle.type.js";
 import { activeFilterToggleStyles } from "./ActiveFilterToggle.styles.js";
@@ -11,18 +10,15 @@ import { activeFilterToggleStyles } from "./ActiveFilterToggle.styles.js";
 export function ActiveFilterToggle({
   checked,
   onChange,
-  label,
-  className,
+  label = "Filter",
   slots,
   slotProps,
 }: ActiveFilterToggleProps) {
-  const m = useUiMessages();
   const slot = useSlots(activeFilterToggleStyles, {
     slots,
     slotProps,
-    className,
     extras: {
-      label: { children: label ?? m.forms.activeFilterDefault },
+      label: { children: label },
     },
   });
 

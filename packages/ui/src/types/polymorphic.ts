@@ -5,7 +5,10 @@ export type PolymorphicProps<
   Own = object,
 > = Own & {
   component?: C;
-} & Omit<React.ComponentPropsWithRef<C>, keyof Own | "component">;
+} & Omit<
+  React.ComponentPropsWithRef<C>,
+  keyof Own | "component" | "className"
+>;
 
 export type OverrideProps<M extends React.ElementType, P = object> = P &
-  Omit<React.ComponentPropsWithRef<M>, keyof P>;
+  Omit<React.ComponentPropsWithRef<M>, keyof P | "className">;

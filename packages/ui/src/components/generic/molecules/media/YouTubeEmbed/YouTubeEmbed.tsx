@@ -1,7 +1,6 @@
 "use client";
 
 import { normalizeYouTube } from "../../../../../utils/normalizeYouTube.js";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { useSlots } from "../../../../../types/useSlots.js";
 import type { YouTubeEmbedProps } from "./YouTubeEmbed.type.js";
 import { youTubeEmbedStyles } from "./YouTubeEmbed.styles.js";
@@ -9,26 +8,23 @@ import { youTubeEmbedStyles } from "./YouTubeEmbed.styles.js";
 /** Responsive 16:9 YouTube iframe with optional nocookie embed and play callback. */
 export function YouTubeEmbed({
   src,
-  title,
-  className,
+  title = "YouTube video",
   privacyEnhanced = true,
   onPlayClick,
   slots,
   slotProps,
 }: YouTubeEmbedProps) {
-  const m = useUiMessages();
   const { embedUrl } = normalizeYouTube(src, { privacyEnhanced });
   if (!embedUrl) return null;
 
   const slot = useSlots(youTubeEmbedStyles, {
     slots,
     slotProps,
-    className,
     extras: {
       aspect: { onClick: () => onPlayClick?.({ src, embedUrl }) },
       iframe: {
         src: embedUrl,
-        title: title ?? m.media.youtubeEmbedTitle,
+        title,
       },
     },
   });

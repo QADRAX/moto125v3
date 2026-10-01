@@ -10,9 +10,9 @@ export const ListItem = React.forwardRef(function ListItem(
 ) {
   const {
     component: Component = "li",
-    className,
     sx,
     position,
+    width,
     textTransform,
     children,
     ...rest
@@ -22,8 +22,7 @@ export const ListItem = React.forwardRef(function ListItem(
     <Component
       ref={ref as never}
       className={cn(
-        sxToClassName({ position, textTransform, ...sx }),
-        className,
+        sxToClassName({ position, width, textTransform, ...sx }),
       )}
       {...rest}
     >

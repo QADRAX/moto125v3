@@ -7,8 +7,8 @@ describe("Pagination", () => {
     renderWithUi(
       <Pagination baseHref="/articulos" page={2} totalPages={5} />,
     );
-    expect(screen.getByLabelText("Paginación")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Anterior" })).toBeTruthy();
+    expect(screen.getByLabelText("Pagination")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Previous" })).toBeTruthy();
   });
 
   it("merges slotProps on root", () => {

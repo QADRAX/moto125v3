@@ -2,8 +2,10 @@
 
 import { FilterChip } from "../FilterChip/FilterChip.js";
 import { Stack } from "../../../atoms/layout/Stack/Stack.js";
-import { cn } from "../../../../../utils/cn.js";
-import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { Text } from "../../../atoms/typography/Text/Text.js";
+import { Anchor } from "../../../atoms/actions/Anchor/Anchor.js";
+import { Button } from "../../../atoms/actions/Button/Button.js";
+import type { UiLinkComponent } from "../../../../../types/link.js";
 
 export type ActiveFilterChipItem = {
   key: string;
@@ -24,7 +26,10 @@ export type ActiveFilterChipsProps = {
    * `plain` — text badges without box/radius (chrome strip).
    */
   variant?: "chip" | "plain";
-  className?: string;
+  /** Host link when hrefs are used. Defaults to `"a"`. */
+  Link?: UiLinkComponent | "a";
+  /** Aria prefix for remove actions. Default: "Remove". */
+  removeLabelPrefix?: string;
 };
 
 /** Removable chips summarizing applied filters. */
@@ -32,36 +37,38 @@ export function ActiveFilterChips({
   items,
   clearHref,
   onClear,
-  clearLabel = "Limpiar filtros",
+  clearLabel = "Clear filters",
   variant = "chip",
-  className,
+  Link: LinkComponent = "a",
+  removeLabelPrefix = "Remove",
 }: ActiveFilterChipsProps) {
-  const { Link } = useUi();
+  const Link = LinkComponent;
   if (!items.length) return null;
 
   if (variant === "plain") {
     return (
-      <div
-        className={cn(
-          "flex min-w-0 max-w-full flex-nowrap items-center gap-x-2 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden",
-          className,
-        )}
+      <Stack
+        direction="row"
+        align="center"
+        gap="sm"
+        minWidthZero
+        maxWidth="full"
+        nowrap
+        scrollbarNone
+        overflow="xAuto"
         data-active-filter-chips="plain"
       >
         {items.map((item) => {
-          const removeLabel = `Quitar ${item.label}`;
+          const removeLabel = `${removeLabelPrefix} ${item.label}`;
           const body = (
             <>
-              <span className="truncate">{item.label}</span>
-              <span aria-hidden className="opacity-50">
+              <Text component="span" variant="meta" weight="medium" truncate mb="none">
+                {item.label}
+              </Text>
+              <Text component="span" variant="meta" weight="medium" opacity="muted" mb="none" aria-hidden>
                 ×
-              </span>
+              </Text>
             </>
-          );
-          const classNamePlain = cn(
-            "inline-flex max-w-[9rem] shrink-0 items-center gap-0.5 text-xs font-medium",
-            "text-[var(--color-heading)] hover:text-[var(--color-primary)]",
-            "rounded-none border-0 bg-transparent p-0 shadow-none",
           );
           if (item.href) {
             return (
@@ -70,55 +77,81 @@ export function ActiveFilterChips({
                 href={item.href}
                 aria-label={removeLabel}
                 title={removeLabel}
-                className={classNamePlain}
                 onClick={item.onRemove}
               >
-                {body}
+                <Stack
+                  component="span"
+                  direction="row"
+                  align="center"
+                  gap="xs"
+                  shrink={0}
+                  maxWidth="sm"
+                >
+                  {body}
+                </Stack>
               </Link>
             );
           }
           return (
-            <button
+            <Button
               key={item.key}
               type="button"
+              variant="text"
+              color="inherit"
+              fontSize="xs"
+              fontWeight="medium"
+              textTransform="normalCase"
               aria-label={removeLabel}
               title={removeLabel}
-              className={classNamePlain}
               onClick={item.onRemove}
+              sx={{ maxWidth: "sm", shrink: 0, p: "none", minWidth: 0 }}
             >
-              {body}
-            </button>
+              <Stack component="span" direction="row" align="center" gap="xs" minWidthZero>
+                {body}
+              </Stack>
+            </Button>
           );
         })}
         {onClear || clearHref ? (
           clearHref ? (
-            <Link
+            <Anchor
               href={clearHref}
               onClick={onClear}
-              className="shrink-0 text-xs font-medium text-[var(--color-muted)] underline-offset-2 hover:text-[var(--color-primary)] hover:underline"
+              variant="inherit"
+              tone="muted"
+              underline="hover"
+              typography="meta"
+              weight="medium"
+              shrink={0}
             >
               {clearLabel}
-            </Link>
+            </Anchor>
           ) : (
-            <button
+            <Button
               type="button"
+              variant="text"
+              color="default"
+              fontSize="xs"
+              fontWeight="medium"
+              textTransform="normalCase"
+              sx={{ shrink: 0 }}
               onClick={onClear}
-              className="shrink-0 text-xs font-medium text-[var(--color-muted)] underline-offset-2 hover:text-[var(--color-primary)] hover:underline"
             >
               {clearLabel}
-            </button>
+            </Button>
           )
         ) : null}
-      </div>
+      </Stack>
     );
   }
 
   return (
-    <Stack direction="row" wrap gap="sm" className={className}>
+    <Stack direction="row" wrap gap="sm">
       {items.map((item) => (
         <FilterChip
           key={item.key}
           href={item.href}
+          Link={Link}
           onClick={item.onRemove}
           selected
         >
@@ -126,7 +159,7 @@ export function ActiveFilterChips({
         </FilterChip>
       ))}
       {onClear || clearHref ? (
-        <FilterChip href={clearHref} onClick={onClear}>
+        <FilterChip href={clearHref} Link={Link} onClick={onClear}>
           {clearLabel}
         </FilterChip>
       ) : null}

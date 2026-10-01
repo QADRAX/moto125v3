@@ -65,7 +65,9 @@ export function TaxonomyCard({
               level={4}
               appearance="cardLogoTitle"
               component="span"
-              className="truncate leading-none text-inherit"
+              truncate
+              leading="none"
+              tone="inherit"
               title={footer}
             >
               {name}

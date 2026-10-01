@@ -10,7 +10,6 @@ export function EntityGrid({
   columnsLg,
   gap = "md",
   itemsStretch,
-  className,
   sx,
   slots,
   slotProps,
@@ -18,7 +17,6 @@ export function EntityGrid({
   const slot = useSlots(entityGridStyles, {
     slots,
     slotProps,
-    className,
     sx: {
       gap,
       ...(itemsStretch ? { itemsStretch: true } : {}),

@@ -8,7 +8,6 @@ export type DialogOwnProps = {
   /** Vertical placement of the dialog panel. */
   placement?: DialogVariantProps["placement"];
   /** Additional CSS class names on the dialog panel. */
-  className?: string;
   /** Theme-aware layout and color overrides. */
   sx?: Sx;
   /** When false, nothing is rendered. */

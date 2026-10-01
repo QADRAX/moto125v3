@@ -1,8 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "../../../../../utils/cn.js";
+import { Box } from "../../../atoms/layout/Box/Box.js";
+import { Text } from "../../../atoms/typography/Text/Text.js";
 import { IconButton } from "../../../atoms/actions/IconButton/IconButton.js";
+import { MenuSurface } from "../../../atoms/navigation/MenuSurface/MenuSurface.js";
+import { MenuOption } from "../../../atoms/navigation/MenuOption/MenuOption.js";
 import { GridIcon } from "../../../atoms/icons/GridIcon.js";
 import { Grid2Icon } from "../../../atoms/icons/Grid2Icon.js";
 import { Grid3Icon } from "../../../atoms/icons/Grid3Icon.js";
@@ -16,7 +19,6 @@ import type { CatalogBrowseViewConfig } from "../../layout/CatalogBrowseLayout/C
 type CatalogViewMenuProps = CatalogBrowseViewConfig & {
   label: string;
   layoutSectionLabel?: string;
-  className?: string;
   menuPlacement?: "up" | "down";
 };
 
@@ -61,53 +63,56 @@ function OptionRows({
       {options.map((opt) => {
         const selectedOpt = opt.value === selected;
         return (
-          <button
+          <MenuOption
             key={opt.value}
-            type="button"
-            role="option"
-            aria-selected={selectedOpt}
-            className={cn(
-              "flex w-full items-start gap-2 px-3 py-2 text-left",
-              selectedOpt
-                ? "bg-[var(--color-primary)]/10 text-[var(--color-primary)]"
-                : "text-[var(--color-heading)] hover:bg-[var(--color-surface-2)]",
-            )}
+            selected={selectedOpt}
+            density="option"
             onClick={() => onPick(opt.value)}
           >
-            <span
-              className={cn(
-                "mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center",
-                selectedOpt ? "opacity-100" : "opacity-50",
-              )}
+            <Box
+              shrink={0}
+              display="inlineFlex"
+              width="2xs"
+              height="2xs"
+              sx={{ opacity: selectedOpt ? "full" : "muted" }}
               aria-hidden
             >
               <ViewOptionIcon id={opt.icon} size={16} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span
-                className={cn(
-                  "block font-heading text-sm uppercase tracking-[var(--tracking-wide-1)]",
-                  selectedOpt ? "font-bold" : "font-bold",
-                )}
+            </Box>
+            <Box minWidthZero grow>
+              <Text
+                component="span"
+                variant="label"
+                weight="bold"
+                tone="inherit"
+                display="block"
               >
                 {opt.label}
-              </span>
+              </Text>
               {opt.description ? (
-                <span className="mt-0.5 block text-[11px] font-normal normal-case tracking-normal opacity-70">
+                <Text
+                  component="span"
+                  variant="meta"
+                  tone="inherit"
+                  display="block"
+                  mt="xs"
+                  opacity="muted"
+                  textTransform="normalCase"
+                >
                   {opt.description}
-                </span>
+                </Text>
               ) : null}
-            </span>
-            <span
-              className={cn(
-                "mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center text-[11px]",
-                selectedOpt ? "opacity-100" : "opacity-0",
-              )}
+            </Box>
+            <Text
+              component="span"
+              variant="meta"
+              shrink={0}
+              sx={{ opacity: selectedOpt ? "full" : "none" }}
               aria-hidden
             >
               ✓
-            </span>
-          </button>
+            </Text>
+          </MenuOption>
         );
       })}
     </>
@@ -123,7 +128,6 @@ export function CatalogViewMenu({
   defaultValue,
   secondary,
   layoutSectionLabel,
-  className,
   menuPlacement = "up",
 }: CatalogViewMenuProps) {
   const [open, setOpen] = React.useState(false);
@@ -174,51 +178,53 @@ export function CatalogViewMenu({
   };
 
   return (
-    <div ref={rootRef} className={cn("relative", className)}>
+    <Box ref={rootRef} position="relative">
       <IconButton
         type="button"
         variant="ghost"
         size="comfortable"
+        active={active}
         aria-label={triggerLabel}
         title={triggerLabel}
         aria-expanded={open}
         aria-haspopup="listbox"
         onClick={() => setOpen((v) => !v)}
-        className={cn(
-          "gap-1.5 overflow-visible",
-          active && "text-[var(--color-primary)]",
-        )}
         data-catalog-view-active={
           isCustom || secondaryCustom ? value : undefined
         }
         data-catalog-browse-view={value}
       >
         <ViewOptionIcon id={selected?.icon} />
-        <span
-          className={cn(
-            "hidden max-w-[7.5rem] truncate font-heading text-[10px] font-bold uppercase tracking-[var(--tracking-wide-1)] sm:inline",
-            !isCustom && !secondaryCustom && "opacity-70",
-          )}
+        <Text
+          component="span"
+          variant="micro"
+          truncate
+          maxWidth="sm"
+          visibleFrom="sm"
+          sx={{ opacity: isCustom || secondaryCustom ? "full" : "muted" }}
         >
           {selectedLabel}
-        </span>
+        </Text>
       </IconButton>
       {open ? (
-        <div
+        <MenuSurface
           role="listbox"
           aria-label={label}
-          className={cn(
-            "absolute right-0 z-[60] max-h-80 min-w-[16rem] overflow-auto rounded-none border border-[var(--color-border)] bg-[var(--color-surface)] py-1 shadow-md",
-            menuPlacement === "up" ? "bottom-full mb-1" : "top-full mt-1",
-          )}
+          placement={menuPlacement === "up" ? "top" : "bottom"}
+          align="right"
+          size="md"
         >
           {secondary && layoutSectionLabel ? (
-            <div
-              className="px-3 py-1.5 font-heading text-[10px] font-bold uppercase tracking-[var(--tracking-wide-1)] opacity-50"
+            <Text
+              component="div"
+              variant="micro"
+              px="md"
+              py="sm"
               role="presentation"
+              sx={{ opacity: "muted" }}
             >
               {layoutSectionLabel}
-            </div>
+            </Text>
           ) : null}
           <OptionRows
             options={options}
@@ -227,17 +233,23 @@ export function CatalogViewMenu({
           />
           {secondary ? (
             <>
-              <div
-                className="my-1 border-t border-[var(--color-border)]"
+              <Box
+                my="xs"
+                border="bDefault"
                 role="presentation"
+                aria-hidden
               />
               {secondary.sectionLabel ? (
-                <div
-                  className="px-3 py-1.5 font-heading text-[10px] font-bold uppercase tracking-[var(--tracking-wide-1)] opacity-50"
+                <Text
+                  component="div"
+                  variant="micro"
+                  px="md"
+                  py="sm"
                   role="presentation"
+                  sx={{ opacity: "muted" }}
                 >
                   {secondary.sectionLabel}
-                </div>
+                </Text>
               ) : null}
               <OptionRows
                 options={secondary.options}
@@ -246,8 +258,8 @@ export function CatalogViewMenu({
               />
             </>
           ) : null}
-        </div>
+        </MenuSurface>
       ) : null}
-    </div>
+    </Box>
   );
 }

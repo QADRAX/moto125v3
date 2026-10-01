@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
 import { CatalogBrowseLayout } from "./CatalogBrowseLayout.js";
+import { CatalogBrowseLayout as MotoCatalogBrowseLayout } from "../../../../moto125/organisms/catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
 import { SiteLayout } from "../../../../moto125/organisms/chrome/SiteLayout/SiteLayout.js";
 import { normalizeCatalogBreadcrumbs } from "./CatalogBrowseLayout.type.js";
 
@@ -45,7 +46,7 @@ describe("CatalogBrowseLayout", () => {
     expect(
       document.querySelector("[data-catalog-browse-chrome='top']"),
     ).toBeTruthy();
-    expect(screen.getByRole("navigation", { name: /miga/i })).toBeTruthy();
+    expect(screen.getByRole("navigation", { name: /breadcrumb/i })).toBeTruthy();
     expect(screen.queryByRole("link", { name: "Inicio" })).toBeNull();
   });
 
@@ -82,23 +83,23 @@ describe("CatalogBrowseLayout", () => {
     );
 
     expect(document.querySelector("[data-catalog-browse-sections]")).toBeNull();
-    expect(screen.getByRole("button", { name: /filtros/i })).toBeTruthy();
-    expect(screen.getByRole("button", { name: /ordenar/i })).toBeTruthy();
-    await user.click(screen.getByRole("button", { name: /visualizaci/i }));
+    expect(screen.getByRole("button", { name: /filters/i })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /sort/i })).toBeTruthy();
+    await user.click(screen.getByRole("button", { name: /view/i }));
     await user.click(screen.getByRole("option", { name: /lista/i }));
     expect(onView).toHaveBeenCalledWith("list");
   });
 
-  it("fuses SiteFooter under the dock when chrome is bottom", () => {
+  it("fuses SiteFooter under the dock when chrome is bottom (moto125 binder)", () => {
     renderWithUi(
       <SiteLayout siteName="Moto125.cc" siteDescription="Desc">
-        <CatalogBrowseLayout
+        <MotoCatalogBrowseLayout
           chromePlacement="bottom"
           title="Marcas"
           filters={<div>Facetas</div>}
         >
           <p>grid</p>
-        </CatalogBrowseLayout>
+        </MotoCatalogBrowseLayout>
       </SiteLayout>,
     );
 
@@ -132,7 +133,7 @@ describe("CatalogBrowseLayout", () => {
     const panelClosed = document.querySelector("[data-catalog-browse-filters]");
     expect(panelClosed).toBeTruthy();
     expect(panelClosed?.hasAttribute("hidden")).toBe(true);
-    await user.click(screen.getByRole("button", { name: /filtros/i }));
+    await user.click(screen.getByRole("button", { name: /filters/i }));
     const panel = document.querySelector("[data-catalog-browse-filters]");
     expect(panel?.hasAttribute("hidden")).toBe(false);
     expect(screen.getByText("Panel facets")).toBeTruthy();
@@ -151,7 +152,7 @@ describe("CatalogBrowseLayout", () => {
       </CatalogBrowseLayout>,
     );
     expect(screen.getByRole("searchbox", { name: "Buscar" })).toBeTruthy();
-    expect(screen.queryByRole("button", { name: /filtros/i })).toBeNull();
+    expect(screen.queryByRole("button", { name: /filters/i })).toBeNull();
   });
 
   it("opens facet panel downward from top chrome", async () => {
@@ -166,7 +167,7 @@ describe("CatalogBrowseLayout", () => {
       </CatalogBrowseLayout>,
     );
 
-    await user.click(screen.getByRole("button", { name: /filtros/i }));
+    await user.click(screen.getByRole("button", { name: /filters/i }));
     const panel = document.querySelector("[data-catalog-browse-filters]");
     expect(panel?.className).toMatch(/top-full/);
     expect(document.querySelector("[data-catalog-browse-fade]")).toBeTruthy();
@@ -175,9 +176,9 @@ describe("CatalogBrowseLayout", () => {
   it("does not fuse footer with default top chrome", () => {
     renderWithUi(
       <SiteLayout siteName="Moto125.cc" siteDescription="Desc">
-        <CatalogBrowseLayout title="Marcas" filters={<div>Facetas</div>}>
+        <MotoCatalogBrowseLayout title="Marcas" filters={<div>Facetas</div>}>
           <p>grid</p>
-        </CatalogBrowseLayout>
+        </MotoCatalogBrowseLayout>
       </SiteLayout>,
     );
 
@@ -200,8 +201,8 @@ describe("CatalogBrowseLayout", () => {
         <p>c</p>
       </CatalogBrowseLayout>,
     );
-    await user.click(screen.getByRole("button", { name: /ordenar/i }));
-    const listbox = screen.getByRole("listbox", { name: /ordenar/i });
+    await user.click(screen.getByRole("button", { name: /sort/i }));
+    const listbox = screen.getByRole("listbox", { name: /sort/i });
     expect(listbox.className).toMatch(/top-full/);
     expect(listbox.className).toMatch(/z-\[60\]/);
   });
@@ -222,9 +223,5 @@ describe("CatalogBrowseLayout", () => {
     expect(
       document.querySelector("[data-catalog-browse-pagination-end]"),
     ).toBeTruthy();
-    expect(
-      document.querySelector("[data-catalog-browse-pagination-fade]"),
-    ).toBeTruthy();
-    expect(screen.getByRole("navigation", { name: "Paginación" })).toBeTruthy();
   });
 });

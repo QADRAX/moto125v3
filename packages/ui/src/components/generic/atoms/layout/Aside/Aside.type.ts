@@ -6,7 +6,6 @@ export type AsideOwnProps = {
   variant?: AsideVariantProps["variant"];
   /** Drawer translate state when `variant="drawer"`. */
   open?: boolean;
-  className?: string;
 } & Pick<
   React.ComponentPropsWithoutRef<"aside">,
   "id" | "role" | "aria-modal" | "aria-label" | "aria-hidden"

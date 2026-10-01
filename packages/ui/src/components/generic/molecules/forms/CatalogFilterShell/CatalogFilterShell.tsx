@@ -1,12 +1,15 @@
 import * as React from "react";
 import { Box } from "../../../atoms/layout/Box/Box.js";
-import { cn } from "../../../../../utils/cn.js";
+import { Stack } from "../../../atoms/layout/Stack/Stack.js";
+import { Text } from "../../../atoms/typography/Text/Text.js";
+import { MenuTrigger } from "../../../atoms/navigation/MenuTrigger/MenuTrigger.js";
+import { Button } from "../../../atoms/actions/Button/Button.js";
+import type { MenuTriggerProps } from "../../../atoms/navigation/MenuTrigger/MenuTrigger.type.js";
 
 const DEFAULT_STICKY_TOP = "var(--moto125-header-offset, 3.5rem)";
 
 export type CatalogFilterShellProps = {
   children: React.ReactNode;
-  className?: string;
   /** Skip elevated sticky chrome (used inside CatalogBrowseLayout). */
   embedded?: boolean;
   stickyTop?: string;
@@ -16,22 +19,20 @@ export type CatalogFilterShellProps = {
 /** Elevated sticky shell for standalone catalog filter bars. */
 export function CatalogFilterShell({
   children,
-  className,
   embedded = false,
   stickyTop = DEFAULT_STICKY_TOP,
   "aria-label": ariaLabel,
 }: CatalogFilterShellProps) {
   if (embedded) {
     return (
-      <div className={className} aria-label={ariaLabel}>
+      <Box aria-label={ariaLabel} component="div">
         {children}
-      </div>
+      </Box>
     );
   }
 
   return (
     <Box
-      className={className}
       mb="md"
       position="sticky"
       border="default"
@@ -47,21 +48,32 @@ export function CatalogFilterShell({
   );
 }
 
-/** Shared square toggle style for availability / facet quick filters. */
-export function catalogFilterToggleClass(on: boolean): string {
-  return cn(
-    "inline-flex h-9 items-center rounded-none border px-2 text-xs font-medium",
-    on
-      ? "border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)]"
-      : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-heading)]",
-  );
+/** Square availability / facet quick filter (button or link host). */
+export function CatalogFilterToggle(
+  props: MenuTriggerProps<React.ElementType>,
+) {
+  const { layout = "fullCenter", ...rest } = props;
+  return <MenuTrigger layout={layout} {...rest} />;
 }
 
 /** Full-width clear-filters control for the overlay panel. */
-export function catalogFilterClearClass(): string {
-  return cn(
-    "inline-flex h-9 w-full items-center justify-center rounded-none border px-2 text-xs font-medium",
-    "border-[var(--color-border)] text-[var(--color-heading)] hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]",
+export function CatalogFilterClear({
+  children,
+  ...rest
+}: React.ComponentProps<typeof Button>) {
+  return (
+    <Button
+      variant="outlined"
+      color="default"
+      size="small"
+      fontWeight="medium"
+      textTransform="normalCase"
+      rounded="none"
+      sx={{ width: "full", height: "xs" }}
+      {...rest}
+    >
+      {children}
+    </Button>
   );
 }
 
@@ -69,18 +81,18 @@ export function catalogFilterClearClass(): string {
 export function CatalogFilterField({
   label,
   children,
-  className,
 }: {
   label: string;
   children: React.ReactNode;
-  className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col gap-1", className)}>
-      <span className="text-[10px] font-bold uppercase tracking-wide text-[var(--color-muted)]">
+    <Stack gap="xs">
+      <Text component="span" variant="micro" mb="none" sx={{ opacity: "muted" }}>
         {label}
-      </span>
-      <div className="flex flex-wrap items-center gap-1.5">{children}</div>
-    </div>
+      </Text>
+      <Stack direction="row" wrap gap="xs" align="center">
+        {children}
+      </Stack>
+    </Stack>
   );
 }

@@ -7,7 +7,6 @@ import type { LayoutSx } from "../../../../../sx/types/layout.js";
 /** Props for padded body text or title block inside a card. */
 export type CardContentOwnProps = {
   /** Additional CSS class names on the content block. */
-  className?: string;
   /** Theme-aware layout and color overrides. */
   sx?: Sx;
   /** When true, positions content over media at the bottom edge. */

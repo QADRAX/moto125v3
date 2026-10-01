@@ -5,7 +5,6 @@ import type { CardActionAreaProps } from "./CardActionArea.type.js";
 /** Full-bleed interactive overlay link for an entire card. */
 export function CardActionArea({
   children,
-  className,
   sx,
   ...rest
 }: CardActionAreaProps) {
@@ -21,7 +20,6 @@ export function CardActionArea({
         color: "inherit",
         ...sx,
       }}
-      className={className}
       {...rest}
     >
       {children}

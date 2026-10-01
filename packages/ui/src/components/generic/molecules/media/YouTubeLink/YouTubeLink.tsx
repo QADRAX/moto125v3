@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { normalizeYouTube } from "../../../../../utils/normalizeYouTube.js";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { useSlots } from "../../../../../types/useSlots.js";
 import type { YouTubeLinkProps } from "./YouTubeLink.type.js";
 import { youTubeLinkStyles } from "./YouTubeLink.styles.js";
@@ -10,16 +9,13 @@ import { youTubeLinkStyles } from "./YouTubeLink.styles.js";
 /** Compact YouTube icon control that opens the watch URL in a new tab. */
 export function YouTubeLink({
   href,
-  ariaLabel,
-  className,
+  ariaLabel = "Watch on YouTube (opens in a new tab)",
   size = 36,
   as = "button",
   onOpen,
   slots,
   slotProps,
 }: YouTubeLinkProps) {
-  const m = useUiMessages();
-  const resolvedAria = ariaLabel ?? m.media.youtubeLinkAria;
   const { watchUrl } = normalizeYouTube(href);
   const url = watchUrl ?? href;
 
@@ -34,11 +30,10 @@ export function YouTubeLink({
   const slot = useSlots(youTubeLinkStyles, {
     slots,
     slotProps,
-    className,
     extras: {
       root: {
         style: { width: size, height: size },
-        "aria-label": resolvedAria,
+        "aria-label": ariaLabel,
         onClick: handleClick,
       },
     },

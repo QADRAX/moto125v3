@@ -11,7 +11,6 @@ export const Table = React.forwardRef(function Table(
 ) {
   const {
     component: Component = "table",
-    className,
     sx,
     stickyScroll = false,
     mx,
@@ -34,7 +33,6 @@ export const Table = React.forwardRef(function Table(
           maxWidth,
           ...sx,
         }),
-        className,
       )}
       {...rest}
     >

@@ -1,39 +1,19 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "../../../../../utils/cn.js";
-import type { FacetOption } from "../../../../../utils/catalog/types.js";
-import { normalizeSearchText } from "../../../../../utils/catalog/normalize.js";
 import { formatMessage } from "../../../../../messages/merge.js";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { FacetIcon } from "../FacetIcon/FacetIcon.js";
-import type { FacetIconVariant } from "../FacetIcon/FacetIcon.js";
+import { normalizeSearchText } from "../../../../../utils/catalog/normalize.js";
+import { Box } from "../../../atoms/layout/Box/Box.js";
+import { Text } from "../../../atoms/typography/Text/Text.js";
+import { TextField } from "../../../atoms/forms/TextField/TextField.js";
 import { ChevronDownIcon } from "../../../atoms/icons/ChevronDownIcon.js";
+import { MenuSurface } from "../../../atoms/navigation/MenuSurface/MenuSurface.js";
+import { MenuTrigger } from "../../../atoms/navigation/MenuTrigger/MenuTrigger.js";
+import { MenuOption } from "../../../atoms/navigation/MenuOption/MenuOption.js";
+import { FacetIcon } from "../FacetIcon/FacetIcon.js";
+import type { IconFacetMenuProps } from "./IconFacetMenu.type.js";
 
-export type IconFacetMenuProps = {
-  label: string;
-  options: FacetOption[];
-  selected?: string[];
-  single?: boolean;
-  onChange: (next: string[] | undefined) => void;
-  /** Treat option values as powertrain keys (SVG icons). */
-  powertrainIcons?: boolean;
-  /** Show brand/class/type PNGs (off by default — price/year/article type stay text-only). */
-  showIcons?: boolean;
-  /** Strapi icon presentation (marcas / clases / tipos → `plain`). */
-  iconVariant?: FacetIconVariant;
-  /** Icon-first trigger (default): hide label text, keep aria-label. */
-  iconOnly?: boolean;
-  /** Stretch trigger to fill the filter field row. */
-  fullWidth?: boolean;
-  /** Dropdown opens above (`top`) or below (`bottom`, default). */
-  placement?: "top" | "bottom";
-  /** Sticky text filter inside the panel (e.g. long brand lists). */
-  searchable?: boolean;
-  /** Placeholder for the search field when `searchable`. */
-  searchPlaceholder?: string;
-  className?: string;
-};
+export type { IconFacetMenuProps } from "./IconFacetMenu.type.js";
 
 /**
  * Compact custom dropdown listing options with Strapi / powertrain icons.
@@ -52,15 +32,15 @@ export function IconFacetMenu({
   fullWidth = false,
   placement = "bottom",
   searchable = false,
-  searchPlaceholder,
-  className,
+  searchPlaceholder = "Search…",
+  openFacetAria = "Open {label}",
+  selectedCountLabel = "{count} selected",
+  searchEmptyLabel = "No matches",
 }: IconFacetMenuProps) {
-  const m = useUiMessages();
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const rootRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
-  const placeholder = searchPlaceholder ?? m.catalog.facetSearchPlaceholder;
   const iconsOn = powertrainIcons || showIcons;
 
   const close = React.useCallback(() => {
@@ -103,13 +83,14 @@ export function IconFacetMenu({
   const preview = firstSelected ?? options[0];
 
   const needle = normalizeSearchText(query);
-  const visible = !searchable || !needle
-    ? options
-    : options.filter(
-        (o) =>
-          normalizeSearchText(o.label).includes(needle) ||
-          normalizeSearchText(o.value).includes(needle),
-      );
+  const visible =
+    !searchable || !needle
+      ? options
+      : options.filter(
+          (o) =>
+            normalizeSearchText(o.label).includes(needle) ||
+            normalizeSearchText(o.value).includes(needle),
+        );
 
   const toggle = (value: string) => {
     if (single) {
@@ -125,26 +106,23 @@ export function IconFacetMenu({
     onChange(arr.length ? arr : undefined);
   };
 
+  const triggerLayout = fullWidth ? "full" : iconOnly ? "icon" : "labeled";
+
   return (
-    <div
+    <Box
       ref={rootRef}
-      className={cn("relative shrink-0", fullWidth && "w-full", className)}
+      position="relative"
+      shrink={0}
+      width={fullWidth ? "full" : undefined}
     >
-      <button
-        type="button"
+      <MenuTrigger
+        active={count > 0}
+        layout={triggerLayout}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={formatMessage(m.catalog.openFacet, { label })}
+        aria-label={formatMessage(openFacetAria, { label })}
         title={label}
         onClick={() => setOpen((v) => !v)}
-        className={cn(
-          "inline-flex h-9 items-center gap-1 rounded-none border px-2 text-xs font-medium",
-          iconOnly && !fullWidth ? "min-w-9 justify-center" : "max-w-[12rem]",
-          fullWidth && "w-full max-w-none justify-between",
-          count
-            ? "border-[var(--color-primary)] bg-[var(--color-primary)]/10 text-[var(--color-primary)]"
-            : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-heading)]",
-        )}
       >
         {iconsOn && preview && (powertrainIcons || preview.iconUrl) ? (
           <FacetIcon
@@ -155,53 +133,72 @@ export function IconFacetMenu({
             variant={powertrainIcons ? "tile" : iconVariant}
           />
         ) : !fullWidth && iconOnly ? (
-          <span className="text-[10px] font-bold uppercase opacity-70">
+          <Text component="span" variant="micro" opacity="muted">
             {label.slice(0, 2)}
-          </span>
+          </Text>
         ) : null}
         {!iconOnly || fullWidth ? (
-          <span className="min-w-0 flex-1 truncate text-left">
+          <Text
+            component="span"
+            variant="caption"
+            tone="inherit"
+            truncate
+            grow
+            minWidthZero
+            textAlign="left"
+          >
             {fullWidth
               ? count > 1
-                ? formatMessage(m.catalog.selectedCount, { count })
+                ? formatMessage(selectedCountLabel, { count })
                 : count > 0 && preview
                   ? preview.label
                   : "—"
               : label}
-          </span>
+          </Text>
         ) : null}
         {count > 0 && !fullWidth ? (
-          <span className="tabular-nums text-[10px] opacity-80">{count}</span>
+          <Text component="span" variant="micro" opacity="muted">
+            {count}
+          </Text>
         ) : null}
         {!iconOnly || fullWidth ? (
-          <ChevronDownIcon size={12} className="shrink-0 opacity-50" />
+          <Box shrink={0} display="inlineFlex" sx={{ opacity: "muted" }}>
+            <ChevronDownIcon size={12} />
+          </Box>
         ) : null}
-      </button>
+      </MenuTrigger>
 
       {open ? (
-        <div
-          className={cn(
-            "absolute z-30 flex flex-col rounded-none border border-[var(--color-border)] bg-[var(--color-surface)] shadow-md",
+        <MenuSurface
+          placement={placement}
+          align={fullWidth ? "stretch" : "left"}
+          size={
             fullWidth
-              ? "left-0 right-0 w-full"
-              : "left-0 w-[min(20rem,calc(100vw-2rem))]",
-            placement === "top" ? "bottom-full mb-1" : "top-full mt-1",
-            searchable ? "max-h-80" : "max-h-72",
-          )}
+              ? "full"
+              : searchable
+                ? "facetSearch"
+                : "facet"
+          }
+          role={searchable ? "presentation" : "listbox"}
+          aria-label={label}
+          aria-multiselectable={!single}
         >
           {searchable ? (
-            <div className="sticky top-0 z-10 shrink-0 border-b border-[var(--color-border)] bg-[var(--color-surface)] p-1.5">
-              <input
+            <Box
+              position="sticky"
+              top="0"
+              shrink={0}
+              border="bDefault"
+              bg="surface"
+              p="xs"
+            >
+              <TextField
                 ref={inputRef}
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder={placeholder}
-                aria-label={placeholder}
-                className={cn(
-                  "h-8 w-full rounded-none border border-[var(--color-border)] bg-[var(--color-surface)] px-2 text-sm text-[var(--color-heading)]",
-                  "placeholder:text-[var(--color-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]",
-                )}
+                placeholder={searchPlaceholder}
+                aria-label={searchPlaceholder}
                 onClick={(e) => e.stopPropagation()}
                 onKeyDown={(e) => {
                   if (e.key !== "Escape") return;
@@ -214,69 +211,83 @@ export function IconFacetMenu({
                   close();
                 }}
               />
-            </div>
+            </Box>
           ) : null}
 
-          <div
+          <Box
+            overflow="auto"
+            grow
+            minWidthZero
+            py="xs"
             role="listbox"
             aria-multiselectable={!single}
             aria-label={label}
-            className="min-h-0 flex-1 overflow-auto py-1"
           >
             {options.length === 0 ? (
-              <div className="px-3 py-2 text-sm text-[var(--color-muted)]">
+              <Text component="div" variant="caption" px="md" py="sm">
                 Sin opciones
-              </div>
+              </Text>
             ) : visible.length === 0 ? (
-              <div className="px-3 py-2 text-sm text-[var(--color-muted)]">
-                {m.catalog.facetSearchEmpty}
-              </div>
+              <Text component="div" variant="caption" px="md" py="sm">
+                {searchEmptyLabel}
+              </Text>
             ) : (
               visible.map((o) => {
                 const isOn = selectedSet.has(o.value);
                 return (
-                  <button
+                  <MenuOption
                     key={o.value}
-                    type="button"
-                    role="option"
-                    aria-selected={isOn}
+                    selected={isOn}
                     disabled={o.count === 0 && !isOn}
                     onClick={() => toggle(o.value)}
-                    className={cn(
-                      "flex w-full items-center gap-2.5 px-2.5 py-2 text-left text-sm",
-                      isOn
-                        ? "bg-[var(--color-primary)]/10 text-[var(--color-primary)]"
-                        : "text-[var(--color-heading)] hover:bg-[var(--color-surface-2)]",
-                      o.count === 0 && !isOn ? "opacity-40" : null,
-                    )}
                   >
                     {iconsOn && (o.iconUrl || powertrainIcons) ? (
                       <FacetIcon
                         iconUrl={o.iconUrl}
-                        powertrainValue={powertrainIcons ? o.value : undefined}
+                        powertrainValue={
+                          powertrainIcons ? o.value : undefined
+                        }
                         label={o.label}
                         size="lg"
                         variant={powertrainIcons ? "tile" : iconVariant}
                       />
                     ) : null}
-                    <span className="min-w-0 flex-1 truncate font-medium">
+                    <Text
+                      component="span"
+                      variant="caption"
+                      weight="medium"
+                      truncate
+                      grow
+                      minWidthZero
+                      tone="inherit"
+                    >
                       {o.label}
-                    </span>
+                    </Text>
                     {o.meta ? (
-                      <span className="shrink-0 text-xs text-[var(--color-muted)]">
+                      <Text
+                        component="span"
+                        variant="meta"
+                        shrink={0}
+                        tone="muted"
+                      >
                         {o.meta}
-                      </span>
+                      </Text>
                     ) : null}
-                    <span className="shrink-0 tabular-nums text-xs opacity-60">
+                    <Text
+                      component="span"
+                      variant="meta"
+                      shrink={0}
+                      opacity="muted"
+                    >
                       {o.count}
-                    </span>
-                  </button>
+                    </Text>
+                  </MenuOption>
                 );
               })
             )}
-          </div>
-        </div>
+          </Box>
+        </MenuSurface>
       ) : null}
-    </div>
+    </Box>
   );
 }

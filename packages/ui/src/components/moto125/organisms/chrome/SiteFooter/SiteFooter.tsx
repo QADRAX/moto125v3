@@ -24,7 +24,7 @@ export function SiteFooter({
   const year = bottom?.year ?? new Date().getFullYear();
 
   return (
-    <Footer variant={embedded ? "plain" : "site"} className={embedded ? "bg-[var(--color-surface)]" : undefined}>
+    <Footer variant={embedded ? "embedded" : "site"}>
       <Container variant="pageComfort">
         <Stack direction="row" gap="lg" wrap justify="between">
           <Box maxWidth="md">

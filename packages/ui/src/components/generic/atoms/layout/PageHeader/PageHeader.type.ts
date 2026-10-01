@@ -4,7 +4,6 @@ import type { LayoutSx } from "../../../../../sx/types/layout.js";
 
 export type PageHeaderOwnProps = {
   children: React.ReactNode;
-  className?: string;
   mt?: SpaceScale;
   mb?: SpaceScale;
   pt?: SpaceScale;

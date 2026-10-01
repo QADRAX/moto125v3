@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useRef, useState, useCallback } from "react";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { useSlots } from "../../../../../types/useSlots.js";
 import { CarouselList } from "./CarouselList.js";
 import { getOffsets, scrollToIndex } from "./utils.js";
@@ -20,12 +19,10 @@ export function AutoCarousel({
   pauseOnHover = true,
   pauseOnTouchDrag = true,
   snap = true,
-  ariaLabel,
-  className,
+  ariaLabel = "Carousel",
   slots,
   slotProps,
 }: AutoCarouselProps) {
-  const m = useUiMessages();
   const listRef = useRef<HTMLUListElement | null>(null);
   const [paused, setPaused] = useState(false);
   const [draggingMouse, setDraggingMouse] = useState(false);
@@ -34,8 +31,7 @@ export function AutoCarousel({
   const slot = useSlots(autoCarouselStyles, {
     slots,
     slotProps,
-    className,
-    extras: { root: { "aria-label": ariaLabel ?? m.media.carouselAria } },
+    extras: { root: { "aria-label": ariaLabel } },
   });
 
   const items = useMemo(

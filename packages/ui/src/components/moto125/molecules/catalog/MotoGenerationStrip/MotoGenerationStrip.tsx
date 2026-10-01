@@ -6,6 +6,7 @@ import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
+import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
 import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { catalogHref } from "../../../../../utils/catalog/searchParams.js";
 
@@ -14,7 +15,6 @@ export type MotoGenerationStripProps = {
   generations: Moto[];
   /** Preserves catalog filters on generation links. */
   hrefQuery?: Record<string, string>;
-  className?: string;
 };
 
 /** Horizontal strip of sibling model generations (same modelName + brand). */
@@ -22,7 +22,6 @@ export function MotoGenerationStrip({
   current,
   generations,
   hrefQuery,
-  className,
 }: MotoGenerationStripProps) {
   const m = useUiMessages();
   const { Link } = useUi();
@@ -33,7 +32,7 @@ export function MotoGenerationStrip({
   );
 
   return (
-    <Section title={m.catalog.generations} mt="lg" className={className}>
+    <Section title={m.catalog.generations} mt="lg">
       <Stack direction="row" wrap gap="sm">
         {all.map((moto) => {
           const isCurrent = moto.documentId === current.documentId;
@@ -65,13 +64,14 @@ export function MotoGenerationStrip({
           }
 
           return (
-            <Link
+            <Anchor
               key={moto.documentId}
+              component={Link}
               href={catalogHref(`/moto/${moto.moto125Id}`, hrefQuery ?? {})}
-              className="no-underline"
+              underline="none"
             >
               {inner}
-            </Link>
+            </Anchor>
           );
         })}
       </Stack>

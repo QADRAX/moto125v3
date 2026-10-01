@@ -2,34 +2,43 @@
 
 import * as React from "react";
 import { Box } from "../../layout/Box/Box.js";
-import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { cn } from "../../../../../utils/cn.js";
+import { menuItemVariants } from "./MenuItem.variants.js";
 import type { MenuItemProps } from "./MenuItem.type.js";
 
-/** Navigable menu row rendered with the app link component. */
+/** Navigable / selectable menu row — pass `component` for app Link (default `<a>` with href, else `<button>`). */
 export function MenuItem({
   href,
   children,
-  className,
   sx,
+  component,
+  selected = false,
+  density = "comfortable",
+  disabled = false,
+  role,
+  type = "button",
+  onClick,
+  ...rest
 }: MenuItemProps) {
-  const { Link } = useUi();
+  const Component = component ?? (href != null ? "a" : "button");
+  const isButton = Component === "button";
+
   return (
     <Box
-      component={Link}
+      component={Component}
       href={href}
-      className={cn(className)}
+      type={isButton ? type : undefined}
+      role={role}
+      disabled={isButton ? disabled : undefined}
+      aria-disabled={!isButton && disabled ? true : undefined}
+      onClick={onClick}
+      className={cn(menuItemVariants({ selected, density, disabled }))}
       sx={{
         display: "block",
         width: "full",
-        px: "md",
-        py: "sm",
-        hoverBg: "subtle",
-        transition: "colors",
-        noUnderline: true,
-        color: "inherit",
         ...sx,
       }}
+      {...rest}
     >
       {children}
     </Box>

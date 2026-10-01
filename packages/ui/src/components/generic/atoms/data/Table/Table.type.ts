@@ -5,7 +5,6 @@ import type { LayoutSx } from "../../../../../sx/types/layout.js";
 import type { SpaceSx } from "../../../../../sx/types/space.js";
 
 export type TableOwnProps = {
-  className?: string;
   sx?: Sx;
   /** When true, wraps table in a horizontal scroll container. */
   stickyScroll?: boolean;

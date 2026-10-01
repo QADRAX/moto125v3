@@ -7,9 +7,8 @@ import type { ActiveFilterToggleSlotMap } from "./ActiveFilterToggle.styles.js";
 export type ActiveFilterToggleOwnProps = {
   checked: boolean;
   onChange: (checked: boolean) => void;
-  /** Visible label beside the switch. */
+  /** Visible label beside the switch. Default: "Filter". */
   label?: string;
-  className?: string;
 };
 
 export type ActiveFilterToggleProps = ActiveFilterToggleOwnProps &

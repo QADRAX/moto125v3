@@ -4,7 +4,6 @@ import type { NavVariantProps } from "./Nav.variants.js";
 export type NavOwnProps = {
   children: React.ReactNode;
   variant?: NavVariantProps["variant"];
-  className?: string;
   "aria-label"?: string;
 };
 

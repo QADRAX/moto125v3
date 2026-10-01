@@ -14,16 +14,15 @@ import {
 import { resolveQueryPowertrain } from "../../../../../utils/catalog/filterMotos.js";
 import { motoCatalogHref } from "../../../../../utils/catalog/searchParams.js";
 import type { MotoCatalogQuery } from "../../../../../utils/catalog/types.js";
-import { IconFacetMenu } from "../../../../generic/molecules/forms/IconFacetMenu/IconFacetMenu.js";
+import { IconFacetMenu } from "../IconFacetMenu/IconFacetMenu.js";
 import {
+  CatalogFilterClear,
   CatalogFilterField,
   CatalogFilterShell,
-  catalogFilterClearClass,
-  catalogFilterToggleClass,
+  CatalogFilterToggle,
 } from "../../../../generic/molecules/forms/CatalogFilterShell/CatalogFilterShell.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { cn } from "../../../../../utils/cn.js";
 
 /** @deprecated `search` treated as facets (no text filter). */
 export type TaxonomyNavFilterBarVariant = "full" | "search" | "facets";
@@ -34,7 +33,6 @@ export type TaxonomyNavFilterBarProps = {
   optionCount: number;
   onQueryChange?: (query: TaxonomyNavQuery) => void;
   pathname?: string;
-  className?: string;
   embedded?: boolean;
   variant?: TaxonomyNavFilterBarVariant;
   /** Dropdown opens above (`top`) or below (`bottom`, default). */
@@ -61,7 +59,6 @@ export function TaxonomyNavFilterBar({
   optionCount,
   onQueryChange,
   pathname = "",
-  className,
   embedded = false,
   variant = "full",
   menuPlacement = "bottom",
@@ -97,14 +94,10 @@ export function TaxonomyNavFilterBar({
   };
 
   return (
-    <CatalogFilterShell
-      className={className}
-      embedded={embedded}
-      aria-label={m.catalog.filtersAria}
-    >
+    <CatalogFilterShell embedded={embedded} aria-label={m.catalog.filtersAria}>
       <Stack gap="sm">
-        <button
-          type="button"
+        <CatalogFilterToggle
+          active={histOn}
           title={m.catalog.showDiscontinued}
           aria-pressed={histOn}
           aria-label={m.catalog.showDiscontinued}
@@ -114,10 +107,9 @@ export function TaxonomyNavFilterBar({
               includeHistorical: !histOn,
             })
           }
-          className={cn(catalogFilterToggleClass(histOn), "w-full justify-center")}
         >
           {m.catalog.showDiscontinued}
-        </button>
+        </CatalogFilterToggle>
 
         {facets.marcas.length > 0 ? (
           <CatalogFilterField label={m.catalog.facetMarca}>
@@ -155,13 +147,9 @@ export function TaxonomyNavFilterBar({
         ) : null}
 
         {hasActiveTaxonomyNavFilters(query) ? (
-          <button
-            type="button"
-            onClick={navigateClear}
-            className={catalogFilterClearClass()}
-          >
+          <CatalogFilterClear type="button" onClick={navigateClear}>
             {m.catalog.clearFilters}
-          </button>
+          </CatalogFilterClear>
         ) : null}
 
         {variant === "full" && !embedded ? (

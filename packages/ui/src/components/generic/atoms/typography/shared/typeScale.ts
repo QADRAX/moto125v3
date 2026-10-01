@@ -17,6 +17,12 @@ export const typeScale = cva("", {
       label: "font-heading text-sm uppercase",
       /** Emphasized heading-font line without implying a heading level. */
       subtitle: "font-heading font-bold",
+      /**
+       * Ultra-compact nav/chrome overline (catalog docks, facet initials).
+       * Prefer this over ad-hoc `text-[10px]` in molecules.
+       */
+      micro:
+        "font-heading text-[10px] font-bold uppercase tracking-[var(--tracking-wide-1)]",
     },
   },
   defaultVariants: {

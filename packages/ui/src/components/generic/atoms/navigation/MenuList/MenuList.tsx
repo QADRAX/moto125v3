@@ -8,7 +8,6 @@ import type { MenuListProps } from "./MenuList.type.js";
 /** Vertical list container for menu items inside a panel. */
 export function MenuList({
   component: Component = "ul",
-  className,
   sx,
   children,
   ...rest
@@ -24,7 +23,6 @@ export function MenuList({
           listStyle: "none",
           ...sx,
         }),
-        className,
       )}
       {...rest}
     >
