@@ -50,7 +50,7 @@ export function FilterPanelControl({
         "data-catalog-filters-badge": badge > 0 ? badge : undefined,
       },
       triggerLabel: {
-        opacity: active ? ("full" as const) : ("muted" as const),
+        opacity: active ? ("full" as const) : undefined,
         children: label,
       },
       panel: {

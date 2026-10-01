@@ -71,6 +71,7 @@ export type LayoutSx = {
   visibleFrom?: "sm" | "md" | "lg";
   visibleUntil?: "sm" | "md" | "lg";
   flexFrom?: "sm" | "md" | "lg";
+  /** Fade + width-collapse from breakpoint (button / dock labels). */
   inlineFrom?: "sm" | "md";
   zIndex?: "header" | "overlay" | "modal" | "drawer";
   snap?: "start";

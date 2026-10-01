@@ -57,9 +57,9 @@ export function ViewMenu({
             variant="dockAction"
             truncate
             maxWidth="sm"
-            visibleFrom="sm"
+            inlineFrom="sm"
             mb="none"
-            opacity={active ? "full" : "muted"}
+            opacity={active ? "full" : undefined}
           >
             {label}
           </Text>

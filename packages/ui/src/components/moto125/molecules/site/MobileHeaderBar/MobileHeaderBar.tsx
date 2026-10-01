@@ -22,8 +22,7 @@ export function MobileHeaderBar({
       justify="between"
       gap="none"
       height="lg"
-      bg="white"
-      px="md"
+      width="full"
     >
       <HeaderBrand
         siteName={siteName}

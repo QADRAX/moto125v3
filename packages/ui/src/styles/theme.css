@@ -187,6 +187,44 @@
   }
 }
 
+/**
+ * Sticky-dock breadcrumb rail — fixed height matches dock bar; inline ↔ compact
+ * layers crossfade in place (no vertical resize).
+ */
+@layer components {
+  [data-breadcrumb-rail] {
+    font-family:
+      var(--font-heading),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
+    font-size: clamp(0.8125rem, 0.9vw + 0.6rem, 1.125rem);
+    font-weight: 700;
+    letter-spacing: var(--tracking-wide-1);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-heading);
+  }
+
+  [data-breadcrumb-rail] [data-breadcrumb-sep] {
+    font-size: 0.82em;
+    color: var(--color-heading);
+    opacity: 0.8;
+  }
+
+  [data-breadcrumb-rail] [data-breadcrumb-layer="compact"] {
+    font-size: clamp(0.6875rem, 0.7vw + 0.5rem, 0.875rem);
+  }
+
+  [data-breadcrumb-rail] [data-breadcrumb-layer="compact"] [data-breadcrumb-compact-title] {
+    font-size: 1.15em;
+    color: var(--color-heading);
+    opacity: 1;
+  }
+}
+
 @layer utilities {
   .font-heading {
     font-family:
@@ -218,6 +256,122 @@
 }
 
 @layer components {
+  /**
+   * Responsive reveal — hard hide for Show / layout that must leave flow.
+   * Animated chrome (header / dock labels) uses inline opacity styles instead.
+   */
+  .ui-reveal-from-sm {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .ui-reveal-from-sm {
+      display: block;
+    }
+  }
+
+  .ui-reveal-from-md {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .ui-reveal-from-md {
+      display: block;
+    }
+  }
+
+  .ui-reveal-from-lg {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .ui-reveal-from-lg {
+      display: block;
+    }
+  }
+
+  .ui-reveal-until-sm {
+    display: block;
+  }
+  @media (min-width: 640px) {
+    .ui-reveal-until-sm {
+      display: none;
+    }
+  }
+
+  .ui-reveal-until-md {
+    display: block;
+  }
+  @media (min-width: 768px) {
+    .ui-reveal-until-md {
+      display: none;
+    }
+  }
+
+  .ui-reveal-until-lg {
+    display: block;
+  }
+  @media (min-width: 1024px) {
+    .ui-reveal-until-lg {
+      display: none;
+    }
+  }
+
+  .ui-reveal-flex-from-sm {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .ui-reveal-flex-from-sm {
+      display: flex;
+    }
+  }
+
+  .ui-reveal-flex-from-md {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .ui-reveal-flex-from-md {
+      display: flex;
+    }
+  }
+
+  .ui-reveal-flex-from-lg {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .ui-reveal-flex-from-lg {
+      display: flex;
+    }
+  }
+
+  /**
+   * Sticky-dock chrome split:
+   * - leading capped at 50%
+   * - actions size to content; labels collapse when natural width > ~50% of bar
+   * - action children must not flex-shrink or Tipo gets clipped without compacting
+   */
+  [data-page-chrome-leading] {
+    max-width: 50%;
+    min-width: 0;
+  }
+
+  [data-page-chrome-actions] {
+    flex-shrink: 0;
+    font-family:
+      var(--font-heading),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
+    font-size: clamp(0.8125rem, 0.9vw + 0.6rem, 1.125rem);
+    font-weight: 700;
+    letter-spacing: var(--tracking-wide-1);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  [data-page-chrome-actions] > * {
+    flex-shrink: 0;
+  }
+
   .no-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;

@@ -6,17 +6,17 @@ export const anchorVariants = cva("transition-colors", {
       default: "hover-primary focus-primary",
       inherit: "no-underline",
       breadcrumbCrumb:
-        "shrink-0 whitespace-nowrap no-underline text-inherit transition-opacity hover:opacity-70",
+        "shrink-0 whitespace-nowrap no-underline text-[length:0.82em] font-bold uppercase leading-none tracking-[var(--tracking-wide-1)] text-[var(--color-heading)] opacity-80 transition-opacity hover:opacity-100",
       navItem:
-        "px-4 py-1 no-underline text-inherit leading-none hover:bg-black/5",
+        "px-3 py-1 no-underline font-heading text-[length:clamp(0.8125rem,0.9vw+0.6rem,1.125rem)] font-bold uppercase tracking-[var(--tracking-wide-1)] leading-none text-[var(--color-heading)] opacity-80 transition-opacity hover:opacity-100 hover:bg-black/5",
       menuItem:
         "block px-4 py-2 no-underline text-inherit transition-colors hover:bg-black/5",
       taxonomyCard:
         "group relative block w-full overflow-hidden rounded-2xl shadow-[var(--shadow-sm)] no-underline text-inherit focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--color-primary)]",
       catalogPagination:
-        "inline-flex min-w-9 items-center justify-center px-2.5 py-2 font-heading text-[length:clamp(0.6875rem,1.6vw+0.45rem,0.9375rem)] font-bold uppercase tracking-[var(--tracking-wide-1)] leading-none text-[var(--color-heading)] opacity-70 transition-opacity hover:opacity-100 hover:text-[var(--color-primary)]",
+        "inline-flex min-w-9 items-center justify-center px-2.5 py-2 font-heading text-[length:clamp(0.75rem,0.85vw+0.55rem,1.125rem)] font-bold uppercase tracking-[var(--tracking-wide-1)] leading-none text-[var(--color-heading)] opacity-70 transition-opacity hover:opacity-100 hover:text-[var(--color-primary)]",
       catalogPaginationCurrent:
-        "inline-flex min-w-9 items-center justify-center px-2.5 py-2 font-heading text-[length:clamp(0.6875rem,1.6vw+0.45rem,0.9375rem)] font-bold uppercase tracking-[var(--tracking-wide-1)] leading-none text-[var(--color-primary)] opacity-100",
+        "inline-flex min-w-9 items-center justify-center px-2.5 py-2 font-heading text-[length:clamp(0.75rem,0.85vw+0.55rem,1.125rem)] font-bold uppercase tracking-[var(--tracking-wide-1)] leading-none text-[var(--color-primary)] opacity-100",
     },
     underline: {
       none: "no-underline",

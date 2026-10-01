@@ -37,7 +37,7 @@ export const filterPanelControlSlotPropsDefaults = {
     variant: "dockAction" as const,
     truncate: true as const,
     maxWidth: "sm" as const,
-    visibleFrom: "sm" as const,
+    inlineFrom: "sm" as const,
     mb: "none" as const,
   },
   badge: {

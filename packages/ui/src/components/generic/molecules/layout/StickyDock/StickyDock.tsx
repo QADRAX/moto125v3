@@ -1,16 +1,18 @@
 "use client";
 
 import { useSlots } from "../../../../../types/useSlots.js";
+import { DockActionsChromeProvider } from "../../../../../hooks/useDockActionsChrome.js";
 import { PAGE_FRAME_DEFAULT_STICKY_TOP } from "../PageFrame/PageFrame.constants.js";
 import { DOCK_OVERLAY_TRANSITION } from "../dockChrome.constants.js";
+import { useDockActionsCompact } from "./StickyDock.hooks.js";
 import { stickyDockStyles } from "./StickyDock.styles.js";
 import type { StickyDockProps } from "./StickyDock.type.js";
 
 /**
  * Sticky top browse dock: leading | actions, optional toolbar/search,
  * with an absolute fade under the bar (does not consume layout height).
- * Use `placement="overlay"` + `visible` to reveal without pushing page content.
- * Fade always mounts with the chrome so overlay slide keeps the soft edge.
+ * Leading capped at 50%; actions stay content-sized and collapse labels when
+ * their natural width would exceed ~50% of the bar (no clipping Tipo).
  */
 export function StickyDock({
   leading,
@@ -26,6 +28,9 @@ export function StickyDock({
 }: StickyDockProps) {
   const overlay = placement === "overlay";
   const shown = !overlay || visible;
+  const hasActions = actions != null;
+  const { compact, actionsRef } = useDockActionsCompact(hasActions);
+
   const slot = useSlots(stickyDockStyles, {
     slots,
     slotProps,
@@ -46,8 +51,6 @@ export function StickyDock({
               left: 0,
               right: 0,
               zIndex: 40,
-              // Clip the under-bar fade while hidden — translate -100% only
-              // covers the bar height, so the fade would otherwise peek out.
               overflow: shown ? "visible" : "hidden",
               transform: shown
                 ? "translate3d(0, 0, 0)"
@@ -59,6 +62,12 @@ export function StickyDock({
         : {
             style: { top: stickyTop },
           },
+      actions: hasActions
+        ? {
+            ref: actionsRef,
+            "data-dock-actions-compact": compact ? "true" : "false",
+          }
+        : undefined,
     },
   });
 
@@ -73,9 +82,11 @@ export function StickyDock({
                   {leading}
                 </slot.leading.Component>
               ) : null}
-              {actions != null ? (
+              {hasActions ? (
                 <slot.actions.Component {...slot.actions.props}>
-                  {actions}
+                  <DockActionsChromeProvider hideLabels={compact}>
+                    {actions}
+                  </DockActionsChromeProvider>
                 </slot.actions.Component>
               ) : null}
             </slot.bar.Component>

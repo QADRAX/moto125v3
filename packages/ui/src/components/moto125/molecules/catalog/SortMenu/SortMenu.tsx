@@ -46,9 +46,9 @@ export function SortMenu({
             variant="dockAction"
             truncate
             maxWidth="sm"
-            visibleFrom="sm"
+            inlineFrom="sm"
             mb="none"
-            opacity={isCustom ? "full" : "muted"}
+            opacity={isCustom ? "full" : undefined}
           >
             {label}
           </Text>

@@ -98,8 +98,14 @@ export function BrowseLayout({
           minWidthZero
           overflow="hidden"
           title={brandCaption ?? undefined}
-          style={hasTrail ? { maxWidth: "40%" } : undefined}
-          grow={!hasTrail}
+          {...(hasTrail
+            ? {
+                // Fill the leading rail (capped at 50% by StickyDock).
+                grow: true as const,
+                shrink: 1 as const,
+                maxWidth: "full" as const,
+              }
+            : { grow: true as const, maxWidth: "full" as const })}
         >
           {hasTrail ? (
             <Breadcrumbs items={trail} ariaLabel={crumbAria} />
@@ -130,6 +136,7 @@ export function BrowseLayout({
 
   const actions = (
     <>
+      {hasScope ? scope : null}
       {hasFilters ? (
         <FilterPanelControl
           label={label}
@@ -143,7 +150,6 @@ export function BrowseLayout({
           {filters}
         </FilterPanelControl>
       ) : null}
-      {hasScope ? scope : null}
       {hasSort ? sort : null}
       {hasView ? view : null}
     </>

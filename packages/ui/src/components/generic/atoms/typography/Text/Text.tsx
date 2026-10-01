@@ -1,7 +1,10 @@
 "use client";
 
 import * as React from "react";
+import { useOptionalMinBreakpoint } from "../../../../../hooks/useMinBreakpoint.js";
+import { useDockActionsHideLabels } from "../../../../../hooks/useDockActionsChrome.js";
 import { cn } from "../../../../../utils/cn.js";
+import { getInlineLabelRevealStyle } from "../../../../../utils/responsiveReveal.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
 import {
   textColorOverride,
@@ -47,14 +50,32 @@ export const Text = React.forwardRef(function Text(
     minWidthZero,
     display,
     visibleFrom,
+    inlineFrom,
     href,
     underline,
     textUnderline,
     target,
     rel,
     children,
+    style,
     ...rest
   } = props;
+
+  const inlineRevealOn = useOptionalMinBreakpoint(inlineFrom);
+  const hideDockLabels = useDockActionsHideLabels();
+  const labelVisible = inlineRevealOn && !hideDockLabels;
+  const shownOpacity = opacity === "full" ? 1 : opacity === "none" ? 0 : 0.8;
+  const revealStyle =
+    inlineFrom != null
+      ? getInlineLabelRevealStyle(labelVisible, shownOpacity)
+      : null;
+  // Inline reveal owns opacity / max-width — avoid Tailwind utilities fighting it.
+  const sxOpacity = revealStyle ? undefined : opacity;
+  const sxMaxWidth = revealStyle ? undefined : maxWidth;
+  const mergedStyle =
+    revealStyle || style
+      ? ({ ...revealStyle, ...style } as React.CSSProperties)
+      : undefined;
 
   if (href != null) {
     return (
@@ -79,14 +100,14 @@ export const Text = React.forwardRef(function Text(
             py,
             pt,
             pb,
-            opacity,
+            opacity: sxOpacity,
             italic,
             select,
             lineClamp,
             leading,
             textAlign,
             truncate,
-            maxWidth,
+            maxWidth: sxMaxWidth,
             grow,
             shrink,
             display,
@@ -95,6 +116,7 @@ export const Text = React.forwardRef(function Text(
             ...sx,
           }),
         )}
+        style={mergedStyle}
         {...(rest as object)}
       >
         {children}
@@ -123,14 +145,14 @@ export const Text = React.forwardRef(function Text(
           py,
           pt,
           pb,
-          opacity,
+          opacity: sxOpacity,
           italic,
           select,
           lineClamp,
           leading,
           textAlign,
           truncate,
-          maxWidth,
+          maxWidth: sxMaxWidth,
           grow,
           shrink,
           display,
@@ -139,6 +161,7 @@ export const Text = React.forwardRef(function Text(
           ...sx,
         }),
       )}
+      style={mergedStyle}
       {...rest}
     >
       {children}

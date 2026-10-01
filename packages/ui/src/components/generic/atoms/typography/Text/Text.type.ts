@@ -39,6 +39,8 @@ export type TextOwnProps = TypographyOwnProps & {
   minWidthZero?: boolean;
   display?: LayoutSx["display"];
   visibleFrom?: LayoutSx["visibleFrom"];
+  /** Fade + width collapse from this breakpoint (dock / button labels). */
+  inlineFrom?: LayoutSx["inlineFrom"];
   /** When set, renders as Anchor (MUI Typography+Link pattern). */
   href?: string;
   /** Underline pattern when `href` is set. */

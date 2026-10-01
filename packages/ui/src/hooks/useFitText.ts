@@ -10,6 +10,7 @@ export type UseFitTextOptions = {
 /**
  * Shrinks `fontSize` on `ref` until `scrollWidth <= clientWidth` (or minPx).
  * Resets to the element's CSS font-size before each measure.
+ * Also observes the parent so flex siblings (dock actions) trigger a re-fit.
  */
 export function useFitText<T extends HTMLElement>(
   options: UseFitTextOptions = {},
@@ -30,7 +31,7 @@ export function useFitText<T extends HTMLElement>(
       el.style.fontSize = `${size}px`;
 
       let guard = 0;
-      while (el.scrollWidth > el.clientWidth + 1 && size > minPx && guard < 40) {
+      while (el.scrollWidth > el.clientWidth + 1 && size > minPx && guard < 48) {
         size = Math.max(minPx, size - 0.5);
         el.style.fontSize = `${size}px`;
         guard += 1;
@@ -41,6 +42,8 @@ export function useFitText<T extends HTMLElement>(
     if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(fit);
     ro.observe(el);
+    const parent = el.parentElement;
+    if (parent) ro.observe(parent);
     return () => {
       ro.disconnect();
       el.style.fontSize = "";

@@ -21,7 +21,7 @@ export type BrowseLayoutProps = {
   toolbar?: React.ReactNode;
   search?: React.ReactNode;
   filters?: React.ReactNode;
-  /** Optional scope switcher (e.g. article type menu), between filters and sort. */
+  /** Optional scope switcher (e.g. article type menu), leftmost action. */
   scope?: React.ReactNode;
   sort?: React.ReactNode;
   view?: React.ReactNode;
