@@ -1,6 +1,6 @@
 import type * as React from "react";
 import type { NavMenuItem } from "../../../../../moto125/nav/navModel.js";
-import type { SiteFooterProps } from "../SiteFooter/SiteFooter.type.js";
+import type { SiteFooterProps } from "../../../molecules/chrome/SiteFooter/SiteFooter.type.js";
 
 /**
  * Props for {@link SiteLayout}: full page shell (header, main, footer) wrapping page content.

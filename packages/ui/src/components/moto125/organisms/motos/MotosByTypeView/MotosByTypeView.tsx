@@ -5,9 +5,9 @@ import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { List } from "../../../../generic/atoms/layout/List/List.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
-import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
+import { MotoMediaGridItem } from "../../../molecules/media/MotoMediaGridItem/MotoMediaGridItem.js";
 import { MotoMediaListItem } from "../../../molecules/media/MotoMediaListItem/MotoMediaListItem.js";
-import { MotoCatalogFilterBar } from "../../../molecules/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
+import { MotoCatalogFilterBar } from "../../../organisms/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import {

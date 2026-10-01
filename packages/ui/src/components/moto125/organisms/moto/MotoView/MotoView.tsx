@@ -7,8 +7,8 @@ import { MotoPageHeader } from "../../../molecules/moto/MotoPageHeader/MotoPageH
 import { MotoFichaTecnicaBlock } from "../../../molecules/moto/MotoFichaTecnicaBlock/MotoFichaTecnicaBlock.js";
 import { MotoImageGallery } from "../../../molecules/moto/MotoImageGallery/MotoImageGallery.js";
 import { RelatedArticlesList } from "../../../molecules/article/RelatedArticlesList/RelatedArticlesList.js";
-import { MotoGenerationStrip } from "../../../molecules/catalog/MotoGenerationStrip/MotoGenerationStrip.js";
-import { RelatedCatalogRail } from "../../../molecules/catalog/RelatedCatalogRail/RelatedCatalogRail.js";
+import { MotoGenerationStrip } from "../../../organisms/moto/MotoGenerationStrip/MotoGenerationStrip.js";
+import { RelatedCatalogRail } from "../../../organisms/catalog/RelatedCatalogRail/RelatedCatalogRail.js";
 import type { MotoViewProps } from "./MotoView.type.js";
 
 /** Moto detail page: dock trail + header → generations → ficha → rails → gallery. */

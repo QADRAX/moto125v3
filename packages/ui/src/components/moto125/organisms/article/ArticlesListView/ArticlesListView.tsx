@@ -9,7 +9,7 @@ import { Pagination } from "../../../../generic/molecules/navigation/Pagination/
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { ArticleMediaCard } from "../../../molecules/media/ArticleMediaCard/ArticleMediaCard.js";
 import { RelatedArticleRow } from "../../../molecules/article/RelatedArticleRow/RelatedArticleRow.js";
-import { ArticleCatalogFilterBar } from "../../../molecules/catalog/ArticleCatalogFilterBar/ArticleCatalogFilterBar.js";
+import { ArticleCatalogFilterBar } from "../../../organisms/catalog/ArticleCatalogFilterBar/ArticleCatalogFilterBar.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import {

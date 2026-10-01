@@ -9,9 +9,9 @@ import { CardActionArea } from "../../../../generic/atoms/surfaces/CardActionAre
 import { CardMedia } from "../../../../generic/atoms/surfaces/CardMedia/CardMedia.js";
 import { CardContent } from "../../../../generic/atoms/surfaces/CardContent/CardContent.js";
 import { CardOverlay } from "../../../../generic/atoms/surfaces/CardOverlay/CardOverlay.js";
-import { CatalogCardShell } from "../../../atoms/CatalogCardShell/CatalogCardShell.js";
-import { CatalogCardTitleBar } from "../../../atoms/CatalogCardTitleBar/CatalogCardTitleBar.js";
-import { CatalogCardMediaBadge } from "../../../atoms/CatalogCardMediaBadge/CatalogCardMediaBadge.js";
+import { CatalogCardShell } from "../../../atoms/catalog/CatalogCardShell/CatalogCardShell.js";
+import { CatalogCardTitleBar } from "../../../atoms/catalog/CatalogCardTitleBar/CatalogCardTitleBar.js";
+import { CatalogCardMediaBadge } from "../../../atoms/catalog/CatalogCardMediaBadge/CatalogCardMediaBadge.js";
 import type {
   MediaCardAppearance,
   MediaCardItem,

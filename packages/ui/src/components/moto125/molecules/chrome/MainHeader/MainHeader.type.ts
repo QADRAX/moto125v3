@@ -2,7 +2,7 @@ import type { NavMenuItem } from "../../../../../moto125/nav/navModel.js";
 
 /**
  * Props for {@link MainHeader}: fixed/static header bar (desktop nav + mobile bar).
- * Pair with {@link MobileDrawer} via {@link SiteHeader}, or use alone when the host owns menu state.
+ * Pair with {@link MobileDrawer} via {@link SiteLayout}, or use alone when the host owns menu state.
  */
 export type MainHeaderOwnProps = {
   /** Site display name (brand / logo alt fallback). */

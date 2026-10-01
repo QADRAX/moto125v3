@@ -12,7 +12,7 @@ import { Pagination } from "../../../../generic/molecules/navigation/Pagination/
 import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { SearchResultRow } from "../../../molecules/search/SearchResultRow/SearchResultRow.js";
-import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
+import { MotoMediaGridItem } from "../../../molecules/media/MotoMediaGridItem/MotoMediaGridItem.js";
 import { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
 import { FilterChip } from "../../../../generic/molecules/forms/FilterChip/FilterChip.js";
 import { serializeMotoCatalogQuery } from "../../../../../utils/catalog/searchParams.js";

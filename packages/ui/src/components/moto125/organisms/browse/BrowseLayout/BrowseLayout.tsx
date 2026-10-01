@@ -12,8 +12,8 @@ import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js"
 import {
   MOTO125_BROWSE_STICKY_TOP,
   normalizeCatalogBreadcrumbs,
-  type BrowseLayoutProps,
-} from "./BrowseLayout.type.js";
+} from "./BrowseLayout.constants.js";
+import type { BrowseLayoutProps } from "./BrowseLayout.type.js";
 
 /**
  * moto125 sealed browse chrome: PageFrame + StickyChrome + filters/sort/view.

@@ -6,9 +6,9 @@ import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { CardActionArea } from "../../../../generic/atoms/surfaces/CardActionArea/CardActionArea.js";
 import { CardMedia } from "../../../../generic/atoms/surfaces/CardMedia/CardMedia.js";
-import { CatalogCardShell } from "../../../atoms/CatalogCardShell/CatalogCardShell.js";
-import { CatalogCardTitleBar } from "../../../atoms/CatalogCardTitleBar/CatalogCardTitleBar.js";
-import { CatalogCardMediaBadge } from "../../../atoms/CatalogCardMediaBadge/CatalogCardMediaBadge.js";
+import { CatalogCardShell } from "../../../atoms/catalog/CatalogCardShell/CatalogCardShell.js";
+import { CatalogCardTitleBar } from "../../../atoms/catalog/CatalogCardTitleBar/CatalogCardTitleBar.js";
+import { CatalogCardMediaBadge } from "../../../atoms/catalog/CatalogCardMediaBadge/CatalogCardMediaBadge.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
 import { formatMotoPrice } from "../../../../../utils/formatMotoPrice.js";
 import { catalogHref } from "../../../../../utils/catalog/searchParams.js";

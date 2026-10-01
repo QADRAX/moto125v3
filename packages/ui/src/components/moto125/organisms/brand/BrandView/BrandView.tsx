@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
-import { BrandMotoSections } from "../../../molecules/brand/BrandMotoSections/BrandMotoSections.js";
-import { MotoCatalogFilterBar } from "../../../molecules/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
+import { BrandMotoSections } from "../../../organisms/brand/BrandMotoSections/BrandMotoSections.js";
+import { MotoCatalogFilterBar } from "../../../organisms/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import { RelatedArticlesList } from "../../../molecules/article/RelatedArticlesList/RelatedArticlesList.js";

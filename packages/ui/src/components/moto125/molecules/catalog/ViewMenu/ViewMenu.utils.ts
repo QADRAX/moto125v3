@@ -8,9 +8,6 @@ import { GroupFlatIcon } from "../../../../generic/atoms/icons/GroupFlatIcon.js"
 import { GroupTypeIcon } from "../../../../generic/atoms/icons/GroupTypeIcon.js";
 import type { CatalogViewIconId } from "../../../../../utils/catalog/viewOptions.js";
 
-export const VIEW_MENU_ICON_SIZE = 18;
-export const VIEW_MENU_OPTION_ICON_SIZE = 16;
-
 export function resolveViewIcon(
   id?: CatalogViewIconId,
 ): React.ElementType<{ size?: number }> {

@@ -6,10 +6,10 @@ import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
 import { PageHeader } from "../../../../generic/atoms/layout/PageHeader/PageHeader.js";
 import { YouTubeLink } from "../../../../generic/molecules/media/YouTubeLink/YouTubeLink.js";
-import { HeroBackdrop } from "../../../atoms/HeroBackdrop/HeroBackdrop.js";
-import { HeroTitle } from "../../../atoms/HeroTitle/HeroTitle.js";
-import { HeroMeta } from "../../../atoms/HeroMeta/HeroMeta.js";
-import { HeroMetaItem } from "../../../atoms/HeroMetaItem/HeroMetaItem.js";
+import { HeroBackdrop } from "../../../atoms/hero/HeroBackdrop/HeroBackdrop.js";
+import { HeroTitle } from "../../../atoms/hero/HeroTitle/HeroTitle.js";
+import { HeroMeta } from "../../../atoms/hero/HeroMeta/HeroMeta.js";
+import { HeroMetaItem } from "../../../atoms/hero/HeroMetaItem/HeroMetaItem.js";
 import type { ArticlePageHeroProps } from "./ArticlePageHero.type.js";
 
 function formatDate(iso?: string | null) {

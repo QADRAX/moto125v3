@@ -4,7 +4,7 @@ import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js"
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
-import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
+import { MotoMediaGridItem } from "../../../molecules/media/MotoMediaGridItem/MotoMediaGridItem.js";
 import type { ArticleRelatedMotosSectionProps } from "./ArticleRelatedMotosSection.type.js";
 
 /**

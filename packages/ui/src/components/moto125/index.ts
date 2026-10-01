@@ -1,41 +1,41 @@
-export { MotoGalleryItem } from "./atoms/MotoGalleryItem/MotoGalleryItem.js";
+export { MotoGalleryItem } from "./molecules/moto/MotoGalleryItem/MotoGalleryItem.js";
 export type {
   MotoGalleryItemProps,
   MotoGalleryItemImage,
-} from "./atoms/MotoGalleryItem/MotoGalleryItem.type.js";
+} from "./molecules/moto/MotoGalleryItem/MotoGalleryItem.type.js";
 
-export { SpecKeyValueRow } from "./atoms/SpecKeyValueRow/SpecKeyValueRow.js";
-export type { SpecKeyValueRowProps } from "./atoms/SpecKeyValueRow/SpecKeyValueRow.type.js";
+export { SpecKeyValueRow } from "./atoms/specs/SpecKeyValueRow/SpecKeyValueRow.js";
+export type { SpecKeyValueRowProps } from "./atoms/specs/SpecKeyValueRow/SpecKeyValueRow.type.js";
 
-export { ProsConsTableRow } from "./atoms/ProsConsTableRow/ProsConsTableRow.js";
-export type { ProsConsTableRowProps } from "./atoms/ProsConsTableRow/ProsConsTableRow.type.js";
+export { ProsConsTableRow } from "./atoms/specs/ProsConsTableRow/ProsConsTableRow.js";
+export type { ProsConsTableRowProps } from "./atoms/specs/ProsConsTableRow/ProsConsTableRow.type.js";
 
-export { PrestacionesMetricCard } from "./atoms/PrestacionesMetricCard/PrestacionesMetricCard.js";
-export type { PrestacionesMetricCardProps } from "./atoms/PrestacionesMetricCard/PrestacionesMetricCard.type.js";
+export { PrestacionesMetricCard } from "./atoms/specs/PrestacionesMetricCard/PrestacionesMetricCard.js";
+export type { PrestacionesMetricCardProps } from "./atoms/specs/PrestacionesMetricCard/PrestacionesMetricCard.type.js";
 
-export { CatalogCardShell } from "./atoms/CatalogCardShell/CatalogCardShell.js";
-export type { CatalogCardShellProps } from "./atoms/CatalogCardShell/CatalogCardShell.type.js";
+export { CatalogCardShell } from "./atoms/catalog/CatalogCardShell/CatalogCardShell.js";
+export type { CatalogCardShellProps } from "./atoms/catalog/CatalogCardShell/CatalogCardShell.type.js";
 
-export { CatalogCardTitleBar } from "./atoms/CatalogCardTitleBar/CatalogCardTitleBar.js";
-export type { CatalogCardTitleBarProps } from "./atoms/CatalogCardTitleBar/CatalogCardTitleBar.type.js";
+export { CatalogCardTitleBar } from "./atoms/catalog/CatalogCardTitleBar/CatalogCardTitleBar.js";
+export type { CatalogCardTitleBarProps } from "./atoms/catalog/CatalogCardTitleBar/CatalogCardTitleBar.type.js";
 
-export { CatalogCardMediaBadge } from "./atoms/CatalogCardMediaBadge/CatalogCardMediaBadge.js";
-export type { CatalogCardMediaBadgeProps } from "./atoms/CatalogCardMediaBadge/CatalogCardMediaBadge.type.js";
+export { CatalogCardMediaBadge } from "./atoms/catalog/CatalogCardMediaBadge/CatalogCardMediaBadge.js";
+export type { CatalogCardMediaBadgeProps } from "./atoms/catalog/CatalogCardMediaBadge/CatalogCardMediaBadge.type.js";
 
-export { MotoMediaGridItem } from "./atoms/MotoMediaGridItem/MotoMediaGridItem.js";
-export type { MotoMediaGridItemProps } from "./atoms/MotoMediaGridItem/MotoMediaGridItem.type.js";
+export { MotoMediaGridItem } from "./molecules/media/MotoMediaGridItem/MotoMediaGridItem.js";
+export type { MotoMediaGridItemProps } from "./molecules/media/MotoMediaGridItem/MotoMediaGridItem.type.js";
 
-export { HeroTitle } from "./atoms/HeroTitle/HeroTitle.js";
-export type { HeroTitleProps } from "./atoms/HeroTitle/HeroTitle.type.js";
+export { HeroTitle } from "./atoms/hero/HeroTitle/HeroTitle.js";
+export type { HeroTitleProps } from "./atoms/hero/HeroTitle/HeroTitle.type.js";
 
-export { HeroMeta } from "./atoms/HeroMeta/HeroMeta.js";
-export type { HeroMetaProps } from "./atoms/HeroMeta/HeroMeta.type.js";
+export { HeroMeta } from "./atoms/hero/HeroMeta/HeroMeta.js";
+export type { HeroMetaProps } from "./atoms/hero/HeroMeta/HeroMeta.type.js";
 
-export { HeroMetaItem } from "./atoms/HeroMetaItem/HeroMetaItem.js";
-export type { HeroMetaItemProps } from "./atoms/HeroMetaItem/HeroMetaItem.type.js";
+export { HeroMetaItem } from "./atoms/hero/HeroMetaItem/HeroMetaItem.js";
+export type { HeroMetaItemProps } from "./atoms/hero/HeroMetaItem/HeroMetaItem.type.js";
 
-export { HeroBackdrop } from "./atoms/HeroBackdrop/HeroBackdrop.js";
-export type { HeroBackdropProps } from "./atoms/HeroBackdrop/HeroBackdrop.type.js";
+export { HeroBackdrop } from "./atoms/hero/HeroBackdrop/HeroBackdrop.js";
+export type { HeroBackdropProps } from "./atoms/hero/HeroBackdrop/HeroBackdrop.type.js";
 
 export { HeaderBrand } from "./molecules/chrome/HeaderBrand/HeaderBrand.js";
 export type { HeaderBrandProps } from "./molecules/chrome/HeaderBrand/HeaderBrand.type.js";
@@ -55,8 +55,8 @@ export type { HeaderBarProps } from "./molecules/chrome/HeaderBar/HeaderBar.type
 export { MobileHeaderBar } from "./molecules/chrome/MobileHeaderBar/MobileHeaderBar.js";
 export type { MobileHeaderBarProps } from "./molecules/chrome/MobileHeaderBar/MobileHeaderBar.type.js";
 
-export { MobileDrawer } from "./molecules/chrome/MobileDrawer/MobileDrawer.js";
-export type { MobileDrawerProps } from "./molecules/chrome/MobileDrawer/MobileDrawer.type.js";
+export { MobileDrawer } from "./organisms/chrome/MobileDrawer/MobileDrawer.js";
+export type { MobileDrawerProps } from "./organisms/chrome/MobileDrawer/MobileDrawer.type.js";
 
 export { MainHeader } from "./molecules/chrome/MainHeader/MainHeader.js";
 export type { MainHeaderProps } from "./molecules/chrome/MainHeader/MainHeader.type.js";
@@ -84,8 +84,8 @@ export type {
   FeaturedMediaItem,
 } from "./molecules/media/FeaturedMediaCard/FeaturedMediaCard.type.js";
 
-export { HomeFeaturedGrid } from "./molecules/media/HomeFeaturedGrid/HomeFeaturedGrid.js";
-export type { HomeFeaturedGridProps } from "./molecules/media/HomeFeaturedGrid/HomeFeaturedGrid.type.js";
+export { HomeFeaturedGrid } from "./molecules/home/HomeFeaturedGrid/HomeFeaturedGrid.js";
+export type { HomeFeaturedGridProps } from "./molecules/home/HomeFeaturedGrid/HomeFeaturedGrid.type.js";
 
 export { ArticleMediaCard } from "./molecules/media/ArticleMediaCard/ArticleMediaCard.js";
 export type {
@@ -132,38 +132,38 @@ export type { BrandHeaderProps } from "./organisms/brand/BrandHeader/BrandHeader
 export { SectionTypeHeader } from "./molecules/brand/SectionTypeHeader/SectionTypeHeader.js";
 export type { SectionTypeHeaderProps } from "./molecules/brand/SectionTypeHeader/SectionTypeHeader.type.js";
 
-export { BrandMotoSections } from "./molecules/brand/BrandMotoSections/BrandMotoSections.js";
-export type { BrandMotoSectionsProps } from "./molecules/brand/BrandMotoSections/BrandMotoSections.type.js";
+export { BrandMotoSections } from "./organisms/brand/BrandMotoSections/BrandMotoSections.js";
+export type { BrandMotoSectionsProps } from "./organisms/brand/BrandMotoSections/BrandMotoSections.type.js";
 
-export { MotoCatalogFilterBar } from "./molecules/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
+export { MotoCatalogFilterBar } from "./organisms/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
 export type {
   MotoCatalogFilterBarProps,
   MotoCatalogFilterBarVariant,
-} from "./molecules/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
+} from "./organisms/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
 
-export { BrandCatalogFilterBar } from "./molecules/catalog/BrandCatalogFilterBar/BrandCatalogFilterBar.js";
+export { BrandCatalogFilterBar } from "./organisms/catalog/BrandCatalogFilterBar/BrandCatalogFilterBar.js";
 export type {
   BrandCatalogFilterBarProps,
   BrandCatalogFilterBarVariant,
-} from "./molecules/catalog/BrandCatalogFilterBar/BrandCatalogFilterBar.js";
+} from "./organisms/catalog/BrandCatalogFilterBar/BrandCatalogFilterBar.js";
 
-export { TaxonomyNavFilterBar } from "./molecules/catalog/TaxonomyNavFilterBar/TaxonomyNavFilterBar.js";
+export { TaxonomyNavFilterBar } from "./organisms/catalog/TaxonomyNavFilterBar/TaxonomyNavFilterBar.js";
 export type {
   TaxonomyNavFilterBarProps,
   TaxonomyNavFilterBarVariant,
-} from "./molecules/catalog/TaxonomyNavFilterBar/TaxonomyNavFilterBar.js";
+} from "./organisms/catalog/TaxonomyNavFilterBar/TaxonomyNavFilterBar.js";
 
-export { ArticleCatalogFilterBar } from "./molecules/catalog/ArticleCatalogFilterBar/ArticleCatalogFilterBar.js";
+export { ArticleCatalogFilterBar } from "./organisms/catalog/ArticleCatalogFilterBar/ArticleCatalogFilterBar.js";
 export type {
   ArticleCatalogFilterBarProps,
   ArticleCatalogFilterBarVariant,
-} from "./molecules/catalog/ArticleCatalogFilterBar/ArticleCatalogFilterBar.js";
+} from "./organisms/catalog/ArticleCatalogFilterBar/ArticleCatalogFilterBar.js";
 
-export { MotoGenerationStrip } from "./molecules/catalog/MotoGenerationStrip/MotoGenerationStrip.js";
-export type { MotoGenerationStripProps } from "./molecules/catalog/MotoGenerationStrip/MotoGenerationStrip.js";
+export { MotoGenerationStrip } from "./organisms/moto/MotoGenerationStrip/MotoGenerationStrip.js";
+export type { MotoGenerationStripProps } from "./organisms/moto/MotoGenerationStrip/MotoGenerationStrip.js";
 
-export { RelatedCatalogRail } from "./molecules/catalog/RelatedCatalogRail/RelatedCatalogRail.js";
-export type { RelatedCatalogRailProps } from "./molecules/catalog/RelatedCatalogRail/RelatedCatalogRail.js";
+export { RelatedCatalogRail } from "./organisms/catalog/RelatedCatalogRail/RelatedCatalogRail.js";
+export type { RelatedCatalogRailProps } from "./organisms/catalog/RelatedCatalogRail/RelatedCatalogRail.js";
 
 export { RelatedArticleRow } from "./molecules/article/RelatedArticleRow/RelatedArticleRow.js";
 export type { RelatedArticleRowProps } from "./molecules/article/RelatedArticleRow/RelatedArticleRow.type.js";
@@ -198,27 +198,27 @@ export type { ArticleRelatedMotosSectionProps } from "./molecules/article/Articl
 export { ArticleRelatedCompaniesSection } from "./molecules/article/ArticleRelatedCompaniesSection/ArticleRelatedCompaniesSection.js";
 export type { ArticleRelatedCompaniesSectionProps } from "./molecules/article/ArticleRelatedCompaniesSection/ArticleRelatedCompaniesSection.type.js";
 
-export { FortalezasDebilidadesBlock } from "./molecules/specs/FortalezasDebilidadesBlock/FortalezasDebilidadesBlock.js";
+export { FortalezasDebilidadesBlock } from "./molecules/moto/FortalezasDebilidadesBlock/FortalezasDebilidadesBlock.js";
 export type {
   FortalezasDebilidadesBlockProps,
   FortalezaDebilidadItem,
-} from "./molecules/specs/FortalezasDebilidadesBlock/FortalezasDebilidadesBlock.type.js";
+} from "./molecules/moto/FortalezasDebilidadesBlock/FortalezasDebilidadesBlock.type.js";
 
-export { PrestacionesBlock } from "./molecules/specs/PrestacionesBlock/PrestacionesBlock.js";
-export type { PrestacionesBlockProps } from "./molecules/specs/PrestacionesBlock/PrestacionesBlock.type.js";
+export { PrestacionesBlock } from "./molecules/moto/PrestacionesBlock/PrestacionesBlock.js";
+export type { PrestacionesBlockProps } from "./molecules/moto/PrestacionesBlock/PrestacionesBlock.type.js";
 
-export { SiteHeader } from "./organisms/chrome/SiteHeader/SiteHeader.js";
-export type { SiteHeaderProps } from "./organisms/chrome/SiteHeader/SiteHeader.type.js";
+export { SiteHeader } from "./molecules/chrome/SiteHeader/SiteHeader.js";
+export type { SiteHeaderProps } from "./molecules/chrome/SiteHeader/SiteHeader.type.js";
 
 export { SiteLayout } from "./organisms/chrome/SiteLayout/SiteLayout.js";
 export type { SiteLayoutProps } from "./organisms/chrome/SiteLayout/SiteLayout.type.js";
 
-export { SiteFooter } from "./organisms/chrome/SiteFooter/SiteFooter.js";
+export { SiteFooter } from "./molecules/chrome/SiteFooter/SiteFooter.js";
 export type {
   SiteFooterProps,
   FooterLink,
   SocialLink,
-} from "./organisms/chrome/SiteFooter/SiteFooter.type.js";
+} from "./molecules/chrome/SiteFooter/SiteFooter.type.js";
 
 export { ArticleContent } from "./organisms/article/ArticleContent/ArticleContent.js";
 export type { ArticleContentProps } from "./organisms/article/ArticleContent/ArticleContent.type.js";
@@ -281,7 +281,7 @@ export {
   PAGE_FRAME_DEFAULT_STICKY_TOP,
   PAGINATION_DOCK_HEIGHT_PX,
   PAGINATION_DOCK_OFFSET,
-} from "./organisms/browse/BrowseLayout/BrowseLayout.type.js";
+} from "./organisms/browse/BrowseLayout/BrowseLayout.constants.js";
 
 export { MotosTaxonomyView } from "./organisms/motos/MotosTaxonomyView/MotosTaxonomyView.js";
 export type { MotosTaxonomyViewProps } from "./organisms/motos/MotosTaxonomyView/MotosTaxonomyView.type.js";

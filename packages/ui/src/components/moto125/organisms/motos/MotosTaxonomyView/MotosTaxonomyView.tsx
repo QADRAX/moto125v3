@@ -6,7 +6,7 @@ import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { TaxonomyCard } from "../../../molecules/motos/TaxonomyCard/TaxonomyCard.js";
-import { TaxonomyNavFilterBar } from "../../../molecules/catalog/TaxonomyNavFilterBar/TaxonomyNavFilterBar.js";
+import { TaxonomyNavFilterBar } from "../../../organisms/catalog/TaxonomyNavFilterBar/TaxonomyNavFilterBar.js";
 import {
   useUi,
   useUiMessages,

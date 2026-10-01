@@ -3,7 +3,7 @@
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
-import { MotoGalleryItem } from "../../../atoms/MotoGalleryItem/MotoGalleryItem.js";
+import { MotoGalleryItem } from "../../../molecules/moto/MotoGalleryItem/MotoGalleryItem.js";
 import type { MotoImageGalleryProps } from "./MotoImageGallery.type.js";
 
 /** Moto photo gallery with zoomable thumbs. */

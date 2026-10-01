@@ -7,9 +7,9 @@ import { Image } from "../../../../generic/atoms/media/Image/Image.js";
 import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
 import { CardActionArea } from "../../../../generic/atoms/surfaces/CardActionArea/CardActionArea.js";
 import { CardMedia } from "../../../../generic/atoms/surfaces/CardMedia/CardMedia.js";
-import { CatalogCardShell } from "../../../atoms/CatalogCardShell/CatalogCardShell.js";
-import { CatalogCardTitleBar } from "../../../atoms/CatalogCardTitleBar/CatalogCardTitleBar.js";
-import { CatalogCardMediaBadge } from "../../../atoms/CatalogCardMediaBadge/CatalogCardMediaBadge.js";
+import { CatalogCardShell } from "../../../atoms/catalog/CatalogCardShell/CatalogCardShell.js";
+import { CatalogCardTitleBar } from "../../../atoms/catalog/CatalogCardTitleBar/CatalogCardTitleBar.js";
+import { CatalogCardMediaBadge } from "../../../atoms/catalog/CatalogCardMediaBadge/CatalogCardMediaBadge.js";
 import type { TaxonomyCardProps } from "./TaxonomyCard.type.js";
 
 /** Class/type taxonomy card — shared catalog chrome. */

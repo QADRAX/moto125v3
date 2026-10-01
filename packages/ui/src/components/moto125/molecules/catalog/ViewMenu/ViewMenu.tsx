@@ -2,14 +2,10 @@
 
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { MenuOption } from "../../../../generic/atoms/navigation/MenuOption/MenuOption.js";
 import { Menu } from "../../../../generic/molecules/navigation/Menu/Menu.js";
-import type { CatalogViewOption } from "../../../../../utils/catalog/viewOptions.js";
-import {
-  VIEW_MENU_ICON_SIZE,
-  VIEW_MENU_OPTION_ICON_SIZE,
-  resolveViewIcon,
-} from "./ViewMenu.utils.js";
+import { ViewMenuOptionList } from "../ViewMenuOptionList/ViewMenuOptionList.js";
+import { VIEW_MENU_ICON_SIZE } from "./ViewMenu.constants.js";
+import { resolveViewIcon } from "./ViewMenu.utils.js";
 import type { ViewMenuProps } from "./ViewMenu.type.js";
 
 /** moto125 sealed view/layout control for browse chrome. */
@@ -43,68 +39,6 @@ export function ViewMenu({
   const active = isCustom || secondaryCustom;
   const TriggerIcon = resolveViewIcon(selected?.icon);
   const triggerLabel = `${label}: ${selectedLabel}`;
-
-  const renderRows = (
-    rows: CatalogViewOption[],
-    selectedValue: string,
-    onPick: (next: string) => void,
-  ) =>
-    rows.map((opt) => {
-      const selectedOpt = opt.value === selectedValue;
-      const Icon = resolveViewIcon(opt.icon);
-      return (
-        <MenuOption
-          key={opt.value}
-          selected={selectedOpt}
-          density="option"
-          onClick={() => onPick(opt.value)}
-        >
-          <Box
-            shrink={0}
-            display="inlineFlex"
-            width="2xs"
-            height="2xs"
-            opacity={selectedOpt ? "full" : "muted"}
-            aria-hidden
-          >
-            <Icon size={VIEW_MENU_OPTION_ICON_SIZE} />
-          </Box>
-          <Box minWidthZero grow>
-            <Text
-              component="span"
-              variant="label"
-              weight="bold"
-              tone="inherit"
-              display="block"
-            >
-              {opt.label}
-            </Text>
-            {opt.description ? (
-              <Text
-                component="span"
-                variant="meta"
-                tone="inherit"
-                display="block"
-                mt="xs"
-                opacity="muted"
-                textTransform="normalCase"
-              >
-                {opt.description}
-              </Text>
-            ) : null}
-          </Box>
-          <Text
-            component="span"
-            variant="meta"
-            shrink={0}
-            opacity={selectedOpt ? "full" : "none"}
-            aria-hidden
-          >
-            ✓
-          </Text>
-        </MenuOption>
-      );
-    });
 
   return (
     <Menu
@@ -143,7 +77,7 @@ export function ViewMenu({
           {layoutSectionLabel}
         </Text>
       ) : null}
-      {renderRows(options, value, onChange)}
+      <ViewMenuOptionList options={options} value={value} onChange={onChange} />
       {secondary ? (
         <>
           <Box my="xs" border="bDefault" role="presentation" aria-hidden />
@@ -159,7 +93,11 @@ export function ViewMenu({
               {secondary.sectionLabel}
             </Text>
           ) : null}
-          {renderRows(secondary.options, secondary.value, secondary.onChange)}
+          <ViewMenuOptionList
+            options={secondary.options}
+            value={secondary.value}
+            onChange={secondary.onChange}
+          />
         </>
       ) : null}
     </Menu>

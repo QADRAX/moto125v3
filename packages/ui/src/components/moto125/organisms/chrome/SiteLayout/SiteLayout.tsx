@@ -4,13 +4,14 @@ import * as React from "react";
 import { Main } from "../../../../generic/atoms/layout/Main/Main.js";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { SiteHeader } from "../SiteHeader/SiteHeader.js";
-import { SiteFooter } from "../SiteFooter/SiteFooter.js";
-import type { SiteFooterProps } from "../SiteFooter/SiteFooter.type.js";
+import { SiteHeader } from "../../../molecules/chrome/SiteHeader/SiteHeader.js";
+import { SiteFooter } from "../../../molecules/chrome/SiteFooter/SiteFooter.js";
+import { MobileDrawer } from "../MobileDrawer/MobileDrawer.js";
+import type { SiteFooterProps } from "../../../molecules/chrome/SiteFooter/SiteFooter.type.js";
 import type { SiteLayoutProps } from "./SiteLayout.type.js";
 
 /**
- * Base page layout for every moto125 page: sticky site header + main + footer.
+ * Base page layout for every moto125 page: sticky site header + drawer + main + footer.
  */
 export function SiteLayout({
   children,
@@ -27,6 +28,16 @@ export function SiteLayout({
   showSearch = true,
   stickyHeader = true,
 }: SiteLayoutProps) {
+  const [menuOpen, setMenuOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 768) setMenuOpen(false);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
   const footerProps: SiteFooterProps = React.useMemo(
     () => ({
       siteName,
@@ -60,6 +71,16 @@ export function SiteLayout({
         onSearch={onSearch}
         showSearch={showSearch}
         sticky={stickyHeader}
+        menuOpen={menuOpen}
+        onOpenMenu={() => setMenuOpen(true)}
+      />
+      <MobileDrawer
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        siteName={siteName}
+        logoUrl={logoUrl}
+        logoAlt={logoAlt}
+        items={navItems}
       />
       <Main flex={1}>{children}</Main>
       <Box data-site-layout-footer="">

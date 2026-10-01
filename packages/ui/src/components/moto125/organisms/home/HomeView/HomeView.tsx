@@ -1,6 +1,6 @@
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
-import { HomeFeaturedGrid } from "../../../molecules/media/HomeFeaturedGrid/HomeFeaturedGrid.js";
+import { HomeFeaturedGrid } from "../../../molecules/home/HomeFeaturedGrid/HomeFeaturedGrid.js";
 import { ArticleCategorySection } from "../../../molecules/home/ArticleCategorySection/ArticleCategorySection.js";
 import type { HomeViewProps } from "./HomeView.type.js";
 

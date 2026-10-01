@@ -12,7 +12,7 @@ import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Table } from "../../../../generic/atoms/data/Table/Table.js";
 import { TableBody } from "../../../../generic/atoms/data/TableBody/TableBody.js";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
-import { SpecKeyValueRow } from "../../../atoms/SpecKeyValueRow/SpecKeyValueRow.js";
+import { SpecKeyValueRow } from "../../../atoms/specs/SpecKeyValueRow/SpecKeyValueRow.js";
 import type { MotoFichaTecnicaBlockProps } from "./MotoFichaTecnicaBlock.type.js";
 
 type RowDef = { label: string; value?: string };
@@ -32,7 +32,13 @@ function fmtText(value: unknown): string {
   return s ? s : "-";
 }
 
-function SpecRowsTable({ rows }: { rows: RowDef[] }) {
+function SpecRowsTable({
+  rows,
+  noData,
+}: {
+  rows: RowDef[];
+  noData: string;
+}) {
   if (!rows.length) return null;
   return (
     <Table stickyScroll mx="auto" maxWidth="lg">
@@ -43,6 +49,7 @@ function SpecRowsTable({ rows }: { rows: RowDef[] }) {
             label={r.label}
             value={r.value}
             index={i}
+            noData={noData}
           />
         ))}
       </TableBody>
@@ -120,7 +127,7 @@ function ChassisTable({ f, title }: { f: MotoFichaTecnica; title: string }) {
       <Heading level={3} appearance="subsection" mb="md">
         {title}
       </Heading>
-      <SpecRowsTable rows={rows} />
+      <SpecRowsTable rows={rows} noData={noData} />
     </Box>
   );
 }
@@ -181,7 +188,7 @@ function CombustionTable({
       <Heading level={3} appearance="subsection" mb="md">
         {title}
       </Heading>
-      <SpecRowsTable rows={rows} />
+      <SpecRowsTable rows={rows} noData={noData} />
     </Box>
   );
 }
@@ -210,7 +217,7 @@ function ElectricTable({ e, title }: { e: ElectricEngineSpec; title: string }) {
       <Heading level={3} appearance="subsection" mb="md">
         {title}
       </Heading>
-      <SpecRowsTable rows={rows} />
+      <SpecRowsTable rows={rows} noData={noData} />
     </Box>
   );
 }
