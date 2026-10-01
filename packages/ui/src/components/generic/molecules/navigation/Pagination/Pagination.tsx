@@ -11,9 +11,9 @@ import {
 import { paginationStyles } from "./Pagination.styles.js";
 
 const DEFAULT_LABELS = {
-  ariaLabel: "Pagination",
-  previous: "Previous",
-  next: "Next",
+  ariaLabel: "Paginación",
+  previous: "Anterior",
+  next: "Siguiente",
 } as const;
 
 const WINDOW_SIZE = 5;

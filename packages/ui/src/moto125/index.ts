@@ -12,7 +12,7 @@ export {
   mapCompanyToMediaCardItem,
 } from "./mappers/mediaCardMappers.js";
 
-export { buildNavFromArticleTypes } from "./nav/navModel.js";
+export { buildPrimaryNav, buildNavFromArticleTypes } from "./nav/navModel.js";
 export type {
   NavMenuItem,
   NavMenuLink,

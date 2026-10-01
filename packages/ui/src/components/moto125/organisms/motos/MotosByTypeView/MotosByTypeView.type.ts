@@ -1,5 +1,6 @@
 import type { Company, Moto, MotoClass, MotoType } from "@moto125/domain-types";
 import type { BreadcrumbItem } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
+import type { PaginationProps } from "../../../../generic/molecules/navigation/Pagination/Pagination.type.js";
 import type {
   MotoCatalogQuery,
   MotoFacetOptions,
@@ -23,6 +24,10 @@ export type MotosByTypeViewOwnProps = {
   query?: MotoCatalogQuery;
   facets?: MotoFacetOptions;
   onQueryChange?: (query: MotoCatalogQuery) => void;
+  pagination?: Pick<
+    PaginationProps,
+    "page" | "totalPages" | "baseHref" | "hrefForPage" | "hrefSpec"
+  >;
   /** Flat popularidad scores (`documentId` / `moto125Id`). */
   popularityByMotoId?: Record<string, number>;
   /** Strapi icon catalogs when nested moto media is missing. */

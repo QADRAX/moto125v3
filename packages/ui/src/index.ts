@@ -122,6 +122,9 @@ export {
   hasActiveArticleFilters,
   clearMotoCatalogQuery,
   clearArticleCatalogQuery,
+  ARTICLE_TYPE_SCOPE_ALL,
+  articleTypePath,
+  buildArticleTypeMenuOptions,
   normalizeCatalogView,
   normalizeCatalogGroup,
   isListView,
@@ -164,6 +167,8 @@ export type {
   GridPropsForView,
   AutoFillGridPropsForView,
   EntityGridColumnProps,
+  CatalogArticleTypeMenuOption,
+  ArticleTypeMenuInput,
 } from "./utils/catalog/index.js";
 export type { PolymorphicProps, OverrideProps } from "./types/polymorphic.js";
 export type { TypographyOwnProps } from "./types/typography.js";

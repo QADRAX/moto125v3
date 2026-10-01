@@ -5,6 +5,7 @@ import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { List } from "../../../../generic/atoms/layout/List/List.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
+import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
 import { MotoMediaGridItem } from "../../../molecules/media/MotoMediaGridItem/MotoMediaGridItem.js";
 import { MotoMediaListItem } from "../../../molecules/media/MotoMediaListItem/MotoMediaListItem.js";
 import { MotoCatalogFilterBar } from "../../../organisms/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
@@ -37,7 +38,7 @@ import type { MotosByTypeViewProps } from "./MotosByTypeView.type.js";
  * `/motos/[class]/[type]` list.
  * - Default: interactive filters over `motos` (Storybook-friendly).
  * - Controlled URL mode: pass `query` + `facets` + `pathname` without `onQueryChange`
- *   and pre-filtered `motos`.
+ *   and pre-filtered/paginated `motos`.
  */
 export function MotosByTypeView({
   title,
@@ -49,6 +50,7 @@ export function MotosByTypeView({
   query: controlledQuery,
   facets: controlledFacets,
   onQueryChange: controlledOnChange,
+  pagination,
   iconCatalog,
   popularityByMotoId,
   emptyMessage,
@@ -126,14 +128,23 @@ export function MotosByTypeView({
     embedded: true as const,
   };
 
+  const summary =
+    pagination && pagination.totalPages > 1
+      ? formatMessage(m.catalog.pagedSummary, {
+          page: pagination.page,
+          totalPages: pagination.totalPages,
+          count: facets.resultCount,
+        })
+      : formatMessage(m.catalog.resultCountActive, {
+          count: facets.resultCount,
+        });
+
   return (
     <BrowseLayout
       breadcrumbs={breadcrumbs}
       title={title}
       titleAppearance="brand"
-      summary={formatMessage(m.catalog.resultCountActive, {
-        count: facets.resultCount,
-      })}
+      summary={summary}
       filters={
         enableFilters ? (
           <MotoCatalogFilterBar
@@ -163,6 +174,18 @@ export function MotosByTypeView({
             patchQuery({ view: normalizeCatalogView(value) })
           }
         />
+      }
+      pagination={
+        pagination && !interactive && pagination.totalPages > 1 ? (
+          <Pagination
+            page={pagination.page}
+            totalPages={pagination.totalPages}
+            baseHref={pagination.baseHref}
+            hrefSpec={pagination.hrefSpec}
+            hrefForPage={pagination.hrefForPage}
+            labels={m.pagination}
+          />
+        ) : undefined
       }
     >
       {visible.length === 0 ? (

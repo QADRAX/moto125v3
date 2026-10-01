@@ -140,6 +140,7 @@ export type UiMessages = {
     searchModelsBrands: string;
     filtersAria: string;
     filtersToggle: string;
+    typeToggle: string;
     sortToggle: string;
     sortPopularidad: string;
     /** @deprecated Prefer sortNameAsc / sortNameDesc. */

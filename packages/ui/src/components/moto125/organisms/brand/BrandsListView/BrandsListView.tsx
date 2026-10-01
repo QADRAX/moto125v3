@@ -5,6 +5,7 @@ import type { Moto } from "@moto125/domain-types";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { List } from "../../../../generic/atoms/layout/List/List.js";
 import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
+import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
@@ -46,8 +47,10 @@ export function BrandsListView({
   breadcrumbs,
   enableFilters = true,
   query: controlledQuery,
+  facets: controlledFacets,
   onQueryChange,
   pathname,
+  pagination,
 }: BrandsListViewProps) {
   const m = useUiMessages();
   const { navigate } = useUi();
@@ -71,19 +74,29 @@ export function BrandsListView({
   );
 
   const facets = React.useMemo(
-    () => buildBrandFacetOptions(items, query, universeMotos),
-    [items, query, universeMotos],
+    () =>
+      controlledFacets ??
+      buildBrandFacetOptions(items, query, universeMotos),
+    [controlledFacets, items, query, universeMotos],
   );
 
   const filtered = React.useMemo(() => {
     if (!enableFilters) return items;
+    if (!interactive) return items;
     if (!hasMotoUniverse) {
       const q = (query.q ?? "").trim().toLowerCase();
       if (!q) return items;
       return items.filter((i) => i.company.name.toLowerCase().includes(q));
     }
     return filterBrandListItems(items, query, universeMotos);
-  }, [enableFilters, hasMotoUniverse, items, query, universeMotos]);
+  }, [
+    enableFilters,
+    interactive,
+    hasMotoUniverse,
+    items,
+    query,
+    universeMotos,
+  ]);
 
   const hrefQuery = React.useMemo(
     () => serializeBrandCatalogQuery(query),
@@ -100,14 +113,23 @@ export function BrandsListView({
     embedded: true as const,
   };
 
+  const summary =
+    pagination && pagination.totalPages > 1
+      ? formatMessage(m.catalog.pagedSummary, {
+          page: pagination.page,
+          totalPages: pagination.totalPages,
+          count: facets.resultCount,
+        })
+      : formatMessage(m.catalog.resultCountBrands, {
+          count: facets.resultCount,
+        });
+
   return (
     <BrowseLayout
       breadcrumbs={breadcrumbs}
       title={m.brands.title}
       titleAppearance="brand"
-      summary={formatMessage(m.catalog.resultCountBrands, {
-        count: facets.resultCount,
-      })}
+      summary={summary}
       filters={
         showFilters ? (
           <BrandCatalogFilterBar
@@ -137,6 +159,18 @@ export function BrandsListView({
             patchQuery({ view: normalizeCatalogView(value) })
           }
         />
+      }
+      pagination={
+        pagination && !interactive && pagination.totalPages > 1 ? (
+          <Pagination
+            page={pagination.page}
+            totalPages={pagination.totalPages}
+            baseHref={pagination.baseHref}
+            hrefSpec={pagination.hrefSpec}
+            hrefForPage={pagination.hrefForPage}
+            labels={m.pagination}
+          />
+        ) : undefined
       }
     >
       {filtered.length === 0 ? (

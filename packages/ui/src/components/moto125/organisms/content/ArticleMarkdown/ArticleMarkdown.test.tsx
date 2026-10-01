@@ -3,11 +3,13 @@ import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
 import { ArticleMarkdown } from "./ArticleMarkdown.js";
 
 describe("ArticleMarkdown", () => {
-  it("renders heading from markdown", () => {
+  it("renders uppercase heading chrome without underline on autolink", () => {
     renderWithUi(<ArticleMarkdown source="## Título artículo" />);
-    expect(
-      screen.getByRole("heading", { name: "Título artículo" }),
-    ).toBeInTheDocument();
+    const heading = screen.getByRole("heading", { name: "Título artículo" });
+    expect(heading.className).toMatch(/uppercase/);
+    const link = heading.querySelector("a");
+    expect(link).toBeTruthy();
+    expect(link?.className).toMatch(/no-underline/);
   });
 
   it("isolates inline images into a separate figure", () => {

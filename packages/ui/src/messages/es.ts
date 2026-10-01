@@ -194,6 +194,7 @@ export const esMessages: UiMessages = {
     searchModelsBrands: "Modelo o marca…",
     filtersAria: "Filtros del catálogo",
     filtersToggle: "Filtros",
+    typeToggle: "Tipo",
     sortToggle: "Ordenar",
     sortPopularidad: "Popularidad",
     sortName: "Nombre A–Z",

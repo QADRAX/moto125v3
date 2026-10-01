@@ -12,6 +12,7 @@ import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import { paginate } from "@/server/pagination";
 import { PAGE_SIZE } from "@/constants";
 import ArticlesListClient from "@/components/articles/ArticlesListClient";
+import { listArticleTypeOptions } from "@/server/articleTypes";
 
 export const metadata: Metadata = {
   title: "Artículos",
@@ -39,7 +40,8 @@ export default async function ArticulosIndexPage(props: {
       pathname={pathname}
       query={query}
       facets={facets}
-      showTipoFacet
+      articleTypes={listArticleTypeOptions(state)}
+      activeTipo="all"
       pagination={{
         page: info.page,
         totalPages: info.totalPages,

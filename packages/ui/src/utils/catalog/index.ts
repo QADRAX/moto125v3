@@ -192,6 +192,16 @@ export {
 } from "./searchParams.js";
 export type { SearchParamsLike, SearchParamsRecord } from "./searchParams.js";
 
+export {
+  ARTICLE_TYPE_SCOPE_ALL,
+  articleTypePath,
+  buildArticleTypeMenuOptions,
+} from "./articleTypeMenu.js";
+export type {
+  ArticleTypeMenuInput,
+  ArticleTypeMenuOption as CatalogArticleTypeMenuOption,
+} from "./articleTypeMenu.js";
+
 export type {
   CatalogBrowseSortConfig,
   CatalogBrowseSortOption,

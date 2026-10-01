@@ -10,6 +10,8 @@ import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { ArticleMediaCard } from "../../../molecules/media/ArticleMediaCard/ArticleMediaCard.js";
 import { RelatedArticleRow } from "../../../molecules/article/RelatedArticleRow/RelatedArticleRow.js";
 import { ArticleCatalogFilterBar } from "../../../organisms/catalog/ArticleCatalogFilterBar/ArticleCatalogFilterBar.js";
+import { ArticleTypeMenu } from "../../../molecules/catalog/ArticleTypeMenu/ArticleTypeMenu.js";
+import { ARTICLE_TYPE_MENU_ALL } from "../../../molecules/catalog/ArticleTypeMenu/ArticleTypeMenu.constants.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import {
@@ -23,8 +25,10 @@ import { buildArticleFacetOptions } from "../../../../../utils/catalog/facets.js
 import {
   articleCatalogHref,
   articleSortOptions,
+  articleTypePath,
   articleViewOptions,
   asArticleSort,
+  buildArticleTypeMenuOptions,
   gridPropsForView,
   countArticleFiltersBadge,
   isListView,
@@ -45,7 +49,8 @@ export function ArticlesListView({
   facets: controlledFacets,
   onQueryChange: controlledOnChange,
   enableFilters = true,
-  showTipoFacet = true,
+  articleTypes,
+  activeTipo,
   emptyMessage,
 }: ArticlesListViewProps) {
   const m = useUiMessages();
@@ -62,16 +67,51 @@ export function ArticlesListView({
       navigate,
     });
 
+  const [scopeTipo, setScopeTipo] = React.useState(
+    activeTipo && activeTipo !== ARTICLE_TYPE_MENU_ALL
+      ? activeTipo
+      : ARTICLE_TYPE_MENU_ALL,
+  );
+
+  React.useEffect(() => {
+    if (activeTipo != null) {
+      setScopeTipo(
+        activeTipo === ARTICLE_TYPE_MENU_ALL
+          ? ARTICLE_TYPE_MENU_ALL
+          : activeTipo,
+      );
+    }
+  }, [activeTipo]);
+
+  const typeOptions = React.useMemo(
+    () =>
+      buildArticleTypeMenuOptions({
+        types: articleTypes,
+        facets: controlledFacets,
+        universe,
+        allLabel: m.nav.allArticles,
+      }),
+    [articleTypes, controlledFacets, universe, m.nav.allArticles],
+  );
+
+  const scopedQuery = React.useMemo((): ArticleCatalogQuery => {
+    if (scopeTipo === ARTICLE_TYPE_MENU_ALL) {
+      const { tipos: _tipos, ...rest } = query;
+      return rest;
+    }
+    return { ...query, tipos: [scopeTipo] };
+  }, [query, scopeTipo]);
+
   const facets = React.useMemo(
-    () => controlledFacets ?? buildArticleFacetOptions(universe, query),
-    [controlledFacets, universe, query],
+    () => controlledFacets ?? buildArticleFacetOptions(universe, scopedQuery),
+    [controlledFacets, universe, scopedQuery],
   );
 
   const visible = React.useMemo(() => {
     if (!enableFilters) return universe;
-    if (interactive) return filterArticles(universe, query);
+    if (interactive) return filterArticles(universe, scopedQuery);
     return universe;
-  }, [enableFilters, interactive, universe, query]);
+  }, [enableFilters, interactive, universe, scopedQuery]);
 
   const showFilters =
     enableFilters &&
@@ -81,7 +121,6 @@ export function ArticlesListView({
   const filterBarProps = {
     query,
     facets,
-    showTipo: showTipoFacet,
     onQueryChange: interactive ? setQuery : undefined,
     pathname: interactive ? undefined : pathname,
     embedded: true as const,
@@ -99,6 +138,15 @@ export function ArticlesListView({
         })
       : formatMessage(m.catalog.resultCount, { count: facets.resultCount });
 
+  const onTypeChange = (nextTipo: string) => {
+    if (interactive) {
+      setScopeTipo(nextTipo);
+      return;
+    }
+    const nextPath = articleTypePath(nextTipo);
+    navigate(articleCatalogHref(nextPath, query));
+  };
+
   return (
     <BrowseLayout
       breadcrumbs={trail}
@@ -115,6 +163,17 @@ export function ArticlesListView({
         ) : undefined
       }
       filtersBadge={showFilters ? countArticleFiltersBadge(query) : undefined}
+      scope={
+        showFilters && typeOptions.length > 1 ? (
+          <ArticleTypeMenu
+            label={m.catalog.typeToggle}
+            value={scopeTipo}
+            options={typeOptions}
+            defaultValue={ARTICLE_TYPE_MENU_ALL}
+            onChange={onTypeChange}
+          />
+        ) : undefined
+      }
       sort={
         showFilters ? (
           <SortMenu
@@ -147,6 +206,7 @@ export function ArticlesListView({
             baseHref={pagination.baseHref}
             hrefSpec={pagination.hrefSpec}
             hrefForPage={pagination.hrefForPage}
+            labels={m.pagination}
           />
         ) : undefined
       }

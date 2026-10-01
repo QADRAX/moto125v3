@@ -20,7 +20,8 @@ import type { BrowseLayoutProps } from "./BrowseLayout.type.js";
 const EMPTY_SENTINEL_REF: React.RefObject<Element | null> = { current: null };
 
 /**
- * moto125 sealed browse layout: PageFrame + StickyDock + filters/sort/view.
+ * moto125 sealed browse layout: PageFrame + StickyDock + filters/scope/sort/view.
+ * Summary lives in the bottom PaginationDock (left), not the top chrome.
  */
 export function BrowseLayout({
   breadcrumbs,
@@ -30,6 +31,7 @@ export function BrowseLayout({
   toolbar,
   search,
   filters,
+  scope,
   sort,
   view,
   summary,
@@ -59,6 +61,7 @@ export function BrowseLayout({
   );
 
   const hasFilters = filters != null;
+  const hasScope = scope != null;
   const hasSort = sort != null;
   const hasView = view != null;
   const trail = normalizeCatalogBreadcrumbs(breadcrumbs);
@@ -68,8 +71,8 @@ export function BrowseLayout({
   const hasDockChrome =
     hasTrail ||
     title != null ||
-    summary != null ||
     hasFilters ||
+    hasScope ||
     hasSort ||
     hasView ||
     brandIdentity != null ||
@@ -127,19 +130,6 @@ export function BrowseLayout({
 
   const actions = (
     <>
-      {summary ? (
-        <Text
-          component="span"
-          variant="dockMeta"
-          visibleFrom="sm"
-          ml="sm"
-          mr="sm"
-          mb="none"
-          opacity="muted"
-        >
-          {summary}
-        </Text>
-      ) : null}
       {hasFilters ? (
         <FilterPanelControl
           label={label}
@@ -153,12 +143,14 @@ export function BrowseLayout({
           {filters}
         </FilterPanelControl>
       ) : null}
+      {hasScope ? scope : null}
       {hasSort ? sort : null}
       {hasView ? view : null}
     </>
   );
 
-  const hasActions = summary != null || hasFilters || hasSort || hasView;
+  const hasActions = hasFilters || hasScope || hasSort || hasView;
+  const hasPaginationDock = summary != null || pagination != null;
 
   return (
     <PageFrame
@@ -181,8 +173,8 @@ export function BrowseLayout({
         ) : null
       }
       pagination={
-        pagination != null ? (
-          <PaginationDock>{pagination}</PaginationDock>
+        hasPaginationDock ? (
+          <PaginationDock summary={summary}>{pagination}</PaginationDock>
         ) : null
       }
     >

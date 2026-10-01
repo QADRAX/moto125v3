@@ -118,13 +118,15 @@
       Arial,
       sans-serif;
     color: var(--color-heading);
+    font-weight: 700;
+    letter-spacing: var(--tracking-wide-1);
+    text-transform: uppercase;
   }
 
-  /* Autolink-wrapped headings: black + always underline, orange on hover */
+  /* Autolink-wrapped headings: inherit chrome look, no underline */
   .prose :where(h1, h2, h3, h4, h5, h6) a {
     color: var(--color-heading);
-    text-decoration: underline;
-    text-underline-offset: 0.12em;
+    text-decoration: none;
     font-weight: inherit;
   }
 

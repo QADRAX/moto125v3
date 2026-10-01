@@ -49,11 +49,7 @@ export function countBrandFiltersBadge(query: BrandCatalogQuery): number {
 }
 
 export function countArticleFiltersBadge(query: ArticleCatalogQuery): number {
-  return (
-    (query.tipos?.length ?? 0) +
-    (query.marcas?.length ?? 0) +
-    (query.motos?.length ?? 0)
-  );
+  return (query.marcas?.length ?? 0) + (query.motos?.length ?? 0);
 }
 
 export function countTaxonomyFiltersBadge(query: TaxonomyNavQuery): number {

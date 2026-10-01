@@ -76,7 +76,7 @@ export function ZoomableImage({
         <span
           role="button"
           tabIndex={0}
-          className="ui-media-box relative mx-auto my-4 block cursor-zoom-in overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          className="ui-media-box relative mx-auto my-8 block cursor-zoom-in overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-white/70"
           style={frameStyle}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {

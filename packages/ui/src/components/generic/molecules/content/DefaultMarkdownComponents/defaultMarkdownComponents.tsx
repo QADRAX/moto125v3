@@ -16,14 +16,34 @@ const proseLinkSx: Sx = {
 
 const proseHeadingLinkSx: Sx = {
   color: "heading",
-  underline: true,
+  noUnderline: true,
 };
 
 const proseHeadingSx = {
-  1: { mt: "lg", fontSize: "3xl", fontWeight: "bold" },
-  2: { mt: "lg", fontSize: "2xl", fontWeight: "bold" },
-  3: { mt: "lg", fontSize: "xl", fontWeight: "bold" },
-  4: { mt: "md", fontSize: "lg", fontWeight: "semibold" },
+  1: {
+    mt: "lg",
+    fontSize: "3xl",
+    fontWeight: "bold",
+    textTransform: "uppercase",
+  },
+  2: {
+    mt: "lg",
+    fontSize: "2xl",
+    fontWeight: "bold",
+    textTransform: "uppercase",
+  },
+  3: {
+    mt: "lg",
+    fontSize: "xl",
+    fontWeight: "bold",
+    textTransform: "uppercase",
+  },
+  4: {
+    mt: "md",
+    fontSize: "lg",
+    fontWeight: "semibold",
+    textTransform: "uppercase",
+  },
 } as const satisfies Record<1 | 2 | 3 | 4, Sx>;
 
 export type DefaultMarkdownComponentsOptions = {
@@ -62,7 +82,7 @@ function createMdLink(linkComponent: React.ElementType = "a") {
         <Anchor
           href={href}
           variant="default"
-          underline="always"
+          underline={isHeadingAnchor ? "none" : "always"}
           sx={sx}
           target={external ? "_blank" : undefined}
           rel={external ? "noopener noreferrer" : undefined}

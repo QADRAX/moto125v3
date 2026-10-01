@@ -13,14 +13,14 @@ describe("fixedPageWindow", () => {
 describe("Pagination", () => {
   it("renders page links", () => {
     renderWithUi(<Pagination baseHref="/articulos" page={2} totalPages={5} />);
-    expect(screen.getByLabelText("Pagination")).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Previous" })).toBeTruthy();
+    expect(screen.getByLabelText("Paginación")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Anterior" })).toBeTruthy();
   });
 
   it("keeps prev/next slots when disabled", () => {
     renderWithUi(<Pagination baseHref="/articulos" page={1} totalPages={5} />);
-    expect(screen.getByText("Previous")).toHaveAttribute("aria-disabled", "true");
-    expect(screen.getByRole("link", { name: "Next" })).toBeTruthy();
+    expect(screen.getByText("Anterior")).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("link", { name: "Siguiente" })).toBeTruthy();
   });
 
   it("merges slotProps on root", () => {

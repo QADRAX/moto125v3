@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { Roboto_Condensed, Lato } from "next/font/google";
 import type { Metadata } from "next";
-import { buildNavFromArticleTypes, mediaUrl } from "@moto125/ui";
+import { buildPrimaryNav, mediaUrl } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import { buildSiteMetadataFromConfig } from "@/server/seo";
 import { UiAppProvider } from "@/components/providers/UiAppProvider";
@@ -58,12 +58,7 @@ export default async function RootLayout({
     cfg?.metaDescriptionDefault ??
     "Comparativas, pruebas y datos de motos 125.";
 
-  const articleTypes =
-    state?.data?.taxonomies?.articleTypes?.slice()?.sort((a, b) =>
-      (a.name ?? "").localeCompare(b.name ?? "", "es", { sensitivity: "base" }),
-    ) ?? [];
-
-  const navItems = buildNavFromArticleTypes(articleTypes);
+  const navItems = buildPrimaryNav();
 
   const socialLinks = (
     [

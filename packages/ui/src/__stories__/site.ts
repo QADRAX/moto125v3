@@ -9,24 +9,7 @@ export const SITE = {
   navItems: [
     { key: "motos", label: "Motos", href: "/motos" },
     { key: "marcas", label: "Marcas", href: "/marcas" },
-    {
-      key: "articulos",
-      label: "Artículos",
-      children: [
-        { key: "all", label: "Todos los artículos", href: "/articulos" },
-        { key: "pruebas", label: "Pruebas", href: "/articulos/tipo/pruebas" },
-        {
-          key: "actualidad",
-          label: "Actualidad",
-          href: "/articulos/tipo/actualidad",
-        },
-        {
-          key: "iniciacion",
-          label: "Iniciación",
-          href: "/articulos/tipo/iniciacion",
-        },
-      ],
-    },
+    { key: "articulos", label: "Artículos", href: "/articulos" },
   ] satisfies NavMenuItem[],
   footerNav: [
     { href: "/sobre-nosotros", label: "Sobre nosotros" },

@@ -113,6 +113,7 @@ export function SearchView({
             page={pagination.page}
             totalPages={pagination.totalPages}
             hrefSpec={pagination.hrefSpec}
+            labels={m.pagination}
           />
         ) : undefined
       }

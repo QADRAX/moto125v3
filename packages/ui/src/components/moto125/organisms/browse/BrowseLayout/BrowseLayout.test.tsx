@@ -41,6 +41,9 @@ describe("BrowseLayout", () => {
       screen.getByRole("navigation", { name: /miga de pan/i }),
     ).toBeTruthy();
     expect(screen.queryByRole("link", { name: "Inicio" })).toBeNull();
+    expect(document.querySelector("[data-pagination-dock-summary]")?.textContent).toBe(
+      "12 resultados",
+    );
   });
 
   it("renders filter, sort, and view actions", async () => {

@@ -33,7 +33,6 @@ export type ArticleCatalogFilterBarVariant = "full" | "search" | "facets";
 export type ArticleCatalogFilterBarProps = {
   query: ArticleCatalogQuery;
   facets: ArticleFacetOptions;
-  showTipo?: boolean;
   onQueryChange?: (query: ArticleCatalogQuery) => void;
   pathname?: string;
   embedded?: boolean;
@@ -66,7 +65,6 @@ function patchQuery(
 export function ArticleCatalogFilterBar({
   query,
   facets,
-  showTipo = true,
   onQueryChange,
   pathname = "",
   embedded = false,
@@ -124,28 +122,6 @@ export function ArticleCatalogFilterBar({
         </VisuallyHidden>
       ) : null}
       <Stack gap="sm">
-        {showTipo && facets.tipos.length > 0 ? (
-          <FilterField label={m.catalog.facetArticleType}>
-            <Select
-              label={m.catalog.facetArticleType}
-              options={mapFacetSelectOptions(facets.tipos)}
-              value={query.tipos}
-              multiple
-              fullWidth
-              triggerLayout="full"
-              placement={menuPlacement}
-              labels={{
-                openAria: m.catalog.openFacet,
-                selectedCount: m.catalog.selectedCount,
-              }}
-              onChange={(tipos) =>
-                apply({
-                  tipos: Array.isArray(tipos) ? tipos : undefined,
-                })
-              }
-            />
-          </FilterField>
-        ) : null}
         {facets.marcas.length > 0 ? (
           <FilterField label={m.catalog.facetMarca}>
             <Select

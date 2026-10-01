@@ -16,44 +16,21 @@ export type ArticleTypeNavInput = {
   name?: string | null;
 };
 
-function slugify(input: string): string {
-  return input
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-function toUpperCamelCase(input?: string | null): string {
-  if (!input) return "";
-  return input
-    .toLowerCase()
-    .split(/[\s_-]+/)
-    .filter(Boolean)
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
-}
-
-export function buildNavFromArticleTypes(
-  types: ArticleTypeNavInput[] = [],
-): NavMenuItem[] {
-  const articles: NavMenuLink[] = [
-    { key: "all", label: esMessages.nav.allArticles, href: "/articulos" },
-    ...types.map((t) => {
-      const name = t.name ?? "";
-      return {
-        key: String(t.documentId ?? t.id ?? slugify(name)),
-        label: toUpperCamelCase(name),
-        href: `/articulos/tipo/${slugify(name)}`,
-      };
-    }),
-  ];
-
+/** Primary site nav: Motos, Marcas, Artículos (flat links). */
+export function buildPrimaryNav(): NavMenuItem[] {
   return [
     { key: "motos", label: esMessages.nav.motos, href: "/motos" },
     { key: "marcas", label: esMessages.nav.marcas, href: "/marcas" },
-    { key: "articulos", label: esMessages.nav.articulos, children: articles },
+    { key: "articulos", label: esMessages.nav.articulos, href: "/articulos" },
   ];
+}
+
+/**
+ * @deprecated Prefer {@link buildPrimaryNav}. Article types are selected via
+ * ArticlesListView scope menu, not the site header.
+ */
+export function buildNavFromArticleTypes(
+  _types: ArticleTypeNavInput[] = [],
+): NavMenuItem[] {
+  return buildPrimaryNav();
 }

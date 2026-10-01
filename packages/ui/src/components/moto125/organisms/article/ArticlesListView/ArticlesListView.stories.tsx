@@ -7,6 +7,7 @@ import {
 } from "../../../../../__stories__/fixtureControls";
 import {
   buildArticleFacetOptions,
+  buildArticleTypeMenuOptions,
   buildArticlesIndexTrail,
   filterArticles,
   paginateItems,
@@ -30,6 +31,26 @@ const meta: Meta<StoryArgs> = {
 };
 export default meta;
 
+/** Interactive browse (filters / type / sort / view update the grid in-story). */
+export const Interactive: StoryObj<StoryArgs> = {
+  render: ({ limit }) => {
+    const universe = listArticles({ withCover: true, limit });
+    return (
+      <ArticlesListView
+        title="Artículos"
+        articles={universe}
+        breadcrumbs={buildArticlesIndexTrail(esMessages.nav.articulos)}
+        enableFilters
+        articleTypes={buildArticleTypeMenuOptions({
+          universe,
+          allLabel: esMessages.nav.allArticles,
+        }).slice(1)}
+      />
+    );
+  },
+};
+
+/** URL / paginated mode (matches production Next wiring). */
 export const FromMirror: StoryObj<StoryArgs> = {
   render: ({ limit, page }) => {
     const universe = listArticles({ withCover: true, limit });
@@ -43,6 +64,10 @@ export const FromMirror: StoryObj<StoryArgs> = {
       totalPages,
     } = paginateItems(filtered, page, pageSize);
     const pathname = "/articulos";
+    const articleTypes = buildArticleTypeMenuOptions({
+      facets,
+      allLabel: esMessages.nav.allArticles,
+    }).slice(1);
     return (
       <ArticlesListView
         title="Artículos"
@@ -52,7 +77,8 @@ export const FromMirror: StoryObj<StoryArgs> = {
         query={query}
         facets={facets}
         enableFilters
-        showTipoFacet
+        articleTypes={articleTypes}
+        activeTipo="all"
         pagination={{
           page: safePage,
           totalPages,

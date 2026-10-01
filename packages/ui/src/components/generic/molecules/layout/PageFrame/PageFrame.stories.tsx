@@ -31,7 +31,7 @@ export const WithChromeAndPagination: Story = {
       }
       pagination={
         <PaginationDock>
-          <nav aria-label="Pagination">1 / 3</nav>
+          <nav aria-label="Paginación">1 / 3</nav>
         </PaginationDock>
       }
     >

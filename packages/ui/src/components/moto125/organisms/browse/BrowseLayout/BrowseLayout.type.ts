@@ -21,8 +21,11 @@ export type BrowseLayoutProps = {
   toolbar?: React.ReactNode;
   search?: React.ReactNode;
   filters?: React.ReactNode;
+  /** Optional scope switcher (e.g. article type menu), between filters and sort. */
+  scope?: React.ReactNode;
   sort?: React.ReactNode;
   view?: React.ReactNode;
+  /** Result / page summary — rendered in the bottom PaginationDock (left). */
   summary?: React.ReactNode;
   filtersOpen?: boolean;
   defaultFiltersOpen?: boolean;

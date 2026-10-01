@@ -9,6 +9,7 @@ import {
 } from "../fixtureControls";
 import {
   buildArticleFacetOptions,
+  buildArticleTypeMenuOptions,
   buildArticlesByTypeTrail,
   buildArticlesIndexTrail,
   catalogSlug,
@@ -42,6 +43,27 @@ const meta: Meta<StoryArgs> = {
 };
 export default meta;
 
+export const Interactive: StoryObj<StoryArgs> = {
+  name: "Interactive (filtros / tipo)",
+  render: ({ limit }) => {
+    const universe = listArticles({ withCover: true, limit });
+    return (
+      <PageShell>
+        <ArticlesListView
+          title="Artículos"
+          articles={universe}
+          breadcrumbs={buildArticlesIndexTrail(esMessages.nav.articulos)}
+          enableFilters
+          articleTypes={buildArticleTypeMenuOptions({
+            universe,
+            allLabel: esMessages.nav.allArticles,
+          }).slice(1)}
+        />
+      </PageShell>
+    );
+  },
+};
+
 export const Listado: StoryObj<StoryArgs> = {
   name: "Listado (/articulos)",
   render: ({ limit, page }) => {
@@ -55,6 +77,10 @@ export const Listado: StoryObj<StoryArgs> = {
       totalPages,
     } = paginateItems(filtered, page, PAGE_SIZE);
     const pathname = "/articulos";
+    const articleTypes = buildArticleTypeMenuOptions({
+      facets,
+      allLabel: esMessages.nav.allArticles,
+    }).slice(1);
     return (
       <PageShell>
         <ArticlesListView
@@ -65,7 +91,8 @@ export const Listado: StoryObj<StoryArgs> = {
           query={query}
           facets={facets}
           enableFilters
-          showTipoFacet
+          articleTypes={articleTypes}
+          activeTipo="all"
           pagination={{
             page: safePage,
             totalPages,
@@ -98,6 +125,10 @@ export const PorTipo: StoryObj<StoryArgs> = {
       totalPages,
     } = paginateItems(filtered, page, PAGE_SIZE);
     const pathname = `/articulos/tipo/${tipoSlug}`;
+    const articleTypes = buildArticleTypeMenuOptions({
+      universe,
+      allLabel: esMessages.nav.allArticles,
+    }).slice(1);
     return (
       <PageShell>
         <ArticlesListView
@@ -111,7 +142,8 @@ export const PorTipo: StoryObj<StoryArgs> = {
           query={baseQuery}
           facets={facets}
           enableFilters
-          showTipoFacet={false}
+          articleTypes={articleTypes}
+          activeTipo={tipoSlug}
           pagination={{
             page: safePage,
             totalPages,

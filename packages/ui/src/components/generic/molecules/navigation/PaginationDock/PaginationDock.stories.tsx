@@ -21,7 +21,7 @@ export const Default: Story = {
       <Container variant="main" style={{ minHeight: "140vh" }} p="md">
         <p>Scroll — dock sticks at the bottom with shell width.</p>
       </Container>
-      <PaginationDock>
+      <PaginationDock summary="Pág. 2/8 · 96 resultados">
         <Pagination page={2} totalPages={8} baseHref="/catalog" />
       </PaginationDock>
       <Box bg="bg" p="xl" style={{ minHeight: "40vh" }}>

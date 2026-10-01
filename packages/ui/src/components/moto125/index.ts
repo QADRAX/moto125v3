@@ -220,6 +220,16 @@ export type { ArticleViewProps } from "./organisms/article/ArticleView/ArticleVi
 export { RelatedArticlesCarousel } from "./molecules/article/RelatedArticlesCarousel/RelatedArticlesCarousel.js";
 export type { RelatedArticlesCarouselProps } from "./molecules/article/RelatedArticlesCarousel/RelatedArticlesCarousel.type.js";
 
+export { ArticleTypeMenu } from "./molecules/catalog/ArticleTypeMenu/ArticleTypeMenu.js";
+export type {
+  ArticleTypeMenuProps,
+  ArticleTypeMenuOption,
+} from "./molecules/catalog/ArticleTypeMenu/ArticleTypeMenu.type.js";
+export {
+  ARTICLE_TYPE_MENU_ALL,
+  ARTICLE_TYPE_MENU_ICON_SIZE,
+} from "./molecules/catalog/ArticleTypeMenu/ArticleTypeMenu.constants.js";
+
 export { ArticlesListView } from "./organisms/article/ArticlesListView/ArticlesListView.js";
 export type { ArticlesListViewProps } from "./organisms/article/ArticlesListView/ArticlesListView.type.js";
 
@@ -277,7 +287,7 @@ export {
 export { MotosTaxonomyView } from "./organisms/motos/MotosTaxonomyView/MotosTaxonomyView.js";
 export type { MotosTaxonomyViewProps } from "./organisms/motos/MotosTaxonomyView/MotosTaxonomyView.type.js";
 
-export { buildNavFromArticleTypes } from "../../moto125/nav/navModel.js";
+export { buildPrimaryNav, buildNavFromArticleTypes } from "../../moto125/nav/navModel.js";
 export type {
   NavMenuItem,
   NavMenuLink,

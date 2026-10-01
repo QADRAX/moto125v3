@@ -14,6 +14,7 @@ import { paginate } from "@/server/pagination";
 import { toUpperCamelCase } from "@/utils/utils";
 import { PAGE_SIZE } from "@/constants";
 import ArticlesListClient from "@/components/articles/ArticlesListClient";
+import { listArticleTypeOptions } from "@/server/articleTypes";
 
 type Props = {
   params: Promise<{ tipo: string }>;
@@ -61,7 +62,8 @@ export default async function ArticulosTipoIndexPage(props: Props) {
       pathname={pathname}
       query={baseQuery}
       facets={facets}
-      showTipoFacet={false}
+      articleTypes={listArticleTypeOptions(state)}
+      activeTipo={params.tipo.toLowerCase()}
       pagination={{
         page: info.page,
         totalPages: info.totalPages,

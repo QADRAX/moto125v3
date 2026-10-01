@@ -5,6 +5,7 @@ import type {
 } from "../../../../../utils/catalog/types.js";
 import type { PaginationProps } from "../../../../generic/molecules/navigation/Pagination/Pagination.type.js";
 import type { BreadcrumbItem } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
+import type { ArticleTypeMenuOption } from "../../../molecules/catalog/ArticleTypeMenu/ArticleTypeMenu.type.js";
 
 /** Props for {@link ArticlesListView}. */
 export type ArticlesListViewOwnProps = {
@@ -24,7 +25,13 @@ export type ArticlesListViewOwnProps = {
   query?: ArticleCatalogQuery;
   facets?: ArticleFacetOptions;
   onQueryChange?: (query: ArticleCatalogQuery) => void;
-  showTipoFacet?: boolean;
+  /**
+   * Article type options for the dock scope menu (excluding the “all” option,
+   * which is prepended by the view).
+   */
+  articleTypes?: ArticleTypeMenuOption[];
+  /** Active type slug, or omit / `"all"` for the general index. */
+  activeTipo?: string;
   emptyMessage?: string;
 };
 
