@@ -17,7 +17,6 @@ export type UsePinnedDockResult = {
 
 const DEFAULT_UNPIN_SELECTORS = [
   "[data-site-layout-footer]",
-  "[data-catalog-browse-footer]",
   "footer",
 ];
 

@@ -5,7 +5,7 @@ import { Show } from "../../../../generic/atoms/layout/Show/Show.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Table } from "../../../../generic/atoms/data/Table/Table.js";
 import { TableBody } from "../../../../generic/atoms/data/TableBody/TableBody.js";
-import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
+import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { SpecKeyValueRow } from "../../../atoms/SpecKeyValueRow/SpecKeyValueRow.js";
 import { PrestacionesMetricCard } from "../../../atoms/PrestacionesMetricCard/PrestacionesMetricCard.js";
@@ -39,7 +39,7 @@ export function PrestacionesBlock({ prestaciones }: PrestacionesBlockProps) {
       </Text>
 
       <Show until="md" py="md">
-        <AutoFillGrid min="md" gap="sm">
+        <Grid min="md" gap="sm">
           {rows.map(([k, v]) => (
             <PrestacionesMetricCard
               key={k}
@@ -47,7 +47,7 @@ export function PrestacionesBlock({ prestaciones }: PrestacionesBlockProps) {
               value={String(v)}
             />
           ))}
-        </AutoFillGrid>
+        </Grid>
       </Show>
 
       <Show from="md" py="md">

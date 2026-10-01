@@ -9,7 +9,7 @@ import type { StackVariantProps } from "./Stack.variants.js";
 /**
  * Flex layout atom. Prefer Stack over `Box` + `sx` with `display: "flex"`.
  * Use Box for non-flex block/position/color; Container for page columns;
- * EntityGrid / AutoFillGrid for CSS grids.
+ * Prefer {@link Grid} for CSS grids.
  */
 export type StackOwnProps = {
   /** Main-axis direction of flex items. */

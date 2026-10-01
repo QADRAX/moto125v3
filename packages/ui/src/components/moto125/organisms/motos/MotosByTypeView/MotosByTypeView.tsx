@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
-import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
+import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
 import { MotoCatalogFilterBar } from "../../../molecules/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
@@ -18,7 +18,7 @@ import { buildMotoFacetOptions } from "../../../../../utils/catalog/facets.js";
 import { buildCatalogIconIndex } from "../../../../../utils/catalog/catalogIcons.js";
 import {
   asMotoSort,
-  autoFillGridPropsForView,
+  gridPropsForView,
   countMotoFiltersBadge,
   motoCatalogHref,
   motoSortOptions,
@@ -118,7 +118,7 @@ export function MotosByTypeView({
   );
 
   const viewMode = normalizeCatalogView(query.view);
-  const density = autoFillGridPropsForView(viewMode);
+  const density = gridPropsForView(viewMode);
   const filterBarProps = {
     query,
     facets,
@@ -173,7 +173,7 @@ export function MotosByTypeView({
           {emptyMessage ?? m.catalog.emptyFiltered}
         </Text>
       ) : (
-        <AutoFillGrid {...density} gap="lg">
+        <Grid {...density} gap="lg">
           {visible.map((moto) => (
             <MotoMediaGridItem
               key={moto.documentId}
@@ -181,7 +181,7 @@ export function MotosByTypeView({
               hrefQuery={hrefQuery}
             />
           ))}
-        </AutoFillGrid>
+        </Grid>
       )}
     </CatalogBrowseLayout>
   );

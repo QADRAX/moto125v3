@@ -124,6 +124,7 @@ export {
   normalizeCatalogView,
   normalizeCatalogGroup,
   isListView,
+  gridPropsForView,
   autoFillGridPropsForView,
   entityGridPropsForView,
   motoTypeViewOptions,
@@ -159,6 +160,7 @@ export type {
   CatalogViewOption,
   CatalogViewIconId,
   CatalogGridDensity,
+  GridPropsForView,
   AutoFillGridPropsForView,
   EntityGridColumnProps,
 } from "./utils/catalog/index.js";

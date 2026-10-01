@@ -360,46 +360,26 @@ export type { YouTubeEmbedProps } from "./molecules/media/YouTubeEmbed/YouTubeEm
 export { YouTubeLink } from "./molecules/media/YouTubeLink/YouTubeLink.js";
 export type { YouTubeLinkProps } from "./molecules/media/YouTubeLink/YouTubeLink.type.js";
 
-export { EntityGrid } from "./molecules/layout/EntityGrid/EntityGrid.js";
-export type { EntityGridProps } from "./molecules/layout/EntityGrid/EntityGrid.type.js";
-export { AutoFillGrid } from "./molecules/layout/AutoFillGrid/AutoFillGrid.js";
-export type { AutoFillGridProps } from "./molecules/layout/AutoFillGrid/AutoFillGrid.type.js";
+export { Grid } from "./molecules/layout/Grid/Grid.js";
+export type { GridProps } from "./molecules/layout/Grid/Grid.type.js";
 
-export { CatalogBrowseLayout } from "./molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.js";
-export type {
-  CatalogBrowseLayoutProps,
-  CatalogBrowseBrandIdentity,
-  CatalogBrowseSortConfig,
-  CatalogBrowseSortOption,
-  CatalogBrowseViewConfig,
-  CatalogBrowseViewSecondary,
-  CatalogViewMode as CatalogBrowseViewMode,
-} from "./molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.type.js";
+export { StickyChrome } from "./molecules/layout/StickyChrome/StickyChrome.js";
+export type { StickyChromeProps } from "./molecules/layout/StickyChrome/StickyChrome.type.js";
+
+export { PageFrame } from "./molecules/layout/PageFrame/PageFrame.js";
+export type { PageFrameProps } from "./molecules/layout/PageFrame/PageFrame.type.js";
 export {
-  CATALOG_BROWSE_SCROLL_MARGIN_PX,
-  CATALOG_BROWSE_DOCK_HEIGHT_PX,
-  CATALOG_BROWSE_DOCK_OFFSET,
-  CATALOG_BROWSE_HEADER_OFFSET,
-  CATALOG_BROWSE_PAGINATION_HEIGHT_PX,
-  CATALOG_BROWSE_PAGINATION_OFFSET,
   PAGE_FRAME_CHROME_HEIGHT_PX,
   PAGE_FRAME_DEFAULT_STICKY_TOP,
   PAGINATION_DOCK_HEIGHT_PX,
   PAGINATION_DOCK_OFFSET,
-  normalizeCatalogBreadcrumbs,
-} from "./molecules/layout/CatalogBrowseLayout/CatalogBrowseLayout.type.js";
-
-export { StickyChrome } from "./molecules/layout/StickyChrome/StickyChrome.js";
-export type { StickyChromeProps } from "./molecules/layout/StickyChrome/StickyChrome.type.js";
+} from "./molecules/layout/PageFrame/PageFrame.constants.js";
 
 export { FilterPanelControl } from "./molecules/forms/FilterPanelControl/FilterPanelControl.js";
 export type { FilterPanelControlProps } from "./molecules/forms/FilterPanelControl/FilterPanelControl.type.js";
 
 export { PaginationDock } from "./molecules/navigation/PaginationDock/PaginationDock.js";
 export type { PaginationDockProps } from "./molecules/navigation/PaginationDock/PaginationDock.type.js";
-
-export { PageFrame } from "./organisms/layout/PageFrame/PageFrame.js";
-export type { PageFrameProps } from "./organisms/layout/PageFrame/PageFrame.type.js";
 
 export { AutoCarousel } from "./organisms/media/AutoCarousel/AutoCarousel.js";
 export type { AutoCarouselProps } from "./organisms/media/AutoCarousel/AutoCarousel.type.js";

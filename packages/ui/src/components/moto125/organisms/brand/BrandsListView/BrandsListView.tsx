@@ -4,7 +4,7 @@ import * as React from "react";
 import type { Moto } from "@moto125/domain-types";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { List } from "../../../../generic/atoms/layout/List/List.js";
-import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
+import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
@@ -18,7 +18,7 @@ import {
 import { formatMessage } from "../../../../../messages/merge.js";
 import {
   asBrandSort,
-  autoFillGridPropsForView,
+  gridPropsForView,
   brandCatalogHref,
   brandIndexViewOptions,
   brandSortOptions,
@@ -174,7 +174,7 @@ export function BrandsListView({
           ))}
         </List>
       ) : (
-        <AutoFillGrid {...autoFillGridPropsForView(viewMode)} gap="md">
+        <Grid {...gridPropsForView(viewMode)} gap="md">
           {filtered.map((item) => (
             <CompanyMediaCard
               key={item.company.documentId}
@@ -187,7 +187,7 @@ export function BrandsListView({
               )}
             />
           ))}
-        </AutoFillGrid>
+        </Grid>
       )}
     </CatalogBrowseLayout>
   );

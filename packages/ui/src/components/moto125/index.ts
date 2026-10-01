@@ -265,6 +265,20 @@ export type {
   SearchResultItem,
 } from "./organisms/search/SearchView/SearchView.type.js";
 
+export { CatalogBrowseLayout } from "./organisms/catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
+export type {
+  CatalogBrowseLayoutProps,
+  CatalogBrowseBrandIdentity,
+} from "./organisms/catalog/CatalogBrowseLayout/CatalogBrowseLayout.type.js";
+export {
+  MOTO125_BROWSE_STICKY_TOP,
+  normalizeCatalogBreadcrumbs,
+  PAGE_FRAME_CHROME_HEIGHT_PX,
+  PAGE_FRAME_DEFAULT_STICKY_TOP,
+  PAGINATION_DOCK_HEIGHT_PX,
+  PAGINATION_DOCK_OFFSET,
+} from "./organisms/catalog/CatalogBrowseLayout/CatalogBrowseLayout.type.js";
+
 export { buildNavFromArticleTypes } from "../../moto125/nav/navModel.js";
 export type {
   NavMenuItem,

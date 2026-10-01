@@ -12,10 +12,10 @@ describe("PaginationDock", () => {
       </PaginationDock>,
     );
     expect(
-      document.querySelector("[data-catalog-browse-pagination]"),
+      document.querySelector("[data-pagination-dock]"),
     ).toBeTruthy();
     expect(
-      document.querySelector("[data-catalog-browse-pagination-end]"),
+      document.querySelector("[data-pagination-dock-end]"),
     ).toBeTruthy();
     expect(screen.getByRole("navigation", { name: "Pages" })).toBeTruthy();
   });

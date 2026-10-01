@@ -22,9 +22,8 @@ export type StickyChromeSlotMap = typeof stickyChromeSlotComponents;
 export const stickyChromeSlotPropsDefaults = {
   root: {
     shell: "stickyChrome" as const,
-    "data-catalog-browse-strip": true as const,
-    "data-catalog-browse-dock": true as const,
-    "data-catalog-browse-chrome": "top" as const,
+    "data-page-chrome": true as const,
+    "data-page-chrome-strip": true as const,
   },
   surface: {
     position: "relative" as const,
@@ -57,7 +56,7 @@ export const stickyChromeSlotPropsDefaults = {
     gap: "none" as const,
     minWidthZero: true as const,
     shrink: 0 as const,
-    "data-catalog-browse-actions": true as const,
+    "data-page-chrome-actions": true as const,
   },
   toolbar: {
     minWidthZero: true as const,
@@ -68,14 +67,14 @@ export const stickyChromeSlotPropsDefaults = {
     minWidthZero: true as const,
     maxWidth: "full" as const,
     pb: "sm" as const,
-    "data-catalog-browse-search": true as const,
+    "data-page-chrome-search": true as const,
   },
   fade: {
     "aria-hidden": true as const,
     pointerEvents: "none" as const,
     height: "lg" as const,
     position: "relative" as const,
-    "data-catalog-browse-fade": true as const,
+    "data-page-chrome-fade": true as const,
   },
 } satisfies SlotPropsOf<StickyChromeSlotMap>;
 

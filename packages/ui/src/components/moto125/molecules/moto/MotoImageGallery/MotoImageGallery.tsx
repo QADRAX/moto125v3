@@ -1,7 +1,7 @@
 "use client";
 
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
+import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { MotoGalleryItem } from "../../../atoms/MotoGalleryItem/MotoGalleryItem.js";
 import type { MotoImageGalleryProps } from "./MotoImageGallery.type.js";
@@ -16,7 +16,7 @@ export function MotoImageGallery({ moto }: MotoImageGalleryProps) {
 
   return (
     <Section title={m.motos.galleryTitle} mt="xl">
-      <AutoFillGrid min="md" gap="sm">
+      <Grid min="md" gap="sm">
         {images.map((img, i) => (
           <MotoGalleryItem
             key={img.id ?? `${img.url}-${i}`}
@@ -25,7 +25,7 @@ export function MotoImageGallery({ moto }: MotoImageGalleryProps) {
             index={i}
           />
         ))}
-      </AutoFillGrid>
+      </Grid>
     </Section>
   );
 }

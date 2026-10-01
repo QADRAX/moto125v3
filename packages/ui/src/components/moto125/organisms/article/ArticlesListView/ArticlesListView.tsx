@@ -3,7 +3,7 @@
 import * as React from "react";
 import type { Article } from "@moto125/domain-types";
 import { List } from "../../../../generic/atoms/layout/List/List.js";
-import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
+import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
 import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
@@ -24,7 +24,7 @@ import {
   articleSortOptions,
   articleViewOptions,
   asArticleSort,
-  autoFillGridPropsForView,
+  gridPropsForView,
   countArticleFiltersBadge,
   isListView,
   normalizeCatalogView,
@@ -172,7 +172,7 @@ export function ArticlesListView({
           ))}
         </List>
       ) : (
-        <AutoFillGrid {...autoFillGridPropsForView(viewMode)} gap="md">
+        <Grid {...gridPropsForView(viewMode)} gap="md">
           {(visible as Article[]).map((article) => (
             <ArticleMediaCard
               key={article.documentId}
@@ -180,7 +180,7 @@ export function ArticlesListView({
               emphasis={allEmphasis}
             />
           ))}
-        </AutoFillGrid>
+        </Grid>
       )}
     </CatalogBrowseLayout>
   );

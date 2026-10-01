@@ -20,7 +20,7 @@ describe("BrandView", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: brandDetailFull.name }),
     ).toBeTruthy();
-    expect(document.querySelector("[data-catalog-browse-strip]")).toBeTruthy();
+    expect(document.querySelector("[data-page-chrome-strip]")).toBeTruthy();
     expect(
       screen.getByRole("heading", { name: /artículos relacionados/i }),
     ).toBeTruthy();

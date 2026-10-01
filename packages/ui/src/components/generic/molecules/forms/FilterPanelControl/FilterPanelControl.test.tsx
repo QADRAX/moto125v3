@@ -14,7 +14,7 @@ describe("FilterPanelControl", () => {
       </FilterPanelControl>,
     );
 
-    const panel = document.querySelector("[data-catalog-browse-filters]");
+    const panel = document.querySelector("[data-filter-panel]");
     expect(panel?.hasAttribute("hidden")).toBe(true);
     await user.click(screen.getByRole("button", { name: /filters/i }));
     expect(panel?.hasAttribute("hidden")).toBe(false);

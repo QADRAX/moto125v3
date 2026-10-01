@@ -1,7 +1,7 @@
 "use client";
 
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
+import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { ArticleMediaCard } from "../ArticleMediaCard/ArticleMediaCard.js";
 import type { ArticleEmphasisGridProps } from "./ArticleEmphasisGrid.type.js";
 
@@ -14,7 +14,7 @@ export function ArticleEmphasisGrid({
   allEmphasis = false,
 }: ArticleEmphasisGridProps) {
   return (
-    <EntityGrid columns={1} columnsSm={2} columnsLg={4} gap="lg" itemsStretch>
+    <Grid columns={1} columnsSm={2} columnsLg={4} gap="lg" itemsStretch>
       {articles.map((article, i) => {
         const emphasis = allEmphasis || i < 2;
         return (
@@ -31,6 +31,6 @@ export function ArticleEmphasisGrid({
           </Box>
         );
       })}
-    </EntityGrid>
+    </Grid>
   );
 }

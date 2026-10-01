@@ -3,7 +3,7 @@
 import { CardOverlay } from "../../../atoms/surfaces/CardOverlay/CardOverlay.js";
 import { useSlots } from "../../../../../types/useSlots.js";
 import { usePinnedDock } from "../../../../../hooks/usePinnedDock.js";
-import { PAGINATION_DOCK_OFFSET } from "../../../organisms/layout/PageFrame/PageFrame.constants.js";
+import { PAGINATION_DOCK_OFFSET } from "../../layout/PageFrame/PageFrame.constants.js";
 import { paginationDockStyles } from "./PaginationDock.styles.js";
 import type { PaginationDockProps } from "./PaginationDock.type.js";
 
@@ -34,7 +34,7 @@ export function PaginationDock({
         style: pinned
           ? { zIndex: 30, bottom: 0, left: 0, right: 0 }
           : { zIndex: 30 },
-        "data-catalog-browse-pagination-pinned": pinned ? "true" : "false",
+        "data-pagination-dock-pinned": pinned ? "true" : "false",
       },
     },
   });

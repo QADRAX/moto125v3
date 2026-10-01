@@ -1,7 +1,7 @@
 import { Box } from "../../../atoms/layout/Box/Box.js";
 import { SectionHeader } from "../SectionHeader/SectionHeader.js";
 import type { SectionProps } from "./Section.type.js";
-import { CATALOG_BROWSE_DOCK_HEIGHT_PX } from "../../layout/CatalogBrowseLayout/CatalogBrowseLayout.type.js";
+import { PAGE_FRAME_CHROME_HEIGHT_PX } from "../../layout/PageFrame/PageFrame.constants.js";
 
 /**
  * Page section landmark with optional SectionHeader.
@@ -26,7 +26,7 @@ export function Section({
       sx={{ mt, mb, pt, pb }}
       style={
         scrollMargin
-          ? { scrollMarginBottom: CATALOG_BROWSE_DOCK_HEIGHT_PX }
+          ? { scrollMarginBottom: PAGE_FRAME_CHROME_HEIGHT_PX }
           : undefined
       }
     >

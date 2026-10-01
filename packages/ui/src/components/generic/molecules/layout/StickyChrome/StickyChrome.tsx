@@ -2,7 +2,7 @@
 
 import { CardOverlay } from "../../../atoms/surfaces/CardOverlay/CardOverlay.js";
 import { useSlots } from "../../../../../types/useSlots.js";
-import { PAGE_FRAME_DEFAULT_STICKY_TOP } from "../../../organisms/layout/PageFrame/PageFrame.constants.js";
+import { PAGE_FRAME_DEFAULT_STICKY_TOP } from "../PageFrame/PageFrame.constants.js";
 import { stickyChromeStyles } from "./StickyChrome.styles.js";
 import type { StickyChromeProps } from "./StickyChrome.type.js";
 

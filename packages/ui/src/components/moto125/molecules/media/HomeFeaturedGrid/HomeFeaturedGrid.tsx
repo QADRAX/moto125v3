@@ -1,7 +1,7 @@
 "use client";
 
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
+import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { FeaturedMediaCard } from "../FeaturedMediaCard/FeaturedMediaCard.js";
 import type { HomeFeaturedGridProps } from "./HomeFeaturedGrid.type.js";
@@ -13,11 +13,11 @@ export function HomeFeaturedGrid({ hero, items }: HomeFeaturedGridProps) {
         <FeaturedMediaCard item={hero} size="hero" />
         {items.length > 0 ? (
           <Box mt="xs">
-            <EntityGrid columns={1} columnsSm={3} gap="xs">
+            <Grid columns={1} columnsSm={3} gap="xs">
               {items.map((item) => (
                 <FeaturedMediaCard key={item.href} item={item} size="small" />
               ))}
-            </EntityGrid>
+            </Grid>
           </Box>
         ) : null}
       </Section>

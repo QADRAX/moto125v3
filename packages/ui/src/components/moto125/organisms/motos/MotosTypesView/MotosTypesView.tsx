@@ -6,7 +6,7 @@ import {
   useUi,
   useUiMessages,
 } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
+import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
 import { TaxonomyCard } from "../../../molecules/motos/TaxonomyCard/TaxonomyCard.js";
@@ -134,7 +134,7 @@ export function MotosTypesView({
           {m.catalog.emptyFiltered}
         </Text>
       ) : (
-        <EntityGrid columns={2} columnsMd={3} gap="lg">
+        <Grid columns={2} columnsMd={3} gap="lg">
           {visible.map((type) => {
             const label = type.fullName ?? type.name ?? "Tipo";
             const classSlug =
@@ -151,7 +151,7 @@ export function MotosTypesView({
               />
             );
           })}
-        </EntityGrid>
+        </Grid>
       )}
     </CatalogBrowseLayout>
   );

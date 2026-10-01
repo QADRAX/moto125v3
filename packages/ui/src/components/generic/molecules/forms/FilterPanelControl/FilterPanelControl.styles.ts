@@ -78,7 +78,7 @@ export const filterPanelControlSlotPropsDefaults = {
     top: "full" as const,
     sx: { right: "0" },
     style: { zIndex: 60, borderTopWidth: 0 },
-    "data-catalog-browse-filters": true as const,
+    "data-filter-panel": true as const,
   },
   panelHeader: {
     direction: "row" as const,

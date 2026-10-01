@@ -9,7 +9,7 @@ import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { TextField } from "../../../../generic/atoms/forms/TextField/TextField.js";
 import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
 import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
-import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
+import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
 import { SearchResultRow } from "../../../molecules/search/SearchResultRow/SearchResultRow.js";
 import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
@@ -145,7 +145,7 @@ export function SearchView({
           ) : null}
 
           {tab === "motos" ? (
-            <EntityGrid columns={2} columnsMd={3} gap="lg">
+            <Grid columns={2} columnsMd={3} gap="lg">
               {motoResults.map(({ moto }) => (
                 <MotoMediaGridItem
                   key={moto.documentId}
@@ -153,11 +153,11 @@ export function SearchView({
                   hrefQuery={motoHrefQuery}
                 />
               ))}
-            </EntityGrid>
+            </Grid>
           ) : null}
 
           {tab === "marcas" ? (
-            <EntityGrid columns={2} columnsMd={3} columnsLg={4} gap="lg">
+            <Grid columns={2} columnsMd={3} columnsLg={4} gap="lg">
               {brandResults.map(({ company }) => (
                 <CompanyMediaCard
                   key={company.documentId}
@@ -165,7 +165,7 @@ export function SearchView({
                   hrefQuery={brandHrefQuery}
                 />
               ))}
-            </EntityGrid>
+            </Grid>
           ) : null}
         </>
       )}

@@ -24,17 +24,17 @@ export const paginationDockSlotPropsDefaults = {
     shrink: 0 as const,
     "aria-hidden": true as const,
     style: { height: 1 },
-    "data-catalog-browse-pagination-end": true as const,
+    "data-pagination-dock-end": true as const,
   },
   spacer: {
     "aria-hidden": true as const,
     width: "full" as const,
     shrink: 0 as const,
-    "data-catalog-browse-pagination-spacer": true as const,
+    "data-pagination-dock-spacer": true as const,
   },
   dock: {
     width: "full" as const,
-    "data-catalog-browse-pagination": true as const,
+    "data-pagination-dock": true as const,
   },
   fade: {
     "aria-hidden": true as const,
@@ -43,7 +43,7 @@ export const paginationDockSlotPropsDefaults = {
     width: "full" as const,
     height: "lg" as const,
     style: { bottom: "100%", left: 0, right: 0 },
-    "data-catalog-browse-pagination-fade": true as const,
+    "data-pagination-dock-fade": true as const,
   },
   bar: {
     pb: "sm" as const,

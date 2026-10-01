@@ -2,13 +2,13 @@
 
 import type { Meta, StoryObj } from "@storybook/react";
 import { PageFrame } from "./PageFrame.js";
-import { StickyChrome } from "../../../molecules/layout/StickyChrome/StickyChrome.js";
-import { PaginationDock } from "../../../molecules/navigation/PaginationDock/PaginationDock.js";
+import { StickyChrome } from "../StickyChrome/StickyChrome.js";
+import { PaginationDock } from "../../navigation/PaginationDock/PaginationDock.js";
 import { Box } from "../../../atoms/layout/Box/Box.js";
 import { Text as UiText } from "../../../atoms/typography/Text/Text.js";
 
 const meta: Meta<typeof PageFrame> = {
-  title: "Generic/Organisms/Layout/PageFrame",
+  title: "Generic/Molecules/Layout/PageFrame",
   component: PageFrame,
   parameters: { layout: "fullscreen" },
 };
@@ -23,11 +23,7 @@ export const WithChromeAndPagination: Story = {
       chrome={
         <StickyChrome
           leading={
-            <UiText
-              component="span"
-              variant="brandWordmarkCompact"
-              weight="bold"
-            >
+            <UiText component="span" variant="label" weight="bold">
               PageFrame
             </UiText>
           }

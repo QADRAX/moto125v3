@@ -17,7 +17,7 @@ describe("MotoView", () => {
     );
     expect(screen.getByRole("heading", { level: 1, name: title })).toBeTruthy();
     expect(screen.getByText("Ficha técnica")).toBeTruthy();
-    expect(document.querySelector("[data-catalog-browse-dock]")).toBeTruthy();
+    expect(document.querySelector("[data-page-chrome]")).toBeTruthy();
     expect(screen.getByRole("navigation", { name: /miga/i })).toBeTruthy();
   });
 });

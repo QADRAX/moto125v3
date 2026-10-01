@@ -20,13 +20,15 @@ export type CatalogViewOption = {
 /** auto-fill min track for catalog density (sm≈140, md≈220, lg≈280). */
 export type CatalogGridDensity = "sm" | "md" | "lg";
 
-export type AutoFillGridPropsForView = {
+export type GridPropsForView = {
   min: CatalogGridDensity;
 };
 
+/** @deprecated Prefer {@link GridPropsForView} / {@link gridPropsForView}. */
+export type AutoFillGridPropsForView = GridPropsForView;
+
 /**
- * @deprecated Prefer {@link AutoFillGridPropsForView} / {@link autoFillGridPropsForView}.
- * Fixed breakpoint columns do not match density labels across viewports.
+ * @deprecated Prefer {@link gridPropsForView} with Grid `min`.
  */
 export type EntityGridColumnProps = {
   columns: 1 | 2 | 3 | 4;
@@ -52,15 +54,14 @@ export function isListView(view: CatalogViewMode | null | undefined): boolean {
 }
 
 /**
- * Density → auto-fill min card width.
- * Columns grow/shrink with the viewport; the option only changes how small cards may get.
+ * Density → auto-fill min card width for {@link Grid} `min`.
  * - grid-2 (amplia): lg ≈ 280px
  * - grid-3 (media): md ≈ 220px
  * - grid-4 (compacta): sm ≈ 140px
  */
-export function autoFillGridPropsForView(
+export function gridPropsForView(
   view: CatalogViewMode | null | undefined,
-): AutoFillGridPropsForView {
+): GridPropsForView {
   switch (normalizeCatalogView(view)) {
     case "grid-2":
       return { min: "lg" };
@@ -73,8 +74,11 @@ export function autoFillGridPropsForView(
   }
 }
 
+/** @deprecated Prefer {@link gridPropsForView}. */
+export const autoFillGridPropsForView = gridPropsForView;
+
 /**
- * @deprecated Use {@link autoFillGridPropsForView} with AutoFillGrid.
+ * @deprecated Use {@link gridPropsForView} with Grid `min`.
  */
 export function entityGridPropsForView(
   view: CatalogViewMode | null | undefined,

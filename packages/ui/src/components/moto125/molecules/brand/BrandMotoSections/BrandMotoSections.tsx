@@ -7,7 +7,7 @@ import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { AutoFillGrid } from "../../../../generic/molecules/layout/AutoFillGrid/AutoFillGrid.js";
+import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
 import { MotoMediaListItem } from "../../media/MotoMediaListItem/MotoMediaListItem.js";
 import { SectionTypeHeader } from "../SectionTypeHeader/SectionTypeHeader.js";
@@ -23,7 +23,7 @@ import {
   serializeMotoCatalogQuery,
 } from "../../../../../utils/catalog/searchParams.js";
 import {
-  autoFillGridPropsForView,
+  gridPropsForView,
   isListView,
   normalizeCatalogView,
 } from "../../../../../utils/catalog/viewOptions.js";
@@ -107,9 +107,9 @@ function MotoItems({
       </List>
     );
   }
-  const density = autoFillGridPropsForView(viewMode);
+  const density = gridPropsForView(viewMode);
   return (
-    <AutoFillGrid {...density} gap="md">
+    <Grid {...density} gap="md">
       {items.map((moto) => (
         <MotoMediaGridItem
           key={moto.documentId}
@@ -117,7 +117,7 @@ function MotoItems({
           hrefQuery={hrefQuery}
         />
       ))}
-    </AutoFillGrid>
+    </Grid>
   );
 }
 

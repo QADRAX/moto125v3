@@ -17,7 +17,7 @@ import { Card } from "../components/generic/atoms/surfaces/Card/Card";
 import { CardMedia } from "../components/generic/atoms/surfaces/CardMedia/CardMedia";
 import { CardContent } from "../components/generic/atoms/surfaces/CardContent/CardContent";
 import { ZoomableImage } from "../components/generic/molecules/media/ZoomableImage/ZoomableImage";
-import { EntityGrid } from "../components/generic/molecules/layout/EntityGrid/EntityGrid";
+import { Grid } from "../components/generic/molecules/layout/Grid/Grid";
 import { useMediaBoxReveal } from "../utils/useMediaBoxReveal";
 
 const FALLBACK: ArticleBodyImage = {
@@ -179,7 +179,7 @@ function CardsDemo() {
         </Button>
       }
     >
-      <EntityGrid columns={1} columnsMd={3} gap="md">
+      <Grid columns={1} columnsMd={3} gap="md">
         {cardSamples.map((item, i) => (
           <Card key={`${runId}-card-${i}`} variant="elevation" rounded="xl">
             <CardMedia aspectRatio="video" skeleton>
@@ -197,7 +197,7 @@ function CardsDemo() {
             </CardContent>
           </Card>
         ))}
-      </EntityGrid>
+      </Grid>
     </DemoBlock>
   );
 }

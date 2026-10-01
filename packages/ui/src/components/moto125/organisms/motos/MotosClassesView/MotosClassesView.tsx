@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import type { Moto } from "@moto125/domain-types";
-import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
+import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { CatalogBrowseLayout } from "../../catalog/CatalogBrowseLayout/CatalogBrowseLayout.js";
 import { TaxonomyCard } from "../../../molecules/motos/TaxonomyCard/TaxonomyCard.js";
@@ -132,7 +132,7 @@ export function MotosClassesView({
           {m.catalog.emptyFiltered}
         </Text>
       ) : (
-        <EntityGrid columns={2} gap="lg">
+        <Grid columns={2} gap="lg">
           {visible.map((clazz) => (
             <TaxonomyCard
               key={clazz.documentId}
@@ -143,7 +143,7 @@ export function MotosClassesView({
               count={clazz.matchCount || counts?.[clazz.documentId]}
             />
           ))}
-        </EntityGrid>
+        </Grid>
       )}
     </CatalogBrowseLayout>
   );

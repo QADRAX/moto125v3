@@ -6,7 +6,7 @@ import {
 } from "../../../../../contexts/UiProvider/UiProvider.js";
 import type { Moto } from "@moto125/domain-types";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
-import { EntityGrid } from "../../../../generic/molecules/layout/EntityGrid/EntityGrid.js";
+import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
 import { MotoMediaGridItem } from "../../../atoms/MotoMediaGridItem/MotoMediaGridItem.js";
 
@@ -49,7 +49,7 @@ export function RelatedCatalogRail({
         ) : undefined
       }
     >
-      <EntityGrid columns={2} columnsMd={3} columnsLg={4} gap="md">
+      <Grid columns={2} columnsMd={3} columnsLg={4} gap="md">
         {motos.map((moto) => (
           <MotoMediaGridItem
             key={moto.documentId}
@@ -57,7 +57,7 @@ export function RelatedCatalogRail({
             hrefQuery={hrefQuery}
           />
         ))}
-      </EntityGrid>
+      </Grid>
     </Section>
   );
 }

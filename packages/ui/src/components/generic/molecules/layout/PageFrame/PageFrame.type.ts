@@ -1,6 +1,8 @@
 import type * as React from "react";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
+import type { PageFrameSlotMap } from "./PageFrame.styles.js";
 
-export type PageFrameProps = {
+export type PageFrameOwnProps = {
   /** Sticky top chrome (e.g. StickyChrome). */
   chrome?: React.ReactNode;
   /** Page body. */
@@ -11,3 +13,6 @@ export type PageFrameProps = {
   title?: React.ReactNode;
   titleAppearance?: "brand" | "page";
 };
+
+export type PageFrameProps = PageFrameOwnProps &
+  SlotableComponentProps<PageFrameSlotMap>;
