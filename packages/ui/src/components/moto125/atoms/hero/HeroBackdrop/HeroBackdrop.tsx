@@ -2,7 +2,10 @@ import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { HERO_BACKDROP_GRADIENT } from "./HeroBackdrop.constants.js";
 import type { HeroBackdropProps } from "./HeroBackdrop.type.js";
 
-/** Cover image + gradient overlay shell for article hero. */
+/**
+ * @deprecated Prefer ScrollImmersiveHero for article/home heroes.
+ * Legacy cover + gradient shell (fixed clamp height).
+ */
 export function HeroBackdrop({ title, imageUrl, children }: HeroBackdropProps) {
   return (
     <Box

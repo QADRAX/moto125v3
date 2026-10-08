@@ -372,6 +372,12 @@ export type { DefaultMarkdownComponentsOptions } from "./molecules/content/Defau
 export { ZoomableImage } from "./molecules/media/ZoomableImage/ZoomableImage.js";
 export type { ZoomableImageProps } from "./molecules/media/ZoomableImage/ZoomableImage.type.js";
 
+export { ScrollImmersiveHero } from "./molecules/media/ScrollImmersiveHero/ScrollImmersiveHero.js";
+export type {
+  ScrollImmersiveHeroProps,
+  ScrollImmersiveHeroOwnProps,
+} from "./molecules/media/ScrollImmersiveHero/ScrollImmersiveHero.type.js";
+
 export { YouTubeEmbed } from "./molecules/media/YouTubeEmbed/YouTubeEmbed.js";
 export type { YouTubeEmbedProps } from "./molecules/media/YouTubeEmbed/YouTubeEmbed.type.js";
 

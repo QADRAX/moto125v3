@@ -26,7 +26,7 @@ export default async function AboutUsPage() {
 
   return (
     <Container>
-      <Markdown source={contentMd} className="prose-neutral" />
+      <Markdown source={contentMd} />
     </Container>
   );
 }
