@@ -3,7 +3,7 @@ import { HERO_BACKDROP_GRADIENT } from "./HeroBackdrop.constants.js";
 import type { HeroBackdropProps } from "./HeroBackdrop.type.js";
 
 /**
- * @deprecated Prefer ScrollImmersiveHero for article/home heroes.
+ * @deprecated Prefer ScrollImmersiveHero for article heroes.
  * Legacy cover + gradient shell (fixed clamp height).
  */
 export function HeroBackdrop({ title, imageUrl, children }: HeroBackdropProps) {

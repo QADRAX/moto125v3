@@ -16,7 +16,7 @@ export type ScrollImmersiveHeroOwnProps = {
    * @default 2
    */
   trackVh?: number;
-  /** When set, the stage becomes a full-bleed link (home hero). */
+  /** When set, the stage becomes a full-bleed link. */
   href?: string;
   /** `aria-label` for the link; defaults to `alt`. */
   linkAriaLabel?: string;
