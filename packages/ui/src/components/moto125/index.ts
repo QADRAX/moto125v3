@@ -276,6 +276,16 @@ export type {
   CatalogBrowseBrandIdentity,
 } from "./organisms/browse/BrowseLayout/BrowseLayout.type.js";
 export {
+  BrowseChromeProvider,
+  BrowseChromeTop,
+  BrowseChromeBottom,
+  useBrowseChrome,
+} from "./organisms/browse/BrowseChrome/BrowseChrome.js";
+export type {
+  BrowseChromePayload,
+  BrowseChromeContextValue,
+} from "./organisms/browse/BrowseChrome/BrowseChrome.type.js";
+export {
   MOTO125_BROWSE_STICKY_TOP,
   normalizeCatalogBreadcrumbs,
   PAGE_FRAME_CHROME_HEIGHT_PX,

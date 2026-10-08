@@ -1,5 +1,6 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import {
   BrandsListView,
   serializeBrandCatalogQuery,
@@ -9,6 +10,7 @@ import {
   type BreadcrumbItem,
 } from "@moto125/ui";
 import type { Article, Company, Moto } from "@moto125/api-client";
+import { createPersistentList } from "@/components/browse/createPersistentList";
 
 export type BrandsListClientProps = {
   companies: Company[];
@@ -26,30 +28,49 @@ export type BrandsListClientProps = {
   };
 };
 
-export default function BrandsListClient({
+type ViewProps = ComponentProps<typeof BrandsListView>;
+
+const { Host, Portal } = createPersistentList<ViewProps>(BrandsListView);
+
+export const BrandsListHost = Host;
+
+function toViewProps({
   pagination,
   pathname,
   query,
   ...props
-}: BrandsListClientProps) {
-  return (
-    <BrandsListView
-      pathname={pathname}
-      query={query}
-      {...props}
-      pagination={
-        pagination
-          ? {
-              page: pagination.page,
-              totalPages: pagination.totalPages,
-              hrefSpec: {
-                pathname,
-                pagePathPrefix: `${pathname}/p`,
-                query: serializeBrandCatalogQuery(query),
-              },
-            }
-          : undefined
-      }
-    />
-  );
+}: BrandsListClientProps): ViewProps {
+  return {
+    pathname,
+    query,
+    ...props,
+    pagination: pagination
+      ? {
+          page: pagination.page,
+          totalPages: pagination.totalPages,
+          hrefSpec: {
+            pathname,
+            pagePathPrefix: `${pathname}/p`,
+            query: serializeBrandCatalogQuery(query),
+          },
+        }
+      : undefined,
+  };
+}
+
+function syncKeyOf(props: BrandsListClientProps): string {
+  const ids = props.items
+    ? props.items.map((row) => row.company.documentId).join(",")
+    : props.companies.map((c) => c.documentId).join(",");
+  return [
+    props.pathname,
+    props.pagination?.page ?? 1,
+    props.pagination?.totalPages ?? 1,
+    ids,
+    serializeBrandCatalogQuery(props.query),
+  ].join("|");
+}
+
+export default function BrandsListClient(props: BrandsListClientProps) {
+  return <Portal syncKey={syncKeyOf(props)} {...toViewProps(props)} />;
 }

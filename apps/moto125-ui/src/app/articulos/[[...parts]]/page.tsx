@@ -1,5 +1,4 @@
 import "server-only";
-
 import { notFound } from "next/navigation";
 import type { Metadata, ResolvingMetadata } from "next";
 import {
@@ -10,15 +9,17 @@ import {
   parseArticleCatalogSearchParams,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
+import { catalogIconsFromState } from "@/server/catalogIconsFromState";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import { paginate } from "@/server/pagination";
+import { parseListPageParts } from "@/server/parseListPageParts";
 import { PAGE_SIZE } from "@/constants";
 import ArticlesListClient from "@/components/articles/ArticlesListClient";
 import { listArticleTypeOptions } from "@/server/articleTypes";
 import { projectArticlesForListCard } from "@/server/projectArticleCard";
 
 type Props = {
-  params: Promise<{ page: string }>;
+  params: Promise<{ parts?: string[] }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
@@ -27,27 +28,35 @@ export async function generateMetadata(
   _parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const params = await props.params;
-  const pageNum = Number(params.page);
+  const pageNum = parseListPageParts(params.parts);
+  if (pageNum == null) {
+    return { title: "Artículos" };
+  }
   const title = pageNum > 1 ? `Artículos (Página ${pageNum})` : "Artículos";
   const canonical = pageNum <= 1 ? "/articulos" : `/articulos/p/${pageNum}`;
 
   return {
     title,
+    description: "Listado de artículos de moto125.cc",
     alternates: { canonical },
     robots: { index: true, follow: true },
   };
 }
 
-export default async function ArticulosPagedPage(props: Props) {
+export default async function ArticulosListPage(props: Props) {
   const params = await props.params;
   const searchParams = await props.searchParams;
-  const pageNum = Number(params.page);
-  if (!Number.isFinite(pageNum) || pageNum < 1) notFound();
+  const pageNum = parseListPageParts(params.parts);
+  if (pageNum == null) notFound();
 
   const state: ContentCacheRootState = await getMirrorState();
   const universe = state.data.articles ?? [];
   const query = parseArticleCatalogSearchParams(searchParams);
-  const facets = buildArticleFacetOptions(universe, query);
+  const facets = buildArticleFacetOptions(
+    universe,
+    query,
+    catalogIconsFromState(state),
+  );
   const filtered = filterArticles(universe, query);
   const { slice, info } = paginate(filtered, pageNum, PAGE_SIZE);
 
@@ -57,8 +66,12 @@ export default async function ArticulosPagedPage(props: Props) {
 
   return (
     <ArticlesListClient
-      title={`${esMessages.nav.articulos} — Página ${info.page}`}
-      titleVisuallyHidden
+      title={
+        pageNum > 1
+          ? `${esMessages.nav.articulos} — Página ${info.page}`
+          : esMessages.nav.articulos
+      }
+      titleVisuallyHidden={pageNum > 1}
       articles={projectArticlesForListCard(slice)}
       breadcrumbs={buildArticlesIndexTrail(esMessages.nav.articulos)}
       pathname={pathname}

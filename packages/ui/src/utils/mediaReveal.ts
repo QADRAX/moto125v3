@@ -1,7 +1,7 @@
 /** Preload distance before the image enters the viewport (IntersectionObserver rootMargin). */
 export const MEDIA_PRELOAD_ROOT_MARGIN = "800px 0px";
 
-/** Minimum time in skeleton/hidden state before fade-in (also on cached loads / src changes). */
+/** Minimum time in skeleton/hidden state before fade-in (cold loads only; cached skips). */
 export const MEDIA_REVEAL_MIN_MS = 500;
 
 /** Fade + resize duration (keep in sync with --duration-media in theme.css). */
@@ -139,8 +139,30 @@ export function preloadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
+/** True when the browser already has decoded pixels (cache / prior load). */
+export function isCachedImage(img: HTMLImageElement): boolean {
+  return Boolean(img.complete && img.naturalWidth > 0);
+}
+
+/** Session-scoped srcs that already completed a reveal (SPA remount fast-path). */
+const revealedMediaSrcs = new Set<string>();
+
+export function wasMediaRevealed(src: string | undefined | null): boolean {
+  return Boolean(src && revealedMediaSrcs.has(src));
+}
+
+export function markMediaRevealed(src: string | undefined | null): void {
+  if (src) revealedMediaSrcs.add(src);
+}
+
+/** Test helper — clears the session reveal cache. */
+export function clearMediaRevealCache(): void {
+  revealedMediaSrcs.clear();
+}
+
 /**
  * Decode → wait minMs → after paint → onReady (Image atom).
+ * Cached images skip the minimum skeleton hold.
  */
 export function prepareMediaReveal(
   img: HTMLImageElement,
@@ -149,8 +171,9 @@ export function prepareMediaReveal(
 ): () => void {
   if (!img.naturalWidth) return () => {};
 
-  const minMs =
+  const requestedMin =
     options.minMs ?? (prefersReducedMotion() ? 0 : MEDIA_REVEAL_MIN_MS);
+  const minMs = isCachedImage(img) ? 0 : requestedMin;
   const startedAt = options.startedAt ?? performance.now();
 
   let cancelled = false;

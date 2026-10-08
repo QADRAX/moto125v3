@@ -1,6 +1,9 @@
 "use client";
 
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import {
+  useUi,
+  useUiMessages,
+} from "../../../../../contexts/UiProvider/UiProvider.js";
 import { formatMessage } from "../../../../../messages/merge.js";
 import { Form } from "../../../../generic/atoms/layout/Form/Form.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
@@ -38,6 +41,7 @@ export function SearchView({
   pagination,
 }: SearchViewProps) {
   const m = useUiMessages();
+  const { Link } = useUi();
 
   const motoHrefQuery = motoQuery
     ? serializeMotoCatalogQuery(motoQuery)
@@ -114,6 +118,7 @@ export function SearchView({
             page={pagination.page}
             totalPages={pagination.totalPages}
             hrefSpec={pagination.hrefSpec}
+            Link={Link}
             labels={m.pagination}
           />
         ) : undefined

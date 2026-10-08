@@ -17,16 +17,20 @@ export function useBreadcrumbCompact({
   deps,
 }: UseBreadcrumbCompactOptions): {
   compact: boolean;
+  /** True after the first measure pass (safe to arm layer crossfade). */
+  measured: boolean;
   inlineRef: React.RefObject<HTMLElement | null>;
   currentRef: React.RefObject<HTMLElement | null>;
 } {
   const [compact, setCompact] = React.useState(false);
+  const [measured, setMeasured] = React.useState(!enabled);
   const inlineRef = React.useRef<HTMLElement | null>(null);
   const currentRef = React.useRef<HTMLElement | null>(null);
 
   React.useLayoutEffect(() => {
     if (!enabled) {
       setCompact(false);
+      setMeasured(true);
       return;
     }
 
@@ -38,6 +42,7 @@ export function useBreadcrumbCompact({
     };
 
     measure();
+    setMeasured(true);
     if (typeof ResizeObserver === "undefined") return;
 
     const ro = new ResizeObserver(measure);
@@ -48,5 +53,5 @@ export function useBreadcrumbCompact({
     return () => ro.disconnect();
   }, [enabled, deps]);
 
-  return { compact, inlineRef, currentRef };
+  return { compact, measured, inlineRef, currentRef };
 }

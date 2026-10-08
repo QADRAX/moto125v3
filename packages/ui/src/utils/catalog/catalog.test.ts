@@ -6,6 +6,9 @@ import {
   parseMotoCatalogSearchParams,
   serializeMotoCatalogQuery,
   buildMotoFacetOptions,
+  buildArticleFacetOptions,
+  buildTaxonomyNavFacets,
+  buildCatalogIconIndex,
   motoCatalogHref,
   toggleFacetValue,
   findMotoGenerations,
@@ -367,5 +370,82 @@ describe("filterArticles", () => {
     ];
     const result = filterArticles(list, { marcas: ["yamaha"] });
     expect(result.map((a) => a.documentId)).toEqual(["a1"]);
+  });
+});
+
+describe("facet icon enrichment", () => {
+  it("fills taxonomy marca iconUrls from catalog index when nested company media is missing", () => {
+    const list: Moto[] = [
+      moto({
+        documentId: "1",
+        moto125Id: "m1",
+        modelName: "A",
+        active: true,
+        company: {
+          id: 1,
+          documentId: "c1",
+          name: "Yamaha",
+          active: true,
+          createdAt: "",
+          updatedAt: "",
+        },
+      }),
+    ];
+    const icons = buildCatalogIconIndex({
+      companies: [
+        {
+          id: 1,
+          documentId: "c1",
+          name: "Yamaha",
+          active: true,
+          createdAt: "",
+          updatedAt: "",
+          image: { url: "https://cdn.example/yamaha.png" },
+        },
+      ],
+    });
+    const facets = buildTaxonomyNavFacets(list, {}, icons);
+    expect(facets.marcas.find((o) => o.value === "yamaha")?.iconUrl).toBe(
+      "https://cdn.example/yamaha.png",
+    );
+  });
+
+  it("fills article marca iconUrls from catalog index when relatedCompanies lack images", () => {
+    const list: Article[] = [
+      article({
+        documentId: "a1",
+        slug: "one",
+        title: "Prueba Yamaha",
+        visible: true,
+        publicationDate: "2024-01-01",
+        relatedCompanies: [
+          {
+            id: 1,
+            documentId: "c1",
+            name: "Yamaha",
+            active: true,
+            createdAt: "",
+            updatedAt: "",
+          },
+        ],
+      }),
+    ];
+    const icons = buildCatalogIconIndex({
+      companies: [
+        {
+          id: 1,
+          documentId: "c1",
+          name: "Yamaha",
+          active: true,
+          createdAt: "",
+          updatedAt: "",
+          image: { url: "https://cdn.example/yamaha.png" },
+        },
+      ],
+    });
+    const facets = buildArticleFacetOptions(list, {}, icons);
+    expect(facets.marcas.find((o) => o.value === "yamaha")?.iconUrl).toBe(
+      "https://cdn.example/yamaha.png",
+    );
   });
 });

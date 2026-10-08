@@ -272,6 +272,7 @@ export function buildMotoFacetOptions(
 export function buildArticleFacetOptions(
   universe: readonly Article[] | null | undefined,
   query: ArticleCatalogQuery,
+  icons?: CatalogIconIndex,
 ): ArticleFacetOptions {
   const list = (universe ?? []).filter((a) => a && a.visible !== false);
   const results = filterArticles(list, query);
@@ -341,11 +342,13 @@ export function buildArticleFacetOptions(
     }
   }
 
-  return {
+  const result: ArticleFacetOptions = {
     tipos: toSortedOptions(tipos),
     marcas: toSortedOptions(marcas),
     motos: toSortedOptions(motos),
     tags: [],
     resultCount: results.length,
   };
+  if (icons) enrichFacetIcons(result, icons);
+  return result;
 }

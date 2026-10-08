@@ -4,10 +4,7 @@ import { Anchor } from "../../../atoms/actions/Anchor/Anchor.js";
 import { Box } from "../../../atoms/layout/Box/Box.js";
 import type { SlotPropsOf } from "../../../../../types/slots.js";
 import type { SlotStyleConfig } from "../../../../../types/useSlots.js";
-import {
-  BREADCRUMB_FADE_TRANSITION,
-  BREADCRUMB_RAIL_HEIGHT,
-} from "./Breadcrumbs.constants.js";
+import { BREADCRUMB_RAIL_HEIGHT } from "./Breadcrumbs.constants.js";
 
 export const breadcrumbsSlotComponents = {
   root: Box,
@@ -22,8 +19,6 @@ export const breadcrumbsSlotComponents = {
 } as const;
 
 export type BreadcrumbsSlotMap = typeof breadcrumbsSlotComponents;
-
-const fadeTransition = BREADCRUMB_FADE_TRANSITION;
 
 /**
  * Inline stays in-flow so the rail keeps intrinsic width (absolute-only children
@@ -48,8 +43,9 @@ export const breadcrumbsSlotPropsDefaults = {
     height: "full" as const,
     width: "full" as const,
     "data-breadcrumb-layer": "inline" as const,
+    // Transition armed in Breadcrumbs.tsx after compact measure settles.
     style: {
-      transition: fadeTransition,
+      transition: "none",
     },
   },
   compact: {
@@ -62,7 +58,7 @@ export const breadcrumbsSlotPropsDefaults = {
     style: {
       position: "absolute" as const,
       inset: 0,
-      transition: fadeTransition,
+      transition: "none",
     },
   },
   list: {

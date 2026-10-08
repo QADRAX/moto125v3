@@ -13,6 +13,7 @@ import {
   powertrainLabel,
   powertrainValueForMoto,
 } from "./powertrain.js";
+import { enrichFacetIcons, type CatalogIconIndex } from "./catalogIcons.js";
 
 /** Map taxonomy nav query → moto catalog query for URL hrefs / shared facets. */
 export function taxonomyAsMotoQuery(q: TaxonomyNavQuery): MotoCatalogQuery {
@@ -115,6 +116,7 @@ export function filterMotoTypes(
 export function buildTaxonomyNavFacets(
   motos: readonly Moto[],
   query: TaxonomyNavQuery,
+  icons?: CatalogIconIndex,
 ): TaxonomyNavFacetOptions {
   const marcas = new Map<string, FacetOption>();
   const powertrain = new Map<string, FacetOption>();
@@ -175,7 +177,7 @@ export function buildTaxonomyNavFacets(
     }
   }
 
-  return {
+  const result: TaxonomyNavFacetOptions = {
     marcas: sorted(marcas),
     powertrain: Array.from(powertrain.values()).sort((a, b) =>
       comparePowertrainValues(a.value, b.value),
@@ -184,6 +186,8 @@ export function buildTaxonomyNavFacets(
     normativa: [],
     resultCount: matched.length,
   };
+  if (icons) enrichFacetIcons(result, icons);
+  return result;
 }
 
 export function clearTaxonomyNavQuery(): TaxonomyNavQuery {

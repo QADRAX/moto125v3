@@ -1,4 +1,5 @@
 import type { SlotableComponentProps } from "../../../../../types/slots.js";
+import type { UiLinkComponent } from "../../../../../types/link.js";
 import type { Sx } from "../../../../../utils/sx.js";
 import { catalogHref } from "../../../../../utils/catalog/searchParams.js";
 import type { PaginationSlotMap } from "./Pagination.styles.js";
@@ -51,6 +52,11 @@ export type PaginationOwnProps = {
   hrefSpec?: PaginationHrefSpec;
   /** Articles-style fallback: page 1 = baseHref, else `${baseHref}/p/${n}`. */
   baseHref?: string;
+  /**
+   * Host router link (e.g. Next `<Link>`). When omitted, page links are native
+   * `<a>` and may trigger a full document load.
+   */
+  Link?: UiLinkComponent;
   /** i18n strings — defaults are neutral English. */
   labels?: PaginationLabels;
   sx?: Sx;

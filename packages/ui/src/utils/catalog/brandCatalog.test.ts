@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import type { Company, Moto } from "@moto125/domain-types";
+import type { Company, Moto, MotoClass, MotoType } from "@moto125/domain-types";
 import {
   buildBrandFacetOptions,
   buildBrandListItems,
+  buildCatalogIconIndex,
   countBrandFiltersBadge,
   filterBrandListItems,
   parseBrandCatalogSearchParams,
@@ -77,5 +78,52 @@ describe("brand catalog availability", () => {
     expect(
       countBrandFiltersBadge({ includeHistorical: true, tipos: ["scooter"] }),
     ).toBe(2);
+  });
+
+  it("enriches tipo/clase iconUrls from catalog index when nested media is missing", () => {
+    const companies = [company("c1", "Honda")];
+    const motos = [
+      {
+        documentId: "m1",
+        active: true,
+        company: { documentId: "c1", name: "Honda" },
+        motoType: {
+          documentId: "t1",
+          name: "GT",
+          fullName: "Scooter GT",
+          motoClass: { documentId: "cl1", name: "Scooter" },
+        },
+      } as Moto,
+    ];
+    const items = buildBrandListItems(companies, motos);
+    const icons = buildCatalogIconIndex({
+      motoTypes: [
+        {
+          documentId: "t1",
+          name: "GT",
+          fullName: "Scooter GT",
+          image: { url: "https://cdn.example/gt.png" },
+          motoClass: {
+            documentId: "cl1",
+            name: "Scooter",
+            image: { url: "https://cdn.example/scooter.png" },
+          },
+        } as MotoType,
+      ],
+      motoClasses: [
+        {
+          documentId: "cl1",
+          name: "Scooter",
+          image: { url: "https://cdn.example/scooter.png" },
+        } as MotoClass,
+      ],
+    });
+    const facets = buildBrandFacetOptions(items, {}, motos, icons);
+    expect(facets.tipos.find((o) => o.value === "gt")?.iconUrl).toBe(
+      "https://cdn.example/gt.png",
+    );
+    expect(facets.clases.find((o) => o.value === "scooter")?.iconUrl).toBe(
+      "https://cdn.example/scooter.png",
+    );
   });
 });

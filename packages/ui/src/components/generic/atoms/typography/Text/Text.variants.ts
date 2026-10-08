@@ -30,8 +30,8 @@ export const textVariants = cva("", {
         "font-heading text-[1em] font-bold uppercase leading-none tracking-[var(--tracking-wide-1)] text-[var(--color-heading)]",
       /**
        * Dock action labels — same size/color as clickable breadcrumb crumbs
-       * (0.82em of [data-page-chrome-actions] / breadcrumb rail). Opacity is
-       * applied via inline reveal styles when `inlineFrom` is set.
+       * (0.82em of [data-page-chrome-actions] / breadcrumb rail). Visibility
+       * when `inlineFrom` is set is CSS media-query driven (`data-ui-inline-from`).
        */
       dockAction:
         "font-heading text-[length:0.82em] font-bold uppercase leading-none tracking-[var(--tracking-wide-1)] text-[var(--color-heading)]",

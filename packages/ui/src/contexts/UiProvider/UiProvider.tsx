@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { MqMotionGate } from "../../components/generic/utils/MqMotionGate.js";
 import { esMessages } from "../../messages/es.js";
 import { mergeMessages } from "../../messages/merge.js";
 import type { UiMessages } from "../../messages/types.js";
@@ -47,7 +48,12 @@ export function UiProvider({
     }),
     [Link, navigate, messages],
   );
-  return <UiContext.Provider value={value}>{children}</UiContext.Provider>;
+  return (
+    <UiContext.Provider value={value}>
+      <MqMotionGate />
+      {children}
+    </UiContext.Provider>
+  );
 }
 
 export function useUi(): UiContextValue {

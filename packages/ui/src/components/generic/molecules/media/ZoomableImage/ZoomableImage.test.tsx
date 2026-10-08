@@ -3,6 +3,7 @@ import { waitFor, act } from "@testing-library/react";
 import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
 import { ZoomableImage } from "./ZoomableImage.js";
 import {
+  clearMediaRevealCache,
   computeMediaDisplaySize,
   provisionalMediaBox,
 } from "../../../../../utils/mediaReveal.js";
@@ -39,6 +40,7 @@ function mockPreload(width: number, height: number) {
 }
 
 beforeEach(() => {
+  clearMediaRevealCache();
   Object.defineProperty(HTMLElement.prototype, "clientWidth", {
     configurable: true,
     get: () => 640,

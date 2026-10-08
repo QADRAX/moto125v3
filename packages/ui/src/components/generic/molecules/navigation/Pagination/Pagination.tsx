@@ -46,6 +46,7 @@ export function Pagination({
   hrefForPage,
   hrefSpec,
   baseHref = "",
+  Link,
   labels,
   sx,
   slots,
@@ -54,6 +55,7 @@ export function Pagination({
   if (totalPages <= 1) return null;
 
   const l = { ...DEFAULT_LABELS, ...labels };
+  const linkComponent = Link ?? "a";
 
   const slot = useSlots(paginationStyles, {
     slots,
@@ -82,6 +84,8 @@ export function Pagination({
     extra?: Partial<AnchorProps>;
   }) =>
     mergeSlotProps(slot.pageLink.props as AnchorProps, {
+      // Host Link (Next) is a custom element type; Anchor is polymorphic.
+      component: linkComponent as AnchorProps["component"],
       variant: opts?.current ? "catalogPaginationCurrent" : "catalogPagination",
       ...(opts?.extra ?? {}),
     });

@@ -1,6 +1,6 @@
 "use client";
 
-import type * as React from "react";
+import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Image } from "../../../../generic/atoms/media/Image/Image.js";
@@ -12,6 +12,7 @@ import { PageFrame } from "../../../../generic/molecules/layout/PageFrame/PageFr
 import { ExclusiveOpenProvider } from "../../../../../hooks/useExclusiveOpen.js";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { usePastSentinel } from "../../../../../hooks/usePastSentinel.js";
+import { useBrowseChrome } from "../BrowseChrome/BrowseChrome.js";
 import {
   MOTO125_BROWSE_STICKY_TOP,
   normalizeCatalogBreadcrumbs,
@@ -22,7 +23,8 @@ const EMPTY_SENTINEL_REF: React.RefObject<Element | null> = { current: null };
 
 /**
  * moto125 sealed browse layout: PageFrame + StickyDock + scope/filters/sort/view/group.
- * Summary lives in the bottom PaginationDock (left), not the top chrome.
+ * When {@link BrowseChromeProvider} is present (SiteLayout), docks render in the
+ * site chrome layer so they can fade in/out across navigations.
  */
 export function BrowseLayout({
   breadcrumbs,
@@ -52,6 +54,7 @@ export function BrowseLayout({
   breadcrumbAriaLabel,
 }: BrowseLayoutProps) {
   const m = useUiMessages();
+  const browseChrome = useBrowseChrome();
   const label = filtersLabel ?? m.catalog.filtersToggle;
   const crumbAria = breadcrumbAriaLabel ?? m.nav.breadcrumbAria;
   const top = stickyTop ?? MOTO125_BROWSE_STICKY_TOP;
@@ -103,7 +106,6 @@ export function BrowseLayout({
           title={brandCaption ?? undefined}
           {...(hasTrail
             ? {
-                // Fill the leading rail (capped at 50% by StickyDock).
                 grow: true as const,
                 shrink: 1 as const,
                 maxWidth: "full" as const,
@@ -161,6 +163,63 @@ export function BrowseLayout({
 
   const hasActions = hasFilters || hasGroup || hasScope || hasSort || hasView;
   const hasPaginationDock = summary != null || pagination != null;
+  const dockVisible = revealPast ? pastSentinel : true;
+  const placement = revealPast ? ("overlay" as const) : ("sticky" as const);
+
+  const contentKey = [
+    hasTrail ? trail.map((t) => `${t.label}:${t.href ?? ""}`).join(">") : "",
+    title != null ? "title" : "",
+    hasScope ? "scope" : "",
+    hasFilters ? "filters" : "",
+    hasSort ? "sort" : "",
+    hasView ? "view" : "",
+    hasGroup ? "group" : "",
+    brandIdentity?.logoUrl ?? "",
+    toolbar != null ? "toolbar" : "",
+    search != null ? "search" : "",
+    hasPaginationDock ? "pager" : "",
+    placement,
+  ].join("|");
+
+  const register = browseChrome?.register;
+  const retain = browseChrome?.retain;
+  const release = browseChrome?.release;
+  const [handedOff, setHandedOff] = React.useState(false);
+
+  // Ownership is ref-counted so browse → browse does not tear down chrome
+  // when the previous page’s release races the next page’s retain.
+  React.useLayoutEffect(() => {
+    if (!retain || !release || !hasDockChrome) return;
+    retain();
+    return () => {
+      release();
+    };
+  }, [retain, release, hasDockChrome]);
+
+  // Outlet state lives in an external store, so register() does not re-render
+  // BrowseLayout — safe to push chrome on every commit.
+  React.useLayoutEffect(() => {
+    if (!register || !hasDockChrome) {
+      setHandedOff(false);
+      return;
+    }
+    register({
+      contentKey,
+      stickyTop: top,
+      placement,
+      visible: dockVisible,
+      leading,
+      actions: hasActions ? actions : undefined,
+      toolbar,
+      search,
+      summary,
+      pagination,
+    });
+    setHandedOff(true);
+  });
+
+  // After handoff, site outlets own the docks (keeps SSR first paint local).
+  const useSiteChrome = Boolean(register && handedOff && hasDockChrome);
 
   return (
     <PageFrame
@@ -170,20 +229,20 @@ export function BrowseLayout({
         revealPast ? { content: { variant: "flush" } } : undefined
       }
       chrome={
-        hasDockChrome ? (
+        hasDockChrome && !useSiteChrome ? (
           <StickyDock
             stickyTop={top}
             leading={leading}
             actions={hasActions ? actions : null}
             toolbar={toolbar}
             search={search}
-            placement={revealPast ? "overlay" : "sticky"}
-            visible={revealPast ? pastSentinel : true}
+            placement={placement}
+            visible={dockVisible}
           />
         ) : null
       }
       pagination={
-        hasPaginationDock ? (
+        hasPaginationDock && !useSiteChrome ? (
           <PaginationDock summary={summary}>{pagination}</PaginationDock>
         ) : null
       }

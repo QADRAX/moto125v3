@@ -1,9 +1,13 @@
 "use client";
 
 import { useSlots } from "../../../../../types/useSlots.js";
+import { useAllowTransitionsAfterMount } from "../../../../../hooks/useAllowTransitionsAfterMount.js";
 import { DockActionsChromeProvider } from "../../../../../hooks/useDockActionsChrome.js";
 import { PAGE_FRAME_DEFAULT_STICKY_TOP } from "../PageFrame/PageFrame.constants.js";
-import { DOCK_OVERLAY_TRANSITION } from "../dockChrome.constants.js";
+import {
+  DOCK_OVERLAY_TRANSITION,
+  DOCK_PRESENCE_TRANSITION,
+} from "../dockChrome.constants.js";
 import { useDockActionsCompact } from "./StickyDock.hooks.js";
 import { stickyDockStyles } from "./StickyDock.styles.js";
 import type { StickyDockProps } from "./StickyDock.type.js";
@@ -13,6 +17,9 @@ import type { StickyDockProps } from "./StickyDock.type.js";
  * with an absolute fade under the bar (does not consume layout height).
  * Leading capped at 50%; actions stay content-sized and collapse labels when
  * their natural width would exceed ~50% of the bar (no clipping Tipo).
+ *
+ * `visible` drives enter/exit on this root (sticky or overlay) — never wrap the
+ * dock in an opacity/transform ancestor or sticky breaks.
  */
 export function StickyDock({
   leading,
@@ -23,13 +30,17 @@ export function StickyDock({
   stickyTop = PAGE_FRAME_DEFAULT_STICKY_TOP,
   placement = "sticky",
   visible = true,
+  contentVisible = true,
   slots,
   slotProps,
 }: StickyDockProps) {
   const overlay = placement === "overlay";
-  const shown = !overlay || visible;
+  const shown = visible;
+  const contentShown = contentVisible;
   const hasActions = actions != null;
-  const { compact, actionsRef } = useDockActionsCompact(hasActions);
+  const { compact, measured, actionsRef } = useDockActionsCompact(hasActions);
+  const allowAfterMount = useAllowTransitionsAfterMount(hasActions);
+  const allowLabelTransition = measured && allowAfterMount;
 
   const slot = useSlots(stickyDockStyles, {
     slots,
@@ -60,8 +71,24 @@ export function StickyDock({
             },
           }
         : {
-            style: { top: stickyTop },
+            "data-sticky-dock-placement": "sticky",
+            "data-sticky-dock-visible": shown ? "true" : "false",
+            "aria-hidden": shown ? undefined : true,
+            pointerEvents: shown ? undefined : ("none" as const),
+            style: {
+              top: stickyTop,
+              // Opacity only — transform on this node would risk sticky glitches.
+              opacity: shown ? 1 : 0,
+              transition: DOCK_PRESENCE_TRANSITION,
+            },
           },
+      content: {
+        "data-sticky-dock-content-visible": contentShown ? "true" : "false",
+        style: {
+          opacity: contentShown ? 1 : 0,
+          transition: DOCK_PRESENCE_TRANSITION,
+        },
+      },
       actions: hasActions
         ? {
             ref: actionsRef,
@@ -84,7 +111,10 @@ export function StickyDock({
               ) : null}
               {hasActions ? (
                 <slot.actions.Component {...slot.actions.props}>
-                  <DockActionsChromeProvider hideLabels={compact}>
+                  <DockActionsChromeProvider
+                    hideLabels={compact}
+                    allowLabelTransition={allowLabelTransition}
+                  >
                     {actions}
                   </DockActionsChromeProvider>
                 </slot.actions.Component>

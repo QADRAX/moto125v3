@@ -1,6 +1,7 @@
 "use client";
 
 import { Stack } from "../../../atoms/layout/Stack/Stack.js";
+import { useAllowTransitionsAfterMount } from "../../../../../hooks/useAllowTransitionsAfterMount.js";
 import { useSlots } from "../../../../../types/useSlots.js";
 import { BREADCRUMB_FADE_TRANSITION } from "./Breadcrumbs.constants.js";
 import { useBreadcrumbCompact } from "./Breadcrumbs.hooks.js";
@@ -17,10 +18,13 @@ export function Breadcrumbs({
   const current = items[items.length - 1];
   const fitKey = items.map((i) => `${i.label}:${i.href ?? ""}`).join("|");
   const canCompact = ancestors.length > 0 && current != null;
-  const { compact, inlineRef, currentRef } = useBreadcrumbCompact({
+  const { compact, measured, inlineRef, currentRef } = useBreadcrumbCompact({
     enabled: canCompact,
     deps: fitKey,
   });
+  const allowAfterMount = useAllowTransitionsAfterMount(canCompact);
+  const layerTransition =
+    measured && allowAfterMount ? BREADCRUMB_FADE_TRANSITION : "none";
 
   const slot = useSlots(breadcrumbsStyles, {
     slots,
@@ -34,7 +38,7 @@ export function Breadcrumbs({
       inline: {
         ref: inlineRef,
         style: {
-          transition: BREADCRUMB_FADE_TRANSITION,
+          transition: layerTransition,
           opacity: compact ? 0 : 1,
           pointerEvents: compact ? ("none" as const) : ("auto" as const),
         },
@@ -44,7 +48,7 @@ export function Breadcrumbs({
         style: {
           position: "absolute" as const,
           inset: 0,
-          transition: BREADCRUMB_FADE_TRANSITION,
+          transition: layerTransition,
           opacity: compact ? 1 : 0,
           pointerEvents: compact ? ("auto" as const) : ("none" as const),
         },

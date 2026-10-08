@@ -2,7 +2,9 @@ import * as React from "react";
 import {
   MEDIA_REVEAL_MIN_MS,
   getMediaRevealStyle,
+  markMediaRevealed,
   prepareMediaReveal,
+  wasMediaRevealed,
   type MediaRevealStyle,
 } from "../utils/mediaReveal.js";
 
@@ -17,6 +19,7 @@ export type UseMediaRevealOptions = {
 
 /**
  * Opacity reveal after decode, with minimum skeleton time.
+ * Session-revealed srcs start visible so SPA remounts do not replay the fade.
  */
 export function useMediaReveal(options: UseMediaRevealOptions = {}): {
   revealed: boolean;
@@ -30,14 +33,18 @@ export function useMediaReveal(options: UseMediaRevealOptions = {}): {
     startedAtRef,
   } = options;
 
-  const [revealed, setRevealed] = React.useState(!enabled);
+  const srcKey = typeof resetKey === "string" ? resetKey : undefined;
+
+  const [revealed, setRevealed] = React.useState(
+    () => !enabled || wasMediaRevealed(srcKey),
+  );
   const cancelRevealRef = React.useRef<(() => void) | null>(null);
 
   React.useEffect(() => {
     cancelRevealRef.current?.();
     cancelRevealRef.current = null;
-    setRevealed(!enabled);
-  }, [resetKey, enabled]);
+    setRevealed(!enabled || wasMediaRevealed(srcKey));
+  }, [resetKey, enabled, srcKey]);
 
   React.useEffect(
     () => () => {
@@ -52,14 +59,17 @@ export function useMediaReveal(options: UseMediaRevealOptions = {}): {
       cancelRevealRef.current?.();
       cancelRevealRef.current = prepareMediaReveal(
         img,
-        () => setRevealed(true),
+        () => {
+          markMediaRevealed(srcKey);
+          setRevealed(true);
+        },
         {
           minMs,
           startedAt: startedAtRef?.current || performance.now(),
         },
       );
     },
-    [enabled, minMs, startedAtRef],
+    [enabled, minMs, startedAtRef, srcKey],
   );
 
   const revealStyle = enabled ? getMediaRevealStyle(revealed) : undefined;

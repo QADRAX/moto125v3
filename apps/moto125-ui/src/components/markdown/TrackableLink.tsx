@@ -3,16 +3,7 @@
 import * as React from "react";
 import NextLink from "next/link";
 import { useGAEvent } from "@/hooks/useGAEvent";
-
-function isExternalUrl(href?: string) {
-  if (!href) return false;
-  try {
-    const u = new URL(href, location.origin);
-    return u.origin !== location.origin;
-  } catch {
-    return false;
-  }
-}
+import { isExternalUrl } from "@/utils/utils";
 
 type Props = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
@@ -22,6 +13,7 @@ type Props = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
 
 export default function TrackableLink({ href, children, ...rest }: Props) {
   const { trackEvent } = useGAEvent();
+  // SSR-safe: absolute http(s) ⇒ external (never read `location` during render).
   const external = isExternalUrl(href);
 
   const onClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -29,7 +21,9 @@ export default function TrackableLink({ href, children, ...rest }: Props) {
       href,
       is_external: external,
       link_text:
-        typeof children === "string" ? children : (rest as any)?.["data-text"] ?? "",
+        typeof children === "string"
+          ? children
+          : ((rest as { "data-text"?: string })?.["data-text"] ?? ""),
     });
     rest.onClick?.(e);
   };
@@ -38,9 +32,9 @@ export default function TrackableLink({ href, children, ...rest }: Props) {
     return (
       <a
         href={href}
+        {...rest}
         target="_blank"
         rel="noopener noreferrer"
-        {...rest}
         onClick={onClick}
       >
         {children}
@@ -49,7 +43,7 @@ export default function TrackableLink({ href, children, ...rest }: Props) {
   }
 
   return (
-    <NextLink href={href} {...(rest as any)} onClick={onClick}>
+    <NextLink href={href} {...(rest as object)} onClick={onClick}>
       {children}
     </NextLink>
   );

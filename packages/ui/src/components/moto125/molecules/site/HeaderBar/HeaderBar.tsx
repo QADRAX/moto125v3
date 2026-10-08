@@ -4,7 +4,6 @@ import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { useMinBreakpoint } from "../../../../../hooks/useMinBreakpoint.js";
-import { getRevealLayerStyle } from "../../../../../utils/responsiveReveal.js";
 import { MobileHeaderBar } from "../MobileHeaderBar/MobileHeaderBar.js";
 import { HeaderBrand } from "../HeaderBrand/HeaderBrand.js";
 import { HeaderNav } from "../HeaderNav/HeaderNav.js";
@@ -12,8 +11,8 @@ import type { HeaderBarProps } from "./HeaderBar.type.js";
 
 /**
  * Shared header bar content: mobile hamburger row + desktop brand/nav.
- * Layers crossfade with the same inline opacity recipe as Breadcrumbs so
- * Motos/Marcas/Artículos actually fade on window resize (no display:none flicker).
+ * Visibility is CSS media-query driven (no SSR small→xl flash). Crossfade on
+ * resize after `data-ui-mq-motion` arms (see MqMotionGate).
  */
 export function HeaderBar({
   siteName,
@@ -34,7 +33,7 @@ export function HeaderBar({
   return (
     <Container variant="page">
       <Box position="relative" height="lg" width="full" bg="white">
-        <Box style={getRevealLayerStyle(!mdUp)} aria-hidden={mdUp || undefined}>
+        <Box data-ui-mq-layer="until-md" aria-hidden={mdUp || undefined}>
           <MobileHeaderBar
             siteName={siteName}
             logoUrl={logoUrl}
@@ -46,7 +45,7 @@ export function HeaderBar({
           />
         </Box>
 
-        <Box style={getRevealLayerStyle(mdUp)} aria-hidden={mdUp ? undefined : true}>
+        <Box data-ui-mq-layer="from-md" aria-hidden={mdUp ? undefined : true}>
           <Stack
             direction="row"
             align="center"

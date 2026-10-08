@@ -3,7 +3,6 @@ import "server-only";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import type { Company, Moto, MotoClass, MotoType } from "@moto125/api-client";
 import {
-  buildCatalogIconIndex,
   buildCatalogPopularityIndex,
   buildMotoFacetOptions,
   filterMotos,
@@ -19,6 +18,7 @@ import {
   type BreadcrumbItem,
 } from "@moto125/ui";
 import { paginate } from "@/server/pagination";
+import { catalogIconsFromState } from "@/server/catalogIconsFromState";
 import { PAGE_SIZE } from "@/constants";
 
 export function findMotoClassBySlug(
@@ -79,12 +79,11 @@ export function buildMotosByTypePageModel(opts: {
   const pathname = `/motos/${opts.classSlug}/${opts.typeSlug}`;
   const query = parseMotoCatalogSearchParams(opts.searchParams);
   const hrefQuery = serializeMotoCatalogQuery(query);
-  const icons = buildCatalogIconIndex({
-    companies: opts.state.data?.companies,
-    motoTypes: opts.state.data?.taxonomies?.motoTypes,
-    motoClasses: opts.state.data?.taxonomies?.motoClasses,
-  });
-  const facets = buildMotoFacetOptions(universe, query, icons);
+  const facets = buildMotoFacetOptions(
+    universe,
+    query,
+    catalogIconsFromState(opts.state),
+  );
   const popularityByMotoId = flattenMotoPopularity(
     buildCatalogPopularityIndex(opts.state.data?.articles, { motos: universe }),
   );

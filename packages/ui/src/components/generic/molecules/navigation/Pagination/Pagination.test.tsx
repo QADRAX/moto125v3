@@ -1,3 +1,4 @@
+import type { ComponentProps } from "react";
 import { describe, expect, it } from "vitest";
 import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
 import { fixedPageWindow, Pagination } from "./Pagination.js";
@@ -40,5 +41,31 @@ describe("Pagination", () => {
       <Pagination baseHref="/articulos" page={1} totalPages={1} />,
     );
     expect(container.querySelector("nav")).toBeNull();
+  });
+
+  it("uses host Link for page hrefs when provided", () => {
+    function HostLink({
+      href,
+      children,
+      ...rest
+    }: ComponentProps<"a"> & { href: string }) {
+      return (
+        <a href={href} data-host-link="" {...rest}>
+          {children}
+        </a>
+      );
+    }
+
+    renderWithUi(
+      <Pagination
+        baseHref="/marcas"
+        page={2}
+        totalPages={5}
+        Link={HostLink}
+      />,
+    );
+    expect(
+      screen.getByRole("link", { name: "Siguiente" }),
+    ).toHaveAttribute("data-host-link");
   });
 });

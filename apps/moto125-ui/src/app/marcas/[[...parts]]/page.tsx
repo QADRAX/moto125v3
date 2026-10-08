@@ -11,12 +11,14 @@ import {
   parseBrandCatalogSearchParams,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
+import { catalogIconsFromState } from "@/server/catalogIconsFromState";
 import { paginate } from "@/server/pagination";
+import { parseListPageParts } from "@/server/parseListPageParts";
 import { PAGE_SIZE } from "@/constants";
 import BrandsListClient from "@/components/brands/BrandsListClient";
 
 type Props = {
-  params: Promise<{ page: string }>;
+  params: Promise<{ parts?: string[] }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
@@ -35,7 +37,10 @@ export async function generateMetadata(
   _parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const params = await props.params;
-  const pageNum = Number(params.page);
+  const pageNum = parseListPageParts(params.parts);
+  if (pageNum == null) {
+    return { title: "Marcas de motos" };
+  }
   const title =
     pageNum > 1 ? `Marcas de motos (Página ${pageNum})` : "Marcas de motos";
   const canonical = pageNum <= 1 ? "/marcas" : `/marcas/p/${pageNum}`;
@@ -46,11 +51,11 @@ export async function generateMetadata(
   };
 }
 
-export default async function BrandsPagedPage(props: Props) {
+export default async function BrandsListPage(props: Props) {
   const params = await props.params;
   const searchParams = await props.searchParams;
-  const pageNum = Number(params.page);
-  if (!Number.isFinite(pageNum) || pageNum < 1) notFound();
+  const pageNum = parseListPageParts(params.parts);
+  if (pageNum == null) notFound();
 
   const state: ContentCacheRootState = await getMirrorState();
   const companies = getCompanies(state);
@@ -60,7 +65,12 @@ export default async function BrandsPagedPage(props: Props) {
   const articles = state?.data?.articles ?? [];
   const query = parseBrandCatalogSearchParams(searchParams);
   const items = buildBrandListItems(companies, motos, articles);
-  const facets = buildBrandFacetOptions(items, query, motos);
+  const facets = buildBrandFacetOptions(
+    items,
+    query,
+    motos,
+    catalogIconsFromState(state),
+  );
   const filtered = filterBrandListItems(items, query, motos);
   const { slice, info } = paginate(filtered, pageNum, PAGE_SIZE);
   if (slice.length === 0 && pageNum > 1) notFound();

@@ -14,6 +14,7 @@ import {
   powertrainValueForMoto,
 } from "./powertrain.js";
 import { buildCatalogPopularityIndex } from "./popularity.js";
+import { enrichFacetIcons, type CatalogIconIndex } from "./catalogIcons.js";
 
 export type BrandListItem = {
   company: Company;
@@ -217,6 +218,7 @@ export function buildBrandFacetOptions(
   items: readonly BrandListItem[],
   query: BrandCatalogQuery,
   motos: readonly Moto[] | null | undefined,
+  icons?: CatalogIconIndex,
 ): BrandFacetOptions {
   const byCompany = indexMotosByCompanyId(motos);
   const filtered = filterBrandListItems(items, query, motos, byCompany);
@@ -282,7 +284,7 @@ export function buildBrandFacetOptions(
     }
   }
 
-  return {
+  const result: BrandFacetOptions = {
     tipos: sortOpts(tipos),
     clases: sortOpts(clases),
     powertrain: Array.from(powertrain.values()).sort((a, b) =>
@@ -292,6 +294,8 @@ export function buildBrandFacetOptions(
     resultCount: filtered.length,
     historicalOnlyCount,
   };
+  if (icons) enrichFacetIcons(result, icons);
+  return result;
 }
 
 export function clearBrandCatalogQuery(): BrandCatalogQuery {

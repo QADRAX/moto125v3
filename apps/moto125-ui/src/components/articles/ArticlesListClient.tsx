@@ -1,5 +1,6 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import {
   ArticlesListView,
   serializeArticleCatalogQuery,
@@ -9,6 +10,7 @@ import {
   type BreadcrumbItem,
 } from "@moto125/ui";
 import type { Article } from "@moto125/api-client";
+import { createPersistentList } from "@/components/browse/createPersistentList";
 
 export type ArticlesListClientProps = {
   title: string;
@@ -26,35 +28,54 @@ export type ArticlesListClientProps = {
   };
 };
 
-export default function ArticlesListClient({
+type ViewProps = ComponentProps<typeof ArticlesListView>;
+
+const { Host, Portal } = createPersistentList<ViewProps>(ArticlesListView);
+
+export const ArticlesListHost = Host;
+
+function toViewProps({
   pagination,
   pathname,
   query,
   articleTypes,
   activeTipo,
   ...props
-}: ArticlesListClientProps) {
-  return (
-    <ArticlesListView
-      allEmphasis
-      pathname={pathname}
-      query={query}
-      articleTypes={articleTypes}
-      activeTipo={activeTipo}
-      {...props}
-      pagination={
-        pagination
-          ? {
-              page: pagination.page,
-              totalPages: pagination.totalPages,
-              hrefSpec: {
-                pathname,
-                pagePathPrefix: `${pathname}/p`,
-                query: serializeArticleCatalogQuery(query),
-              },
-            }
-          : undefined
-      }
-    />
-  );
+}: ArticlesListClientProps): ViewProps {
+  return {
+    allEmphasis: true,
+    pathname,
+    query,
+    articleTypes,
+    activeTipo,
+    ...props,
+    pagination: pagination
+      ? {
+          page: pagination.page,
+          totalPages: pagination.totalPages,
+          hrefSpec: {
+            pathname,
+            pagePathPrefix: `${pathname}/p`,
+            query: serializeArticleCatalogQuery(query),
+          },
+        }
+      : undefined,
+  };
+}
+
+function syncKeyOf(props: ArticlesListClientProps): string {
+  const ids = props.articles.map((a) => a.documentId).join(",");
+  return [
+    props.pathname,
+    props.pagination?.page ?? 1,
+    props.pagination?.totalPages ?? 1,
+    props.activeTipo ?? "",
+    props.title,
+    ids,
+    serializeArticleCatalogQuery(props.query),
+  ].join("|");
+}
+
+export default function ArticlesListClient(props: ArticlesListClientProps) {
+  return <Portal syncKey={syncKeyOf(props)} {...toViewProps(props)} />;
 }

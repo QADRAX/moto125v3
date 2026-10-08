@@ -4,7 +4,6 @@ import { notFound, redirect } from "next/navigation";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import type { Company, Moto } from "@moto125/api-client";
 import {
-  buildCatalogIconIndex,
   buildCatalogPopularityIndex,
   buildMotoFacetOptions,
   catalogHref,
@@ -17,6 +16,7 @@ import {
   BrandView,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
+import { catalogIconsFromState } from "@/server/catalogIconsFromState";
 import { BrandJsonLdFromCompany } from "@/components/seo/BrandJsonLd";
 
 function findCompanyBySlug(
@@ -72,12 +72,11 @@ export default async function BrandDetailPage(props: {
   const pathname = `/marcas/${params.brand}`;
   const query = parseMotoCatalogSearchParams(searchParams);
   const hrefQuery = serializeMotoCatalogQuery(query);
-  const icons = buildCatalogIconIndex({
-    companies: state.data?.companies,
-    motoTypes: state.data?.taxonomies?.motoTypes,
-    motoClasses: state.data?.taxonomies?.motoClasses,
-  });
-  const facets = buildMotoFacetOptions(motos, query, icons);
+  const facets = buildMotoFacetOptions(
+    motos,
+    query,
+    catalogIconsFromState(state),
+  );
   const popularityByMotoId = flattenMotoPopularity(
     buildCatalogPopularityIndex(state.data?.articles, { motos }),
   );

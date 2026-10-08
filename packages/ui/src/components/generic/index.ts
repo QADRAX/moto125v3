@@ -404,6 +404,7 @@ export type { StickyDockProps } from "./molecules/layout/StickyDock/StickyDock.t
 
 export { PageFrame } from "./molecules/layout/PageFrame/PageFrame.js";
 export type { PageFrameProps } from "./molecules/layout/PageFrame/PageFrame.type.js";
+export { PageFade } from "./molecules/layout/PageFade/PageFade.js";
 export {
   PAGE_FRAME_CHROME_HEIGHT_PX,
   PAGE_FRAME_DEFAULT_STICKY_TOP,

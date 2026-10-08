@@ -172,13 +172,25 @@ export function useScrollImmersiveHero({
     rafRef.current = window.requestAnimationFrame(tick);
   }, [paint, sampleTarget]);
 
+  /** Apply scrub styles before the first rAF so mount does not flash unstyled. */
+  const syncPaint = React.useCallback(() => {
+    const { track, stage } = nodesRef.current;
+    if (!track || !stage) return;
+    const { target, geo } = sampleTarget();
+    targetProgressRef.current = target;
+    displayedProgressRef.current = target;
+    snapNextRef.current = false;
+    paint(target, geo);
+  }, [paint, sampleTarget]);
+
   const ensureLoop = React.useCallback(() => {
-    const { track } = nodesRef.current;
-    if (!track || loopOnRef.current) return;
+    const { track, stage } = nodesRef.current;
+    if (!track || !stage) return;
+    syncPaint();
+    if (loopOnRef.current) return;
     loopOnRef.current = true;
-    snapNextRef.current = true;
     rafRef.current = window.requestAnimationFrame(tick);
-  }, [tick]);
+  }, [syncPaint, tick]);
 
   const stopLoop = React.useCallback(() => {
     loopOnRef.current = false;
@@ -191,6 +203,11 @@ export function useScrollImmersiveHero({
   const requestSnap = React.useCallback(() => {
     snapNextRef.current = true;
   }, []);
+
+  React.useLayoutEffect(() => {
+    syncPaint();
+    ensureLoop();
+  }, [syncPaint, ensureLoop]);
 
   React.useEffect(() => {
     const onResize = () => requestSnap();

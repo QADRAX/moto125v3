@@ -1,5 +1,6 @@
 "use client";
 
+import type { ComponentProps } from "react";
 import {
   MotosByTypeView,
   serializeMotoCatalogQuery,
@@ -8,6 +9,7 @@ import {
   type MotoFacetOptions,
 } from "@moto125/ui";
 import type { Company, Moto, MotoClass, MotoType } from "@moto125/api-client";
+import { createPersistentList } from "@/components/browse/createPersistentList";
 
 export type MotosByTypeClientProps = {
   title: string;
@@ -28,30 +30,48 @@ export type MotosByTypeClientProps = {
   };
 };
 
-export default function MotosByTypeClient({
+type ViewProps = ComponentProps<typeof MotosByTypeView>;
+
+const { Host, Portal } = createPersistentList<ViewProps>(MotosByTypeView);
+
+export const MotosByTypeHost = Host;
+
+function toViewProps({
   pagination,
   pathname,
   query,
   ...props
-}: MotosByTypeClientProps) {
-  return (
-    <MotosByTypeView
-      pathname={pathname}
-      query={query}
-      {...props}
-      pagination={
-        pagination
-          ? {
-              page: pagination.page,
-              totalPages: pagination.totalPages,
-              hrefSpec: {
-                pathname,
-                pagePathPrefix: `${pathname}/p`,
-                query: serializeMotoCatalogQuery(query),
-              },
-            }
-          : undefined
-      }
-    />
-  );
+}: MotosByTypeClientProps): ViewProps {
+  return {
+    pathname,
+    query,
+    ...props,
+    pagination: pagination
+      ? {
+          page: pagination.page,
+          totalPages: pagination.totalPages,
+          hrefSpec: {
+            pathname,
+            pagePathPrefix: `${pathname}/p`,
+            query: serializeMotoCatalogQuery(query),
+          },
+        }
+      : undefined,
+  };
+}
+
+function syncKeyOf(props: MotosByTypeClientProps): string {
+  const ids = props.motos.map((m) => m.documentId).join(",");
+  return [
+    props.pathname,
+    props.pagination?.page ?? 1,
+    props.pagination?.totalPages ?? 1,
+    props.title,
+    ids,
+    serializeMotoCatalogQuery(props.query),
+  ].join("|");
+}
+
+export default function MotosByTypeClient(props: MotosByTypeClientProps) {
+  return <Portal syncKey={syncKeyOf(props)} {...toViewProps(props)} />;
 }

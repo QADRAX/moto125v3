@@ -54,7 +54,7 @@ export function BrandsListView({
   pagination,
 }: BrandsListViewProps) {
   const m = useUiMessages();
-  const { navigate } = useUi();
+  const { navigate, Link } = useUi();
 
   const { query, setQuery, patchQuery, interactive } =
     useBrowseQueryState<BrandCatalogQuery>({
@@ -174,6 +174,7 @@ export function BrandsListView({
             baseHref={pagination.baseHref}
             hrefSpec={pagination.hrefSpec}
             hrefForPage={pagination.hrefForPage}
+            Link={Link}
             labels={m.pagination}
           />
         ) : undefined

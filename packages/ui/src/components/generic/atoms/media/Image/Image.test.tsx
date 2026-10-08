@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, afterEach, beforeEach } from "vitest";
 import { fireEvent, waitFor, act } from "@testing-library/react";
 import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
+import { clearMediaRevealCache } from "../../../../../utils/mediaReveal.js";
 import { Image } from "./Image.js";
 
 function getImg() {
@@ -38,6 +39,7 @@ function mockIntersectionObserverImmediate() {
 }
 
 beforeEach(() => {
+  clearMediaRevealCache();
   mockIntersectionObserverImmediate();
   vi.stubGlobal(
     "requestAnimationFrame",

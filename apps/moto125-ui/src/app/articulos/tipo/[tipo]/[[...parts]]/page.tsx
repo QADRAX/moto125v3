@@ -10,8 +10,10 @@ import {
   serializeArticleCatalogQuery,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
+import { catalogIconsFromState } from "@/server/catalogIconsFromState";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import { paginate } from "@/server/pagination";
+import { parseListPageParts } from "@/server/parseListPageParts";
 import { toUpperCamelCase } from "@/utils/utils";
 import { PAGE_SIZE } from "@/constants";
 import ArticlesListClient from "@/components/articles/ArticlesListClient";
@@ -19,7 +21,7 @@ import { listArticleTypeOptions } from "@/server/articleTypes";
 import { projectArticlesForListCard } from "@/server/projectArticleCard";
 
 type Props = {
-  params: Promise<{ tipo: string; page: string }>;
+  params: Promise<{ tipo: string; parts?: string[] }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
@@ -28,24 +30,23 @@ export async function generateMetadata(
   _parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const params = await props.params;
-  const pageNum = Number(params.page);
+  const pageNum = parseListPageParts(params.parts) ?? 1;
   const human = toUpperCamelCase(params.tipo);
+  const base = `/articulos/tipo/${params.tipo}`;
   return {
-    title: `Artículos de ${human} (Página ${pageNum})`,
+    title:
+      pageNum > 1 ? `Artículos de ${human} (Página ${pageNum})` : `Artículos de ${human}`,
     alternates: {
-      canonical:
-        pageNum <= 1
-          ? `/articulos/tipo/${params.tipo}`
-          : `/articulos/tipo/${params.tipo}/p/${pageNum}`,
+      canonical: pageNum <= 1 ? base : `${base}/p/${pageNum}`,
     },
   };
 }
 
-export default async function ArticulosTipoPagedPage(props: Props) {
+export default async function ArticulosTipoListPage(props: Props) {
   const params = await props.params;
   const searchParams = await props.searchParams;
-  const pageNum = Number(params.page);
-  if (!Number.isFinite(pageNum) || pageNum < 1) notFound();
+  const pageNum = parseListPageParts(params.parts);
+  if (pageNum == null) notFound();
 
   const state: ContentCacheRootState = await getMirrorState();
   const universe = state.data.articles ?? [];
@@ -54,7 +55,11 @@ export default async function ArticulosTipoPagedPage(props: Props) {
     ...baseQuery,
     tipos: [params.tipo.toLowerCase()],
   };
-  const facets = buildArticleFacetOptions(universe, filterQuery);
+  const facets = buildArticleFacetOptions(
+    universe,
+    filterQuery,
+    catalogIconsFromState(state),
+  );
   const filtered = filterArticles(universe, filterQuery);
   const { slice, info } = paginate(filtered, pageNum, PAGE_SIZE);
   if (slice.length === 0 && pageNum > 1) notFound();
@@ -65,7 +70,7 @@ export default async function ArticulosTipoPagedPage(props: Props) {
 
   return (
     <ArticlesListClient
-      title={`${human} — Página ${info.page}`}
+      title={pageNum > 1 ? `${human} — Página ${info.page}` : human}
       articles={projectArticlesForListCard(slice)}
       breadcrumbs={buildArticlesByTypeTrail({
         articlesLabel: esMessages.nav.articulos,

@@ -13,10 +13,13 @@ import {
   computeMediaDisplaySize,
   getMediaBoxStyle,
   getMediaCrossfadeStyle,
+  isCachedImage,
+  markMediaRevealed,
   prefersReducedMotion,
   preloadImage,
   provisionalMediaBox,
   sleep,
+  wasMediaRevealed,
 } from "./mediaReveal.js";
 
 export type UseMediaBoxRevealOptions = {
@@ -49,6 +52,7 @@ function revealMinMs(): number {
  * Box morph + image↔skeleton crossfade.
  * Uses flushSync so the browser paints the "from" state before we change
  * width/height/opacity — required for CSS transitions to run.
+ * Cached / session-revealed srcs skip the skeleton hold.
  */
 export function useMediaBoxReveal(
   src: string,
@@ -58,14 +62,16 @@ export function useMediaBoxReveal(
   const { priority = false } = options;
 
   const [displaySrc, setDisplaySrc] = React.useState(src);
-  const [visible, setVisible] = React.useState(false);
+  const [visible, setVisible] = React.useState(() => wasMediaRevealed(src));
   const [box, setBox] = React.useState<MediaBoxSize | null>(null);
-  const [inRange, setInRange] = React.useState(priority);
+  const [inRange, setInRange] = React.useState(
+    () => priority || wasMediaRevealed(src),
+  );
 
   const seqRef = React.useRef(0);
   const boxRef = React.useRef<MediaBoxSize | null>(null);
   const lastPhotoRef = React.useRef<MediaBoxSize | null>(null);
-  const armedRef = React.useRef(priority);
+  const armedRef = React.useRef(priority || wasMediaRevealed(src));
 
   React.useLayoutEffect(() => {
     if (boxRef.current) return;
@@ -77,7 +83,7 @@ export function useMediaBoxReveal(
   }, [hostRef]);
 
   React.useEffect(() => {
-    if (priority) {
+    if (priority || wasMediaRevealed(src)) {
       armedRef.current = true;
       setInRange(true);
       return;
@@ -103,7 +109,7 @@ export function useMediaBoxReveal(
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [priority, hostRef]);
+  }, [priority, hostRef, src]);
 
   React.useEffect(() => {
     if (!inRange) return;
@@ -112,6 +118,7 @@ export function useMediaBoxReveal(
     const target = src;
     const duration = revealDurationMs();
     const minHold = revealMinMs();
+    const sessionKnown = wasMediaRevealed(target);
 
     void (async () => {
       // Leave the effect call stack — flushSync is a no-op during lifecycle.
@@ -120,8 +127,8 @@ export function useMediaBoxReveal(
 
       const prevPhoto = lastPhotoRef.current;
 
-      // 1) Fade out (keep previous box)
-      if (prevPhoto) {
+      // 1) Fade out (keep previous box) — skip when remounting a known src
+      if (prevPhoto && !sessionKnown) {
         flushSync(() => {
           setVisible(false);
         });
@@ -131,9 +138,11 @@ export function useMediaBoxReveal(
 
       // 2) Preload while hidden / on skeleton
       let next: MediaBoxSize;
+      let cached = false;
       try {
         const img = await preloadImage(target);
         if (seqRef.current !== seq) return;
+        cached = isCachedImage(img);
         try {
           await img.decode?.();
         } catch {
@@ -155,8 +164,8 @@ export function useMediaBoxReveal(
 
       if (seqRef.current !== seq) return;
 
-      // 3) Always hold skeleton/hidden beat — even when the network was instant
-      if (minHold > 0) {
+      // 3) Skeleton hold only for cold network loads (not cache / session remount)
+      if (minHold > 0 && !cached && !sessionKnown) {
         await sleep(minHold);
         if (seqRef.current !== seq) return;
       }
@@ -173,9 +182,10 @@ export function useMediaBoxReveal(
         setBox(next);
         lastPhotoRef.current = next;
         setVisible(true);
+        markMediaRevealed(target);
       });
 
-      if (duration > 0) {
+      if (duration > 0 && !sessionKnown) {
         await sleep(duration);
         if (seqRef.current !== seq) return;
       }

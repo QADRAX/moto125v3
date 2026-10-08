@@ -11,9 +11,12 @@ export const DOCK_ACTIONS_MAX_FRACTION = 0.5;
  */
 export function useDockActionsCompact(enabled: boolean): {
   compact: boolean;
+  /** True after the first measure pass (safe to arm label transitions). */
+  measured: boolean;
   actionsRef: React.RefObject<HTMLElement | null>;
 } {
   const [compact, setCompact] = React.useState(false);
+  const [measured, setMeasured] = React.useState(!enabled);
   const actionsRef = React.useRef<HTMLElement | null>(null);
   const fullWidthRef = React.useRef(0);
   const lockUntilRef = React.useRef(0);
@@ -21,6 +24,7 @@ export function useDockActionsCompact(enabled: boolean): {
   React.useLayoutEffect(() => {
     if (!enabled) {
       setCompact(false);
+      setMeasured(true);
       fullWidthRef.current = 0;
       lockUntilRef.current = 0;
       return;
@@ -54,6 +58,7 @@ export function useDockActionsCompact(enabled: boolean): {
     };
 
     measure();
+    setMeasured(true);
     if (typeof ResizeObserver === "undefined") return;
 
     const ro = new ResizeObserver(measure);
@@ -71,5 +76,5 @@ export function useDockActionsCompact(enabled: boolean): {
     };
   }, [enabled, compact]);
 
-  return { compact, actionsRef };
+  return { compact, measured, actionsRef };
 }

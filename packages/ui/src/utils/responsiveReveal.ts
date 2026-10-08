@@ -13,7 +13,10 @@ export const RESPONSIVE_INLINE_LABEL_TRANSITION = [
 ].join(", ");
 
 /** Absolute overlay layer for header mobile ↔ desktop crossfade. */
-export function getRevealLayerStyle(visible: boolean): {
+export function getRevealLayerStyle(
+  visible: boolean,
+  allowTransition = true,
+): {
   position: "absolute";
   inset: number;
   width: string;
@@ -27,7 +30,7 @@ export function getRevealLayerStyle(visible: boolean): {
     inset: 0,
     width: "100%",
     height: "100%",
-    transition: RESPONSIVE_OPACITY_TRANSITION,
+    transition: allowTransition ? RESPONSIVE_OPACITY_TRANSITION : "none",
     opacity: visible ? 1 : 0,
     pointerEvents: visible ? "auto" : "none",
   };
@@ -37,6 +40,7 @@ export function getRevealLayerStyle(visible: boolean): {
 export function getInlineLabelRevealStyle(
   visible: boolean,
   shownOpacity: number,
+  allowTransition = true,
 ): {
   display: "inline-block";
   overflow: "hidden";
@@ -53,7 +57,7 @@ export function getInlineLabelRevealStyle(
     overflow: "hidden",
     whiteSpace: "nowrap",
     verticalAlign: "bottom",
-    transition: RESPONSIVE_INLINE_LABEL_TRANSITION,
+    transition: allowTransition ? RESPONSIVE_INLINE_LABEL_TRANSITION : "none",
     maxWidth: visible ? "12rem" : 0,
     opacity: visible ? shownOpacity : 0,
     marginInlineStart: visible ? 0 : "-0.375rem",

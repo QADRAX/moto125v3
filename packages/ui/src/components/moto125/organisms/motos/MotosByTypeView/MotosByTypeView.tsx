@@ -56,7 +56,7 @@ export function MotosByTypeView({
   emptyMessage,
 }: MotosByTypeViewProps) {
   const m = useUiMessages();
-  const { navigate } = useUi();
+  const { navigate, Link } = useUi();
 
   const { query, setQuery, patchQuery, interactive } =
     useBrowseQueryState<MotoCatalogQuery>({
@@ -183,6 +183,7 @@ export function MotosByTypeView({
             baseHref={pagination.baseHref}
             hrefSpec={pagination.hrefSpec}
             hrefForPage={pagination.hrefForPage}
+            Link={Link}
             labels={m.pagination}
           />
         ) : undefined

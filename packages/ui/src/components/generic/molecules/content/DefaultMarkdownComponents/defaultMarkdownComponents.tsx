@@ -63,19 +63,8 @@ function createMdLink(linkComponent: React.ElementType = "a") {
 
     const isHeadingAnchor = href.startsWith("#");
     const sx = isHeadingAnchor ? proseHeadingLinkSx : proseLinkSx;
-
-    let external = false;
-    try {
-      if (typeof window !== "undefined") {
-        external =
-          new URL(href, window.location.origin).origin !==
-          window.location.origin;
-      } else {
-        external = /^https?:\/\//i.test(href);
-      }
-    } catch {
-      external = /^https?:\/\//i.test(href);
-    }
+    // SSR-safe — never branch on `window` during render (hydration mismatch).
+    const external = /^https?:\/\//i.test(href);
 
     if (external || isHeadingAnchor) {
       return (
@@ -84,9 +73,9 @@ function createMdLink(linkComponent: React.ElementType = "a") {
           variant="default"
           underline={isHeadingAnchor ? "none" : "always"}
           sx={sx}
+          {...rest}
           target={external ? "_blank" : undefined}
           rel={external ? "noopener noreferrer" : undefined}
-          {...rest}
         >
           {children}
         </Anchor>

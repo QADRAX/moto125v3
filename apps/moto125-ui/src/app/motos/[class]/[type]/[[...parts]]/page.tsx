@@ -7,11 +7,12 @@ import {
   buildMotosByTypePageModel,
 } from "@/server/motosByTypePage";
 import { getMirrorState } from "@/server/dataMirror";
+import { parseListPageParts } from "@/server/parseListPageParts";
 import { taxonomyTypeCrumbLabel } from "@moto125/ui";
 import MotosByTypeClient from "@/components/motos/MotosByTypeClient";
 
 type Props = {
-  params: Promise<{ class: string; type: string; page: string }>;
+  params: Promise<{ class: string; type: string; parts?: string[] }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
@@ -20,7 +21,7 @@ export async function generateMetadata(
   _parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const params = await props.params;
-  const pageNum = Number(params.page);
+  const pageNum = parseListPageParts(params.parts) ?? 1;
   const state = await getMirrorState();
   const mc = findMotoClassBySlug(state, params.class);
   const mt = findMotoTypeBySlug(state, params.type);
@@ -40,11 +41,11 @@ export async function generateMetadata(
   };
 }
 
-export default async function MotosByTypePagedPage(props: Props) {
+export default async function MotosByTypeListPage(props: Props) {
   const params = await props.params;
   const searchParams = await props.searchParams;
-  const pageNum = Number(params.page);
-  if (!Number.isFinite(pageNum) || pageNum < 1) notFound();
+  const pageNum = parseListPageParts(params.parts);
+  if (pageNum == null) notFound();
 
   const state = await getMirrorState();
   const model = buildMotosByTypePageModel({
@@ -54,7 +55,7 @@ export default async function MotosByTypePagedPage(props: Props) {
     searchParams,
     page: pageNum,
   });
-  if (!model || model.emptyPage) notFound();
+  if (!model || (pageNum > 1 && model.emptyPage)) notFound();
 
   return (
     <MotosByTypeClient

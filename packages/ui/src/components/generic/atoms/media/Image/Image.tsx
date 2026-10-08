@@ -3,7 +3,10 @@
 import * as React from "react";
 import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
-import { MEDIA_REVEAL_MIN_MS } from "../../../../../utils/mediaReveal.js";
+import {
+  MEDIA_REVEAL_MIN_MS,
+  wasMediaRevealed,
+} from "../../../../../utils/mediaReveal.js";
 import { useMediaInView } from "../../../../../hooks/useMediaInView.js";
 import { useMediaReveal } from "../../../../../hooks/useMediaReveal.js";
 import { imageVariants } from "./Image.variants.js";
@@ -50,7 +53,12 @@ export const Image = React.forwardRef(function Image(
   } = props;
 
   const isImg = Component === "img" || Component === undefined;
-  const shouldReveal = Boolean(reveal && isImg);
+  // Snapshot per src — do not re-read after markMediaRevealed mid-mount.
+  const previouslyRevealed = React.useMemo(
+    () => typeof src === "string" && wasMediaRevealed(src),
+    [src],
+  );
+  const shouldReveal = Boolean(reveal && isImg && !previouslyRevealed);
 
   const {
     ref: localRef,

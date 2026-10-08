@@ -3,8 +3,16 @@
  * Keep fade + transition identical so soft edges match across placements.
  */
 
+export const DOCK_MOTION_MS = 280;
+
+export const DOCK_MOTION_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
 export const DOCK_OVERLAY_TRANSITION =
-  "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)" as const;
+  `transform ${DOCK_MOTION_MS}ms ${DOCK_MOTION_EASE}` as const;
+
+/** Enter/exit on the sticky root itself (never on an ancestor — that breaks sticky). */
+export const DOCK_PRESENCE_TRANSITION =
+  `opacity ${DOCK_MOTION_MS}ms ${DOCK_MOTION_EASE}` as const;
 
 /**
  * Soft edge into scrolling content.

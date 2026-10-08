@@ -8,6 +8,16 @@ export type PaginationDockOwnProps = {
   summary?: React.ReactNode;
   /** When false, renders nothing. */
   enabled?: boolean;
+  /**
+   * Enter/exit on the sticky root (site browse chrome).
+   * Do not wrap this dock in opacity/transform ancestors.
+   */
+  visible?: boolean;
+  /**
+   * Crossfade for summary/pager content — applied inside the sticky root.
+   * @default true
+   */
+  contentVisible?: boolean;
 };
 
 export type PaginationDockProps = PaginationDockOwnProps &

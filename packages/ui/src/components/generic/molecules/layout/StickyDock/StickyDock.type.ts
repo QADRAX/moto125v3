@@ -18,11 +18,16 @@ export type StickyDockOwnProps = {
    */
   placement?: StickyDockPlacement;
   /**
-   * When false with `placement="overlay"`, slides the dock up (hidden).
-   * Ignored for sticky placement (always shown).
+   * Shell enter/exit on this root (sticky opacity / overlay slide).
    * @default true
    */
   visible?: boolean;
+  /**
+   * Crossfade for bar content (leading/actions/…) — applied inside the sticky
+   * root so position:sticky is preserved.
+   * @default true
+   */
+  contentVisible?: boolean;
 };
 
 export type StickyDockProps = StickyDockOwnProps &

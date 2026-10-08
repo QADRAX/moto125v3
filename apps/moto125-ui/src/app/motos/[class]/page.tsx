@@ -15,6 +15,7 @@ import {
   MotosTypesView,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
+import { catalogIconsFromState } from "@/server/catalogIconsFromState";
 
 function findClassBySlug(
   state: ContentCacheRootState,
@@ -92,7 +93,11 @@ export default async function MotosTypesByClassPage(props: {
   };
 
   const filteredTypes = filterMotoTypes(types, motos, query);
-  const facets = buildTaxonomyNavFacets(motos, query);
+  const facets = buildTaxonomyNavFacets(
+    motos,
+    query,
+    catalogIconsFromState(state),
+  );
   const counts = Object.fromEntries(
     filteredTypes.map((t) => [t.documentId, t.matchCount]),
   );

@@ -1,10 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useOptionalMinBreakpoint } from "../../../../../hooks/useMinBreakpoint.js";
-import { useDockActionsHideLabels } from "../../../../../hooks/useDockActionsChrome.js";
 import { cn } from "../../../../../utils/cn.js";
-import { getInlineLabelRevealStyle } from "../../../../../utils/responsiveReveal.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
 import {
   textColorOverride,
@@ -61,20 +58,24 @@ export const Text = React.forwardRef(function Text(
     ...rest
   } = props;
 
-  const inlineRevealOn = useOptionalMinBreakpoint(inlineFrom);
-  const hideDockLabels = useDockActionsHideLabels();
-  const labelVisible = inlineRevealOn && !hideDockLabels;
   const shownOpacity = opacity === "full" ? 1 : opacity === "none" ? 0 : 0.8;
-  const revealStyle =
+  // Media-query + dock-compact CSS owns visibility (see theme.css data-ui-inline-from).
+  const inlineRevealAttrs =
     inlineFrom != null
-      ? getInlineLabelRevealStyle(labelVisible, shownOpacity)
+      ? ({
+          "data-ui-inline-from": inlineFrom,
+          style: {
+            ["--ui-inline-label-opacity" as string]: String(shownOpacity),
+            ...style,
+          } as React.CSSProperties,
+        } as const)
       : null;
-  // Inline reveal owns opacity / max-width — avoid Tailwind utilities fighting it.
-  const sxOpacity = revealStyle ? undefined : opacity;
-  const sxMaxWidth = revealStyle ? undefined : maxWidth;
-  const mergedStyle =
-    revealStyle || style
-      ? ({ ...revealStyle, ...style } as React.CSSProperties)
+  const sxOpacity = inlineRevealAttrs ? undefined : opacity;
+  const sxMaxWidth = inlineRevealAttrs ? undefined : maxWidth;
+  const mergedStyle = inlineRevealAttrs
+    ? inlineRevealAttrs.style
+    : style
+      ? (style as React.CSSProperties)
       : undefined;
 
   if (href != null) {
@@ -117,6 +118,9 @@ export const Text = React.forwardRef(function Text(
           }),
         )}
         style={mergedStyle}
+        {...(inlineFrom != null
+          ? { "data-ui-inline-from": inlineFrom }
+          : undefined)}
         {...(rest as object)}
       >
         {children}
@@ -162,6 +166,9 @@ export const Text = React.forwardRef(function Text(
         }),
       )}
       style={mergedStyle}
+      {...(inlineFrom != null
+        ? { "data-ui-inline-from": inlineFrom }
+        : undefined)}
       {...rest}
     >
       {children}

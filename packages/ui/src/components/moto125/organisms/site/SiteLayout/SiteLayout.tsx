@@ -11,6 +11,11 @@ import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { SiteHeader } from "../../../molecules/site/SiteHeader/SiteHeader.js";
 import { SiteFooter } from "../../../molecules/site/SiteFooter/SiteFooter.js";
 import { MobileDrawer } from "../../../molecules/site/MobileDrawer/MobileDrawer.js";
+import {
+  BrowseChromeBottom,
+  BrowseChromeProvider,
+  BrowseChromeTop,
+} from "../../browse/BrowseChrome/BrowseChrome.js";
 import type { SiteFooterProps } from "../../../molecules/site/SiteFooter/SiteFooter.type.js";
 import type { SiteLayoutProps } from "./SiteLayout.type.js";
 
@@ -128,7 +133,14 @@ export function SiteLayout({
         labels={drawerLabels}
         Link={Link}
       />
-      <Main flex={1}>{children}</Main>
+      <BrowseChromeProvider>
+        <Main flex={1}>
+          <BrowseChromeTop />
+          {children}
+          {/* Inside Main so sticky bottom meets the footer when content ends. */}
+          <BrowseChromeBottom />
+        </Main>
+      </BrowseChromeProvider>
       <Box data-site-layout-footer="">
         <SiteFooter {...footerProps} />
       </Box>
