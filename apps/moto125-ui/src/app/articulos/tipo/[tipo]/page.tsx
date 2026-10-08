@@ -15,6 +15,7 @@ import { toUpperCamelCase } from "@/utils/utils";
 import { PAGE_SIZE } from "@/constants";
 import ArticlesListClient from "@/components/articles/ArticlesListClient";
 import { listArticleTypeOptions } from "@/server/articleTypes";
+import { projectArticlesForListCard } from "@/server/projectArticleCard";
 
 type Props = {
   params: Promise<{ tipo: string }>;
@@ -53,7 +54,7 @@ export default async function ArticulosTipoIndexPage(props: Props) {
   return (
     <ArticlesListClient
       title={human}
-      articles={slice}
+      articles={projectArticlesForListCard(slice)}
       breadcrumbs={buildArticlesByTypeTrail({
         articlesLabel: esMessages.nav.articulos,
         typeLabel: human,

@@ -1,7 +1,5 @@
 import "server-only";
 import {
-  buildCatalogIconIndex,
-  buildMotoFacetOptions,
   filterArticles,
   filterMotos,
   makeArticleSnippet,
@@ -12,6 +10,7 @@ import {
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import { PAGE_SIZE } from "@/constants";
+import { projectArticleForListCard } from "@/server/projectArticleCard";
 
 export const dynamic = "force-dynamic";
 
@@ -44,36 +43,31 @@ export default async function SearchPage(props: Props) {
   const motos = state?.data?.motos ?? [];
   const companies = state?.data?.companies ?? [];
 
-  const articleHits = q
-    ? filterArticles(articles, { q }).map((article) => ({
-        article,
-        snippetHtml: makeArticleSnippet(article, q),
-      }))
-    : [];
+  const articleHits = q ? filterArticles(articles, { q }) : [];
 
   const motoQuery = {
     ...parseMotoCatalogSearchParams(searchParams),
     q: q || undefined,
   };
   const motoFiltered = q ? filterMotos(motos, motoQuery) : [];
-  const icons = buildCatalogIconIndex({
-    companies: state?.data?.companies,
-    motoTypes: state?.data?.taxonomies?.motoTypes,
-    motoClasses: state?.data?.taxonomies?.motoClasses,
-  });
-  const motoFacets = buildMotoFacetOptions(motos, motoQuery, icons);
 
   const nq = normalizeSearchText(q);
+  const activeCountByCompany = new Map<string, number>();
+  if (q) {
+    for (const m of motos) {
+      if (!m.active) continue;
+      const id = m.company?.documentId;
+      if (!id) continue;
+      activeCountByCompany.set(id, (activeCountByCompany.get(id) ?? 0) + 1);
+    }
+  }
   const brandHits = q
     ? companies
         .filter((c) => Boolean(c))
         .filter((c) => normalizeSearchText(c.name).includes(nq))
         .map((company) => ({
           company,
-          activeMotoCount: motos.filter(
-            (m) =>
-              m.active && m.company?.documentId === company.documentId,
-          ).length,
+          activeMotoCount: activeCountByCompany.get(company.documentId) ?? 0,
         }))
         .sort((a, b) =>
           a.company.name.localeCompare(b.company.name, "es", {
@@ -86,10 +80,27 @@ export default async function SearchPage(props: Props) {
   const motoTotal = motoFiltered.length;
   const brandTotal = brandHits.length;
 
-  const totalPages = Math.max(1, Math.ceil(articleTotal / PAGE_SIZE));
+  const activeTotal =
+    tab === "motos" ? motoTotal : tab === "marcas" ? brandTotal : articleTotal;
+  const totalPages = Math.max(1, Math.ceil(activeTotal / PAGE_SIZE));
   if (page > totalPages) page = totalPages;
   const start = (page - 1) * PAGE_SIZE;
-  const articleSlice = articleHits.slice(start, start + PAGE_SIZE);
+
+  const articleSlice =
+    tab === "articulos"
+      ? articleHits.slice(start, start + PAGE_SIZE).map((article) => ({
+          article: projectArticleForListCard(article),
+          snippetHtml: q ? makeArticleSnippet(article, q) : undefined,
+        }))
+      : [];
+
+  const motoSlice =
+    tab === "motos"
+      ? motoFiltered.slice(start, start + PAGE_SIZE).map((moto) => ({ moto }))
+      : [];
+
+  const brandSlice =
+    tab === "marcas" ? brandHits.slice(start, start + PAGE_SIZE) : [];
 
   const searchQueryRecord: Record<string, string> = {};
   if (q) searchQueryRecord.q = q;
@@ -101,16 +112,15 @@ export default async function SearchPage(props: Props) {
       tab={tab}
       articleResults={articleSlice}
       articleTotal={articleTotal}
-      articleRangeStart={articleTotal ? start + 1 : 0}
-      motoResults={motoFiltered.map((moto) => ({ moto }))}
+      articleRangeStart={activeTotal ? start + 1 : 0}
+      motoResults={motoSlice}
       motoTotal={motoTotal}
       motoQuery={motoQuery}
-      motoFacets={motoFacets}
       motoPathname="/buscar"
-      brandResults={brandHits}
+      brandResults={brandSlice}
       brandTotal={brandTotal}
       pagination={
-        tab === "articulos" && articleTotal > 0
+        activeTotal > 0
           ? {
               page,
               totalPages,

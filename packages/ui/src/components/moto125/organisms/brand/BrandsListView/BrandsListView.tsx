@@ -42,6 +42,7 @@ import {
 /** Brands index with compact catalog filters. */
 export function BrandsListView({
   companies,
+  items: controlledItems,
   motos,
   articles,
   breadcrumbs,
@@ -68,9 +69,13 @@ export function BrandsListView({
 
   const universeMotos = (motos ?? []) as Moto[];
   const hasMotoUniverse = universeMotos.length > 0;
+  const hasControlledItems = Array.isArray(controlledItems);
   const items = React.useMemo(
-    () => buildBrandListItems(companies, universeMotos, articles),
-    [companies, universeMotos, articles],
+    () =>
+      hasControlledItems
+        ? controlledItems!
+        : buildBrandListItems(companies, universeMotos, articles),
+    [hasControlledItems, controlledItems, companies, universeMotos, articles],
   );
 
   const facets = React.useMemo(
@@ -104,7 +109,8 @@ export function BrandsListView({
   );
 
   const viewMode = normalizeCatalogView(query.view);
-  const showFilters = enableFilters && hasMotoUniverse;
+  const showFilters =
+    enableFilters && (hasMotoUniverse || Boolean(controlledFacets));
   const filterBarProps = {
     query,
     facets,

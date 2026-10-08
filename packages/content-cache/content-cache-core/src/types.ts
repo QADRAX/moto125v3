@@ -102,6 +102,12 @@ export interface ContentCacheInitOptions {
   cronTimezone?: string;
   autosave?: boolean;
   forceHydrateOnInit?: boolean;
+  /**
+   * When a snapshot loads successfully and hydrate is not forced,
+   * kick off a non-blocking Strapi refresh so the first request can
+   * serve from disk while data catches up in the background.
+   */
+  refreshInBackgroundAfterSnapshot?: boolean;
   workerDebugLogging?: boolean;
 }
 

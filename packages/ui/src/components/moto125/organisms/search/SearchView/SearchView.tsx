@@ -52,14 +52,15 @@ export function SearchView({
 
   const activeTotal =
     tab === "motos" ? motoTotal : tab === "marcas" ? brandTotal : articleTotal;
-  const rangeStart =
-    tab === "articulos" ? articleRangeStart : activeTotal > 0 ? 1 : 0;
+  const activeResultCount =
+    tab === "motos"
+      ? motoResults.length
+      : tab === "marcas"
+        ? brandResults.length
+        : articleResults.length;
+  const rangeStart = activeTotal > 0 ? articleRangeStart : 0;
   const rangeEnd =
-    tab === "articulos"
-      ? articleRangeStart + articleResults.length - 1
-      : tab === "motos"
-        ? motoResults.length
-        : brandResults.length;
+    activeTotal > 0 ? rangeStart + Math.max(0, activeResultCount - 1) : 0;
 
   return (
     <BrowseLayout
@@ -108,7 +109,7 @@ export function SearchView({
           : undefined
       }
       pagination={
-        pagination && tab === "articulos" && pagination.totalPages > 1 ? (
+        pagination && pagination.totalPages > 1 ? (
           <Pagination
             page={pagination.page}
             totalPages={pagination.totalPages}

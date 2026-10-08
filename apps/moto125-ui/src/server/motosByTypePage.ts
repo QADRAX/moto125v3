@@ -52,7 +52,7 @@ export type MotosByTypePageModel = {
   motos: Moto[];
   popularityByMotoId: Record<string, number>;
   breadcrumbs: BreadcrumbItem[];
-  iconCatalog: {
+  iconCatalog?: {
     companies?: Company[];
     motoTypes?: MotoType[];
     motoClasses?: MotoClass[];
@@ -97,13 +97,21 @@ export function buildMotosByTypePageModel(opts: {
     mt.name ||
     mt.documentId;
 
+  // URL-controlled clients trust `facets` + `motos` slice; skip shipping
+  // full popularity map / taxonomy icon catalogs.
+  const slicePopularity: Record<string, number> = {};
+  for (const m of slice) {
+    const score = popularityByMotoId[m.documentId];
+    if (score != null) slicePopularity[m.documentId] = score;
+  }
+
   return {
     title: typeTitle,
     pathname,
     query,
     facets,
     motos: slice,
-    popularityByMotoId,
+    popularityByMotoId: slicePopularity,
     breadcrumbs: buildMotosByTypeTrail({
       copy: {
         classes: esMessages.motos.classesCrumb,
@@ -113,11 +121,7 @@ export function buildMotosByTypePageModel(opts: {
       type: mt,
       hrefQuery,
     }),
-    iconCatalog: {
-      companies: opts.state.data?.companies,
-      motoTypes: opts.state.data?.taxonomies?.motoTypes,
-      motoClasses: opts.state.data?.taxonomies?.motoClasses,
-    },
+    iconCatalog: undefined,
     pagination: {
       page: info.page,
       totalPages: info.totalPages,

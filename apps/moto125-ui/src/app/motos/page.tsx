@@ -3,7 +3,9 @@ import { redirect, notFound } from "next/navigation";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import type { MotoClass } from "@moto125/api-client";
 import {
+  buildTaxonomyNavFacets,
   catalogHref,
+  filterMotoClasses,
   parseMotoCatalogSearchParams,
   serializeMotoCatalogQuery,
   slugify,
@@ -45,10 +47,17 @@ export default async function MotosClassesPage(props: {
     view: motoQuery.view,
   };
 
+  const filteredClasses = filterMotoClasses(classes, motos, query);
+  const facets = buildTaxonomyNavFacets(motos, query);
+  const counts = Object.fromEntries(
+    filteredClasses.map((c) => [c.documentId, c.matchCount]),
+  );
+
   return (
     <MotosClassesView
-      motoClasses={classes}
-      motos={motos}
+      motoClasses={filteredClasses}
+      counts={counts}
+      facets={facets}
       breadcrumbs={buildMotosClassesTrail({
         classes: esMessages.motos.classesCrumb,
       })}

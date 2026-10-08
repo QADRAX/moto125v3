@@ -116,9 +116,15 @@ export function buildTaxonomyNavFacets(
   motos: readonly Moto[],
   query: TaxonomyNavQuery,
 ): TaxonomyNavFacetOptions {
-  const matched = filterMotosForTaxonomyNav(motos, query);
   const marcas = new Map<string, FacetOption>();
   const powertrain = new Map<string, FacetOption>();
+
+  const hasMarcas = Boolean(query.marcas?.length);
+  const hasPowertrain = Boolean(
+    query.powertrain?.length ||
+      query.engineType?.length ||
+      query.normativa?.length,
+  );
 
   const base = (omit: "marcas" | "powertrain"): TaxonomyNavQuery => {
     const next = { ...query };
@@ -131,20 +137,42 @@ export function buildTaxonomyNavFacets(
     return next;
   };
 
-  for (const m of filterMotosForTaxonomyNav(motos, base("marcas"))) {
-    const name = m.company?.name;
-    if (name) {
-      bump(
-        marcas,
-        catalogSlug(name),
-        name,
-        mediaUrl(m.company?.image?.url) ?? undefined,
-      );
+  // When no facet filters are active, one pass fills counts + facet options.
+  const matched = filterMotosForTaxonomyNav(motos, query);
+  if (!hasMarcas && !hasPowertrain) {
+    for (const m of matched) {
+      const name = m.company?.name;
+      if (name) {
+        bump(
+          marcas,
+          catalogSlug(name),
+          name,
+          mediaUrl(m.company?.image?.url) ?? undefined,
+        );
+      }
+      const value = powertrainValueForMoto(m);
+      if (value) bump(powertrain, value, powertrainLabel(value));
     }
-  }
-  for (const m of filterMotosForTaxonomyNav(motos, base("powertrain"))) {
-    const value = powertrainValueForMoto(m);
-    if (value) bump(powertrain, value, powertrainLabel(value));
+  } else {
+    for (const m of hasMarcas
+      ? filterMotosForTaxonomyNav(motos, base("marcas"))
+      : matched) {
+      const name = m.company?.name;
+      if (name) {
+        bump(
+          marcas,
+          catalogSlug(name),
+          name,
+          mediaUrl(m.company?.image?.url) ?? undefined,
+        );
+      }
+    }
+    for (const m of hasPowertrain
+      ? filterMotosForTaxonomyNav(motos, base("powertrain"))
+      : matched) {
+      const value = powertrainValueForMoto(m);
+      if (value) bump(powertrain, value, powertrainLabel(value));
+    }
   }
 
   return {

@@ -122,10 +122,25 @@ function brandMatchesAvailability(
   return false;
 }
 
+function indexMotosByCompanyId(
+  motos: readonly Moto[] | null | undefined,
+): Map<string, Moto[]> {
+  const byCompany = new Map<string, Moto[]>();
+  for (const m of motos ?? []) {
+    const id = m.company?.documentId;
+    if (!id) continue;
+    const list = byCompany.get(id);
+    if (list) list.push(m);
+    else byCompany.set(id, [m]);
+  }
+  return byCompany;
+}
+
 export function filterBrandListItems(
   items: readonly BrandListItem[],
   query: BrandCatalogQuery,
   motos: readonly Moto[] | null | undefined,
+  motosByCompanyId?: Map<string, Moto[]>,
 ): BrandListItem[] {
   const nq = normalizeSearchText(query.q ?? "");
   const tokens = nq.split(/\s+/).filter(Boolean);
@@ -133,6 +148,10 @@ export function filterBrandListItems(
     ? query.powertrain
     : legacyToPowertrain({ engineType: query.engineType });
   const includeHistorical = query.includeHistorical === true;
+  const byCompany =
+    powertrain?.length || motosByCompanyId
+      ? (motosByCompanyId ?? indexMotosByCompanyId(motos))
+      : undefined;
 
   return items
     .filter((item) => {
@@ -154,10 +173,8 @@ export function filterBrandListItems(
           return false;
       }
       if (powertrain?.length) {
-        const companyMotos = (motos ?? []).filter(
-          (m) =>
-            m.company?.documentId === item.company.documentId &&
-            (includeHistorical || m.active),
+        const companyMotos = (byCompany?.get(item.company.documentId) ?? []).filter(
+          (m) => includeHistorical || m.active,
         );
         const ok = companyMotos.some((m) => matchesPowertrain(m, powertrain));
         if (!ok) return false;
@@ -201,7 +218,8 @@ export function buildBrandFacetOptions(
   query: BrandCatalogQuery,
   motos: readonly Moto[] | null | undefined,
 ): BrandFacetOptions {
-  const filtered = filterBrandListItems(items, query, motos);
+  const byCompany = indexMotosByCompanyId(motos);
+  const filtered = filterBrandListItems(items, query, motos, byCompany);
   const historicalOnlyCount = items.filter(
     (i) => i.activeCount === 0 && i.historicalCount > 0,
   ).length;
@@ -214,6 +232,7 @@ export function buildBrandFacetOptions(
     items,
     { ...query, tipos: undefined },
     motos,
+    byCompany,
   )) {
     for (let i = 0; i < item.typeSlugs.length; i++) {
       bump(tipos, item.typeSlugs[i]!, item.typeLabels[i] ?? item.typeSlugs[i]!);
@@ -223,6 +242,7 @@ export function buildBrandFacetOptions(
     items,
     { ...query, clases: undefined },
     motos,
+    byCompany,
   )) {
     for (let i = 0; i < item.classSlugs.length; i++) {
       bump(
@@ -237,9 +257,9 @@ export function buildBrandFacetOptions(
     items,
     { ...query, powertrain: undefined, engineType: undefined },
     motos,
+    byCompany,
   )) {
-    for (const m of motos ?? []) {
-      if (m.company?.documentId !== item.company.documentId) continue;
+    for (const m of byCompany.get(item.company.documentId) ?? []) {
       if (!includeHistorical && !m.active) continue;
       const value = powertrainValueForMoto(m);
       if (value) bump(powertrain, value, powertrainLabel(value));

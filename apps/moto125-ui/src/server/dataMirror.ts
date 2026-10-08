@@ -10,7 +10,12 @@ const IS_BUILD = process.env.NEXT_PHASE === "phase-production-build";
 
 declare global {
   var __MOTO125_MIRROR__:
-    | { instance: ContentCache | null; started: boolean; initialized: boolean }
+    | {
+        instance: ContentCache | null;
+        started: boolean;
+        initialized: boolean;
+        initPromise: Promise<ContentCache> | null;
+      }
     | undefined;
 }
 const globalRef =
@@ -19,6 +24,7 @@ const globalRef =
     instance: null,
     started: false,
     initialized: false,
+    initPromise: null,
   });
 
 function buildInitOptions(): ContentCacheInitOptions {
@@ -35,36 +41,62 @@ function buildInitOptions(): ContentCacheInitOptions {
       ? process.env.CACHE_REFRESH_INTERVAL_CRON
       : undefined,
     autosave: true,
-    forceHydrateOnInit: true,
-    workerDebugLogging: true,
+    // Prefer disk snapshot for first paint; refresh in background when present.
+    forceHydrateOnInit: false,
+    refreshInBackgroundAfterSnapshot: true,
+    workerDebugLogging: process.env.CACHE_WORKER_DEBUG === "1",
   };
 }
 
 async function ensureMirror(): Promise<ContentCache> {
-  if (!globalRef.instance) {
-    globalRef.instance = createContentCache();
-
-    globalRef.instance.onError((err: any) => {
-      console.error("[DataMirror] error:", err);
-    });
+  if (globalRef.initialized && globalRef.instance) {
+    return globalRef.instance;
   }
 
-  if (IS_BUILD) {
+  if (globalRef.initPromise) {
+    return globalRef.initPromise;
+  }
+
+  globalRef.initPromise = (async () => {
+    const startedAt = performance.now();
+    const wasCold = !globalRef.initialized;
+
+    if (!globalRef.instance) {
+      globalRef.instance = createContentCache();
+
+      globalRef.instance.onError((err: unknown) => {
+        console.error("[DataMirror] error:", err);
+      });
+    }
+
+    if (IS_BUILD) {
+      return globalRef.instance!;
+    }
+
+    if (!globalRef.initialized) {
+      await globalRef.instance!.init(buildInitOptions());
+      globalRef.initialized = true;
+    }
+
+    if (!globalRef.started) {
+      globalRef.instance!.start();
+      globalRef.started = true;
+      registerShutdown();
+    }
+
+    if (wasCold) {
+      const ms = Math.round(performance.now() - startedAt);
+      console.info(`[DataMirror] cold init completed in ${ms}ms`);
+    }
+
     return globalRef.instance!;
-  }
+  })();
 
-  if (!globalRef.initialized) {
-    await globalRef.instance!.init(buildInitOptions());
-    globalRef.initialized = true;
+  try {
+    return await globalRef.initPromise;
+  } finally {
+    globalRef.initPromise = null;
   }
-
-  if (!globalRef.started) {
-    globalRef.instance!.start();
-    globalRef.started = true;
-    registerShutdown();
-  }
-
-  return globalRef.instance!;
 }
 
 export async function getDataMirror(): Promise<ContentCache> {
@@ -72,8 +104,15 @@ export async function getDataMirror(): Promise<ContentCache> {
 }
 
 export async function getMirrorState() {
+  const startedAt = performance.now();
+  const cold = !globalRef.initialized;
   const mirror = await getDataMirror();
-  return mirror.state();
+  const state = mirror.state();
+  if (cold) {
+    const ms = Math.round(performance.now() - startedAt);
+    console.info(`[DataMirror] getMirrorState cold path ${ms}ms`);
+  }
+  return state;
 }
 
 export async function refreshMirror() {
@@ -95,6 +134,7 @@ function registerShutdown() {
       globalRef.instance = null;
       globalRef.started = false;
       globalRef.initialized = false;
+      globalRef.initPromise = null;
     }
   };
   const key = "__MOTO125_SHUTDOWN_REGISTERED__";

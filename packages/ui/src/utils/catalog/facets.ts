@@ -122,60 +122,124 @@ export function buildMotoFacetOptions(
   const years = new Map<string, FacetOption>();
   const prices = new Map<string, FacetOption>();
 
-  for (const m of filterMotos(list, baseWithout("marcas"))) {
+  const collectFromMoto = (m: Moto) => {
     const name = m.company?.name;
     if (name) {
       bump(marcas, catalogSlug(name), name, resolveIcon(m.company?.image?.url));
     }
-  }
-  for (const m of filterMotos(list, baseWithout("tipos"))) {
-    const label = m.motoType?.fullName ?? m.motoType?.name;
-    const name = m.motoType?.name ?? m.motoType?.fullName;
-    if (name && label) {
+    const typeLabel = m.motoType?.fullName ?? m.motoType?.name;
+    const typeName = m.motoType?.name ?? m.motoType?.fullName;
+    if (typeName && typeLabel) {
       bump(
         tipos,
-        catalogSlug(name),
-        label,
+        catalogSlug(typeName),
+        typeLabel,
         resolveIcon(m.motoType?.image?.url),
       );
     }
-  }
-  for (const m of filterMotos(list, baseWithout("clases"))) {
-    const name = m.motoType?.motoClass?.name;
-    if (name) {
+    const className = m.motoType?.motoClass?.name;
+    if (className) {
       bump(
         clases,
-        catalogSlug(name),
-        name,
+        catalogSlug(className),
+        className,
         resolveIcon(m.motoType?.motoClass?.image?.url),
       );
     }
-  }
-  for (const m of filterMotos(list, baseWithout("powertrain"))) {
-    const value = powertrainValueForMoto(m);
-    if (value) bump(powertrain, value, powertrainLabel(value));
-  }
-  const withoutYears: MotoCatalogQuery = {
-    ...query,
-    yearMin: undefined,
-    yearMax: undefined,
-  };
-  for (const m of filterMotos(list, withoutYears)) {
+    const pt = powertrainValueForMoto(m);
+    if (pt) bump(powertrain, pt, powertrainLabel(pt));
     if (m.year != null) {
       const y = String(m.year);
       bump(years, y, y);
     }
-  }
+    if (m.priece != null) {
+      for (const b of PRICE_BUCKETS) {
+        const inBucket =
+          b.max == null
+            ? m.priece >= (b.min ?? 0)
+            : m.priece >= (b.min ?? 0) && m.priece < b.max;
+        if (inBucket) bump(prices, b.value, b.label);
+      }
+    }
+  };
 
-  const withoutPrice = baseWithout("priceMin");
-  for (const m of filterMotos(list, withoutPrice)) {
-    if (m.priece == null) continue;
-    for (const b of PRICE_BUCKETS) {
-      const inBucket =
-        b.max == null
-          ? m.priece >= (b.min ?? 0)
-          : m.priece >= (b.min ?? 0) && m.priece < b.max;
-      if (inBucket) bump(prices, b.value, b.label);
+  const hasFacetSelections = Boolean(
+    query.marcas?.length ||
+      query.tipos?.length ||
+      query.clases?.length ||
+      query.powertrain?.length ||
+      query.engineType?.length ||
+      query.normativa?.length ||
+      query.priceMin != null ||
+      query.priceMax != null ||
+      query.yearMin != null ||
+      query.yearMax != null,
+  );
+
+  if (!hasFacetSelections) {
+    // Default browse: one pass over filtered results fills all facet buckets.
+    for (const m of results) collectFromMoto(m);
+  } else {
+    for (const m of filterMotos(list, baseWithout("marcas"))) {
+      const name = m.company?.name;
+      if (name) {
+        bump(
+          marcas,
+          catalogSlug(name),
+          name,
+          resolveIcon(m.company?.image?.url),
+        );
+      }
+    }
+    for (const m of filterMotos(list, baseWithout("tipos"))) {
+      const label = m.motoType?.fullName ?? m.motoType?.name;
+      const name = m.motoType?.name ?? m.motoType?.fullName;
+      if (name && label) {
+        bump(
+          tipos,
+          catalogSlug(name),
+          label,
+          resolveIcon(m.motoType?.image?.url),
+        );
+      }
+    }
+    for (const m of filterMotos(list, baseWithout("clases"))) {
+      const name = m.motoType?.motoClass?.name;
+      if (name) {
+        bump(
+          clases,
+          catalogSlug(name),
+          name,
+          resolveIcon(m.motoType?.motoClass?.image?.url),
+        );
+      }
+    }
+    for (const m of filterMotos(list, baseWithout("powertrain"))) {
+      const value = powertrainValueForMoto(m);
+      if (value) bump(powertrain, value, powertrainLabel(value));
+    }
+    const withoutYears: MotoCatalogQuery = {
+      ...query,
+      yearMin: undefined,
+      yearMax: undefined,
+    };
+    for (const m of filterMotos(list, withoutYears)) {
+      if (m.year != null) {
+        const y = String(m.year);
+        bump(years, y, y);
+      }
+    }
+
+    const withoutPrice = baseWithout("priceMin");
+    for (const m of filterMotos(list, withoutPrice)) {
+      if (m.priece == null) continue;
+      for (const b of PRICE_BUCKETS) {
+        const inBucket =
+          b.max == null
+            ? m.priece >= (b.min ?? 0)
+            : m.priece >= (b.min ?? 0) && m.priece < b.max;
+        if (inBucket) bump(prices, b.value, b.label);
+      }
     }
   }
 
@@ -226,26 +290,54 @@ export function buildArticleFacetOptions(
   const marcas = new Map<string, FacetOption>();
   const motos = new Map<string, FacetOption>();
 
-  for (const a of filterArticles(list, baseWithout("tipos"))) {
-    const name = a.articleType?.name;
-    if (name) bump(tipos, catalogSlug(name), name);
-  }
-  for (const a of filterArticles(list, baseWithout("marcas"))) {
-    for (const c of a.relatedCompanies ?? []) {
-      if (c?.name) {
-        bump(marcas, catalogSlug(c.name), c.name, resolveIcon(c.image?.url));
+  const hasFacetSelections = Boolean(
+    query.tipos?.length || query.marcas?.length || query.motos?.length,
+  );
+
+  const collectArticleFacets = (articles: readonly Article[]) => {
+    for (const a of articles) {
+      const name = a.articleType?.name;
+      if (name) bump(tipos, catalogSlug(name), name);
+      for (const c of a.relatedCompanies ?? []) {
+        if (c?.name) {
+          bump(marcas, catalogSlug(c.name), c.name, resolveIcon(c.image?.url));
+        }
+      }
+      if (!query.marcas?.length) continue;
+      for (const m of a.relatedMotos ?? []) {
+        if (!m?.moto125Id) continue;
+        const brandSlug = catalogSlug(m.company?.name ?? "");
+        if (!brandSlug || !query.marcas.includes(brandSlug)) continue;
+        const label = m.fullName ?? m.modelName ?? m.moto125Id;
+        bump(motos, m.moto125Id, label, undefined, brandSlug);
       }
     }
-  }
-  for (const a of filterArticles(list, baseWithout("motos"))) {
-    // Nested: only expose motos when ≥1 marca is selected; scope to those brands.
-    if (!query.marcas?.length) continue;
-    for (const m of a.relatedMotos ?? []) {
-      if (!m?.moto125Id) continue;
-      const brandSlug = catalogSlug(m.company?.name ?? "");
-      if (!brandSlug || !query.marcas.includes(brandSlug)) continue;
-      const label = m.fullName ?? m.modelName ?? m.moto125Id;
-      bump(motos, m.moto125Id, label, undefined, brandSlug);
+  };
+
+  if (!hasFacetSelections) {
+    collectArticleFacets(results);
+  } else {
+    for (const a of filterArticles(list, baseWithout("tipos"))) {
+      const name = a.articleType?.name;
+      if (name) bump(tipos, catalogSlug(name), name);
+    }
+    for (const a of filterArticles(list, baseWithout("marcas"))) {
+      for (const c of a.relatedCompanies ?? []) {
+        if (c?.name) {
+          bump(marcas, catalogSlug(c.name), c.name, resolveIcon(c.image?.url));
+        }
+      }
+    }
+    for (const a of filterArticles(list, baseWithout("motos"))) {
+      // Nested: only expose motos when ≥1 marca is selected; scope to those brands.
+      if (!query.marcas?.length) continue;
+      for (const m of a.relatedMotos ?? []) {
+        if (!m?.moto125Id) continue;
+        const brandSlug = catalogSlug(m.company?.name ?? "");
+        if (!brandSlug || !query.marcas.includes(brandSlug)) continue;
+        const label = m.fullName ?? m.modelName ?? m.moto125Id;
+        bump(motos, m.moto125Id, label, undefined, brandSlug);
+      }
     }
   }
 

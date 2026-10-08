@@ -70,8 +70,7 @@ export default async function BrandsPagedPage(props: Props) {
   return (
     <BrandsListClient
       companies={slice.map((i) => i.company)}
-      motos={motos}
-      articles={articles}
+      items={slice}
       breadcrumbs={[{ label: esMessages.nav.marcas }]}
       query={query}
       facets={facets}

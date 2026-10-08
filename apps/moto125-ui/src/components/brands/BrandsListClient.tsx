@@ -5,12 +5,15 @@ import {
   serializeBrandCatalogQuery,
   type BrandCatalogQuery,
   type BrandFacetOptions,
+  type BrandListItem,
   type BreadcrumbItem,
 } from "@moto125/ui";
 import type { Article, Company, Moto } from "@moto125/api-client";
 
 export type BrandsListClientProps = {
   companies: Company[];
+  /** Precomputed rows for URL-controlled SSR (avoids shipping full catalogs). */
+  items?: BrandListItem[];
   motos?: Moto[];
   articles?: Article[];
   breadcrumbs?: BreadcrumbItem[];

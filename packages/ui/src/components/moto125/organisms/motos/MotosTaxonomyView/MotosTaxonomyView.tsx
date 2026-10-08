@@ -37,6 +37,7 @@ export function MotosTaxonomyView(props: MotosTaxonomyViewProps) {
   const {
     motos,
     counts,
+    facets: controlledFacets,
     breadcrumbs,
     enableFilters = true,
     query: controlledQuery,
@@ -62,33 +63,40 @@ export function MotosTaxonomyView(props: MotosTaxonomyViewProps) {
 
   const universe = (motos ?? []) as Moto[];
   const facets = React.useMemo(
-    () => buildTaxonomyNavFacets(universe, query),
-    [universe, query],
+    () => controlledFacets ?? buildTaxonomyNavFacets(universe, query),
+    [controlledFacets, universe, query],
   );
 
   const classItems = React.useMemo(() => {
     if (variant !== "class") return [] as Array<MotoClass & { matchCount: number }>;
     const motoClasses = props.motoClasses;
-    if (!enableFilters || universe.length === 0) {
+    // URL-controlled SSR: trust pre-filtered classes (+ optional counts).
+    if (!interactive || !enableFilters || universe.length === 0) {
       return motoClasses.map((c) => ({
         ...c,
-        matchCount: counts?.[c.documentId] ?? 0,
+        matchCount:
+          (c as MotoClass & { matchCount?: number }).matchCount ??
+          counts?.[c.documentId] ??
+          0,
       }));
     }
     return filterMotoClasses(motoClasses, universe, query);
-  }, [variant, props, enableFilters, universe, counts, query]);
+  }, [variant, props, enableFilters, interactive, universe, counts, query]);
 
   const typeItems = React.useMemo(() => {
     if (variant !== "type") return [] as Array<MotoType & { matchCount: number }>;
     const motoTypes = props.motoTypes;
-    if (!enableFilters || universe.length === 0) {
+    if (!interactive || !enableFilters || universe.length === 0) {
       return motoTypes.map((t) => ({
         ...t,
-        matchCount: counts?.[t.documentId] ?? 0,
+        matchCount:
+          (t as MotoType & { matchCount?: number }).matchCount ??
+          counts?.[t.documentId] ??
+          0,
       }));
     }
     return filterMotoTypes(motoTypes, universe, query);
-  }, [variant, props, enableFilters, universe, counts, query]);
+  }, [variant, props, enableFilters, interactive, universe, counts, query]);
 
   const visibleCount =
     variant === "class" ? classItems.length : typeItems.length;
@@ -98,7 +106,8 @@ export function MotosTaxonomyView(props: MotosTaxonomyViewProps) {
     [query],
   );
 
-  const showFilters = enableFilters && universe.length > 0;
+  const showFilters =
+    enableFilters && (universe.length > 0 || Boolean(controlledFacets));
   const filterBarProps = {
     query,
     facets,

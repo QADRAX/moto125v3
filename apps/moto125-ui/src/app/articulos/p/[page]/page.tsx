@@ -15,6 +15,7 @@ import { paginate } from "@/server/pagination";
 import { PAGE_SIZE } from "@/constants";
 import ArticlesListClient from "@/components/articles/ArticlesListClient";
 import { listArticleTypeOptions } from "@/server/articleTypes";
+import { projectArticlesForListCard } from "@/server/projectArticleCard";
 
 type Props = {
   params: Promise<{ page: string }>;
@@ -58,7 +59,7 @@ export default async function ArticulosPagedPage(props: Props) {
     <ArticlesListClient
       title={`${esMessages.nav.articulos} — Página ${info.page}`}
       titleVisuallyHidden
-      articles={slice}
+      articles={projectArticlesForListCard(slice)}
       breadcrumbs={buildArticlesIndexTrail(esMessages.nav.articulos)}
       pathname={pathname}
       query={query}

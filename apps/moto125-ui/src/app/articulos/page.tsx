@@ -13,6 +13,7 @@ import { paginate } from "@/server/pagination";
 import { PAGE_SIZE } from "@/constants";
 import ArticlesListClient from "@/components/articles/ArticlesListClient";
 import { listArticleTypeOptions } from "@/server/articleTypes";
+import { projectArticlesForListCard } from "@/server/projectArticleCard";
 
 export const metadata: Metadata = {
   title: "Artículos",
@@ -35,7 +36,7 @@ export default async function ArticulosIndexPage(props: {
   return (
     <ArticlesListClient
       title={esMessages.nav.articulos}
-      articles={slice}
+      articles={projectArticlesForListCard(slice)}
       breadcrumbs={buildArticlesIndexTrail(esMessages.nav.articulos)}
       pathname={pathname}
       query={query}
