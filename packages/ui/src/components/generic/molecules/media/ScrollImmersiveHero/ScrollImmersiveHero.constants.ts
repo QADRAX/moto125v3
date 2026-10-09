@@ -1,10 +1,19 @@
-/** Scrub travel in viewport heights — long enough that each wheel tick is a small visual delta. */
+/**
+ * Fallback track length in viewport heights (only before first paint / explicit override).
+ * Live track height is derived from stage travel — see `trackHeightForScrub`.
+ */
 export const SCROLL_IMMERSIVE_DEFAULT_TRACK_VH = 2.15;
+
+/**
+ * Scrollable track beyond the sticky stage = heightTravel × this factor.
+ * 1.15 ≈ legacy 2.15dvh when the stage settles near zero height.
+ */
+export const SCROLL_IMMERSIVE_TRACK_TRAVEL_FACTOR = 1.15;
 
 /** Matches theme `--max-width-page` / legacy article hero column. */
 export const SCROLL_IMMERSIVE_PAGE_MAX_PX = 1200;
 
-/** Legacy HeroBackdrop height: clamp(260px, 45vw, 700px). */
+/** Legacy HeroBackdrop height: clamp(260px, 45vw, 700px) — fallback before image aspect is known. */
 export const SCROLL_IMMERSIVE_HERO_MIN_PX = 260;
 export const SCROLL_IMMERSIVE_HERO_VW = 0.45;
 export const SCROLL_IMMERSIVE_HERO_MAX_PX = 700;

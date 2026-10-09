@@ -1,16 +1,20 @@
 import { describe, expect, it } from "vitest";
 import {
   easeProgress,
+  endHeroHeight,
   frameAtProgress,
   geometryKey,
   progressFromTrack,
   scrubStyles,
   scrimGradient,
   smoothProgressToward,
+  trackHeightForScrub,
 } from "./ScrollImmersiveHero.utils.js";
 import {
   SCROLL_IMMERSIVE_BLUR_FROM_PX,
+  SCROLL_IMMERSIVE_HERO_MIN_PX,
   SCROLL_IMMERSIVE_PAGE_MAX_PX,
+  SCROLL_IMMERSIVE_TRACK_TRAVEL_FACTOR,
 } from "./ScrollImmersiveHero.constants.js";
 
 describe("easeProgress", () => {
@@ -45,8 +49,11 @@ describe("progressFromTrack", () => {
 });
 
 describe("geometryKey", () => {
-  it("changes when the viewport changes", () => {
+  it("changes when the viewport or image aspect changes", () => {
     expect(geometryKey(1200, 800, 56)).not.toBe(geometryKey(800, 600, 56));
+    expect(geometryKey(390, 700, 56, 1)).not.toBe(
+      geometryKey(390, 700, 56, 16 / 9),
+    );
   });
 });
 
@@ -57,12 +64,41 @@ describe("frameAtProgress", () => {
   });
 });
 
+describe("endHeroHeight", () => {
+  it("matches settled width to the cover aspect ratio", () => {
+    const landscape = endHeroHeight(390, 700, 16 / 9);
+    expect(landscape).toBe(SCROLL_IMMERSIVE_HERO_MIN_PX);
+
+    const square = endHeroHeight(1400, 900, 1);
+    expect(square).toBeGreaterThan(landscape);
+    expect(square).toBeLessThanOrEqual(700);
+  });
+
+  it("falls back to legacy vw clamp without aspect", () => {
+    const legacy = endHeroHeight(1200, 800);
+    expect(legacy).toBe(Math.min(700, Math.max(260, 1200 * 0.45)));
+  });
+});
+
+describe("trackHeightForScrub", () => {
+  it("shortens the track when settled height is closer to the viewport", () => {
+    const tallTravel = trackHeightForScrub(700, 260);
+    const shortTravel = trackHeightForScrub(700, 500);
+    expect(shortTravel).toBeLessThan(tallTravel);
+    expect(shortTravel).toBe(
+      700 + (700 - 500) * SCROLL_IMMERSIVE_TRACK_TRAVEL_FACTOR,
+    );
+  });
+});
+
 describe("scrubStyles", () => {
-  it("starts blurred/dark and ends sharp with bottom-left title seat", () => {
+  it("starts blurred/dark and ends sharp with bottom-left title seat on desktop", () => {
     const start = scrubStyles(0, 1200, 800, 56);
     const end = scrubStyles(1, 1200, 800, 56);
     expect(start.media.filter).toContain(`blur(${SCROLL_IMMERSIVE_BLUR_FROM_PX}`);
     expect(end.media.filter).toBe("none");
+    expect(start.media.transform).toContain("scale(");
+    expect(end.media.transform).toBe("none");
     expect(start.overlay.justifyContent).toBe("flex-end");
     expect(end.overlay.justifyContent).toBe("flex-end");
     expect(end.overlay.textAlign).toBe("left");
@@ -70,6 +106,15 @@ describe("scrubStyles", () => {
       Number.parseFloat(end.overlay.paddingBottom),
     );
     expect(start.scrim.background).toContain("rgba(0,0,0,");
+  });
+
+  it("settles to a shorter stage for landscape covers", () => {
+    const square = scrubStyles(1, 390, 700, 56, 1);
+    const landscape = scrubStyles(1, 390, 700, 56, 16 / 9);
+    expect(Number.parseFloat(landscape.stage.height)).toBeLessThan(
+      Number.parseFloat(square.stage.height),
+    );
+    expect(landscape.media.filter).toBe("none");
   });
 
   it("lightens the scrim across the scrub", () => {

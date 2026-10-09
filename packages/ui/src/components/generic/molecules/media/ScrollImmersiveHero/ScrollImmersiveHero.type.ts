@@ -12,8 +12,8 @@ export type ScrollImmersiveHeroOwnProps = {
   /** Accessible name for the image (and default link label). */
   alt: string;
   /**
-   * Scroll track height in viewport multiples (sticky stage is 1×).
-   * @default 2
+   * Optional fixed track height in viewport multiples.
+   * When omitted, track length follows stage height travel (image-aware).
    */
   trackVh?: number;
   /** When set, the stage becomes a full-bleed link. */

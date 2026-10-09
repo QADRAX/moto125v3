@@ -11,6 +11,7 @@ import {
   SCROLL_IMMERSIVE_SCRIM_TO,
   SCROLL_IMMERSIVE_SMOOTH_ALPHA,
   SCROLL_IMMERSIVE_SMOOTH_SNAP,
+  SCROLL_IMMERSIVE_TRACK_TRAVEL_FACTOR,
 } from "./ScrollImmersiveHero.constants.js";
 
 export type HeroFrame = {
@@ -96,10 +97,41 @@ export function measureChromeTop(
   return h > 0 ? h : SCROLL_IMMERSIVE_HEADER_FALLBACK_PX;
 }
 
-export function endHeroHeight(viewportWidth: number, availableHeight: number): number {
-  const clamped = Math.min(
+/**
+ * Layout viewport width (excludes scrollbar / gutter).
+ * Prefer over `innerWidth` so a full-bleed stage at progress 0 cannot
+ * force horizontal page scroll.
+ */
+export function measureViewportWidth(): number {
+  if (typeof document === "undefined") {
+    return typeof window !== "undefined" ? window.innerWidth || 1 : 1;
+  }
+  return (
+    document.documentElement.clientWidth ||
+    window.innerWidth ||
+    1
+  );
+}
+
+/**
+ * Settled stage height. When `imageAspect` (width/height) is known, size the
+ * box to the photo so landscape/square/portrait scrub gaps match XL behaviour.
+ */
+export function endHeroHeight(
+  viewportWidth: number,
+  availableHeight: number,
+  imageAspect?: number | null,
+): number {
+  const endW = endHeroWidth(viewportWidth);
+  const legacy = Math.min(
     SCROLL_IMMERSIVE_HERO_MAX_PX,
     Math.max(SCROLL_IMMERSIVE_HERO_MIN_PX, viewportWidth * SCROLL_IMMERSIVE_HERO_VW),
+  );
+  const fromImage =
+    imageAspect && imageAspect > 0 ? endW / imageAspect : legacy;
+  const clamped = Math.min(
+    SCROLL_IMMERSIVE_HERO_MAX_PX,
+    Math.max(SCROLL_IMMERSIVE_HERO_MIN_PX, fromImage),
   );
   return Math.min(clamped, availableHeight * SCROLL_IMMERSIVE_HERO_MAX_VH);
 }
@@ -108,14 +140,28 @@ export function endHeroWidth(viewportWidth: number): number {
   return Math.min(SCROLL_IMMERSIVE_PAGE_MAX_PX, viewportWidth);
 }
 
+/**
+ * Track height so scrub scroll distance matches stage height travel.
+ * Avoids a long empty band after the box/image have already settled.
+ */
+export function trackHeightForScrub(
+  availableHeight: number,
+  settledHeight: number,
+  travelFactor: number = SCROLL_IMMERSIVE_TRACK_TRAVEL_FACTOR,
+): number {
+  const travel = Math.max(availableHeight - settledHeight, 1);
+  return availableHeight + travel * travelFactor;
+}
+
 export function frameAtProgress(
   progress: number,
   viewportWidth: number,
   availableHeight: number,
+  imageAspect?: number | null,
 ): HeroFrame {
   const t = easeProgress(progress);
   const endW = endHeroWidth(viewportWidth);
-  const endH = endHeroHeight(viewportWidth, availableHeight);
+  const endH = endHeroHeight(viewportWidth, availableHeight, imageAspect);
   const width = lerp(viewportWidth, endW, t);
   const height = lerp(availableHeight, endH, t);
   const left = (viewportWidth - width) / 2;
@@ -131,22 +177,32 @@ export function scrimGradient(progress: number): string {
 }
 
 /**
- * Stage → page hero; blur+scrim dark→clear; title sits bottom-left (starts mid via pad).
+ * Stage → page hero; blur+scrim dark→clear.
+ * Overlay seats flex-end + large bottom pad (optical mid at start → settles
+ * on the cover). Horizontal centering of the intro block is CSS on narrow.
  */
 export function scrubStyles(
   progress: number,
   viewportWidth: number,
   availableHeight: number,
   chromeTop: number,
+  imageAspect?: number | null,
 ): HeroScrubStyles {
   const t = easeProgress(progress);
   const optical = easeOptical(progress);
-  const frame = frameAtProgress(progress, viewportWidth, availableHeight);
+  const frame = frameAtProgress(
+    progress,
+    viewportWidth,
+    availableHeight,
+    imageAspect,
+  );
   const posX = lerp(45, 50, t);
   const posY = lerp(45, 50, t);
   const blur = lerp(SCROLL_IMMERSIVE_BLUR_FROM_PX, 0, optical);
 
-  // Always flex-end + left: large bottom pad ≈ mid at start → settles bottom-left.
+  // flex-end + left: large bottom pad ≈ mid at start → settles on the cover.
+  // Keeps credits over the media as the stage shortens (avoids clipping into
+  // the track band below).
   const midPad = Math.max(24, frame.height * 0.42);
   const padBottom = lerp(midPad, 24, optical);
   const padTop = 12;
@@ -169,7 +225,8 @@ export function scrubStyles(
       display: "block",
       pointerEvents: "none",
       userSelect: "none",
-      // Slight scale while blurred so soft edges don’t flash outside the stage.
+      // Zoom = stage box shrink (object-fit cover). Only a tiny scale while
+      // blurred so soft edges don’t flash — one motion with the frame.
       transform: blur > 0.05 ? `scale(${(1 + blur * 0.004).toFixed(4)})` : "none",
       filter: blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "none",
     },
@@ -202,6 +259,9 @@ export function geometryKey(
   viewportWidth: number,
   availableHeight: number,
   chromeTop: number,
+  imageAspect?: number | null,
 ): string {
-  return `${viewportWidth}|${availableHeight}|${chromeTop}`;
+  const aspect =
+    imageAspect && imageAspect > 0 ? imageAspect.toFixed(4) : "0";
+  return `${viewportWidth}|${availableHeight}|${chromeTop}|${aspect}`;
 }

@@ -1,10 +1,12 @@
 "use client";
 
 import * as React from "react";
+import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
 import { ScrollImmersiveHero } from "../../../../generic/molecules/media/ScrollImmersiveHero/ScrollImmersiveHero.js";
-import { YouTubeLink } from "../../../../generic/molecules/media/YouTubeLink/YouTubeLink.js";
+import { useMinBreakpoint } from "../../../../../hooks/useMinBreakpoint.js";
 import { HeroTitle } from "../../../atoms/hero/HeroTitle/HeroTitle.js";
 import { HeroMeta } from "../../../atoms/hero/HeroMeta/HeroMeta.js";
 import { HeroMetaItem } from "../../../atoms/hero/HeroMetaItem/HeroMetaItem.js";
@@ -16,6 +18,7 @@ import type { ArticlePageHeroProps } from "./ArticlePageHero.type.js";
 
 /** Article detail hero: immersive cover scrub, title, and authorship / type meta. */
 export function ArticlePageHero({ article, labels }: ArticlePageHeroProps) {
+  const mdUp = useMinBreakpoint("md");
   const title = articleTitle(article, article.slug);
   const imageUrl = article.coverImage?.url;
   const date = formatArticleDate(
@@ -23,21 +26,23 @@ export function ArticlePageHero({ article, labels }: ArticlePageHeroProps) {
   );
   const typeName = article.articleType?.name;
 
-  const metaParts: Array<{ key: string; node: React.ReactNode }> = [];
-  if (date) {
-    metaParts.push({
-      key: "date",
-      node: (
-        <HeroMetaItem>
-          <Text component="span" variant="caption" tone="whiteFaint">
-            {date}
-          </Text>
-        </HeroMetaItem>
-      ),
-    });
-  }
+  const dateNode = date ? (
+    <HeroMetaItem>
+      <Text component="span" variant="caption" tone="whiteFaint">
+        {date}
+      </Text>
+    </HeroMetaItem>
+  ) : null;
+
+  const typeNode = typeName ? (
+    <HeroMetaItem>
+      <Badge color="primary">{typeName}</Badge>
+    </HeroMetaItem>
+  ) : null;
+
+  const creditParts: Array<{ key: string; node: React.ReactNode }> = [];
   if (article.authorText) {
-    metaParts.push({
+    creditParts.push({
       key: "author",
       node: (
         <HeroMetaItem>
@@ -55,7 +60,7 @@ export function ArticlePageHero({ article, labels }: ArticlePageHeroProps) {
     });
   }
   if (article.authorPhotos) {
-    metaParts.push({
+    creditParts.push({
       key: "photos",
       node: (
         <HeroMetaItem>
@@ -73,7 +78,7 @@ export function ArticlePageHero({ article, labels }: ArticlePageHeroProps) {
     });
   }
   if (article.authorAction) {
-    metaParts.push({
+    creditParts.push({
       key: "action",
       node: (
         <HeroMetaItem>
@@ -90,50 +95,67 @@ export function ArticlePageHero({ article, labels }: ArticlePageHeroProps) {
       ),
     });
   }
-  if (article.youtubeLink) {
-    metaParts.push({
-      key: "yt",
-      node: (
-        <HeroMetaItem>
-          <YouTubeLink href={article.youtubeLink} />
-        </HeroMetaItem>
-      ),
-    });
-  }
-  if (typeName) {
-    metaParts.push({
-      key: "type",
-      node: (
-        <HeroMetaItem>
-          <Badge color="primary">{typeName}</Badge>
-        </HeroMetaItem>
-      ),
-    });
-  }
+
+  const desktopParts: Array<{ key: string; node: React.ReactNode }> = [];
+  if (dateNode) desktopParts.push({ key: "date", node: dateNode });
+  for (const part of creditParts) desktopParts.push(part);
+  if (typeNode) desktopParts.push({ key: "type", node: typeNode });
+
+  const hasMeta =
+    Boolean(dateNode) || Boolean(typeNode) || creditParts.length > 0;
 
   return (
     <ScrollImmersiveHero src={imageUrl} alt={title}>
-      <HeroTitle>{title}</HeroTitle>
-      {metaParts.length > 0 ? (
-        <HeroMeta>
-          {metaParts.map((part, i) => (
-            <React.Fragment key={part.key}>
-              {i > 0 ? (
-                <Text
-                  component="span"
-                  variant="caption"
-                  tone="whiteMuted"
-                  select="none"
-                  opacity="muted"
-                >
-                  |
-                </Text>
+      <Box data-article-hero-intro="">
+        <HeroTitle>{title}</HeroTitle>
+        {hasMeta ? (
+          <Box width="full" data-ui-mq-stack="">
+            <Box data-ui-mq-layer="until-md" aria-hidden={mdUp || undefined}>
+              <Stack direction="column" align="start" gap="sm" mt="sm">
+                {dateNode || typeNode ? (
+                  <Stack direction="row" wrap align="center" gap="sm">
+                    {dateNode}
+                    {typeNode}
+                  </Stack>
+                ) : null}
+                {creditParts.length > 0 ? (
+                  <Stack direction="column" align="start" gap="xs">
+                    {creditParts.map((part) => (
+                      <React.Fragment key={part.key}>{part.node}</React.Fragment>
+                    ))}
+                  </Stack>
+                ) : null}
+              </Stack>
+            </Box>
+
+            <Box
+              data-ui-mq-layer="from-md"
+              aria-hidden={mdUp ? undefined : true}
+            >
+              {desktopParts.length > 0 ? (
+                <HeroMeta>
+                  {desktopParts.map((part, i) => (
+                    <React.Fragment key={part.key}>
+                      {i > 0 ? (
+                        <Text
+                          component="span"
+                          variant="caption"
+                          tone="whiteMuted"
+                          select="none"
+                          opacity="muted"
+                        >
+                          |
+                        </Text>
+                      ) : null}
+                      {part.node}
+                    </React.Fragment>
+                  ))}
+                </HeroMeta>
               ) : null}
-              {part.node}
-            </React.Fragment>
-          ))}
-        </HeroMeta>
-      ) : null}
+            </Box>
+          </Box>
+        ) : null}
+      </Box>
     </ScrollImmersiveHero>
   );
 }

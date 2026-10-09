@@ -4,7 +4,7 @@ import type { HeroTitleProps } from "./HeroTitle.type.js";
 /** Article hero primary title — thin domain wrapper over Heading. */
 export function HeroTitle({ children }: HeroTitleProps) {
   return (
-    <Heading level={1} appearance="hero">
+    <Heading level={1} appearance="heroArticle">
       {children}
     </Heading>
   );
