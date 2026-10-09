@@ -27,7 +27,11 @@ export type MotosByTypeViewOwnProps = {
   pagination?: Pick<
     PaginationProps,
     "page" | "totalPages" | "baseHref" | "hrefForPage" | "hrefSpec"
-  >;
+  > & {
+    pageSize?: number;
+    pageSizeOptions?: readonly number[];
+    onPageSizeChange?: (pageSize: number) => void;
+  };
   /** Flat popularidad scores (`documentId` / `moto125Id`). */
   popularityByMotoId?: Record<string, number>;
   /** Strapi icon catalogs when nested moto media is missing. */

@@ -28,7 +28,11 @@ export type BrandsListViewOwnProps = {
   pagination?: Pick<
     PaginationProps,
     "page" | "totalPages" | "baseHref" | "hrefForPage" | "hrefSpec"
-  >;
+  > & {
+    pageSize?: number;
+    pageSizeOptions?: readonly number[];
+    onPageSizeChange?: (pageSize: number) => void;
+  };
   /** @deprecated Prefer catalog query `q`. */
   searchQuery?: string;
   /** @deprecated Prefer onQueryChange. */

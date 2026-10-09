@@ -13,10 +13,10 @@ import { catalogIconsFromState } from "@/server/catalogIconsFromState";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import { paginate } from "@/server/pagination";
 import { parseListPageParts } from "@/server/parseListPageParts";
-import { PAGE_SIZE } from "@/constants";
 import ArticlesListClient from "@/components/articles/ArticlesListClient";
 import { listArticleTypeOptions } from "@/server/articleTypes";
 import { projectArticlesForListCard } from "@/server/projectArticleCard";
+import { parsePageSize } from "@/utils/pageSize";
 
 type Props = {
   params: Promise<{ parts?: string[] }>;
@@ -58,7 +58,8 @@ export default async function ArticulosListPage(props: Props) {
     catalogIconsFromState(state),
   );
   const filtered = filterArticles(universe, query);
-  const { slice, info } = paginate(filtered, pageNum, PAGE_SIZE);
+  const pageSize = parsePageSize(searchParams);
+  const { slice, info } = paginate(filtered, pageNum, pageSize);
 
   if (slice.length === 0 && pageNum > 1) notFound();
 
@@ -82,6 +83,7 @@ export default async function ArticulosListPage(props: Props) {
       pagination={{
         page: info.page,
         totalPages: info.totalPages,
+        pageSize,
       }}
     />
   );

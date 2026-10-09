@@ -12,14 +12,20 @@ import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
 import { TextField } from "../../../../generic/atoms/forms/TextField/TextField.js";
 import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
 import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
+import { PaginationPageSize } from "../../../../generic/molecules/navigation/PaginationPageSize/PaginationPageSize.js";
 import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { SearchResultRow } from "../../../molecules/search/SearchResultRow/SearchResultRow.js";
 import { MotoMediaGridItem } from "../../../molecules/media/MotoMediaGridItem/MotoMediaGridItem.js";
 import { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
 import { FilterChip } from "../../../../generic/molecules/forms/FilterChip/FilterChip.js";
-import { serializeMotoCatalogQuery } from "../../../../../utils/catalog/searchParams.js";
+import {
+  catalogHref,
+  serializeMotoCatalogQuery,
+} from "../../../../../utils/catalog/searchParams.js";
 import type { SearchTab } from "../../../../../utils/catalog/types.js";
+import { DEFAULT_PAGE_SIZE } from "../../../../generic/molecules/navigation/Pagination/Pagination.constants.js";
+import { pageSizeQueryRecord } from "../../../../generic/molecules/navigation/Pagination/Pagination.utils.js";
 import type { SearchViewProps } from "./SearchView.type.js";
 import { searchTabHref } from "./SearchView.utils.js";
 
@@ -41,7 +47,7 @@ export function SearchView({
   pagination,
 }: SearchViewProps) {
   const m = useUiMessages();
-  const { Link } = useUi();
+  const { Link, navigate } = useUi();
 
   const motoHrefQuery = motoQuery
     ? serializeMotoCatalogQuery(motoQuery)
@@ -75,7 +81,14 @@ export function SearchView({
           {tabs.map((t) => (
             <FilterChip
               key={t.id}
-              href={searchTabHref(formAction, query, t.id)}
+              href={searchTabHref(
+                formAction,
+                query,
+                t.id,
+                pagination?.pageSize != null
+                  ? pageSizeQueryRecord(pagination.pageSize)
+                  : undefined,
+              )}
               selected={tab === t.id}
               count={query ? t.count : undefined}
             >
@@ -88,6 +101,14 @@ export function SearchView({
         <Form action={formAction} method="get" role="search">
           {tab !== "articulos" ? (
             <TextField type="hidden" name="tab" value={tab} />
+          ) : null}
+          {pagination?.pageSize != null &&
+          pagination.pageSize !== DEFAULT_PAGE_SIZE ? (
+            <TextField
+              type="hidden"
+              name="ps"
+              value={String(pagination.pageSize)}
+            />
           ) : null}
           <Stack direction="row" gap="sm" align="center">
             <TextField
@@ -104,13 +125,36 @@ export function SearchView({
         </Form>
       }
       summary={
-        query
-          ? formatMessage(m.search.showing, {
-              from: rangeStart,
-              to: Math.max(rangeStart, rangeEnd),
-              total: activeTotal,
-            })
-          : undefined
+        query ? (
+          <>
+            <Text component="span" variant="dockMeta" mb="none" opacity="muted">
+              {formatMessage(m.search.showing, {
+                from: rangeStart,
+                to: Math.max(rangeStart, rangeEnd),
+                total: activeTotal,
+              })}
+              {pagination?.pageSize != null ? " ·" : null}
+            </Text>
+            {pagination?.pageSize != null ? (
+              <PaginationPageSize
+                value={pagination.pageSize}
+                options={pagination.pageSizeOptions}
+                onChange={(size) => {
+                  navigate(
+                    catalogHref(pagination.hrefSpec.pathname, {
+                      ...pagination.hrefSpec.query,
+                      ...pageSizeQueryRecord(size),
+                    }),
+                  );
+                }}
+                labels={{
+                  pageSize: m.pagination.pageSize,
+                  pageSizeValue: m.pagination.pageSizeValue,
+                }}
+              />
+            ) : null}
+          </>
+        ) : undefined
       }
       pagination={
         pagination && pagination.totalPages > 1 ? (

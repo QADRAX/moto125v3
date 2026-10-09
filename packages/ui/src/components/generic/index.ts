@@ -318,11 +318,29 @@ export { Pagination } from "./molecules/navigation/Pagination/Pagination.js";
 export type {
   PaginationProps,
   PaginationHrefSpec,
+  PaginationLabels,
 } from "./molecules/navigation/Pagination/Pagination.type.js";
 export {
   pageHrefFromBase,
   hrefFromPaginationSpec,
 } from "./molecules/navigation/Pagination/Pagination.type.js";
+export {
+  DEFAULT_PAGE_SIZE,
+  DEFAULT_PAGE_SIZE_OPTIONS,
+  PAGE_SIZE_QUERY_KEY,
+} from "./molecules/navigation/Pagination/Pagination.constants.js";
+export {
+  pageRangeItems,
+  pageSizeQueryRecord,
+  parsePageSizeParam,
+} from "./molecules/navigation/Pagination/Pagination.utils.js";
+export type { PageRangeItem } from "./molecules/navigation/Pagination/Pagination.utils.js";
+
+export { PaginationPageSize } from "./molecules/navigation/PaginationPageSize/PaginationPageSize.js";
+export type {
+  PaginationPageSizeProps,
+  PaginationPageSizeLabels,
+} from "./molecules/navigation/PaginationPageSize/PaginationPageSize.type.js";
 
 export { BadgeLink } from "./molecules/navigation/BadgeLink/BadgeLink.js";
 export type { BadgeLinkProps } from "./molecules/navigation/BadgeLink/BadgeLink.type.js";

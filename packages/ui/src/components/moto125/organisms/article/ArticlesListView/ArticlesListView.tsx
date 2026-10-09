@@ -12,6 +12,7 @@ import { RelatedArticleRow } from "../../../molecules/article/RelatedArticleRow/
 import { ArticleCatalogFilterBar } from "../../../organisms/catalog/ArticleCatalogFilterBar/ArticleCatalogFilterBar.js";
 import { ArticleTypeMenu } from "../../../molecules/catalog/ArticleTypeMenu/ArticleTypeMenu.js";
 import { ARTICLE_TYPE_MENU_ALL } from "../../../molecules/catalog/ArticleTypeMenu/ArticleTypeMenu.constants.js";
+import { BrowsePaginationSummary } from "../../../molecules/catalog/BrowsePaginationSummary/BrowsePaginationSummary.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import {
@@ -35,6 +36,7 @@ import {
   normalizeCatalogView,
 } from "../../../../../utils/catalog/index.js";
 import type { ArticleCatalogQuery } from "../../../../../utils/catalog/types.js";
+import { pageSizeQueryRecord } from "../../../../generic/molecules/navigation/Pagination/Pagination.utils.js";
 import type { ArticlesListViewProps } from "./ArticlesListView.type.js";
 
 /** Articles index / type / paginated list view. */
@@ -62,7 +64,15 @@ export function ArticlesListView({
       onQueryChange: controlledOnChange,
       defaultQuery: {},
       buildHref: pathname
-        ? (next) => articleCatalogHref(pathname, next)
+        ? (next) =>
+            articleCatalogHref(
+              pathname,
+              next,
+              undefined,
+              pagination?.pageSize != null
+                ? pageSizeQueryRecord(pagination.pageSize)
+                : undefined,
+            )
         : undefined,
       navigate,
     });
@@ -128,15 +138,39 @@ export function ArticlesListView({
 
   const trail = breadcrumbs ?? [{ label: m.nav.articulos }];
 
+  const onPageSizeChange =
+    pagination?.onPageSizeChange ??
+    (pagination?.pageSize != null && pathname
+      ? (size: number) => {
+          navigate(
+            articleCatalogHref(
+              pathname,
+              query,
+              undefined,
+              pageSizeQueryRecord(size),
+            ),
+          );
+        }
+      : undefined);
+
   const summary = !showFilters
     ? undefined
-    : pagination && pagination.totalPages > 1
-      ? formatMessage(m.catalog.pagedSummary, {
-          page: pagination.page,
-          totalPages: pagination.totalPages,
-          count: facets.resultCount,
-        })
-      : formatMessage(m.catalog.resultCount, { count: facets.resultCount });
+    : pagination ? (
+        <BrowsePaginationSummary
+          page={pagination.page}
+          totalPages={pagination.totalPages}
+          count={facets.resultCount}
+          resultCountLabel={m.catalog.resultCount}
+          pagedSummaryLabel={m.catalog.pagedSummary}
+          pageSize={pagination.pageSize}
+          pageSizeOptions={pagination.pageSizeOptions}
+          onPageSizeChange={onPageSizeChange}
+          pageSizeLabel={m.pagination.pageSize}
+          pageSizeValueLabel={m.pagination.pageSizeValue}
+        />
+      ) : (
+        formatMessage(m.catalog.resultCount, { count: facets.resultCount })
+      );
 
   const onTypeChange = (nextTipo: string) => {
     if (interactive) {
@@ -144,7 +178,16 @@ export function ArticlesListView({
       return;
     }
     const nextPath = articleTypePath(nextTipo);
-    navigate(articleCatalogHref(nextPath, query));
+    navigate(
+      articleCatalogHref(
+        nextPath,
+        query,
+        undefined,
+        pagination?.pageSize != null
+          ? pageSizeQueryRecord(pagination.pageSize)
+          : undefined,
+      ),
+    );
   };
 
   return (

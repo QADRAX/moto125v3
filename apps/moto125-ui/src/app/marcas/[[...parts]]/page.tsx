@@ -14,8 +14,8 @@ import { getMirrorState } from "@/server/dataMirror";
 import { catalogIconsFromState } from "@/server/catalogIconsFromState";
 import { paginate } from "@/server/pagination";
 import { parseListPageParts } from "@/server/parseListPageParts";
-import { PAGE_SIZE } from "@/constants";
 import BrandsListClient from "@/components/brands/BrandsListClient";
+import { parsePageSize } from "@/utils/pageSize";
 
 type Props = {
   params: Promise<{ parts?: string[] }>;
@@ -72,7 +72,8 @@ export default async function BrandsListPage(props: Props) {
     catalogIconsFromState(state),
   );
   const filtered = filterBrandListItems(items, query, motos);
-  const { slice, info } = paginate(filtered, pageNum, PAGE_SIZE);
+  const pageSize = parsePageSize(searchParams);
+  const { slice, info } = paginate(filtered, pageNum, pageSize);
   if (slice.length === 0 && pageNum > 1) notFound();
 
   const pathname = "/marcas";
@@ -88,6 +89,7 @@ export default async function BrandsListPage(props: Props) {
       pagination={{
         page: info.page,
         totalPages: info.totalPages,
+        pageSize,
       }}
     />
   );

@@ -12,6 +12,8 @@ export const esMessages: UiMessages = {
     ariaLabel: "Paginación",
     previous: "Anterior",
     next: "Siguiente",
+    pageSize: "Por página",
+    pageSizeValue: "{size} por página",
   },
   search: {
     title: "Buscar",

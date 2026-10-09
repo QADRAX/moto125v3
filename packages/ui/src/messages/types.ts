@@ -19,6 +19,9 @@ export type UiMessages = {
     ariaLabel: string;
     previous: string;
     next: string;
+    pageSize: string;
+    /** Template with `{size}`, e.g. "{size} por página". */
+    pageSizeValue: string;
   };
   search: {
     title: string;

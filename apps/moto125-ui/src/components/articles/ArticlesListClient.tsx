@@ -11,6 +11,7 @@ import {
 } from "@moto125/ui";
 import type { Article } from "@moto125/api-client";
 import { createPersistentList } from "@/components/browse/createPersistentList";
+import { withPageSizeQuery } from "@/utils/pageSize";
 
 export type ArticlesListClientProps = {
   title: string;
@@ -25,6 +26,7 @@ export type ArticlesListClientProps = {
   pagination?: {
     page: number;
     totalPages: number;
+    pageSize: number;
   };
 };
 
@@ -53,10 +55,14 @@ function toViewProps({
       ? {
           page: pagination.page,
           totalPages: pagination.totalPages,
+          pageSize: pagination.pageSize,
           hrefSpec: {
             pathname,
             pagePathPrefix: `${pathname}/p`,
-            query: serializeArticleCatalogQuery(query),
+            query: withPageSizeQuery(
+              serializeArticleCatalogQuery(query),
+              pagination.pageSize,
+            ),
           },
         }
       : undefined,
@@ -69,6 +75,7 @@ function syncKeyOf(props: ArticlesListClientProps): string {
     props.pathname,
     props.pagination?.page ?? 1,
     props.pagination?.totalPages ?? 1,
+    props.pagination?.pageSize ?? "",
     props.activeTipo ?? "",
     props.title,
     ids,

@@ -10,6 +10,7 @@ import {
 } from "@moto125/ui";
 import type { Company, Moto, MotoClass, MotoType } from "@moto125/api-client";
 import { createPersistentList } from "@/components/browse/createPersistentList";
+import { withPageSizeQuery } from "@/utils/pageSize";
 
 export type MotosByTypeClientProps = {
   title: string;
@@ -27,6 +28,7 @@ export type MotosByTypeClientProps = {
   pagination?: {
     page: number;
     totalPages: number;
+    pageSize: number;
   };
 };
 
@@ -50,10 +52,14 @@ function toViewProps({
       ? {
           page: pagination.page,
           totalPages: pagination.totalPages,
+          pageSize: pagination.pageSize,
           hrefSpec: {
             pathname,
             pagePathPrefix: `${pathname}/p`,
-            query: serializeMotoCatalogQuery(query),
+            query: withPageSizeQuery(
+              serializeMotoCatalogQuery(query),
+              pagination.pageSize,
+            ),
           },
         }
       : undefined,
@@ -66,6 +72,7 @@ function syncKeyOf(props: MotosByTypeClientProps): string {
     props.pathname,
     props.pagination?.page ?? 1,
     props.pagination?.totalPages ?? 1,
+    props.pagination?.pageSize ?? "",
     props.title,
     ids,
     serializeMotoCatalogQuery(props.query),

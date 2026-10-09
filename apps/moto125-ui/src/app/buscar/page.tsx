@@ -9,8 +9,8 @@ import {
   SearchView,
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
-import { PAGE_SIZE } from "@/constants";
 import { projectArticleForListCard } from "@/server/projectArticleCard";
+import { parsePageSize, withPageSizeQuery } from "@/utils/pageSize";
 
 export const dynamic = "force-dynamic";
 
@@ -82,13 +82,14 @@ export default async function SearchPage(props: Props) {
 
   const activeTotal =
     tab === "motos" ? motoTotal : tab === "marcas" ? brandTotal : articleTotal;
-  const totalPages = Math.max(1, Math.ceil(activeTotal / PAGE_SIZE));
+  const pageSize = parsePageSize(searchParams);
+  const totalPages = Math.max(1, Math.ceil(activeTotal / pageSize));
   if (page > totalPages) page = totalPages;
-  const start = (page - 1) * PAGE_SIZE;
+  const start = (page - 1) * pageSize;
 
   const articleSlice =
     tab === "articulos"
-      ? articleHits.slice(start, start + PAGE_SIZE).map((article) => ({
+      ? articleHits.slice(start, start + pageSize).map((article) => ({
           article: projectArticleForListCard(article),
           snippetHtml: q ? makeArticleSnippet(article, q) : undefined,
         }))
@@ -96,11 +97,11 @@ export default async function SearchPage(props: Props) {
 
   const motoSlice =
     tab === "motos"
-      ? motoFiltered.slice(start, start + PAGE_SIZE).map((moto) => ({ moto }))
+      ? motoFiltered.slice(start, start + pageSize).map((moto) => ({ moto }))
       : [];
 
   const brandSlice =
-    tab === "marcas" ? brandHits.slice(start, start + PAGE_SIZE) : [];
+    tab === "marcas" ? brandHits.slice(start, start + pageSize) : [];
 
   const searchQueryRecord: Record<string, string> = {};
   if (q) searchQueryRecord.q = q;
@@ -124,9 +125,10 @@ export default async function SearchPage(props: Props) {
           ? {
               page,
               totalPages,
+              pageSize,
               hrefSpec: {
                 pathname: "/buscar",
-                query: searchQueryRecord,
+                query: withPageSizeQuery(searchQueryRecord, pageSize),
               },
             }
           : undefined

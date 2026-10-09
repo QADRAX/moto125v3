@@ -15,10 +15,10 @@ import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import { paginate } from "@/server/pagination";
 import { parseListPageParts } from "@/server/parseListPageParts";
 import { toUpperCamelCase } from "@/utils/utils";
-import { PAGE_SIZE } from "@/constants";
 import ArticlesListClient from "@/components/articles/ArticlesListClient";
 import { listArticleTypeOptions } from "@/server/articleTypes";
 import { projectArticlesForListCard } from "@/server/projectArticleCard";
+import { parsePageSize } from "@/utils/pageSize";
 
 type Props = {
   params: Promise<{ tipo: string; parts?: string[] }>;
@@ -61,7 +61,8 @@ export default async function ArticulosTipoListPage(props: Props) {
     catalogIconsFromState(state),
   );
   const filtered = filterArticles(universe, filterQuery);
-  const { slice, info } = paginate(filtered, pageNum, PAGE_SIZE);
+  const pageSize = parsePageSize(searchParams);
+  const { slice, info } = paginate(filtered, pageNum, pageSize);
   if (slice.length === 0 && pageNum > 1) notFound();
 
   const human = toUpperCamelCase(params.tipo);
@@ -85,6 +86,7 @@ export default async function ArticulosTipoListPage(props: Props) {
       pagination={{
         page: info.page,
         totalPages: info.totalPages,
+        pageSize,
       }}
     />
   );

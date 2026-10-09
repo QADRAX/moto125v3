@@ -40,6 +40,8 @@ export type SearchViewOwnProps = {
   pagination?: {
     page: number;
     totalPages: number;
+    pageSize?: number;
+    pageSizeOptions?: readonly number[];
     /** Serializable — do not pass functions from RSC. */
     hrefSpec: PaginationHrefSpec;
   };

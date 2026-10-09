@@ -11,6 +11,7 @@ import {
 } from "@moto125/ui";
 import type { Article, Company, Moto } from "@moto125/api-client";
 import { createPersistentList } from "@/components/browse/createPersistentList";
+import { withPageSizeQuery } from "@/utils/pageSize";
 
 export type BrandsListClientProps = {
   companies: Company[];
@@ -25,6 +26,7 @@ export type BrandsListClientProps = {
   pagination?: {
     page: number;
     totalPages: number;
+    pageSize: number;
   };
 };
 
@@ -48,10 +50,14 @@ function toViewProps({
       ? {
           page: pagination.page,
           totalPages: pagination.totalPages,
+          pageSize: pagination.pageSize,
           hrefSpec: {
             pathname,
             pagePathPrefix: `${pathname}/p`,
-            query: serializeBrandCatalogQuery(query),
+            query: withPageSizeQuery(
+              serializeBrandCatalogQuery(query),
+              pagination.pageSize,
+            ),
           },
         }
       : undefined,
@@ -66,6 +72,7 @@ function syncKeyOf(props: BrandsListClientProps): string {
     props.pathname,
     props.pagination?.page ?? 1,
     props.pagination?.totalPages ?? 1,
+    props.pagination?.pageSize ?? "",
     ids,
     serializeBrandCatalogQuery(props.query),
   ].join("|");

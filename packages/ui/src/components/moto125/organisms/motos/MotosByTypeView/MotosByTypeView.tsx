@@ -9,6 +9,7 @@ import { Pagination } from "../../../../generic/molecules/navigation/Pagination/
 import { MotoMediaGridItem } from "../../../molecules/media/MotoMediaGridItem/MotoMediaGridItem.js";
 import { MotoMediaListItem } from "../../../molecules/media/MotoMediaListItem/MotoMediaListItem.js";
 import { MotoCatalogFilterBar } from "../../../organisms/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
+import { BrowsePaginationSummary } from "../../../molecules/catalog/BrowsePaginationSummary/BrowsePaginationSummary.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import {
@@ -32,6 +33,7 @@ import {
   serializeMotoCatalogQuery,
 } from "../../../../../utils/catalog/index.js";
 import type { MotoCatalogQuery } from "../../../../../utils/catalog/types.js";
+import { pageSizeQueryRecord } from "../../../../generic/molecules/navigation/Pagination/Pagination.utils.js";
 import type { MotosByTypeViewProps } from "./MotosByTypeView.type.js";
 
 /**
@@ -68,7 +70,15 @@ export function MotosByTypeView({
         activeOnly: defaultActiveOnly,
       },
       buildHref: pathname
-        ? (next) => motoCatalogHref(pathname, next)
+        ? (next) =>
+            motoCatalogHref(
+              pathname,
+              next,
+              undefined,
+              pagination?.pageSize != null
+                ? pageSizeQueryRecord(pagination.pageSize)
+                : undefined,
+            )
         : undefined,
       navigate,
     });
@@ -128,16 +138,39 @@ export function MotosByTypeView({
     embedded: true as const,
   };
 
-  const summary =
-    pagination && pagination.totalPages > 1
-      ? formatMessage(m.catalog.pagedSummary, {
-          page: pagination.page,
-          totalPages: pagination.totalPages,
-          count: facets.resultCount,
-        })
-      : formatMessage(m.catalog.resultCountActive, {
-          count: facets.resultCount,
-        });
+  const onPageSizeChange =
+    pagination?.onPageSizeChange ??
+    (pagination?.pageSize != null && pathname
+      ? (size: number) => {
+          navigate(
+            motoCatalogHref(
+              pathname,
+              query,
+              undefined,
+              pageSizeQueryRecord(size),
+            ),
+          );
+        }
+      : undefined);
+
+  const summary = pagination ? (
+    <BrowsePaginationSummary
+      page={pagination.page}
+      totalPages={pagination.totalPages}
+      count={facets.resultCount}
+      resultCountLabel={m.catalog.resultCountActive}
+      pagedSummaryLabel={m.catalog.pagedSummary}
+      pageSize={pagination.pageSize}
+      pageSizeOptions={pagination.pageSizeOptions}
+      onPageSizeChange={onPageSizeChange}
+      pageSizeLabel={m.pagination.pageSize}
+      pageSizeValueLabel={m.pagination.pageSizeValue}
+    />
+  ) : (
+    formatMessage(m.catalog.resultCountActive, {
+      count: facets.resultCount,
+    })
+  );
 
   return (
     <BrowseLayout

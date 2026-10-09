@@ -19,7 +19,7 @@ import {
 } from "@moto125/ui";
 import { paginate } from "@/server/pagination";
 import { catalogIconsFromState } from "@/server/catalogIconsFromState";
-import { PAGE_SIZE } from "@/constants";
+import { parsePageSize } from "@/utils/pageSize";
 
 export function findMotoClassBySlug(
   state: ContentCacheRootState,
@@ -60,6 +60,7 @@ export type MotosByTypePageModel = {
   pagination: {
     page: number;
     totalPages: number;
+    pageSize: number;
   };
   emptyPage: boolean;
 };
@@ -88,7 +89,8 @@ export function buildMotosByTypePageModel(opts: {
     buildCatalogPopularityIndex(opts.state.data?.articles, { motos: universe }),
   );
   const filtered = filterMotos(universe, query, { popularityByMotoId });
-  const { slice, info } = paginate(filtered, opts.page, PAGE_SIZE);
+  const pageSize = parsePageSize(opts.searchParams);
+  const { slice, info } = paginate(filtered, opts.page, pageSize);
 
   const typeTitle =
     taxonomyTypeCrumbLabel(mt, mc.name) ||
@@ -124,6 +126,7 @@ export function buildMotosByTypePageModel(opts: {
     pagination: {
       page: info.page,
       totalPages: info.totalPages,
+      pageSize,
     },
     emptyPage: slice.length === 0 && opts.page > 1,
   };

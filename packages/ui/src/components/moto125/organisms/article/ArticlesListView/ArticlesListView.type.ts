@@ -16,7 +16,11 @@ export type ArticlesListViewOwnProps = {
   pagination?: Pick<
     PaginationProps,
     "page" | "totalPages" | "baseHref" | "hrefForPage" | "hrefSpec"
-  >;
+  > & {
+    pageSize?: number;
+    pageSizeOptions?: readonly number[];
+    onPageSizeChange?: (pageSize: number) => void;
+  };
   allEmphasis?: boolean;
   /** @deprecated Unused — title is always sr-only via BrowseLayout. */
   titleVisuallyHidden?: boolean;

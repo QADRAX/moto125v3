@@ -12,7 +12,8 @@ export const paginationDockSlotComponents = {
   fade: Box,
   container: Container,
   row: Stack,
-  summary: Text,
+  summary: Stack,
+  summaryLabel: Text,
   nav: Box,
 } as const;
 
@@ -59,12 +60,19 @@ export const paginationDockSlotPropsDefaults = {
     gap: "sm" as const,
   },
   summary: {
+    direction: "row" as const,
+    align: "center" as const,
+    gap: "xs" as const,
+    wrap: false,
+    shrink: 0 as const,
+    "data-pagination-dock-summary": true as const,
+  },
+  summaryLabel: {
     component: "span" as const,
     variant: "dockMeta" as const,
     mb: "none" as const,
     opacity: "muted" as const,
     shrink: 0 as const,
-    "data-pagination-dock-summary": true as const,
   },
   nav: {
     shrink: 0 as const,

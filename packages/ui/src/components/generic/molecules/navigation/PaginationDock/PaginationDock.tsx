@@ -11,7 +11,8 @@ import type { PaginationDockProps } from "./PaginationDock.type.js";
  * no fixed↔relative swap (avoids flicker / margin jumps).
  * Soft fade matches StickyDock (shared dock chrome constants).
  *
- * Optional `summary` sits left; pagination `children` sit right.
+ * Optional `summary` sits left (string or rich nodes); pagination `children`
+ * sit right.
  */
 export function PaginationDock({
   children,
@@ -56,6 +57,9 @@ export function PaginationDock({
 
   if (!active) return null;
 
+  const summaryIsPlain =
+    typeof summary === "string" || typeof summary === "number";
+
   return (
     <slot.root.Component {...slot.root.props}>
       <slot.fade.Component {...slot.fade.props} />
@@ -64,7 +68,13 @@ export function PaginationDock({
           <slot.row.Component {...slot.row.props}>
             {hasSummary ? (
               <slot.summary.Component {...slot.summary.props}>
-                {summary}
+                {summaryIsPlain ? (
+                  <slot.summaryLabel.Component {...slot.summaryLabel.props}>
+                    {summary}
+                  </slot.summaryLabel.Component>
+                ) : (
+                  summary
+                )}
               </slot.summary.Component>
             ) : null}
             {hasNav ? (

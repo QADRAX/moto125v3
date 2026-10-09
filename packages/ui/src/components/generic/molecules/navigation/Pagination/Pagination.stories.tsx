@@ -8,4 +8,10 @@ const meta: Meta<typeof Pagination> = {
 };
 export default meta;
 
-export const Default: StoryObj<typeof Pagination> = {};
+type Story = StoryObj<typeof Pagination>;
+
+export const Default: Story = {};
+
+export const WithEllipsis: Story = {
+  args: { page: 5, totalPages: 20 },
+};

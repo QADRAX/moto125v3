@@ -3,42 +3,20 @@
 import { mergeSlotProps } from "../../../../../types/slots.js";
 import { useSlots } from "../../../../../types/useSlots.js";
 import type { AnchorProps } from "../../../atoms/actions/Anchor/Anchor.type.js";
+import { ChevronLeftIcon } from "../../../atoms/icons/ChevronLeftIcon.js";
+import { ChevronRightIcon } from "../../../atoms/icons/ChevronRightIcon.js";
+import { PAGINATION_DEFAULT_LABELS } from "./Pagination.constants.js";
 import {
   pageHrefFromBase,
   hrefFromPaginationSpec,
   type PaginationProps,
 } from "./Pagination.type.js";
 import { paginationStyles } from "./Pagination.styles.js";
-
-const DEFAULT_LABELS = {
-  ariaLabel: "Paginación",
-  previous: "Anterior",
-  next: "Siguiente",
-} as const;
-
-const WINDOW_SIZE = 5;
-
-/** Fixed-length sliding window — always `size` slots (null = empty spacer). */
-export function fixedPageWindow(
-  page: number,
-  totalPages: number,
-  size = WINDOW_SIZE,
-): Array<number | null> {
-  if (totalPages <= 0) return Array.from({ length: size }, () => null);
-  const window = Math.min(size, totalPages);
-  const start = Math.max(
-    1,
-    Math.min(page - Math.floor(window / 2), totalPages - window + 1),
-  );
-  return Array.from({ length: size }, (_, i) => {
-    const p = start + i;
-    return p <= totalPages ? p : null;
-  });
-}
+import { pageRangeItems } from "./Pagination.utils.js";
 
 /**
- * Windowed pagination nav — dense chrome-style actions (no boxed links).
- * Layout is fixed: Prev + N page slots + Next (empty slots keep width).
+ * Compact pagination nav — prev/next icons and ellipsis page range.
+ * Page-size control lives in {@link PaginationPageSize} (dock summary).
  */
 export function Pagination({
   page,
@@ -52,9 +30,7 @@ export function Pagination({
   slots,
   slotProps,
 }: PaginationProps) {
-  if (totalPages <= 1) return null;
-
-  const l = { ...DEFAULT_LABELS, ...labels };
+  const l = { ...PAGINATION_DEFAULT_LABELS, ...labels };
   const linkComponent = Link ?? "a";
 
   const slot = useSlots(paginationStyles, {
@@ -69,13 +45,15 @@ export function Pagination({
     },
   });
 
+  if (totalPages <= 1) return null;
+
   const href = (p: number) => {
     if (hrefForPage) return hrefForPage(p);
     if (hrefSpec) return hrefFromPaginationSpec(hrefSpec, p);
     return pageHrefFromBase(baseHref, p);
   };
 
-  const pages = fixedPageWindow(page, totalPages, WINDOW_SIZE);
+  const pages = pageRangeItems(page, totalPages);
   const canPrev = page > 1;
   const canNext = page < totalPages;
 
@@ -104,35 +82,39 @@ export function Pagination({
         <slot.pageLink.Component
           href={href(page - 1)}
           rel="prev"
+          aria-label={l.previous}
           {...pageLinkProps()}
         >
-          {l.previous}
+          <ChevronLeftIcon size={16} />
         </slot.pageLink.Component>
       ) : (
         <slot.pageLink.Component
           component="span"
           aria-disabled="true"
+          aria-label={l.previous}
           {...disabledChromeProps}
         >
-          {l.previous}
+          <ChevronLeftIcon size={16} />
         </slot.pageLink.Component>
       )}
 
-      {pages.map((p, i) =>
-        p == null ? (
-          <slot.pageSlot.Component
-            key={`empty-${i}`}
-            {...slot.pageSlot.props}
+      {pages.map((item, i) =>
+        item === "ellipsis" ? (
+          <slot.ellipsis.Component
+            key={`ellipsis-${i}`}
+            {...slot.ellipsis.props}
             aria-hidden
-          />
+          >
+            …
+          </slot.ellipsis.Component>
         ) : (
           <slot.pageLink.Component
-            key={p}
-            href={href(p)}
-            aria-current={p === page ? "page" : undefined}
-            {...pageLinkProps({ current: p === page })}
+            key={item}
+            href={href(item)}
+            aria-current={item === page ? "page" : undefined}
+            {...pageLinkProps({ current: item === page })}
           >
-            {p}
+            {item}
           </slot.pageLink.Component>
         ),
       )}
@@ -141,17 +123,19 @@ export function Pagination({
         <slot.pageLink.Component
           href={href(page + 1)}
           rel="next"
+          aria-label={l.next}
           {...pageLinkProps()}
         >
-          {l.next}
+          <ChevronRightIcon size={16} />
         </slot.pageLink.Component>
       ) : (
         <slot.pageLink.Component
           component="span"
           aria-disabled="true"
+          aria-label={l.next}
           {...disabledChromeProps}
         >
-          {l.next}
+          <ChevronRightIcon size={16} />
         </slot.pageLink.Component>
       )}
     </slot.root.Component>

@@ -7,6 +7,7 @@ import { List } from "../../../../generic/atoms/layout/List/List.js";
 import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
+import { BrowsePaginationSummary } from "../../../molecules/catalog/BrowsePaginationSummary/BrowsePaginationSummary.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
@@ -33,6 +34,7 @@ import {
   serializeBrandCatalogQuery,
 } from "../../../../../utils/catalog/index.js";
 import type { BrandCatalogQuery } from "../../../../../utils/catalog/types.js";
+import { pageSizeQueryRecord } from "../../../../generic/molecules/navigation/Pagination/Pagination.utils.js";
 import type { BrandsListViewProps } from "./BrandsListView.type.js";
 import {
   brandModelCountLabel,
@@ -62,7 +64,15 @@ export function BrandsListView({
       onQueryChange,
       defaultQuery: { ...DEFAULT_BRAND_CATALOG_QUERY },
       buildHref: pathname
-        ? (next) => brandCatalogHref(pathname, next)
+        ? (next) =>
+            brandCatalogHref(
+              pathname,
+              next,
+              undefined,
+              pagination?.pageSize != null
+                ? pageSizeQueryRecord(pagination.pageSize)
+                : undefined,
+            )
         : undefined,
       navigate,
     });
@@ -119,16 +129,39 @@ export function BrandsListView({
     embedded: true as const,
   };
 
-  const summary =
-    pagination && pagination.totalPages > 1
-      ? formatMessage(m.catalog.pagedSummary, {
-          page: pagination.page,
-          totalPages: pagination.totalPages,
-          count: facets.resultCount,
-        })
-      : formatMessage(m.catalog.resultCountBrands, {
-          count: facets.resultCount,
-        });
+  const onPageSizeChange =
+    pagination?.onPageSizeChange ??
+    (pagination?.pageSize != null && pathname
+      ? (size: number) => {
+          navigate(
+            brandCatalogHref(
+              pathname,
+              query,
+              undefined,
+              pageSizeQueryRecord(size),
+            ),
+          );
+        }
+      : undefined);
+
+  const summary = pagination ? (
+    <BrowsePaginationSummary
+      page={pagination.page}
+      totalPages={pagination.totalPages}
+      count={facets.resultCount}
+      resultCountLabel={m.catalog.resultCountBrands}
+      pagedSummaryLabel={m.catalog.pagedSummary}
+      pageSize={pagination.pageSize}
+      pageSizeOptions={pagination.pageSizeOptions}
+      onPageSizeChange={onPageSizeChange}
+      pageSizeLabel={m.pagination.pageSize}
+      pageSizeValueLabel={m.pagination.pageSizeValue}
+    />
+  ) : (
+    formatMessage(m.catalog.resultCountBrands, {
+      count: facets.resultCount,
+    })
+  );
 
   return (
     <BrowseLayout
