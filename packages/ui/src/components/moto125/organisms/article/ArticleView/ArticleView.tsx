@@ -8,6 +8,12 @@ import { ArticlePageHero } from "../../../molecules/article/ArticlePageHero/Arti
 import { ArticleContent } from "../../../molecules/article/ArticleContent/ArticleContent.js";
 import { ArticleFooter } from "../../../molecules/article/ArticleFooter/ArticleFooter.js";
 import { RelatedArticlesCarousel } from "../../../molecules/article/RelatedArticlesCarousel/RelatedArticlesCarousel.js";
+import { ArticleOutlineMenu } from "../../../molecules/article/ArticleOutlineMenu/ArticleOutlineMenu.js";
+import {
+  ARTICLE_OUTLINE_MIN_ITEMS,
+  ARTICLE_SECTION_IDS,
+} from "../../../molecules/article/ArticleOutlineMenu/ArticleOutlineMenu.constants.js";
+import { useArticleOutline } from "../../../molecules/article/ArticleOutlineMenu/ArticleOutlineMenu.hooks.js";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { buildArticleDetailTrail } from "../../../../../utils/catalog/articleBreadcrumbs.js";
 import type { ArticleViewProps } from "./ArticleView.type.js";
@@ -25,6 +31,16 @@ export function ArticleView({
   const m = useUiMessages();
   const title = article.title ?? article.slug;
   const heroRef = React.useRef<HTMLDivElement>(null);
+  const bodyRef = React.useRef<HTMLDivElement>(null);
+  const { items, activeId, activeIndex, scrollTo } = useArticleOutline(
+    bodyRef,
+    {
+      root: {
+        id: ARTICLE_SECTION_IDS.start,
+        label: m.article.outlineIntroLabel,
+      },
+    },
+  );
   const trail =
     breadcrumbs ??
     buildArticleDetailTrail({
@@ -32,6 +48,7 @@ export function ArticleView({
       typeLabel: article.articleType?.name,
       articleLabel: title,
     });
+  const showOutline = items.length >= ARTICLE_OUTLINE_MIN_ITEMS;
 
   return (
     <BrowseLayout
@@ -40,9 +57,24 @@ export function ArticleView({
       titleAppearance="page"
       dockReveal="past-sentinel"
       dockRevealSentinelRef={heroRef}
+      outline={
+        showOutline ? (
+          <ArticleOutlineMenu
+            label={m.article.outlineLabel}
+            items={items}
+            activeId={activeId}
+            activeIndex={activeIndex}
+            onSelect={scrollTo}
+          />
+        ) : null
+      }
     >
       <Box>
-        <Box ref={heroRef} data-article-hero="">
+        <Box
+          ref={heroRef}
+          id={ARTICLE_SECTION_IDS.start}
+          data-article-hero=""
+        >
           <ArticlePageHero
             article={article}
             labels={{
@@ -54,6 +86,7 @@ export function ArticleView({
         </Box>
         <Container variant="main">
           <ArticleContent
+            ref={bodyRef}
             blocks={article.content}
             youtubeLink={article.youtubeLink}
             youtubeTitle={title}

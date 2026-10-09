@@ -28,6 +28,8 @@ export type BrowseLayoutProps = {
   group?: React.ReactNode;
   /** Optional scope switcher (e.g. article type menu). */
   scope?: React.ReactNode;
+  /** Optional in-page outline / TOC control (e.g. article detail). */
+  outline?: React.ReactNode;
   sort?: React.ReactNode;
   view?: React.ReactNode;
   /** Result / page summary — rendered in the bottom PaginationDock (left). */

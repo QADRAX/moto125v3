@@ -13,10 +13,12 @@ export type SectionOwnProps = {
   mb?: SpaceScale;
   pt?: SpaceScale;
   pb?: SpaceScale;
-  /** Bottom dock offset for in-page section jump anchors. */
+  /** Top chrome offset for in-page section jump anchors. */
   scrollMargin?: boolean;
   /** Anchor id for in-page section jump links. */
   id?: string;
+  /** Marks a structural section for article outline collection. */
+  "data-article-section"?: string;
 };
 
 export type SectionProps = SectionOwnProps;

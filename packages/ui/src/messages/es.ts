@@ -47,6 +47,9 @@ export const esMessages: UiMessages = {
     videoEmbed: "Vídeo",
     relatedMotos: "Motos de este artículo",
     relatedCompanies: "Marcas de este artículo",
+    outlineLabel: "Índice",
+    /** Outline root row — jumps to article start (not the article title). */
+    outlineIntroLabel: "Introducción",
   },
   brands: {
     title: "Marcas",

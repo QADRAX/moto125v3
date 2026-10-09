@@ -19,6 +19,8 @@ export type MenuSurfaceOwnProps = {
   "data-flyout"?: "left" | "right";
   /** Marks portaled cascade panels for outside-click ignore. */
   "data-menu-flyout"?: string;
+  /** Marks the root menu surface when portaled to body. */
+  "data-menu-surface"?: boolean | string;
 };
 
 export type MenuSurfaceProps = MenuSurfaceOwnProps &

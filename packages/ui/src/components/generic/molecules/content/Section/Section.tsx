@@ -17,16 +17,18 @@ export function Section({
   pb,
   scrollMargin,
   id,
+  "data-article-section": dataArticleSection,
 }: SectionProps) {
   return (
     <Box
       component="section"
       id={id}
       aria-label={ariaLabel}
+      data-article-section={dataArticleSection}
       sx={{ mt, mb, pt, pb }}
       style={
         scrollMargin
-          ? { scrollMarginBottom: PAGE_FRAME_CHROME_HEIGHT_PX }
+          ? { scrollMarginTop: PAGE_FRAME_CHROME_HEIGHT_PX }
           : undefined
       }
     >

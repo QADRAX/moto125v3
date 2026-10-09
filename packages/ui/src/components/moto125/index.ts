@@ -174,6 +174,15 @@ export type { SearchResultRowProps } from "./molecules/search/SearchResultRow/Se
 export { ArticlePageHero } from "./molecules/article/ArticlePageHero/ArticlePageHero.js";
 export type { ArticlePageHeroProps } from "./molecules/article/ArticlePageHero/ArticlePageHero.type.js";
 
+export { ArticleOutlineMenu } from "./molecules/article/ArticleOutlineMenu/ArticleOutlineMenu.js";
+export type {
+  ArticleOutlineMenuProps,
+  ArticleOutlineItem,
+} from "./molecules/article/ArticleOutlineMenu/ArticleOutlineMenu.type.js";
+export { useArticleOutline } from "./molecules/article/ArticleOutlineMenu/ArticleOutlineMenu.hooks.js";
+export { ArticleOutlineDockLabel } from "./molecules/article/ArticleOutlineDockLabel/ArticleOutlineDockLabel.js";
+export type { ArticleOutlineDockLabelProps } from "./molecules/article/ArticleOutlineDockLabel/ArticleOutlineDockLabel.type.js";
+
 export { ArticleFooter } from "./molecules/article/ArticleFooter/ArticleFooter.js";
 export type { ArticleFooterProps } from "./molecules/article/ArticleFooter/ArticleFooter.type.js";
 

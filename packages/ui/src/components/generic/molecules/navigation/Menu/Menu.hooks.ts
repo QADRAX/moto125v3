@@ -57,8 +57,14 @@ export function useMenuState({
     const onDoc = (e: MouseEvent) => {
       const t = e.target as Node;
       if (menu.rootRef.current?.contains(t)) return;
-      // Cascade flyouts portal to body (escape parent transform).
-      if (t instanceof Element && t.closest("[data-menu-flyout]")) return;
+      // Surface + cascade flyouts portal to body (escape parent transform,
+      // e.g. StickyDock overlay `transform` which would break `position:fixed`).
+      if (
+        t instanceof Element &&
+        (t.closest("[data-menu-surface]") || t.closest("[data-menu-flyout]"))
+      ) {
+        return;
+      }
       closeOrdered();
     };
     const onKey = (e: KeyboardEvent) => {

@@ -54,6 +54,10 @@ export type UiMessages = {
     videoEmbed: string;
     relatedMotos: string;
     relatedCompanies: string;
+    /** Dock outline / TOC trigger label. */
+    outlineLabel: string;
+    /** Outline root row — jumps to article start (not the article title). */
+    outlineIntroLabel: string;
   };
   brands: {
     title: string;

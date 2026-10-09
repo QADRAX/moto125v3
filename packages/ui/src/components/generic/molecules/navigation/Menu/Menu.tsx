@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { IconButton } from "../../../atoms/actions/IconButton/IconButton.js";
+import { Portal } from "../../../atoms/feedback/Portal/Portal.js";
 import { useSlots } from "../../../../../types/useSlots.js";
 import {
   MenuNestingProvider,
@@ -64,6 +65,7 @@ export function Menu({
         role: "menu",
         "aria-label": ariaLabel,
         "data-menu-axis": "y",
+        "data-menu-surface": true,
         "data-state": state.presence.state,
         style: state.anchor
           ? {
@@ -73,14 +75,20 @@ export function Menu({
               width: state.anchor.width,
               maxHeight: state.anchor.maxHeight,
               zIndex: 70,
-              // Fixed box: clip (no scrollbars). Nested flyouts portal out.
-              overflow: "hidden",
+              // Scroll long lists (outline / many options); flyouts still portal out.
+              overflowX: "hidden",
+              overflowY: "auto",
             }
           : undefined,
+        "data-menu-scroll": true,
       },
       list: {
         style: state.anchor
-          ? { maxHeight: state.anchor.maxHeight, overflow: "hidden" }
+          ? {
+              maxHeight: state.anchor.maxHeight,
+              overflowX: "hidden",
+              overflowY: "auto",
+            }
           : undefined,
       },
     },
@@ -90,33 +98,35 @@ export function Menu({
     <slot.root.Component {...slot.root.props} ref={state.rootRef}>
       <slot.trigger.Component {...slot.trigger.props} />
       {showSurface ? (
-        <MenuNestingProvider
-          closeRoot={state.close}
-          escapeHandlerRef={state.escapeHandlerRef}
-        >
-          <MenuNestingBridge closeNestedThenRef={state.closeNestedThenRef} />
-          <slot.surface.Component
-            {...slot.surface.props}
-            onClick={
-              closeOnSelect
-                ? (e: React.MouseEvent) => {
-                    const t = e.target as HTMLElement | null;
-                    if (
-                      !t?.closest?.('[role="menuitem"], [role="option"]')
-                    ) {
-                      return;
-                    }
-                    if (t.closest?.('[aria-haspopup="menu"]')) return;
-                    state.close();
-                  }
-                : undefined
-            }
+        <Portal>
+          <MenuNestingProvider
+            closeRoot={state.close}
+            escapeHandlerRef={state.escapeHandlerRef}
           >
-            <slot.list.Component {...slot.list.props}>
-              {children}
-            </slot.list.Component>
-          </slot.surface.Component>
-        </MenuNestingProvider>
+            <MenuNestingBridge closeNestedThenRef={state.closeNestedThenRef} />
+            <slot.surface.Component
+              {...slot.surface.props}
+              onClick={
+                closeOnSelect
+                  ? (e: React.MouseEvent) => {
+                      const t = e.target as HTMLElement | null;
+                      if (
+                        !t?.closest?.('[role="menuitem"], [role="option"]')
+                      ) {
+                        return;
+                      }
+                      if (t.closest?.('[aria-haspopup="menu"]')) return;
+                      state.close();
+                    }
+                  : undefined
+              }
+            >
+              <slot.list.Component {...slot.list.props}>
+                {children}
+              </slot.list.Component>
+            </slot.surface.Component>
+          </MenuNestingProvider>
+        </Portal>
       ) : null}
     </slot.root.Component>
   );

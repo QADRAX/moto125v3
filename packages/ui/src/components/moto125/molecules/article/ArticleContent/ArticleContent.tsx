@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
 import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
 import { ArticleMarkdown } from "../../../organisms/content/ArticleMarkdown/ArticleMarkdown.js";
@@ -14,21 +15,27 @@ import type { ArticleContentProps } from "./ArticleContent.type.js";
  * Article body composer: CMS blocks + optional video and related entity sections.
  * Note: imports `ArticleMarkdown` organism (layer debt until Markdown is demoted).
  */
-export function ArticleContent({
-  blocks,
-  youtubeLink,
-  youtubeTitle,
-  motos,
-  companies,
-  labels,
-  markdownComponents,
-}: ArticleContentProps) {
+export const ArticleContent = React.forwardRef<
+  HTMLDivElement,
+  ArticleContentProps
+>(function ArticleContent(
+  {
+    blocks,
+    youtubeLink,
+    youtubeTitle,
+    motos,
+    companies,
+    labels,
+    markdownComponents,
+  },
+  ref,
+) {
   if (!blocks?.length && !youtubeLink && !motos?.length && !companies?.length) {
     return null;
   }
 
   return (
-    <Stack gap="lg">
+    <Stack ref={ref} gap="lg" data-article-body="">
       {(blocks ?? []).map((block) => {
         switch (block.__component) {
           case "article-content.text-content":
@@ -85,4 +92,4 @@ export function ArticleContent({
       ) : null}
     </Stack>
   );
-}
+});

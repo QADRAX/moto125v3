@@ -22,7 +22,7 @@ import type { BrowseLayoutProps } from "./BrowseLayout.type.js";
 const EMPTY_SENTINEL_REF: React.RefObject<Element | null> = { current: null };
 
 /**
- * moto125 sealed browse layout: PageFrame + StickyDock + scope/filters/sort/view/group.
+ * moto125 sealed browse layout: PageFrame + StickyDock + outline/scope/filters/sort/view/group.
  * When {@link BrowseChromeProvider} is present (SiteLayout), docks render in the
  * site chrome layer so they can fade in/out across navigations.
  */
@@ -36,6 +36,7 @@ export function BrowseLayout({
   filters,
   group,
   scope,
+  outline,
   sort,
   view,
   summary,
@@ -67,6 +68,7 @@ export function BrowseLayout({
   const hasFilters = filters != null;
   const hasGroup = group != null;
   const hasScope = scope != null;
+  const hasOutline = outline != null;
   const hasSort = sort != null;
   const hasView = view != null;
   const trail = normalizeCatalogBreadcrumbs(breadcrumbs);
@@ -79,6 +81,7 @@ export function BrowseLayout({
     hasFilters ||
     hasGroup ||
     hasScope ||
+    hasOutline ||
     hasSort ||
     hasView ||
     brandIdentity != null ||
@@ -143,6 +146,7 @@ export function BrowseLayout({
     <ExclusiveOpenProvider
       defaultActiveId={defaultFiltersOpen ? "filters" : null}
     >
+      {hasOutline ? outline : null}
       {hasScope ? scope : null}
       {hasFilters ? (
         <FilterMenu
@@ -161,7 +165,8 @@ export function BrowseLayout({
     </ExclusiveOpenProvider>
   );
 
-  const hasActions = hasFilters || hasGroup || hasScope || hasSort || hasView;
+  const hasActions =
+    hasFilters || hasGroup || hasScope || hasOutline || hasSort || hasView;
   const hasPaginationDock = summary != null || pagination != null;
   const dockVisible = revealPast ? pastSentinel : true;
   const placement = revealPast ? ("overlay" as const) : ("sticky" as const);
@@ -169,6 +174,7 @@ export function BrowseLayout({
   const contentKey = [
     hasTrail ? trail.map((t) => `${t.label}:${t.href ?? ""}`).join(">") : "",
     title != null ? "title" : "",
+    hasOutline ? "outline" : "",
     hasScope ? "scope" : "",
     hasFilters ? "filters" : "",
     hasSort ? "sort" : "",

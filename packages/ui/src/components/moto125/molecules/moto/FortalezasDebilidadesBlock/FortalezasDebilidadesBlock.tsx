@@ -11,6 +11,7 @@ import { TableRow } from "../../../../generic/atoms/data/TableRow/TableRow.js";
 import { TableCell } from "../../../../generic/atoms/data/TableCell/TableCell.js";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { ProsConsTableRow } from "../../../atoms/specs/ProsConsTableRow/ProsConsTableRow.js";
+import { ARTICLE_SECTION_IDS } from "../../../../../moto125/articleSections.constants.js";
 import type { FortalezasDebilidadesBlockProps } from "./FortalezasDebilidadesBlock.type.js";
 
 /** Pros and cons table for review articles. */
@@ -27,7 +28,13 @@ export function FortalezasDebilidadesBlock({
   if (maxRows === 0) return null;
 
   return (
-    <Section title={sectionTitle} mt="lg">
+    <Section
+      id={ARTICLE_SECTION_IDS.prosCons}
+      data-article-section={sectionTitle}
+      scrollMargin
+      title={sectionTitle}
+      mt="lg"
+    >
       <Box mx="auto" maxWidth="md" overflow="xAuto">
         <Table>
           <TableHead>

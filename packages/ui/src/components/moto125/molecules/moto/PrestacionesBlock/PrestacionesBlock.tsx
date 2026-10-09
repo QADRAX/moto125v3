@@ -9,6 +9,7 @@ import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
 import { Section } from "../../../../generic/molecules/content/Section/Section.js";
 import { SpecKeyValueRow } from "../../../atoms/specs/SpecKeyValueRow/SpecKeyValueRow.js";
 import { PrestacionesMetricCard } from "../../../atoms/specs/PrestacionesMetricCard/PrestacionesMetricCard.js";
+import { ARTICLE_SECTION_IDS } from "../../../../../moto125/articleSections.constants.js";
 import type { PrestacionesBlockProps } from "./PrestacionesBlock.type.js";
 
 /** Bench-test metrics from moto125 telemetry, shown as cards (mobile) or table (desktop). */
@@ -23,7 +24,13 @@ export function PrestacionesBlock({ prestaciones }: PrestacionesBlockProps) {
     (m.prestaciones.labels as Record<string, string>)[k] ?? k;
 
   return (
-    <Section title={m.prestaciones.title} mt="lg">
+    <Section
+      id={ARTICLE_SECTION_IDS.prestaciones}
+      data-article-section={m.prestaciones.title}
+      scrollMargin
+      title={m.prestaciones.title}
+      mt="lg"
+    >
       <Text variant="caption" my="sm" italic tone="muted">
         Los datos de esta prueba han sido medidos en{" "}
         <Text

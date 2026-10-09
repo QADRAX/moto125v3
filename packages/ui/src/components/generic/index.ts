@@ -276,6 +276,7 @@ export {
   Grid3Icon,
   Grid4Icon,
   ListIcon,
+  OutlineIcon,
   GroupIcon,
   GroupFlatIcon,
   GroupTypeIcon,

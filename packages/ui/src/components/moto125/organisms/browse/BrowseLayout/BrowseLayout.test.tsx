@@ -92,6 +92,19 @@ describe("BrowseLayout", () => {
     expect(onView).toHaveBeenCalledWith("list");
   });
 
+  it("renders outline dock action", () => {
+    renderWithUi(
+      <BrowseLayout
+        title="Artículo"
+        outline={<button type="button">Índice</button>}
+      >
+        <p>body</p>
+      </BrowseLayout>,
+    );
+
+    expect(screen.getByRole("button", { name: "Índice" })).toBeTruthy();
+  });
+
   it("opens filter menu from chrome", async () => {
     const user = userEvent.setup();
     renderWithUi(
