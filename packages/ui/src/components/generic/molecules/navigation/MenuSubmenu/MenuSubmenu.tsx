@@ -34,7 +34,8 @@ export function MenuSubmenu({
     state.options.length === 0 ? state.empty : state.searchEmpty;
   const Chevron = state.cascade && opensLeft ? ChevronLeftIcon : ChevronRightIcon;
   const showPanel =
-    state.presence.mounted && (!state.cascade || state.anchor != null);
+    state.presence.mounted &&
+    (state.cascade ? state.anchor != null : state.surfaceHost != null);
 
   const slot = useSlots(menuSubmenuStyles, {
     slots,
@@ -63,8 +64,9 @@ export function MenuSubmenu({
         "data-menu-axis": state.cascade ? ("x" as const) : ("y" as const),
         "data-state": state.presence.state,
         "data-flyout": state.cascade ? state.flyoutPlacement : undefined,
-        // Marks portaled cascade panels for outside-click + DOM queries.
+        // Cascade: body portal; drill-in: surface portal (see below).
         "data-menu-flyout": state.cascade ? "" : undefined,
+        "data-menu-drill": state.cascade ? undefined : "",
         "data-menu-scroll": true,
         style:
           state.cascade && state.anchor
@@ -78,7 +80,17 @@ export function MenuSubmenu({
                 display: "flex",
                 flexDirection: "column",
               }
-            : { zIndex: 80 },
+            : {
+                // Drill-in (<sm): fill the portaled-into menu sheet.
+                zIndex: 80,
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                maxHeight: "none",
+                overflow: "hidden",
+                display: "flex",
+                flexDirection: "column",
+              },
       },
       back: {
         "aria-label": state.backLabel,
@@ -132,7 +144,10 @@ export function MenuSubmenu({
         ) : null}
       </slot.trigger.Component>
       {showPanel ? (
-        <Portal disabled={!state.cascade}>
+        <Portal
+          // Cascade → body; drill-in → parent [data-menu-surface] (full sheet).
+          container={state.cascade ? undefined : state.surfaceHost}
+        >
           <slot.panel.Component {...slot.panel.props}>
             {!state.cascade ? (
               <slot.back.Component {...slot.back.props}>

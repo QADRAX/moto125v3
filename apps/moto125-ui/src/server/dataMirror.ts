@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import type {
   ContentCache,
   ContentCacheInitOptions,
@@ -103,7 +104,7 @@ export async function getDataMirror(): Promise<ContentCache> {
   return ensureMirror();
 }
 
-export async function getMirrorState() {
+async function readMirrorState() {
   const startedAt = performance.now();
   const cold = !globalRef.initialized;
   const mirror = await getDataMirror();
@@ -114,6 +115,9 @@ export async function getMirrorState() {
   }
   return state;
 }
+
+/** Per-request dedupe across layout / metadata / page / JSON-LD. */
+export const getMirrorState = cache(readMirrorState);
 
 export async function refreshMirror() {
   const mirror = await getDataMirror();

@@ -9,7 +9,8 @@ export type ArticleContentLabels = {
 };
 
 /**
- * Props for {@link ArticleContent}: article body (CMS blocks, video, related entities).
+ * Props for {@link ArticleContent}: article body (CMS blocks, optional related).
+ * Video / related entities can be suppressed when hosted in the watch dock.
  */
 export type ArticleContentOwnProps = {
   blocks?: ArticleContentBlock[] | null;
@@ -20,6 +21,10 @@ export type ArticleContentOwnProps = {
   labels: ArticleContentLabels;
   /** Forwarded to each {@link ArticleMarkdown} block. */
   markdownComponents?: Partial<Components>;
+  /** When false, omit in-body YouTube section (default true). */
+  showVideo?: boolean;
+  /** When false, omit related motos/companies sections (default true). */
+  showRelated?: boolean;
 };
 
 export type ArticleContentProps = ArticleContentOwnProps;

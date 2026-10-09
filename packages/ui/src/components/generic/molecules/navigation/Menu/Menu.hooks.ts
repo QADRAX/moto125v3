@@ -1,7 +1,10 @@
 import * as React from "react";
 import { useDismissableMenu } from "../../../../../hooks/useDismissableMenu.js";
 import { useExclusiveOpen } from "../../../../../hooks/useExclusiveOpen.js";
-import { useMenuSurfaceAnchor } from "../../../../../hooks/useMenuSurfaceAnchor.js";
+import {
+  useMenuSurfaceAnchor,
+  type MenuSurfaceAnchorSide,
+} from "../../../../../hooks/useMenuSurfaceAnchor.js";
 import { usePresence } from "../../../../../hooks/usePresence.js";
 import type { MenuOwnProps } from "./Menu.type.js";
 
@@ -10,10 +13,11 @@ export function useMenuState({
   defaultOpen,
   onOpenChange,
   exclusiveId,
+  anchorSide = "down",
 }: Pick<
   MenuOwnProps,
-  "open" | "defaultOpen" | "onOpenChange" | "exclusiveId"
->) {
+  "open" | "defaultOpen" | "onOpenChange" | "exclusiveId" | "anchorSide"
+> & { anchorSide?: MenuSurfaceAnchorSide }) {
   const exclusive = useExclusiveOpen(exclusiveId);
   const escapeHandlerRef = React.useRef<((e: KeyboardEvent) => boolean) | null>(
     null,
@@ -72,7 +76,14 @@ export function useMenuState({
       if (escapeHandlerRef.current?.(e)) return;
       closeOrdered();
     };
-    const onResize = () => closeOrdered();
+    // Height-only resizes (mobile keyboard / URL bar) must not dismiss.
+    let lastWidth = document.documentElement.clientWidth;
+    const onResize = () => {
+      const next = document.documentElement.clientWidth;
+      if (next === lastWidth) return;
+      lastWidth = next;
+      closeOrdered();
+    };
     document.addEventListener("mousedown", onDoc);
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
@@ -83,7 +94,7 @@ export function useMenuState({
     };
   }, [menu.open, menu.rootRef, closeOrdered]);
 
-  const liveAnchor = useMenuSurfaceAnchor(menu.open, menu.rootRef);
+  const liveAnchor = useMenuSurfaceAnchor(menu.open, menu.rootRef, anchorSide);
   const frozenAnchorRef = React.useRef(liveAnchor);
   if (liveAnchor) frozenAnchorRef.current = liveAnchor;
 

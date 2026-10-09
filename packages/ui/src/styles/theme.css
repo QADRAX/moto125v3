@@ -253,6 +253,187 @@
   .hover-primary {
     @apply hover:text-[var(--color-primary)] transition-colors;
   }
+
+  /**
+   * Article watch-dock marks (brand logos + YouTube) — fixed responsive box
+   * over the bottom fade; zoom on hover / press / open / active.
+   * Never put overflow-x:auto on the marks row: it creates a scrollport that
+   * also clips vertical overflow (cut-off tops + spurious horizontal scroll).
+   */
+  [data-action-dock] {
+    --article-dock-mark-w: 4rem; /* 64px */
+    --article-dock-mark-h: 2.5rem; /* 40px */
+    --article-dock-mark-scale-hover: 1.08;
+    --article-dock-mark-scale-active: 1.12;
+  }
+
+  @media (min-width: 640px) {
+    [data-action-dock] {
+      --article-dock-mark-w: 4.75rem; /* 76px */
+      --article-dock-mark-h: 2.875rem; /* 46px */
+    }
+  }
+
+  @media (min-width: 1024px) {
+    [data-action-dock] {
+      --article-dock-mark-w: 5.5rem; /* 88px */
+      --article-dock-mark-h: 3.25rem; /* 52px */
+    }
+  }
+
+  /* Multi-brand: denser marks + room between them for hover scale. */
+  [data-action-dock][data-article-dock-brands="multi"] {
+    --article-dock-mark-w: 3rem; /* 48px */
+    --article-dock-mark-h: 1.875rem; /* 30px */
+    --article-dock-mark-scale-hover: 1.06;
+    --article-dock-mark-scale-active: 1.1;
+  }
+
+  @media (min-width: 640px) {
+    [data-action-dock][data-article-dock-brands="multi"] {
+      --article-dock-mark-w: 3.5rem;
+      --article-dock-mark-h: 2.125rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    [data-action-dock][data-article-dock-brands="multi"] {
+      --article-dock-mark-w: 4rem;
+      --article-dock-mark-h: 2.5rem;
+    }
+  }
+
+  [data-article-dock-mark] {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: var(--article-dock-mark-w);
+    height: var(--article-dock-mark-h);
+    /* Peek into fade without relying on overflow of a scrollport. */
+    margin-top: calc(var(--article-dock-mark-h) * -0.28);
+    transform-origin: center bottom;
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* YouTube control — compact icon, not logo-sized. */
+  [data-article-dock-mark="icon"] {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: -0.25rem;
+  }
+
+  @media (min-width: 640px) {
+    [data-article-dock-mark="icon"] {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+  }
+
+  [data-article-dock-mark] img,
+  [data-article-dock-mark] svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  [data-article-dock-mark-fallback] {
+    width: auto;
+    height: auto;
+    margin-top: 0;
+    max-width: var(--article-dock-mark-w);
+  }
+
+  button:hover [data-article-dock-mark],
+  button:focus-visible [data-article-dock-mark],
+  button[aria-expanded="true"] [data-article-dock-mark],
+  button[aria-pressed="true"] [data-article-dock-mark] {
+    transform: scale(var(--article-dock-mark-scale-hover));
+  }
+
+  button:active [data-article-dock-mark] {
+    transform: scale(var(--article-dock-mark-scale-active));
+  }
+
+  [data-action-dock-brands] {
+    gap: 0.75rem;
+  }
+
+  [data-action-dock][data-article-dock-brands="multi"] [data-action-dock-brands] {
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    [data-action-dock][data-article-dock-brands="multi"] [data-action-dock-brands] {
+      gap: 1.25rem;
+    }
+  }
+
+  /* YouTube PiP chrome — light icons over the video. */
+  [data-floating-media-chrome] button,
+  [data-floating-media-resize] {
+    color: #fff;
+  }
+
+  /**
+   * Menu sheet (<sm): full-bleed overlay; larger type + hit targets for touch.
+   * Drill-in covers portal into the surface so they fill the sheet.
+   */
+  [data-menu-surface][data-menu-layout="sheet"] {
+    display: flex;
+    flex-direction: column;
+    min-width: 0 !important;
+    max-width: none;
+    font-size: 1.0625rem; /* 17px base — bumps em-based labels */
+    padding-block: 0.35rem;
+  }
+
+  [data-menu-surface][data-menu-layout="sheet"] [role="menuitem"],
+  [data-menu-surface][data-menu-layout="sheet"] [role="option"] {
+    min-height: 2.875rem;
+    padding-block: 0.7rem;
+    padding-inline: 1rem;
+    gap: 0.5rem;
+    font-size: 1em;
+    line-height: 1.25;
+  }
+
+  /* Compact / label utilities inside the sheet → readable body size */
+  [data-menu-surface][data-menu-layout="sheet"] .text-sm {
+    font-size: 1em;
+    line-height: 1.3;
+  }
+
+  [data-menu-surface][data-menu-layout="sheet"] .text-xs {
+    font-size: 0.875em;
+    line-height: 1.3;
+  }
+
+  [data-menu-surface][data-menu-layout="sheet"] .text-\[10px\] {
+    font-size: 0.75em;
+  }
+
+  /* Section / placeholder rows */
+  [data-menu-surface][data-menu-layout="sheet"] [role="presentation"],
+  [data-menu-surface][data-menu-layout="sheet"] li {
+    font-size: 0.9375em;
+  }
+
+  /* Search field in drill-in facets */
+  [data-menu-surface][data-menu-layout="sheet"] input[type="search"] {
+    font-size: 1em;
+    min-height: 2.75rem;
+    padding-block: 0.65rem;
+  }
+
+  [data-menu-surface] [data-menu-drill] {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    min-width: 0 !important;
+    z-index: 80;
+  }
 }
 
 @layer components {

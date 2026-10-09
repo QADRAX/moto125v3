@@ -1,7 +1,18 @@
 import type { Article } from "@moto125/domain-types";
 
+function articleTime(a: Article): number {
+  const d =
+    a.publicationDate ?? a.publishedAt ?? a.createdAt ?? a.updatedAt ?? "";
+  return d ? Date.parse(d) || 0 : 0;
+}
+
+function byTimeDesc(a: Article, b: Article): number {
+  return articleTime(b) - articleTime(a);
+}
+
 /**
  * Picks related articles using shared tags and recency — parity with moto125-ui.
+ * Single pass over the pool; sorts only the candidate subsets needed.
  */
 export function selectRelatedArticles(
   all: Article[],
@@ -16,44 +27,49 @@ export function selectRelatedArticles(
       .filter(Boolean),
   );
 
-  const pool = all.filter((a) => a.id !== currentId && a.visible !== false);
+  const tagged: Article[] = [];
+  const others: Article[] = [];
 
-  const getDate = (a: Article): number => {
-    const d =
-      a.publicationDate ?? a.publishedAt ?? a.createdAt ?? a.updatedAt ?? "";
-    return d ? new Date(d).getTime() : 0;
-  };
+  for (const a of all) {
+    if (a.id === currentId || a.visible === false) continue;
+    if (currentTags.size) {
+      const tags = a.tags ?? [];
+      let shared = false;
+      for (const t of tags) {
+        const v = (t.Value ?? "").trim().toLowerCase();
+        if (v && currentTags.has(v)) {
+          shared = true;
+          break;
+        }
+      }
+      if (shared) tagged.push(a);
+      else others.push(a);
+    } else {
+      others.push(a);
+    }
+  }
 
-  const withSharedTags = pool.filter((a) => {
-    if (!currentTags.size) return false;
-    const tags = (a.tags ?? [])
-      .map((t) => (t.Value ?? "").trim().toLowerCase())
-      .filter(Boolean);
-    return tags.some((t) => currentTags.has(t));
-  });
-
-  withSharedTags.sort((a, b) => getDate(b) - getDate(a));
+  tagged.sort(byTimeDesc);
 
   const picked: Article[] = [];
   const used = new Set<number>();
+  const limit = Math.max(0, maxItems);
 
-  for (const a of withSharedTags) {
-    if (picked.length >= maxItems) break;
+  for (const a of tagged) {
+    if (picked.length >= limit) break;
     picked.push(a);
     used.add(a.id);
   }
 
   if (picked.length < Math.max(0, minItems)) {
-    const remaining = pool
-      .filter((a) => !used.has(a.id))
-      .sort((a, b) => getDate(b) - getDate(a));
-
-    for (const a of remaining) {
-      if (picked.length >= maxItems) break;
+    others.sort(byTimeDesc);
+    for (const a of others) {
+      if (picked.length >= limit) break;
+      if (used.has(a.id)) continue;
       picked.push(a);
       used.add(a.id);
     }
   }
 
-  return picked.slice(0, maxItems);
+  return picked;
 }

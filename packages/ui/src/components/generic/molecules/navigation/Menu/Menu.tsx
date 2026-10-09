@@ -14,7 +14,7 @@ import type { MenuProps } from "./Menu.type.js";
 
 /**
  * Anchored menu list (MUI-like Menu).
- * Surfaces are fixed under the trigger, flush-right, growing left + down.
+ * Surfaces are fixed flush-right; grow left + down (default) or left + up.
  */
 export function Menu({
   open,
@@ -22,6 +22,7 @@ export function Menu({
   onOpenChange,
   exclusiveId,
   size = "md",
+  anchorSide = "down",
   closeOnSelect = true,
   triggerVariant = "iconButton",
   triggerActive = false,
@@ -37,6 +38,7 @@ export function Menu({
     defaultOpen,
     onOpenChange,
     exclusiveId,
+    anchorSide,
   });
   const showSurface = state.presence.mounted && state.anchor != null;
   const slot = useSlots(menuStyles, {
@@ -61,23 +63,32 @@ export function Menu({
       },
       surface: {
         placement: "anchored" as const,
-        size,
+        // Sheet (<sm): drop min-width sizes so full-bleed width wins.
+        size: state.anchor?.layout === "sheet" ? ("full" as const) : size,
         role: "menu",
         "aria-label": ariaLabel,
         "data-menu-axis": "y",
         "data-menu-surface": true,
+        "data-menu-side": state.anchor?.side ?? anchorSide,
+        "data-menu-layout": state.anchor?.layout ?? "flush",
         "data-state": state.presence.state,
         style: state.anchor
           ? {
               top: state.anchor.top,
+              bottom: state.anchor.bottom,
               right: state.anchor.right,
-              left: "auto",
+              left:
+                state.anchor.layout === "sheet"
+                  ? state.anchor.left
+                  : "auto",
               width: state.anchor.width,
               maxHeight: state.anchor.maxHeight,
               zIndex: 70,
-              // Scroll long lists (outline / many options); flyouts still portal out.
               overflowX: "hidden",
-              overflowY: "auto",
+              // Sheet keeps overflow hidden so drill-in covers (portaled into
+              // the surface) paint edge-to-edge; the list is the scrollport.
+              overflowY:
+                state.anchor.layout === "sheet" ? "hidden" : "auto",
             }
           : undefined,
         "data-menu-scroll": true,
@@ -88,6 +99,7 @@ export function Menu({
               maxHeight: state.anchor.maxHeight,
               overflowX: "hidden",
               overflowY: "auto",
+              minHeight: 0,
             }
           : undefined,
       },

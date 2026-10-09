@@ -14,6 +14,14 @@ export type BrowseChromePayload = {
   search?: React.ReactNode;
   summary?: React.ReactNode;
   pagination?: React.ReactNode;
+  /**
+   * Full bottom ActionDock element (detail pages). When set, BrowseChromeBottom
+   * renders it instead of PaginationDock.
+   */
+  bottom?: React.ReactElement<{
+    visible?: boolean;
+    contentVisible?: boolean;
+  }> | null;
 };
 
 export type BrowseChromeContextValue = {

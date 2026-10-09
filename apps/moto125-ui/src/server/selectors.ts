@@ -38,13 +38,31 @@ export function pickLatestArticles(
     .slice(0, limit);
 }
 
+const articleSlugIndex = new WeakMap<
+  readonly Article[],
+  Map<string, Article>
+>();
+
+function articlesBySlug(
+  articles: readonly Article[],
+): Map<string, Article> {
+  let index = articleSlugIndex.get(articles);
+  if (!index) {
+    index = new Map();
+    for (const a of articles) {
+      if (a.visible === false) continue;
+      if (!index.has(a.slug)) index.set(a.slug, a);
+    }
+    articleSlugIndex.set(articles, index);
+  }
+  return index;
+}
+
 export function pickArticleBySlug(
   state: ContentCacheRootState,
-  slug: string
+  slug: string,
 ): Article | null {
-  if (!state?.data?.articles?.length) return null;
-  return (
-    state.data.articles.find((a) => a.slug === slug && a.visible !== false) ??
-    null
-  );
+  const articles = state?.data?.articles;
+  if (!articles?.length) return null;
+  return articlesBySlug(articles).get(slug) ?? null;
 }

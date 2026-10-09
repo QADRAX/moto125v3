@@ -50,6 +50,16 @@ export const esMessages: UiMessages = {
     outlineLabel: "Índice",
     /** Outline root row — jumps to article start (not the article title). */
     outlineIntroLabel: "Introducción",
+    watchBrandKind: "Marca",
+    watchMotoKind: "Moto",
+    watchToggleVideo: "Vídeo",
+    watchCloseVideo: "Cerrar",
+    watchDragVideo: "Mover",
+    watchResizeVideo: "Tamaño",
+    watchBrandFicha: "Ficha de la marca",
+    watchBrandArticles: "Artículos de la marca",
+    watchMotoFicha: "Ficha de la moto",
+    watchMotoArticles: "Artículos de la moto",
   },
   brands: {
     title: "Marcas",

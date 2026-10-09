@@ -174,7 +174,22 @@ export function useMenuSubmenuState({
   const countLabel =
     count > 0 ? formatMessage(selectedCountTpl, { count }) : undefined;
 
-  const ready = open && (cascade ? anchor != null : true);
+  /** Parent Menu surface — drill-in covers portal here (full sheet, not the row). */
+  const [surfaceHost, setSurfaceHost] = React.useState<HTMLElement | null>(
+    null,
+  );
+  React.useLayoutEffect(() => {
+    if (!open || cascade) {
+      setSurfaceHost(null);
+      return;
+    }
+    setSurfaceHost(
+      rootRef.current?.closest<HTMLElement>("[data-menu-surface]") ?? null,
+    );
+  }, [open, cascade]);
+
+  const ready =
+    open && (cascade ? anchor != null : surfaceHost != null);
   const presence = usePresence(ready, MENU_MOTION_MS);
   const frozenAnchorRef = React.useRef(anchor);
   if (anchor) frozenAnchorRef.current = anchor;
@@ -188,6 +203,7 @@ export function useMenuSubmenuState({
     cascade,
     flyoutPlacement: resolvedFlyout,
     anchor: displayAnchor,
+    surfaceHost,
     presence,
     rootRef,
     searchable,

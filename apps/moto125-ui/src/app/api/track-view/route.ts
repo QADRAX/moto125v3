@@ -8,7 +8,8 @@ import {
 
 const MAX_SLUGS_PER_DAY = 64;
 const MAX_SLUG_LENGTH = 128;
-const SLUG_REGEX = /^[a-z0-9-]+$/;
+/** Allow underscore — legacy / imported slugs use it (e.g. `articlemadrid_…`). */
+const SLUG_REGEX = /^[a-z0-9_-]+$/;
 
 export async function POST(req: NextRequest) {
   // 1) Require JSON to mitigate CSRF via simple forms

@@ -1,14 +1,16 @@
-import type { Article, ArticleContentBlock, TextContentBlock } from "@moto125/api-client";
-
-import { unified } from "unified";
-import remarkParse from "remark-parse";
-import { visit, EXIT } from "unist-util-visit";
-import { toString } from "mdast-util-to-string";
+import type {
+  Article,
+  ArticleContentBlock,
+  TextContentBlock,
+} from "@moto125/api-client";
 
 type Options = { maxLength?: number };
 
 function isTextBlock(b: ArticleContentBlock): b is TextContentBlock {
-  return b?.__component === "article-content.text-content" && typeof (b as any).Text === "string";
+  return (
+    b?.__component === "article-content.text-content" &&
+    typeof (b as TextContentBlock).Text === "string"
+  );
 }
 
 function truncateAtWord(input: string, max = 170): string {
@@ -19,56 +21,47 @@ function truncateAtWord(input: string, max = 170): string {
   return (lastSpace > 60 ? cut.slice(0, lastSpace) : cut).trimEnd() + "…";
 }
 
-export function extractArticleDescriptionFromMarkdown(md: string, opts?: Options): string | null {
+/**
+ * Fast description for metadata / JSON-LD — no remark/unified parse.
+ * Prefer first <em>…</em>, else first non-heading paragraph-ish chunk.
+ */
+export function extractArticleDescriptionFromMarkdown(
+  md: string,
+  opts?: Options,
+): string | null {
   if (!md || !md.trim()) return null;
+  const max = opts?.maxLength ?? 170;
 
-  try {
-    const tree = unified().use(remarkParse as any).parse(md);
-    let result: string | null = null;
+  const em =
+    md.match(/<em[^>]*>([\s\S]*?)<\/em>/i)?.[1]?.replace(/<[^>]+>/g, "").trim() ||
+    md.match(/\*([^*\n]{12,}?)\*/)?.[1]?.trim() ||
+    md.match(/_([^_\n]{12,}?)_/)?.[1]?.trim();
+  if (em) return truncateAtWord(em, max);
 
-    visit(tree as any, "paragraph", (node: any) => {
-      if (result) return EXIT;
+  const firstPara = md
+    .split(/\n{2,}/)
+    .map((chunk) =>
+      chunk
+        .replace(/^#{1,6}\s+/gm, "")
+        .replace(/!\[[^\]]*]\([^)]*\)/g, "")
+        .replace(/\[[^\]]*]\([^)]*\)/g, "$1")
+        .replace(/[*_`>#-]/g, "")
+        .replace(/<[^>]+>/g, "")
+        .trim(),
+    )
+    .find((s) => s.length > 20);
 
-      const first = node?.children?.[0];
-      if (first?.type === "emphasis" && first?.children?.length) {
-        const text = toString(first);
-        result = text?.trim() || null;
-      } else {
-        const text = toString(node);
-        result = text?.trim() || null;
-      }
-
-      if (result) return EXIT;
-    });
-
-    if (!result) {
-      visit(tree as any, "html", (node: any) => {
-        if (result) return EXIT;
-        const html: string = node?.value ?? "";
-        const m = html.match(/<em[^>]*>([\s\S]*?)<\/em>/i);
-        if (m?.[1]) {
-          const stripped = m[1].replace(/<[^>]+>/g, "").trim();
-          if (stripped) result = stripped;
-        }
-      });
-    }
-
-    if (!result) return null;
-    return truncateAtWord(result, opts?.maxLength ?? 170);
-  } catch {
-    const em = md.match(/<em[^>]*>([\s\S]*?)<\/em>/i)?.[1]?.replace(/<[^>]+>/g, "").trim();
-    if (em) return truncateAtWord(em, opts?.maxLength ?? 170);
-
-    const firstPara = md
-      .split(/\n{2,}/)
-      .map(s => s.replace(/[*_`>#-]/g, "").trim())
-      .find(Boolean);
-    return firstPara ? truncateAtWord(firstPara, opts?.maxLength ?? 170) : null;
-  }
+  return firstPara ? truncateAtWord(firstPara, max) : null;
 }
 
-export function computeArticleDescription(article: Article, opts?: Options): string | undefined {
-  const mdBlocks = (article.content ?? []).filter(isTextBlock).map(b => b.Text!.trim()).filter(Boolean);
+export function computeArticleDescription(
+  article: Article,
+  opts?: Options,
+): string | undefined {
+  const mdBlocks = (article.content ?? [])
+    .filter(isTextBlock)
+    .map((b) => b.Text!.trim())
+    .filter(Boolean);
   for (const md of mdBlocks) {
     const desc = extractArticleDescriptionFromMarkdown(md, opts);
     if (desc) return desc;

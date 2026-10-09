@@ -97,18 +97,29 @@ export function BrowseChromeTop() {
 }
 
 /**
- * Sticky bottom pagination dock — last child of `<Main>` (before site footer).
- * Same shell + content motion as the top dock.
+ * Sticky bottom dock — last child of `<Main>` (before site footer).
+ * ActionDock (`bottom`) wins over PaginationDock when both are registered.
  */
 export function BrowseChromeBottom() {
   const { display, shellOpen, contentOpen, shellMounted } =
     useChromeOutletState();
 
-  const hasBottom =
+  const hasActionDock = display?.bottom != null;
+  const hasPagination =
     display != null &&
+    !hasActionDock &&
     (display.summary != null || display.pagination != null);
 
-  if (!shellMounted || !hasBottom || display == null) return null;
+  if (!shellMounted || display == null) return null;
+
+  if (hasActionDock && display.bottom != null) {
+    return React.cloneElement(display.bottom, {
+      visible: shellOpen,
+      contentVisible: contentOpen,
+    });
+  }
+
+  if (!hasPagination) return null;
 
   return (
     <PaginationDock

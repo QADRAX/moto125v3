@@ -1,7 +1,13 @@
 export { selectRelatedArticles } from "./utils/selectRelatedArticles.js";
 export {
+  slimArticleForCard,
+  slimArticlesForCards,
+} from "./utils/slimArticleCard.js";
+export {
   selectArticlesForCompany,
   selectArticlesForMoto,
+  selectArticlesForMotoClass,
+  selectArticlesForMotoType,
 } from "./utils/selectEntityArticles.js";
 export type { SelectEntityArticlesOpts } from "./utils/selectEntityArticles.js";
 

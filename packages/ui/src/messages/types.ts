@@ -58,6 +58,16 @@ export type UiMessages = {
     outlineLabel: string;
     /** Outline root row — jumps to article start (not the article title). */
     outlineIntroLabel: string;
+    watchBrandKind: string;
+    watchMotoKind: string;
+    watchToggleVideo: string;
+    watchCloseVideo: string;
+    watchDragVideo: string;
+    watchResizeVideo: string;
+    watchBrandFicha: string;
+    watchBrandArticles: string;
+    watchMotoFicha: string;
+    watchMotoArticles: string;
   };
   brands: {
     title: string;

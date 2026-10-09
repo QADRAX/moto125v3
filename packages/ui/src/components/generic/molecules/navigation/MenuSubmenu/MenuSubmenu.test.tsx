@@ -37,6 +37,40 @@ describe("MenuSubmenu", () => {
     expect(screen.getByRole("menu", { name: /filters/i })).toBeTruthy();
   });
 
+  it("portals drill-in cover into the parent sheet on narrow viewports", async () => {
+    Object.defineProperty(document.documentElement, "clientWidth", {
+      configurable: true,
+      value: 390,
+    });
+    Object.defineProperty(document.documentElement, "clientHeight", {
+      configurable: true,
+      value: 800,
+    });
+    const user = userEvent.setup();
+    renderWithUi(
+      <Menu aria-label="Filters" triggerLabel="Filters" closeOnSelect={false}>
+        <MenuSubmenu
+          label="Brand"
+          options={[{ value: "h", label: "Honda" }]}
+          value={[]}
+          onChange={() => {}}
+        />
+      </Menu>,
+    );
+
+    await user.click(screen.getByRole("button", { name: /filters/i }));
+    const parent = screen.getByRole("menu", { name: /filters/i });
+    expect(parent.getAttribute("data-menu-layout")).toBe("sheet");
+    await user.click(screen.getByRole("menuitem", { name: /brand/i }));
+    const drill = await waitFor(() => {
+      const el = document.querySelector("[data-menu-drill]");
+      expect(el).toBeTruthy();
+      return el as HTMLElement;
+    });
+    expect(parent.contains(drill)).toBe(true);
+    expect(screen.getByRole("option", { name: /honda/i })).toBeTruthy();
+  });
+
   it("portals cascade flyout outside the parent menu surface", async () => {
     Object.defineProperty(document.documentElement, "clientWidth", {
       configurable: true,

@@ -9,6 +9,7 @@ import { ArticleContent } from "../../../molecules/article/ArticleContent/Articl
 import { ArticleFooter } from "../../../molecules/article/ArticleFooter/ArticleFooter.js";
 import { RelatedArticlesCarousel } from "../../../molecules/article/RelatedArticlesCarousel/RelatedArticlesCarousel.js";
 import { ArticleOutlineMenu } from "../../../molecules/article/ArticleOutlineMenu/ArticleOutlineMenu.js";
+import { ArticleWatchDock } from "../../../molecules/article/ArticleWatchDock/ArticleWatchDock.js";
 import {
   ARTICLE_OUTLINE_MIN_ITEMS,
   ARTICLE_SECTION_IDS,
@@ -21,10 +22,12 @@ import type { ArticleViewProps } from "./ArticleView.type.js";
 /**
  * Article detail page: browse trail + hero, content blocks, tag footer, related carousel.
  * Sticky dock reveals after the hero leaves the viewport so the cover sits flush under the site header.
+ * Watch dock (video + brand/moto) lives in the bottom ActionDock.
  */
 export function ArticleView({
   article,
   relatedArticles = [],
+  watchDock = null,
   markdownComponents,
   breadcrumbs,
 }: ArticleViewProps) {
@@ -68,6 +71,19 @@ export function ArticleView({
           />
         ) : null
       }
+      bottom={
+        watchDock != null ? (
+          <ArticleWatchDock
+            data={watchDock}
+            labels={{
+              toggleVideo: m.article.watchToggleVideo,
+              closeVideo: m.article.watchCloseVideo,
+              dragVideo: m.article.watchDragVideo,
+              resizeVideo: m.article.watchResizeVideo,
+            }}
+          />
+        ) : null
+      }
     >
       <Box>
         <Box
@@ -93,6 +109,8 @@ export function ArticleView({
             motos={article.relatedMotos}
             companies={article.relatedCompanies}
             markdownComponents={markdownComponents}
+            showVideo={false}
+            showRelated={false}
             labels={{
               videoTitle: m.article.videoTitle,
               videoEmbed: m.article.videoEmbed,

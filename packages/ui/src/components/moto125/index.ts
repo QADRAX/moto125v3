@@ -183,6 +183,27 @@ export { useArticleOutline } from "./molecules/article/ArticleOutlineMenu/Articl
 export { ArticleOutlineDockLabel } from "./molecules/article/ArticleOutlineDockLabel/ArticleOutlineDockLabel.js";
 export type { ArticleOutlineDockLabelProps } from "./molecules/article/ArticleOutlineDockLabel/ArticleOutlineDockLabel.type.js";
 
+export { ArticleWatchDock } from "./molecules/article/ArticleWatchDock/ArticleWatchDock.js";
+export type {
+  ArticleWatchDockProps,
+  ArticleWatchDockData,
+  ArticleWatchDockBrand,
+  ArticleWatchDockEntities,
+  ArticleWatchDockEntity,
+  ArticleWatchDockLabels,
+  ArticleWatchDockMenuGroup,
+  ArticleWatchDockMenuItem,
+} from "./molecules/article/ArticleWatchDock/ArticleWatchDock.type.js";
+export { buildArticleWatchDockData } from "./molecules/article/ArticleWatchDock/ArticleWatchDock.utils.js";
+export type { BuildArticleWatchDockDataInput } from "./molecules/article/ArticleWatchDock/ArticleWatchDock.utils.js";
+export { ArticleDockEntityChip } from "./molecules/article/ArticleDockEntityChip/ArticleDockEntityChip.js";
+export type { ArticleDockEntityChipProps } from "./molecules/article/ArticleDockEntityChip/ArticleDockEntityChip.type.js";
+export {
+  ArticleDockMark,
+  ARTICLE_DOCK_MARK_TRIGGER_STYLE,
+} from "./molecules/article/ArticleDockMark/ArticleDockMark.js";
+export type { ArticleDockMarkProps } from "./molecules/article/ArticleDockMark/ArticleDockMark.js";
+
 export { ArticleFooter } from "./molecules/article/ArticleFooter/ArticleFooter.js";
 export type { ArticleFooterProps } from "./molecules/article/ArticleFooter/ArticleFooter.type.js";
 

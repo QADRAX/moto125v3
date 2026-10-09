@@ -277,6 +277,9 @@ export {
   Grid4Icon,
   ListIcon,
   OutlineIcon,
+  GripIcon,
+  ExpandIcon,
+  CollapseIcon,
   GroupIcon,
   GroupFlatIcon,
   GroupTypeIcon,
@@ -421,6 +424,17 @@ export type {
 
 export { PaginationDock } from "./molecules/navigation/PaginationDock/PaginationDock.js";
 export type { PaginationDockProps } from "./molecules/navigation/PaginationDock/PaginationDock.type.js";
+
+export { ActionDock } from "./molecules/layout/ActionDock/ActionDock.js";
+export type { ActionDockProps } from "./molecules/layout/ActionDock/ActionDock.type.js";
+
+export { FloatingMediaPlayer } from "./molecules/media/FloatingMediaPlayer/FloatingMediaPlayer.js";
+export type {
+  FloatingMediaPlayerProps,
+  FloatingMediaPlayerMode,
+  FloatingMediaPlayerLabels,
+} from "./molecules/media/FloatingMediaPlayer/FloatingMediaPlayer.type.js";
+
 
 export { AutoCarousel } from "./organisms/media/AutoCarousel/AutoCarousel.js";
 export type { AutoCarouselProps } from "./organisms/media/AutoCarousel/AutoCarousel.type.js";

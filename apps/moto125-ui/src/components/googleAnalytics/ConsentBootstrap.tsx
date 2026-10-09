@@ -1,6 +1,6 @@
 import "server-only";
-import Script from "next/script";
 import { cookies } from "next/headers";
+import { InlineHeadScript } from "./InlineHeadScript";
 
 /**
  * Bootstrap Consent Mode v2:
@@ -9,20 +9,20 @@ import { cookies } from "next/headers";
  */
 export default async function ConsentBootstrap({
   cookieName = "m125-consent",
-}: { cookieName?: string }) {
+}: {
+  cookieName?: string;
+}) {
   const choice = (await cookies()).get(cookieName)?.value ?? "";
-
   const choiceJs = JSON.stringify(choice);
 
   return (
-    <Script id="consent-bootstrap" strategy="beforeInteractive">
-      {`
-        // Ensure dataLayer/gtag stubs exist ASAP
+    <InlineHeadScript
+      id="consent-bootstrap"
+      html={`
         window.dataLayer = window.dataLayer || [];
         function gtag(){ dataLayer.push(arguments); }
         window.gtag = window.gtag || gtag;
 
-        // 1) Default: deny everything
         gtag('consent', 'default', {
           ad_storage: 'denied',
           analytics_storage: 'denied',
@@ -31,7 +31,6 @@ export default async function ConsentBootstrap({
           wait_for_update: 500
         });
 
-        // 2) Apply saved choice from cookie (if any)
         (function(){
           var choice = ${choiceJs};
           if (!choice) return;
@@ -54,6 +53,6 @@ export default async function ConsentBootstrap({
           }
         })();
       `}
-    </Script>
+    />
   );
 }

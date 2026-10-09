@@ -81,7 +81,9 @@ export default async function RootLayout({
   return (
     <html lang="es" className={`${heading.variable} ${body.variable}`}>
       <body className="bg-[var(--color-bg)] text-[var(--color-text)] font-body antialiased">
+        {/* Injected via useServerInsertedHTML (avoids React 19 script-in-tree warning). */}
         <ConsentBootstrap />
+        {gaId ? <GATag gaId={gaId} /> : null}
 
         <UiAppProvider>
           <SiteShell
@@ -104,7 +106,6 @@ export default async function RootLayout({
 
         {gaId ? (
           <>
-            <GATag gaId={gaId} />
             <GAListener gaId={gaId} />
             <ConsentDialog
               gaId={gaId}

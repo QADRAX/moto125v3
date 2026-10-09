@@ -27,10 +27,21 @@ export const ArticleContent = React.forwardRef<
     companies,
     labels,
     markdownComponents,
+    showVideo = true,
+    showRelated = true,
   },
   ref,
 ) {
-  if (!blocks?.length && !youtubeLink && !motos?.length && !companies?.length) {
+  const showVideoSection = showVideo && Boolean(youtubeLink);
+  const showMotos = showRelated && Boolean(motos?.length);
+  const showCompanies = showRelated && Boolean(companies?.length);
+
+  if (
+    !blocks?.length &&
+    !showVideoSection &&
+    !showMotos &&
+    !showCompanies
+  ) {
     return null;
   }
 
@@ -69,24 +80,24 @@ export const ArticleContent = React.forwardRef<
         }
       })}
 
-      {youtubeLink ? (
+      {showVideoSection ? (
         <ArticleVideoSection
-          src={youtubeLink}
+          src={youtubeLink!}
           title={youtubeTitle ?? labels.videoEmbed}
           heading={labels.videoTitle}
         />
       ) : null}
 
-      {motos?.length ? (
+      {showMotos ? (
         <ArticleRelatedMotosSection
-          motos={motos}
+          motos={motos!}
           heading={labels.relatedMotos}
         />
       ) : null}
 
-      {companies?.length ? (
+      {showCompanies ? (
         <ArticleRelatedCompaniesSection
-          companies={companies}
+          companies={companies!}
           heading={labels.relatedCompanies}
         />
       ) : null}

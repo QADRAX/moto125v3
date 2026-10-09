@@ -7,11 +7,13 @@ import { articleTrackingMarkdownComponents } from "@/components/markdown/article
 export type ArticleDetailClientProps = {
   article: ArticleViewProps["article"];
   relatedArticles: NonNullable<ArticleViewProps["relatedArticles"]>;
+  watchDock?: ArticleViewProps["watchDock"];
 };
 
 export default function ArticleDetailClient({
   article,
   relatedArticles,
+  watchDock,
 }: ArticleDetailClientProps) {
   return (
     <>
@@ -19,6 +21,7 @@ export default function ArticleDetailClient({
       <ArticleView
         article={article}
         relatedArticles={relatedArticles}
+        watchDock={watchDock}
         markdownComponents={articleTrackingMarkdownComponents}
       />
     </>

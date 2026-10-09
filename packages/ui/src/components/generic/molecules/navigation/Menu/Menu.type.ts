@@ -1,6 +1,7 @@
 import type * as React from "react";
 import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { MenuSurfaceOwnProps } from "../../../atoms/navigation/MenuSurface/MenuSurface.type.js";
+import type { MenuSurfaceAnchorSide } from "../../../../../hooks/useMenuSurfaceAnchor.js";
 import type { MenuSlotMap } from "./Menu.styles.js";
 
 export type MenuOwnProps = {
@@ -15,6 +16,12 @@ export type MenuOwnProps = {
   placement?: MenuSurfaceOwnProps["placement"];
   align?: MenuSurfaceOwnProps["align"];
   size?: MenuSurfaceOwnProps["size"];
+  /**
+   * Where the surface grows from the trigger.
+   * - `down` (default): top chrome menus
+   * - `up`: bottom docks (ActionDock / PaginationDock)
+   */
+  anchorSide?: MenuSurfaceAnchorSide;
   /** Accessible name for the menu surface. */
   "aria-label"?: string;
   /** Close when an option inside the list is activated (click). Default true. */

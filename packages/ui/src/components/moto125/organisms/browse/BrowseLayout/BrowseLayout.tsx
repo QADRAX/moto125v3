@@ -41,6 +41,7 @@ export function BrowseLayout({
   view,
   summary,
   pagination,
+  bottom,
   filtersOpen,
   defaultFiltersOpen = false,
   onFiltersOpenChange,
@@ -71,6 +72,7 @@ export function BrowseLayout({
   const hasOutline = outline != null;
   const hasSort = sort != null;
   const hasView = view != null;
+  const hasBottom = bottom != null;
   const trail = normalizeCatalogBreadcrumbs(breadcrumbs);
   const hasTrail = trail.length > 0;
   const brandCaption =
@@ -84,6 +86,7 @@ export function BrowseLayout({
     hasOutline ||
     hasSort ||
     hasView ||
+    hasBottom ||
     brandIdentity != null ||
     toolbar != null ||
     search != null;
@@ -167,7 +170,8 @@ export function BrowseLayout({
 
   const hasActions =
     hasFilters || hasGroup || hasScope || hasOutline || hasSort || hasView;
-  const hasPaginationDock = summary != null || pagination != null;
+  const hasPaginationDock =
+    !hasBottom && (summary != null || pagination != null);
   const dockVisible = revealPast ? pastSentinel : true;
   const placement = revealPast ? ("overlay" as const) : ("sticky" as const);
 
@@ -183,6 +187,7 @@ export function BrowseLayout({
     brandIdentity?.logoUrl ?? "",
     toolbar != null ? "toolbar" : "",
     search != null ? "search" : "",
+    hasBottom ? "action-dock" : "",
     hasPaginationDock ? "pager" : "",
     placement,
   ].join("|");
@@ -218,14 +223,23 @@ export function BrowseLayout({
       actions: hasActions ? actions : undefined,
       toolbar,
       search,
-      summary,
-      pagination,
+      summary: hasBottom ? undefined : summary,
+      pagination: hasBottom ? undefined : pagination,
+      bottom: hasBottom ? bottom : undefined,
     });
     setHandedOff(true);
   });
 
   // After handoff, site outlets own the docks (keeps SSR first paint local).
   const useSiteChrome = Boolean(register && handedOff && hasDockChrome);
+
+  const localBottom =
+    hasBottom && !useSiteChrome && bottom != null
+      ? React.cloneElement(bottom, {
+          visible: true,
+          contentVisible: true,
+        })
+      : null;
 
   return (
     <PageFrame
@@ -248,9 +262,13 @@ export function BrowseLayout({
         ) : null
       }
       pagination={
-        hasPaginationDock && !useSiteChrome ? (
-          <PaginationDock summary={summary}>{pagination}</PaginationDock>
-        ) : null
+        localBottom != null
+          ? localBottom
+          : hasPaginationDock && !useSiteChrome
+            ? (
+                <PaginationDock summary={summary}>{pagination}</PaginationDock>
+              )
+            : null
       }
     >
       {children}

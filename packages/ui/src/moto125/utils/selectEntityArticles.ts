@@ -55,3 +55,66 @@ export function selectArticlesForMoto(
   const limit = opts?.limit;
   return limit != null ? merged.slice(0, Math.max(0, limit)) : merged;
 }
+
+/**
+ * Articles whose related motos share a moto class (`motoType.motoClass`).
+ */
+export function selectArticlesForMotoClass(
+  all: readonly Article[] | null | undefined,
+  motoClass: { documentId?: string | null; name?: string | null },
+  opts?: SelectEntityArticlesOpts & { excludeArticleId?: number },
+): Article[] {
+  const classId = motoClass.documentId?.trim();
+  const className = motoClass.name?.trim().toLowerCase();
+  if (!classId && !className) return [];
+
+  const fromPool = (all ?? []).filter((a) => {
+    if (!isVisibleArticle(a)) return false;
+    if (opts?.excludeArticleId != null && a.id === opts.excludeArticleId) {
+      return false;
+    }
+    return (a.relatedMotos ?? []).some((m) => {
+      const c = m.motoType?.motoClass;
+      if (!c) return false;
+      if (classId && c.documentId === classId) return true;
+      if (className && (c.name ?? "").trim().toLowerCase() === className) {
+        return true;
+      }
+      return false;
+    });
+  });
+  const merged = sortArticlesByDateDesc(dedupeArticles(fromPool));
+  const limit = opts?.limit;
+  return limit != null ? merged.slice(0, Math.max(0, limit)) : merged;
+}
+
+/**
+ * Articles whose related motos share a moto type.
+ */
+export function selectArticlesForMotoType(
+  all: readonly Article[] | null | undefined,
+  motoType: { documentId?: string | null; name?: string | null },
+  opts?: SelectEntityArticlesOpts & { excludeArticleId?: number },
+): Article[] {
+  const typeId = motoType.documentId?.trim();
+  const typeName = motoType.name?.trim().toLowerCase();
+  if (!typeId && !typeName) return [];
+
+  const fromPool = (all ?? []).filter((a) => {
+    if (!isVisibleArticle(a)) return false;
+    if (opts?.excludeArticleId != null && a.id === opts.excludeArticleId) {
+      return false;
+    }
+    return (a.relatedMotos ?? []).some((m) => {
+      const t = m.motoType;
+      if (!t) return false;
+      if (typeId && t.documentId === typeId) return true;
+      const label = (t.name ?? t.fullName ?? "").trim().toLowerCase();
+      if (typeName && label === typeName) return true;
+      return false;
+    });
+  });
+  const merged = sortArticlesByDateDesc(dedupeArticles(fromPool));
+  const limit = opts?.limit;
+  return limit != null ? merged.slice(0, Math.max(0, limit)) : merged;
+}

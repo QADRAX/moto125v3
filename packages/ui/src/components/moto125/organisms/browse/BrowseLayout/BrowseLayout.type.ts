@@ -34,6 +34,15 @@ export type BrowseLayoutProps = {
   view?: React.ReactNode;
   /** Result / page summary — rendered in the bottom PaginationDock (left). */
   summary?: React.ReactNode;
+  /**
+   * Sticky bottom ActionDock content (e.g. article watch dock).
+   * When set, replaces PaginationDock on this page. Prefer an element that
+   * accepts `visible` / `contentVisible` (cloned by site chrome).
+   */
+  bottom?: React.ReactElement<{
+    visible?: boolean;
+    contentVisible?: boolean;
+  }> | null;
   filtersOpen?: boolean;
   defaultFiltersOpen?: boolean;
   onFiltersOpenChange?: (open: boolean) => void;

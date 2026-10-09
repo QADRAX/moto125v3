@@ -21,6 +21,12 @@ export type MenuSurfaceOwnProps = {
   "data-menu-flyout"?: string;
   /** Marks the root menu surface when portaled to body. */
   "data-menu-surface"?: boolean | string;
+  /** Anchor growth direction (`down` top chrome, `up` bottom docks). */
+  "data-menu-side"?: "down" | "up";
+  /** `flush` sm+ trigger-aligned; `sheet` full-width overlay below sm. */
+  "data-menu-layout"?: "flush" | "sheet";
+  /** Drill-in submenu cover (portaled into the parent sheet). */
+  "data-menu-drill"?: string;
 };
 
 export type MenuSurfaceProps = MenuSurfaceOwnProps &
