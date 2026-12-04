@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
 import { ARTICLE_OUTLINE_DOCK_LABEL_MS } from "./ArticleOutlineDockLabel.constants.js";
 import {
   useOutlineDockLabelLayoutEpoch,

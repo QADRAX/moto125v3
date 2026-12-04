@@ -2,8 +2,8 @@
 
 import { formatMessage } from "../../../../../messages/merge.js";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { Relative } from "../../../../generic/atoms/layout/Relative/Relative.js";
-import { ZoomableImage } from "../../../../generic/molecules/media/ZoomableImage/ZoomableImage.js";
+import { Relative } from "../../../../shared/atoms/layout/Relative/Relative.js";
+import { ZoomableImage } from "../../../../shared/molecules/media/ZoomableImage/ZoomableImage.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
 import type { MotoGalleryItemProps } from "./MotoGalleryItem.type.js";
 

@@ -1,9 +1,9 @@
 "use client";
 
 import type * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Image } from "../../../../generic/atoms/media/Image/Image.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Image } from "../../../../shared/atoms/media/Image/Image.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
 
 export type ArticleDockMarkProps = {
   /** Accessible / fallback label when there is no image. */

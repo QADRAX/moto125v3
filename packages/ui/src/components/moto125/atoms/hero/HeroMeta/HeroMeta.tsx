@@ -1,4 +1,4 @@
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
 import type { HeroMetaProps } from "./HeroMeta.type.js";
 
 /** Inline meta row under article hero title (dates, authors, badges). */

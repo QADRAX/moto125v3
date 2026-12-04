@@ -1,9 +1,9 @@
 "use client";
 
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { Image } from "../../../../generic/atoms/media/Image/Image.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { Anchor } from "../../../../shared/atoms/actions/Anchor/Anchor.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { Image } from "../../../../shared/atoms/media/Image/Image.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
 import { HEADER_BRAND_SIZE_PX } from "./HeaderBrand.constants.js";
 import type { HeaderBrandProps } from "./HeaderBrand.type.js";
 

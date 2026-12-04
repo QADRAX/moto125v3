@@ -1,6 +1,6 @@
 "use client";
 
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
 import type { FilterBarPanelProps } from "./FilterBarPanel.type.js";
 
 /** Panel chrome for moto125 catalog filter bars. */

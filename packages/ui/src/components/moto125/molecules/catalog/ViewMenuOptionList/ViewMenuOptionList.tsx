@@ -1,8 +1,8 @@
 "use client";
 
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { MenuOption } from "../../../../generic/atoms/navigation/MenuOption/MenuOption.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { MenuOption } from "../../../../shared/atoms/navigation/MenuOption/MenuOption.js";
 import { resolveViewIcon } from "../ViewMenu/ViewMenu.utils.js";
 import { VIEW_MENU_OPTION_ICON_SIZE } from "./ViewMenuOptionList.constants.js";
 import type { ViewMenuOptionListProps } from "./ViewMenuOptionList.type.js";

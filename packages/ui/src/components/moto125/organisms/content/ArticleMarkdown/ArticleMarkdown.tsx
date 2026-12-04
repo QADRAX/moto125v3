@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Markdown } from "../../../../generic/organisms/content/Markdown/Markdown.js";
+import { Markdown } from "../../../../shared/organisms/content/Markdown/Markdown.js";
 import { articleMarkdownComponents } from "../../../../../moto125/markdown/articleMarkdownComponents.js";
 import { createMarkdownComponents } from "../../../../../utils/createMarkdownComponents.js";
 import { isolateMarkdownBlockImages } from "../../../../../utils/isolateMarkdownBlockImages.js";

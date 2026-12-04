@@ -6,12 +6,12 @@ import type {
   ElectricEngineSpec,
   MotoFichaTecnica,
 } from "@moto125/domain-types";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Table } from "../../../../generic/atoms/data/Table/Table.js";
-import { TableBody } from "../../../../generic/atoms/data/TableBody/TableBody.js";
-import { Section } from "../../../../generic/molecules/content/Section/Section.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { Heading } from "../../../../shared/atoms/typography/Heading/Heading.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Table } from "../../../../shared/atoms/data/Table/Table.js";
+import { TableBody } from "../../../../shared/atoms/data/TableBody/TableBody.js";
+import { Section } from "../../../../shared/molecules/content/Section/Section.js";
 import { SpecKeyValueRow } from "../../../atoms/specs/SpecKeyValueRow/SpecKeyValueRow.js";
 import type { MotoFichaTecnicaBlockProps } from "./MotoFichaTecnicaBlock.type.js";
 

@@ -1,10 +1,10 @@
 "use client";
 
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { OutlineIcon } from "../../../../generic/atoms/icons/OutlineIcon.js";
-import { MenuOption } from "../../../../generic/atoms/navigation/MenuOption/MenuOption.js";
-import { Menu } from "../../../../generic/molecules/navigation/Menu/Menu.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { OutlineIcon } from "../../../../shared/atoms/icons/OutlineIcon.js";
+import { MenuOption } from "../../../../shared/atoms/navigation/MenuOption/MenuOption.js";
+import { Menu } from "../../../../shared/molecules/navigation/Menu/Menu.js";
 import { ArticleOutlineDockLabel } from "../ArticleOutlineDockLabel/ArticleOutlineDockLabel.js";
 import { ARTICLE_OUTLINE_MENU_ICON_SIZE } from "./ArticleOutlineMenu.constants.js";
 import type { ArticleOutlineMenuProps } from "./ArticleOutlineMenu.type.js";

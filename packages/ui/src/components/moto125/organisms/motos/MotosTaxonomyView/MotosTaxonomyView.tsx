@@ -2,8 +2,8 @@
 
 import * as React from "react";
 import type { Moto, MotoClass, MotoType } from "@moto125/domain-types";
-import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { TaxonomyCard } from "../../../molecules/motos/TaxonomyCard/TaxonomyCard.js";
 import { TaxonomyNavFilterBar } from "../../../organisms/catalog/TaxonomyNavFilterBar/TaxonomyNavFilterBar.js";

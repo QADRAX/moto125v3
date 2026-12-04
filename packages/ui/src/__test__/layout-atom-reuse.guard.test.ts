@@ -14,18 +14,18 @@ const TYPO_SX_KEY_RE =
 
 /** Layout atoms allowed to use sx internally (Show → Box visibility, etc.). */
 const SX_TYPO_ALLOW_DIRS = new Set([
-  path.normalize("generic/atoms/layout/Box"),
-  path.normalize("generic/atoms/layout/Stack"),
-  path.normalize("generic/atoms/layout/List"),
-  path.normalize("generic/atoms/layout/ListItem"),
-  path.normalize("generic/atoms/layout/Show"),
-  path.normalize("generic/atoms/layout/Relative"),
-  path.normalize("generic/atoms/layout/MediaThumb"),
-  path.normalize("generic/atoms/layout/Figure"),
-  path.normalize("generic/atoms/layout/Container"),
-  path.normalize("generic/atoms/navigation/MenuButton"),
-  path.normalize("generic/atoms/navigation/MenuItemText"),
-  path.normalize("generic/molecules/content/DefaultMarkdownComponents"),
+  path.normalize("shared/atoms/layout/Box"),
+  path.normalize("shared/atoms/layout/Stack"),
+  path.normalize("shared/atoms/layout/List"),
+  path.normalize("shared/atoms/layout/ListItem"),
+  path.normalize("shared/atoms/layout/Show"),
+  path.normalize("shared/atoms/layout/Relative"),
+  path.normalize("shared/atoms/layout/MediaThumb"),
+  path.normalize("shared/atoms/layout/Figure"),
+  path.normalize("shared/atoms/layout/Container"),
+  path.normalize("shared/atoms/navigation/MenuButton"),
+  path.normalize("shared/atoms/navigation/MenuItemText"),
+  path.normalize("shared/molecules/content/DefaultMarkdownComponents"),
 ]);
 
 function walkFiles(
@@ -129,13 +129,13 @@ describe("layout atom reuse guardrails", () => {
       const rel = path.relative(componentsRoot, file);
       const normalized = path.normalize(path.dirname(rel));
       if (
-        normalized.startsWith(path.normalize("generic/atoms/layout/Stack")) ||
-        normalized.startsWith(path.normalize("generic/atoms/forms")) ||
-        normalized.startsWith(path.normalize("generic/atoms/actions")) ||
-        normalized.startsWith(path.normalize("generic/atoms/navigation")) ||
-        normalized.startsWith(path.normalize("generic/atoms/surfaces")) ||
-        normalized.startsWith(path.normalize("generic/atoms/feedback")) ||
-        normalized.startsWith(path.normalize("generic/atoms/media"))
+        normalized.startsWith(path.normalize("shared/atoms/layout/Stack")) ||
+        normalized.startsWith(path.normalize("shared/atoms/forms")) ||
+        normalized.startsWith(path.normalize("shared/atoms/actions")) ||
+        normalized.startsWith(path.normalize("shared/atoms/navigation")) ||
+        normalized.startsWith(path.normalize("shared/atoms/surfaces")) ||
+        normalized.startsWith(path.normalize("shared/atoms/feedback")) ||
+        normalized.startsWith(path.normalize("shared/atoms/media"))
       ) {
         continue;
       }
@@ -159,7 +159,7 @@ describe("layout atom reuse guardrails", () => {
 
       const normalized = path.normalize(path.dirname(rel));
       if (SX_TYPO_ALLOW_DIRS.has(normalized)) continue;
-      if (normalized.includes(path.normalize("generic/atoms/typography")))
+      if (normalized.includes(path.normalize("shared/atoms/typography")))
         continue;
 
       const text = fs.readFileSync(file, "utf8");

@@ -1,10 +1,10 @@
 import * as React from "react";
 import type { Components } from "react-markdown";
-import { ZoomableImage } from "../../components/generic/molecules/media/ZoomableImage/ZoomableImage.js";
-import { Text } from "../../components/generic/atoms/typography/Text/Text.js";
+import { ZoomableImage } from "../../components/shared/molecules/media/ZoomableImage/ZoomableImage.js";
+import { Text } from "../../components/shared/atoms/typography/Text/Text.js";
 import { mediaUrl } from "../../utils/mediaUrl.js";
 import { createMarkdownComponents } from "../../utils/createMarkdownComponents.js";
-import { createDefaultMarkdownComponents } from "../../components/generic/molecules/content/DefaultMarkdownComponents/defaultMarkdownComponents.js";
+import { createDefaultMarkdownComponents } from "../../components/shared/molecules/content/DefaultMarkdownComponents/defaultMarkdownComponents.js";
 import { esMessages } from "../../messages/es.js";
 
 function isZoomableImageElement(

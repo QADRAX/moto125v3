@@ -1,5 +1,5 @@
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
 import type { CatalogCardTitleBarProps } from "./CatalogCardTitleBar.type.js";
 
 /**

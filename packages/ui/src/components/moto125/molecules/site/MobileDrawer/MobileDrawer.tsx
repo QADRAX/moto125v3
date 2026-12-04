@@ -1,20 +1,20 @@
 "use client";
 
 import * as React from "react";
-import { List } from "../../../../generic/atoms/layout/List/List.js";
-import { ListItem } from "../../../../generic/atoms/layout/ListItem/ListItem.js";
-import { Show } from "../../../../generic/atoms/layout/Show/Show.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { Aside } from "../../../../generic/atoms/layout/Aside/Aside.js";
-import { Nav } from "../../../../generic/atoms/layout/Nav/Nav.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
-import { Overlay } from "../../../../generic/atoms/feedback/Overlay/Overlay.js";
-import { Portal } from "../../../../generic/atoms/feedback/Portal/Portal.js";
+import { List } from "../../../../shared/atoms/layout/List/List.js";
+import { ListItem } from "../../../../shared/atoms/layout/ListItem/ListItem.js";
+import { Show } from "../../../../shared/atoms/layout/Show/Show.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { Aside } from "../../../../shared/atoms/layout/Aside/Aside.js";
+import { Nav } from "../../../../shared/atoms/layout/Nav/Nav.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { Button } from "../../../../shared/atoms/actions/Button/Button.js";
+import { Anchor } from "../../../../shared/atoms/actions/Anchor/Anchor.js";
+import { Overlay } from "../../../../shared/atoms/feedback/Overlay/Overlay.js";
+import { Portal } from "../../../../shared/atoms/feedback/Portal/Portal.js";
 import { HeaderBrand } from "../HeaderBrand/HeaderBrand.js";
-import { CloseIcon } from "../../../../generic/atoms/icons/CloseIcon.js";
-import { SearchIcon } from "../../../../generic/atoms/icons/SearchIcon.js";
+import { CloseIcon } from "../../../../shared/atoms/icons/CloseIcon.js";
+import { SearchIcon } from "../../../../shared/atoms/icons/SearchIcon.js";
 import type { MobileDrawerProps } from "./MobileDrawer.type.js";
 
 export function MobileDrawer({

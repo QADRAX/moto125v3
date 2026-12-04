@@ -1,11 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { List } from "../../../../generic/atoms/layout/List/List.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { List } from "../../../../shared/atoms/layout/List/List.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
-import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
-import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
+import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
+import { Pagination } from "../../../../shared/molecules/navigation/Pagination/Pagination.js";
 import { MotoMediaGridItem } from "../../../molecules/media/MotoMediaGridItem/MotoMediaGridItem.js";
 import { MotoMediaListItem } from "../../../molecules/media/MotoMediaListItem/MotoMediaListItem.js";
 import { MotoCatalogFilterBar } from "../../../organisms/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
@@ -33,7 +33,7 @@ import {
   serializeMotoCatalogQuery,
 } from "../../../../../utils/catalog/index.js";
 import type { MotoCatalogQuery } from "../../../../../utils/catalog/types.js";
-import { pageSizeQueryRecord } from "../../../../generic/molecules/navigation/Pagination/Pagination.utils.js";
+import { pageSizeQueryRecord } from "../../../../shared/molecules/navigation/Pagination/Pagination.utils.js";
 import type { MotosByTypeViewProps } from "./MotosByTypeView.type.js";
 
 /**

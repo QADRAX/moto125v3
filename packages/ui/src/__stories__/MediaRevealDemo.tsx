@@ -6,18 +6,18 @@ import {
   pickRandomArticleBodyImage,
   type ArticleBodyImage,
 } from "@moto125/ui-fixtures/loaders";
-import { Box } from "../components/generic/atoms/layout/Box/Box";
-import { Container } from "../components/generic/atoms/layout/Container/Container";
-import { Stack } from "../components/generic/atoms/layout/Stack/Stack";
-import { Image } from "../components/generic/atoms/media/Image/Image";
-import { Button } from "../components/generic/atoms/actions/Button/Button";
-import { Heading } from "../components/generic/atoms/typography/Heading/Heading";
-import { Text } from "../components/generic/atoms/typography/Text/Text";
-import { Card } from "../components/generic/atoms/surfaces/Card/Card";
-import { CardMedia } from "../components/generic/atoms/surfaces/CardMedia/CardMedia";
-import { CardContent } from "../components/generic/atoms/surfaces/CardContent/CardContent";
-import { ZoomableImage } from "../components/generic/molecules/media/ZoomableImage/ZoomableImage";
-import { Grid } from "../components/generic/molecules/layout/Grid/Grid";
+import { Box } from "../components/shared/atoms/layout/Box/Box";
+import { Container } from "../components/shared/atoms/layout/Container/Container";
+import { Stack } from "../components/shared/atoms/layout/Stack/Stack";
+import { Image } from "../components/shared/atoms/media/Image/Image";
+import { Button } from "../components/shared/atoms/actions/Button/Button";
+import { Heading } from "../components/shared/atoms/typography/Heading/Heading";
+import { Text } from "../components/shared/atoms/typography/Text/Text";
+import { Card } from "../components/shared/atoms/surfaces/Card/Card";
+import { CardMedia } from "../components/shared/atoms/surfaces/CardMedia/CardMedia";
+import { CardContent } from "../components/shared/atoms/surfaces/CardContent/CardContent";
+import { ZoomableImage } from "../components/shared/molecules/media/ZoomableImage/ZoomableImage";
+import { Grid } from "../components/shared/molecules/layout/Grid/Grid";
 import { useMediaBoxReveal } from "../utils/useMediaBoxReveal";
 
 const FALLBACK: ArticleBodyImage = {

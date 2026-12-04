@@ -1,7 +1,7 @@
 import * as React from "react";
-import { FacetIcon } from "../../../generic/atoms/media/FacetIcon/FacetIcon.js";
-import type { FacetIconVariant } from "../../../generic/atoms/media/FacetIcon/FacetIcon.type.js";
-import type { SelectOption } from "../../../generic/molecules/forms/Select/Select.type.js";
+import { FacetIcon } from "../../../shared/atoms/media/FacetIcon/FacetIcon.js";
+import type { FacetIconVariant } from "../../../shared/atoms/media/FacetIcon/FacetIcon.type.js";
+import type { SelectOption } from "../../../shared/molecules/forms/Select/Select.type.js";
 import type { FacetOption } from "../../../../utils/catalog/types.js";
 
 export function mapFacetSelectOptions(

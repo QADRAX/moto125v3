@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Container } from "../../../../shared/atoms/layout/Container/Container.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { ArticlePageHero } from "../../../molecules/article/ArticlePageHero/ArticlePageHero.js";
 import { ArticleContent } from "../../../molecules/article/ArticleContent/ArticleContent.js";

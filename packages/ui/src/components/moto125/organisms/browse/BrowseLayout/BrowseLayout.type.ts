@@ -1,5 +1,5 @@
 import type * as React from "react";
-import type { BreadcrumbItem } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
+import type { BreadcrumbItem } from "../../../../shared/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
 
 export type BrowseBrandIdentity = {
   logoUrl?: string | null;

@@ -16,15 +16,15 @@ import {
   hasActiveArticleFilters,
   serializeArticleCatalogQuery,
 } from "../../../../../utils/catalog/searchParams.js";
-import { FilterMenu } from "../../../../generic/molecules/forms/FilterMenu/FilterMenu.js";
-import { MenuSubmenu } from "../../../../generic/molecules/navigation/MenuSubmenu/MenuSubmenu.js";
-import { MenuOption } from "../../../../generic/atoms/navigation/MenuOption/MenuOption.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { FilterMenu } from "../../../../shared/molecules/forms/FilterMenu/FilterMenu.js";
+import { MenuSubmenu } from "../../../../shared/molecules/navigation/MenuSubmenu/MenuSubmenu.js";
+import { MenuOption } from "../../../../shared/atoms/navigation/MenuOption/MenuOption.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
 import { mapFacetSelectOptions } from "../../../molecules/catalog/facetSelect.js";
 import { FilterBarPanel } from "../../../molecules/catalog/FilterBarPanel/FilterBarPanel.js";
 import { MOTO125_FILTER_STICKY_TOP } from "../../../molecules/catalog/FilterBarPanel/FilterBarPanel.constants.js";
-import { Form } from "../../../../generic/atoms/layout/Form/Form.js";
-import { VisuallyHidden } from "../../../../generic/atoms/typography/VisuallyHidden/VisuallyHidden.js";
+import { Form } from "../../../../shared/atoms/layout/Form/Form.js";
+import { VisuallyHidden } from "../../../../shared/atoms/typography/VisuallyHidden/VisuallyHidden.js";
 
 /** @deprecated `search` treated as facets (no text filter). */
 export type ArticleCatalogFilterBarVariant = "full" | "search" | "facets";

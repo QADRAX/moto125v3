@@ -1,7 +1,7 @@
 "use client";
 
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Button } from "../../../../shared/atoms/actions/Button/Button.js";
 import type { FilterClearButtonProps } from "./FilterClearButton.type.js";
 
 /** Full-width clear control for filter panels. */

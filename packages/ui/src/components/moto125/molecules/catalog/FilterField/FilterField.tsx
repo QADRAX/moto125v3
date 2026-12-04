@@ -1,7 +1,7 @@
 "use client";
 
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
 import type { FilterFieldProps } from "./FilterField.type.js";
 
 /** Labeled facet row. */

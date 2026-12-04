@@ -1,4 +1,4 @@
-import type { BreadcrumbItem } from "../../components/generic/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
+import type { BreadcrumbItem } from "../../components/shared/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
 
 const HOME_LABELS = new Set(["inicio", "home", "inicio / home"]);
 

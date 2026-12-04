@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const formsRoot = path.resolve(
   __dirname,
-  "../components/generic/molecules/forms",
+  "../components/shared/molecules/forms",
 );
 
 /** Living forms molecules — must not include Catalog* / IconFacet. */
@@ -93,7 +93,7 @@ function tsxPurityOffenses(text: string): string[] {
   return offenses;
 }
 
-describe("generic forms molecules guardrails", () => {
+describe("shared forms molecules guardrails", () => {
   it("living set is FilterChip + FilterMenu + Select", () => {
     expect(listFormDirs()).toEqual([...LIVING_FORMS].sort());
   });

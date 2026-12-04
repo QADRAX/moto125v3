@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { StickyDock } from "../../../../generic/molecules/layout/StickyDock/StickyDock.js";
-import { PaginationDock } from "../../../../generic/molecules/navigation/PaginationDock/PaginationDock.js";
+import { StickyDock } from "../../../../shared/molecules/layout/StickyDock/StickyDock.js";
+import { PaginationDock } from "../../../../shared/molecules/navigation/PaginationDock/PaginationDock.js";
 import {
   createChromeStore,
   type ChromeOutletState,

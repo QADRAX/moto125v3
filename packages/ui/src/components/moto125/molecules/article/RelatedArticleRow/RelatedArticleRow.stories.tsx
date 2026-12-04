@@ -6,7 +6,7 @@ import {
   fixtureDefaults,
 } from "../../../../../__stories__/fixtureControls";
 import { esMessages } from "../../../../../messages/es";
-import { List } from "../../../../generic/atoms/layout/List/List";
+import { List } from "../../../../shared/atoms/layout/List/List";
 
 type StoryArgs = { articleSlug: string };
 

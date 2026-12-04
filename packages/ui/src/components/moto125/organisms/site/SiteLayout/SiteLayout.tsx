@@ -5,9 +5,9 @@ import {
   useUi,
   useUiMessages,
 } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { Main } from "../../../../generic/atoms/layout/Main/Main.js";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { Main } from "../../../../shared/atoms/layout/Main/Main.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
 import { SiteHeader } from "../../../molecules/site/SiteHeader/SiteHeader.js";
 import { SiteFooter } from "../../../molecules/site/SiteFooter/SiteFooter.js";
 import { MobileDrawer } from "../../../molecules/site/MobileDrawer/MobileDrawer.js";

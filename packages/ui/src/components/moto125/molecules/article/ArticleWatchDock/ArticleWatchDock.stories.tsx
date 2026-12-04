@@ -2,7 +2,7 @@
 
 import type { Meta, StoryObj } from "@storybook/react";
 import { ArticleWatchDock } from "./ArticleWatchDock";
-import { Box } from "../../../../generic/atoms/layout/Box/Box";
+import { Box } from "../../../../shared/atoms/layout/Box/Box";
 import { esMessages } from "../../../../../messages/es";
 import { buildArticleWatchDockData } from "./ArticleWatchDock.utils";
 import {

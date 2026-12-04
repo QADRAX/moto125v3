@@ -1,6 +1,6 @@
-import type { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import type { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import type { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
+import type { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import type { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import type { SectionHeader } from "../../../../shared/molecules/content/SectionHeader/SectionHeader.js";
 
 /** Single pro or con row from CMS. */
 export type FortalezaDebilidadItem = {

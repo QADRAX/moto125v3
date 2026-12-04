@@ -1,7 +1,7 @@
 "use client";
 
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
 import { ArticleMediaCard } from "../ArticleMediaCard/ArticleMediaCard.js";
 import type { ArticleEmphasisGridProps } from "./ArticleEmphasisGrid.type.js";
 

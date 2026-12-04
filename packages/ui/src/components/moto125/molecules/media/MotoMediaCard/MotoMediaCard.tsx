@@ -1,11 +1,11 @@
 "use client";
 
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { Image } from "../../../../generic/atoms/media/Image/Image.js";
-import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { CardActionArea } from "../../../../generic/atoms/surfaces/CardActionArea/CardActionArea.js";
-import { CardMedia } from "../../../../generic/atoms/surfaces/CardMedia/CardMedia.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { Image } from "../../../../shared/atoms/media/Image/Image.js";
+import { Heading } from "../../../../shared/atoms/typography/Heading/Heading.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { CardActionArea } from "../../../../shared/atoms/surfaces/CardActionArea/CardActionArea.js";
+import { CardMedia } from "../../../../shared/atoms/surfaces/CardMedia/CardMedia.js";
 import { CatalogCardShell } from "../../../atoms/catalog/CatalogCardShell/CatalogCardShell.js";
 import { CatalogCardTitleBar } from "../../../atoms/catalog/CatalogCardTitleBar/CatalogCardTitleBar.js";
 import { CatalogCardMediaBadge } from "../../../atoms/catalog/CatalogCardMediaBadge/CatalogCardMediaBadge.js";

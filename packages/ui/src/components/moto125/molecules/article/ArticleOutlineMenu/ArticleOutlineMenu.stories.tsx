@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { ExclusiveOpenProvider } from "../../../../../hooks/useExclusiveOpen.js";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
 import { ArticleOutlineMenu } from "./ArticleOutlineMenu.js";
 
 const meta: Meta<typeof ArticleOutlineMenu> = {

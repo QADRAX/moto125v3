@@ -5,27 +5,27 @@ import {
   useUiMessages,
 } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { formatMessage } from "../../../../../messages/merge.js";
-import { Form } from "../../../../generic/atoms/layout/Form/Form.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { List } from "../../../../generic/atoms/layout/List/List.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { TextField } from "../../../../generic/atoms/forms/TextField/TextField.js";
-import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
-import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
-import { PaginationPageSize } from "../../../../generic/molecules/navigation/PaginationPageSize/PaginationPageSize.js";
-import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
+import { Form } from "../../../../shared/atoms/layout/Form/Form.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { List } from "../../../../shared/atoms/layout/List/List.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { TextField } from "../../../../shared/atoms/forms/TextField/TextField.js";
+import { Button } from "../../../../shared/atoms/actions/Button/Button.js";
+import { Pagination } from "../../../../shared/molecules/navigation/Pagination/Pagination.js";
+import { PaginationPageSize } from "../../../../shared/molecules/navigation/PaginationPageSize/PaginationPageSize.js";
+import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { SearchResultRow } from "../../../molecules/search/SearchResultRow/SearchResultRow.js";
 import { MotoMediaGridItem } from "../../../molecules/media/MotoMediaGridItem/MotoMediaGridItem.js";
 import { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
-import { FilterChip } from "../../../../generic/molecules/forms/FilterChip/FilterChip.js";
+import { FilterChip } from "../../../../shared/molecules/forms/FilterChip/FilterChip.js";
 import {
   catalogHref,
   serializeMotoCatalogQuery,
 } from "../../../../../utils/catalog/searchParams.js";
 import type { SearchTab } from "../../../../../utils/catalog/types.js";
-import { DEFAULT_PAGE_SIZE } from "../../../../generic/molecules/navigation/Pagination/Pagination.constants.js";
-import { pageSizeQueryRecord } from "../../../../generic/molecules/navigation/Pagination/Pagination.utils.js";
+import { DEFAULT_PAGE_SIZE } from "../../../../shared/molecules/navigation/Pagination/Pagination.constants.js";
+import { pageSizeQueryRecord } from "../../../../shared/molecules/navigation/Pagination/Pagination.utils.js";
 import type { SearchViewProps } from "./SearchView.type.js";
 import { searchTabHref } from "./SearchView.utils.js";
 

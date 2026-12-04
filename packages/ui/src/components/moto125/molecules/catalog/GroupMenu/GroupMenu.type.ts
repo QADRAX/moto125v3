@@ -1,5 +1,5 @@
 import type { CatalogViewOption } from "../../../../../utils/catalog/viewOptions.js";
-import type { MenuSurfaceOwnProps } from "../../../../generic/atoms/navigation/MenuSurface/MenuSurface.type.js";
+import type { MenuSurfaceOwnProps } from "../../../../shared/atoms/navigation/MenuSurface/MenuSurface.type.js";
 
 export type GroupMenuProps = {
   label: string;

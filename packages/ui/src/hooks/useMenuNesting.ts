@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useMinBreakpoint } from "./useMinBreakpoint.js";
-import { MENU_MOTION_MS } from "../components/generic/molecules/navigation/Menu/Menu.constants.js";
+import { MENU_MOTION_MS } from "../components/shared/molecules/navigation/Menu/Menu.constants.js";
 
 export type MenuNestingContextValue = {
   /** Currently open submenu id (sibling-exclusive within one Menu). */

@@ -4,7 +4,7 @@ import type {
   MotoFacetOptions,
   SearchTab,
 } from "../../../../../utils/catalog/types.js";
-import type { PaginationHrefSpec } from "../../../../generic/molecules/navigation/Pagination/Pagination.type.js";
+import type { PaginationHrefSpec } from "../../../../shared/molecules/navigation/Pagination/Pagination.type.js";
 
 export type SearchArticleResult = {
   article: Article;

@@ -204,6 +204,6 @@ export type {
   UiNavigate,
 } from "./contexts/UiProvider/index.js";
 
-export * from "./components/generic/index.js";
+export * from "./components/shared/index.js";
 export * from "./components/moto125/index.js";
 export * from "./moto125/index.js";

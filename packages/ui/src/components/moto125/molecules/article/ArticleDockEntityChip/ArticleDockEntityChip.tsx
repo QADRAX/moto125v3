@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { MenuItem } from "../../../../generic/atoms/navigation/MenuItem/MenuItem.js";
-import { MenuItemText } from "../../../../generic/atoms/navigation/MenuItemText/MenuItemText.js";
-import { Menu } from "../../../../generic/molecules/navigation/Menu/Menu.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { MenuItem } from "../../../../shared/atoms/navigation/MenuItem/MenuItem.js";
+import { MenuItemText } from "../../../../shared/atoms/navigation/MenuItemText/MenuItemText.js";
+import { Menu } from "../../../../shared/molecules/navigation/Menu/Menu.js";
 import {
   ArticleDockMark,
   ARTICLE_DOCK_MARK_TRIGGER_STYLE,

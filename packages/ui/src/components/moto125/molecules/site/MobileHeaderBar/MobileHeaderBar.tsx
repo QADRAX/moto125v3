@@ -1,9 +1,9 @@
 "use client";
 
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { Button } from "../../../../shared/atoms/actions/Button/Button.js";
 import { HeaderBrand } from "../HeaderBrand/HeaderBrand.js";
-import { MenuIcon } from "../../../../generic/atoms/icons/MenuIcon.js";
+import { MenuIcon } from "../../../../shared/atoms/icons/MenuIcon.js";
 import type { MobileHeaderBarProps } from "./MobileHeaderBar.type.js";
 
 export function MobileHeaderBar({

@@ -2,10 +2,10 @@ import type { Meta, StoryObj } from "@storybook/react";
 import type { ReactNode } from "react";
 import { SiteHeader } from "./SiteHeader";
 import { SITE, SITE_SHELL_LABELS } from "@/__stories__/site";
-import { Container } from "../../../../generic/atoms/layout/Container/Container";
-import { Text } from "../../../../generic/atoms/typography/Text/Text";
-import { Heading } from "../../../../generic/atoms/typography/Heading/Heading";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack";
+import { Container } from "../../../../shared/atoms/layout/Container/Container";
+import { Text } from "../../../../shared/atoms/typography/Text/Text";
+import { Heading } from "../../../../shared/atoms/typography/Heading/Heading";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack";
 
 const meta: Meta<typeof SiteHeader> = {
   title: "Moto125/Molecules/Site/SiteHeader",

@@ -1,9 +1,9 @@
 "use client";
 
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { ListIcon } from "../../../../generic/atoms/icons/ListIcon.js";
-import { MenuOption } from "../../../../generic/atoms/navigation/MenuOption/MenuOption.js";
-import { Menu } from "../../../../generic/molecules/navigation/Menu/Menu.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { ListIcon } from "../../../../shared/atoms/icons/ListIcon.js";
+import { MenuOption } from "../../../../shared/atoms/navigation/MenuOption/MenuOption.js";
+import { Menu } from "../../../../shared/molecules/navigation/Menu/Menu.js";
 import {
   ARTICLE_TYPE_MENU_ALL,
   ARTICLE_TYPE_MENU_ICON_SIZE,

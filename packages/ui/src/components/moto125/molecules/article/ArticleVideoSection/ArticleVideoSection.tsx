@@ -1,7 +1,7 @@
 "use client";
 
-import { Section } from "../../../../generic/molecules/content/Section/Section.js";
-import { YouTubeEmbed } from "../../../../generic/molecules/media/YouTubeEmbed/YouTubeEmbed.js";
+import { Section } from "../../../../shared/molecules/content/Section/Section.js";
+import { YouTubeEmbed } from "../../../../shared/molecules/media/YouTubeEmbed/YouTubeEmbed.js";
 import { ARTICLE_SECTION_IDS } from "../../../../../moto125/articleSections.constants.js";
 import type { ArticleVideoSectionProps } from "./ArticleVideoSection.type.js";
 

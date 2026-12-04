@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { MENU_MOTION_MS } from "../components/generic/molecules/navigation/Menu/Menu.constants.js";
+import { MENU_MOTION_MS } from "../components/shared/molecules/navigation/Menu/Menu.constants.js";
 
 export type ExclusiveOpenContextValue = {
   activeId: string | null;

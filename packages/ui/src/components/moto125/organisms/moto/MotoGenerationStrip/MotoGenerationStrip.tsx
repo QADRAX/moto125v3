@@ -2,11 +2,11 @@
 
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import type { Moto } from "@moto125/domain-types";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { Section } from "../../../../generic/molecules/content/Section/Section.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { Section } from "../../../../shared/molecules/content/Section/Section.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { Badge } from "../../../../shared/atoms/feedback/Badge/Badge.js";
+import { Anchor } from "../../../../shared/atoms/actions/Anchor/Anchor.js";
 import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { catalogHref } from "../../../../../utils/catalog/searchParams.js";
 

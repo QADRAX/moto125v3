@@ -1,4 +1,4 @@
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
 import { MotoMediaCard } from "../MotoMediaCard/MotoMediaCard.js";
 import type { MotoMediaGridItemProps } from "./MotoMediaGridItem.type.js";
 

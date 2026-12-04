@@ -1,11 +1,11 @@
 "use client";
 
-import { ListItem } from "../../../../generic/atoms/layout/ListItem/ListItem.js";
-import { MediaThumb } from "../../../../generic/atoms/layout/MediaThumb/MediaThumb.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
-import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { ListItem } from "../../../../shared/atoms/layout/ListItem/ListItem.js";
+import { MediaThumb } from "../../../../shared/atoms/layout/MediaThumb/MediaThumb.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { Anchor } from "../../../../shared/atoms/actions/Anchor/Anchor.js";
+import { Heading } from "../../../../shared/atoms/typography/Heading/Heading.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
 import {
   formatRelatedArticleDate,

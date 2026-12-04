@@ -1,8 +1,8 @@
 "use client";
 
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { Section } from "../../../../generic/molecules/content/Section/Section.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { Section } from "../../../../shared/molecules/content/Section/Section.js";
 import { MotoMediaGridItem } from "../../media/MotoMediaGridItem/MotoMediaGridItem.js";
 import { ARTICLE_SECTION_IDS } from "../../../../../moto125/articleSections.constants.js";
 import type { ArticleRelatedMotosSectionProps } from "./ArticleRelatedMotosSection.type.js";

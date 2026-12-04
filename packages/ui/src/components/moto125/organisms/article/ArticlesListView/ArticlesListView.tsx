@@ -2,10 +2,10 @@
 
 import * as React from "react";
 import type { Article } from "@moto125/domain-types";
-import { List } from "../../../../generic/atoms/layout/List/List.js";
-import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
+import { List } from "../../../../shared/atoms/layout/List/List.js";
+import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { Pagination } from "../../../../shared/molecules/navigation/Pagination/Pagination.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { ArticleMediaCard } from "../../../molecules/media/ArticleMediaCard/ArticleMediaCard.js";
 import { RelatedArticleRow } from "../../../molecules/article/RelatedArticleRow/RelatedArticleRow.js";
@@ -36,7 +36,7 @@ import {
   normalizeCatalogView,
 } from "../../../../../utils/catalog/index.js";
 import type { ArticleCatalogQuery } from "../../../../../utils/catalog/types.js";
-import { pageSizeQueryRecord } from "../../../../generic/molecules/navigation/Pagination/Pagination.utils.js";
+import { pageSizeQueryRecord } from "../../../../shared/molecules/navigation/Pagination/Pagination.utils.js";
 import type { ArticlesListViewProps } from "./ArticlesListView.type.js";
 
 /** Articles index / type / paginated list view. */

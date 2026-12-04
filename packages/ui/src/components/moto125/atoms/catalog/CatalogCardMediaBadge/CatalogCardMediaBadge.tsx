@@ -1,5 +1,5 @@
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
 import { CATALOG_CARD_MEDIA_BADGE_SHELL } from "./CatalogCardMediaBadge.constants.js";
 import type { CatalogCardMediaBadgeProps } from "./CatalogCardMediaBadge.type.js";
 

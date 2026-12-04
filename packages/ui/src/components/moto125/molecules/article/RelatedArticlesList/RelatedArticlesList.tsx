@@ -1,11 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { List } from "../../../../generic/atoms/layout/List/List.js";
-import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
-import { Section } from "../../../../generic/molecules/content/Section/Section.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { List } from "../../../../shared/atoms/layout/List/List.js";
+import { Button } from "../../../../shared/atoms/actions/Button/Button.js";
+import { Section } from "../../../../shared/molecules/content/Section/Section.js";
 import { RelatedArticleRow } from "../RelatedArticleRow/RelatedArticleRow.js";
 import { useRelatedArticlesVisibleCount } from "./RelatedArticlesList.hooks.js";
 import { sortRelatedArticles } from "./RelatedArticlesList.utils.js";

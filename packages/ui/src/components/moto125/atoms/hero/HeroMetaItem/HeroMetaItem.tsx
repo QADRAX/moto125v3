@@ -1,4 +1,4 @@
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
 import type { HeroMetaItemProps } from "./HeroMetaItem.type.js";
 
 /** Single meta line in article hero (date, author, …). */

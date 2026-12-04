@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { List } from "../../../../generic/atoms/layout/List/List";
+import { List } from "../../../../shared/atoms/layout/List/List";
 import { TaxonomyListItem } from "./TaxonomyListItem";
 import { listMotoClasses, listMotoTypes } from "@moto125/ui-fixtures/loaders";
 import { mediaUrl } from "../../../../../utils/mediaUrl";

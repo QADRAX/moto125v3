@@ -6,7 +6,7 @@ import { SiteLayout } from "../../site/SiteLayout/SiteLayout.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import { normalizeCatalogBreadcrumbs } from "../../../../../utils/catalog/breadcrumbs.js";
-import { MENU_MOTION_MS } from "../../../../generic/molecules/navigation/Menu/Menu.constants.js";
+import { MENU_MOTION_MS } from "../../../../shared/molecules/navigation/Menu/Menu.constants.js";
 
 describe("normalizeCatalogBreadcrumbs", () => {
   it("strips Inicio / home", () => {

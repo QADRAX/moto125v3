@@ -1,4 +1,4 @@
-import type { SearchDialogLabels } from "../../../../generic/molecules/feedback/SearchDialog/SearchDialog.type.js";
+import type { SearchDialogLabels } from "../../../../shared/molecules/feedback/SearchDialog/SearchDialog.type.js";
 
 /**
  * Props for {@link HeaderSearch}: header search icon that opens a dialog field.

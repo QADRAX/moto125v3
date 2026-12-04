@@ -1,7 +1,7 @@
 "use client";
 
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { AppHeader } from "../../../../generic/atoms/layout/AppHeader/AppHeader.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { AppHeader } from "../../../../shared/atoms/layout/AppHeader/AppHeader.js";
 import { HeaderBar } from "../HeaderBar/HeaderBar.js";
 import type { SiteHeaderProps } from "./SiteHeader.type.js";
 

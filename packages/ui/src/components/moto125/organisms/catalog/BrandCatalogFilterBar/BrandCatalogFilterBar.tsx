@@ -16,10 +16,10 @@ import {
 } from "../../../../../utils/catalog/brandCatalog.js";
 import { legacyToPowertrain } from "../../../../../utils/catalog/powertrain.js";
 import { brandCatalogHref } from "../../../../../utils/catalog/searchParams.js";
-import { FilterMenu } from "../../../../generic/molecules/forms/FilterMenu/FilterMenu.js";
-import { MenuSubmenu } from "../../../../generic/molecules/navigation/MenuSubmenu/MenuSubmenu.js";
-import { MenuOption } from "../../../../generic/atoms/navigation/MenuOption/MenuOption.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
+import { FilterMenu } from "../../../../shared/molecules/forms/FilterMenu/FilterMenu.js";
+import { MenuSubmenu } from "../../../../shared/molecules/navigation/MenuSubmenu/MenuSubmenu.js";
+import { MenuOption } from "../../../../shared/atoms/navigation/MenuOption/MenuOption.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
 import { mapFacetSelectOptions } from "../../../molecules/catalog/facetSelect.js";
 import { FilterBarPanel } from "../../../molecules/catalog/FilterBarPanel/FilterBarPanel.js";
 import { MOTO125_FILTER_STICKY_TOP } from "../../../molecules/catalog/FilterBarPanel/FilterBarPanel.constants.js";

@@ -1,8 +1,8 @@
 "use client";
 
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { GroupIcon } from "../../../../generic/atoms/icons/GroupIcon.js";
-import { Menu } from "../../../../generic/molecules/navigation/Menu/Menu.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { GroupIcon } from "../../../../shared/atoms/icons/GroupIcon.js";
+import { Menu } from "../../../../shared/molecules/navigation/Menu/Menu.js";
 import { ViewMenuOptionList } from "../ViewMenuOptionList/ViewMenuOptionList.js";
 import { GROUP_MENU_ICON_SIZE } from "./GroupMenu.constants.js";
 import type { GroupMenuProps } from "./GroupMenu.type.js";

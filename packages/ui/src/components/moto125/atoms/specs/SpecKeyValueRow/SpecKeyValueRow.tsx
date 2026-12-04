@@ -1,5 +1,5 @@
-import { TableRow } from "../../../../generic/atoms/data/TableRow/TableRow.js";
-import { TableCell } from "../../../../generic/atoms/data/TableCell/TableCell.js";
+import { TableRow } from "../../../../shared/atoms/data/TableRow/TableRow.js";
+import { TableCell } from "../../../../shared/atoms/data/TableCell/TableCell.js";
 import type { SpecKeyValueRowProps } from "./SpecKeyValueRow.type.js";
 
 /** Zebra key/value row for spec and prestaciones tables. */

@@ -1,8 +1,8 @@
 "use client";
 
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
-import { Section } from "../../../../generic/molecules/content/Section/Section.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
+import { Section } from "../../../../shared/molecules/content/Section/Section.js";
 import { FeaturedMediaCard } from "../../media/FeaturedMediaCard/FeaturedMediaCard.js";
 import type { HomeFeaturedGridProps } from "./HomeFeaturedGrid.type.js";
 

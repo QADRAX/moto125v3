@@ -1,12 +1,12 @@
 "use client";
 
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Footer } from "../../../../generic/atoms/layout/Footer/Footer.js";
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
-import { Image } from "../../../../generic/atoms/media/Image/Image.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Footer } from "../../../../shared/atoms/layout/Footer/Footer.js";
+import { Anchor } from "../../../../shared/atoms/actions/Anchor/Anchor.js";
+import { Image } from "../../../../shared/atoms/media/Image/Image.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { Container } from "../../../../shared/atoms/layout/Container/Container.js";
 import type { SiteFooterProps } from "./SiteFooter.type.js";
 
 export function SiteFooter({

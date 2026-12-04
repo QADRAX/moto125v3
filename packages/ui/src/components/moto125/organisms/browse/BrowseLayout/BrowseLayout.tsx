@@ -1,14 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Image } from "../../../../generic/atoms/media/Image/Image.js";
-import { Breadcrumbs } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
-import { StickyDock } from "../../../../generic/molecules/layout/StickyDock/StickyDock.js";
-import { FilterMenu } from "../../../../generic/molecules/forms/FilterMenu/FilterMenu.js";
-import { PaginationDock } from "../../../../generic/molecules/navigation/PaginationDock/PaginationDock.js";
-import { PageFrame } from "../../../../generic/molecules/layout/PageFrame/PageFrame.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { Image } from "../../../../shared/atoms/media/Image/Image.js";
+import { Breadcrumbs } from "../../../../shared/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
+import { StickyDock } from "../../../../shared/molecules/layout/StickyDock/StickyDock.js";
+import { FilterMenu } from "../../../../shared/molecules/forms/FilterMenu/FilterMenu.js";
+import { PaginationDock } from "../../../../shared/molecules/navigation/PaginationDock/PaginationDock.js";
+import { PageFrame } from "../../../../shared/molecules/layout/PageFrame/PageFrame.js";
 import { ExclusiveOpenProvider } from "../../../../../hooks/useExclusiveOpen.js";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { usePastSentinel } from "../../../../../hooks/usePastSentinel.js";

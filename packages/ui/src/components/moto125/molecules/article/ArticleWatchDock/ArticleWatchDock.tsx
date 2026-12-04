@@ -1,13 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { ActionDock } from "../../../../generic/molecules/layout/ActionDock/ActionDock.js";
-import { FloatingMediaPlayer } from "../../../../generic/molecules/media/FloatingMediaPlayer/FloatingMediaPlayer.js";
-import type { FloatingMediaPlayerMode } from "../../../../generic/molecules/media/FloatingMediaPlayer/FloatingMediaPlayer.type.js";
-import { YouTubeEmbed } from "../../../../generic/molecules/media/YouTubeEmbed/YouTubeEmbed.js";
-import { IconButton } from "../../../../generic/atoms/actions/IconButton/IconButton.js";
-import { YouTubeIcon } from "../../../../generic/atoms/icons/YouTubeIcon.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { ActionDock } from "../../../../shared/molecules/layout/ActionDock/ActionDock.js";
+import { FloatingMediaPlayer } from "../../../../shared/molecules/media/FloatingMediaPlayer/FloatingMediaPlayer.js";
+import type { FloatingMediaPlayerMode } from "../../../../shared/molecules/media/FloatingMediaPlayer/FloatingMediaPlayer.type.js";
+import { YouTubeEmbed } from "../../../../shared/molecules/media/YouTubeEmbed/YouTubeEmbed.js";
+import { IconButton } from "../../../../shared/atoms/actions/IconButton/IconButton.js";
+import { YouTubeIcon } from "../../../../shared/atoms/icons/YouTubeIcon.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
 import {
   ArticleDockMark,
   ARTICLE_DOCK_MARK_TRIGGER_STYLE,

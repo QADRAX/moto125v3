@@ -2,10 +2,10 @@
 
 import * as React from "react";
 import type { Moto } from "@moto125/domain-types";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { List } from "../../../../generic/atoms/layout/List/List.js";
-import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
-import { Pagination } from "../../../../generic/molecules/navigation/Pagination/Pagination.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { List } from "../../../../shared/atoms/layout/List/List.js";
+import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
+import { Pagination } from "../../../../shared/molecules/navigation/Pagination/Pagination.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { BrowsePaginationSummary } from "../../../molecules/catalog/BrowsePaginationSummary/BrowsePaginationSummary.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
@@ -34,7 +34,7 @@ import {
   serializeBrandCatalogQuery,
 } from "../../../../../utils/catalog/index.js";
 import type { BrandCatalogQuery } from "../../../../../utils/catalog/types.js";
-import { pageSizeQueryRecord } from "../../../../generic/molecules/navigation/Pagination/Pagination.utils.js";
+import { pageSizeQueryRecord } from "../../../../shared/molecules/navigation/Pagination/Pagination.utils.js";
 import type { BrandsListViewProps } from "./BrandsListView.type.js";
 import {
   brandModelCountLabel,

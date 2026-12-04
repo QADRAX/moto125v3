@@ -1,12 +1,12 @@
 "use client";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
-import { Show } from "../../../../generic/atoms/layout/Show/Show.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Table } from "../../../../generic/atoms/data/Table/Table.js";
-import { TableBody } from "../../../../generic/atoms/data/TableBody/TableBody.js";
-import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
-import { Section } from "../../../../generic/molecules/content/Section/Section.js";
+import { Show } from "../../../../shared/atoms/layout/Show/Show.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { Table } from "../../../../shared/atoms/data/Table/Table.js";
+import { TableBody } from "../../../../shared/atoms/data/TableBody/TableBody.js";
+import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
+import { Section } from "../../../../shared/molecules/content/Section/Section.js";
 import { SpecKeyValueRow } from "../../../atoms/specs/SpecKeyValueRow/SpecKeyValueRow.js";
 import { PrestacionesMetricCard } from "../../../atoms/specs/PrestacionesMetricCard/PrestacionesMetricCard.js";
 import { ARTICLE_SECTION_IDS } from "../../../../../moto125/articleSections.constants.js";

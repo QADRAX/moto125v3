@@ -1,10 +1,10 @@
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { PageHeader } from "../../../../generic/atoms/layout/PageHeader/PageHeader.js";
-import { Image } from "../../../../generic/atoms/media/Image/Image.js";
-import { Heading } from "../../../../generic/atoms/typography/Heading/Heading.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { PageHeader } from "../../../../shared/atoms/layout/PageHeader/PageHeader.js";
+import { Image } from "../../../../shared/atoms/media/Image/Image.js";
+import { Heading } from "../../../../shared/atoms/typography/Heading/Heading.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { Anchor } from "../../../../shared/atoms/actions/Anchor/Anchor.js";
 import { mediaUrl } from "../../../../../utils/mediaUrl.js";
 import { slugify } from "../../../../../utils/slugify.js";
 import type { MotoPageHeaderProps } from "./MotoPageHeader.type.js";

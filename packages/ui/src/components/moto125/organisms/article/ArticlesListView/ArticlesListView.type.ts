@@ -3,8 +3,8 @@ import type {
   ArticleCatalogQuery,
   ArticleFacetOptions,
 } from "../../../../../utils/catalog/types.js";
-import type { PaginationProps } from "../../../../generic/molecules/navigation/Pagination/Pagination.type.js";
-import type { BreadcrumbItem } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
+import type { PaginationProps } from "../../../../shared/molecules/navigation/Pagination/Pagination.type.js";
+import type { BreadcrumbItem } from "../../../../shared/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
 import type { ArticleTypeMenuOption } from "../../../molecules/catalog/ArticleTypeMenu/ArticleTypeMenu.type.js";
 
 /** Props for {@link ArticlesListView}. */

@@ -1,8 +1,8 @@
 "use client";
 
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
-import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
-import { Section } from "../../../../generic/molecules/content/Section/Section.js";
+import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
+import { Section } from "../../../../shared/molecules/content/Section/Section.js";
 import { MotoGalleryItem } from "../../../molecules/moto/MotoGalleryItem/MotoGalleryItem.js";
 import type { MotoImageGalleryProps } from "./MotoImageGallery.type.js";
 

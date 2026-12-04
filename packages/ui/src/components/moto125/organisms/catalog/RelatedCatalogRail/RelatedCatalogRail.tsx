@@ -5,9 +5,9 @@ import {
   useUiMessages,
 } from "../../../../../contexts/UiProvider/UiProvider.js";
 import type { Moto } from "@moto125/domain-types";
-import { Section } from "../../../../generic/molecules/content/Section/Section.js";
-import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
-import { Button } from "../../../../generic/atoms/actions/Button/Button.js";
+import { Section } from "../../../../shared/molecules/content/Section/Section.js";
+import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
+import { Button } from "../../../../shared/atoms/actions/Button/Button.js";
 import { MotoMediaGridItem } from "../../../molecules/media/MotoMediaGridItem/MotoMediaGridItem.js";
 
 export type RelatedCatalogRailProps = {

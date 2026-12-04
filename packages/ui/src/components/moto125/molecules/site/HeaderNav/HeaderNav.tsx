@@ -1,9 +1,9 @@
 "use client";
 
-import { Nav } from "../../../../generic/atoms/layout/Nav/Nav.js";
-import { List } from "../../../../generic/atoms/layout/List/List.js";
-import { ListItem } from "../../../../generic/atoms/layout/ListItem/ListItem.js";
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
+import { Nav } from "../../../../shared/atoms/layout/Nav/Nav.js";
+import { List } from "../../../../shared/atoms/layout/List/List.js";
+import { ListItem } from "../../../../shared/atoms/layout/ListItem/ListItem.js";
+import { Anchor } from "../../../../shared/atoms/actions/Anchor/Anchor.js";
 import { NavDropdown } from "../NavDropdown/NavDropdown.js";
 import { HeaderSearch } from "../HeaderSearch/HeaderSearch.js";
 import type { HeaderNavProps } from "./HeaderNav.type.js";

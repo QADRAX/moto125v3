@@ -1,5 +1,5 @@
 import type { Moto, MotoClass } from "@moto125/domain-types";
-import type { BreadcrumbItem } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
+import type { BreadcrumbItem } from "../../../../shared/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
 import type {
   TaxonomyNavFacetOptions,
   TaxonomyNavQuery,

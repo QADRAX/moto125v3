@@ -1,14 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { ListItem } from "../../../../generic/atoms/layout/ListItem/ListItem.js";
-import { ChevronDownIcon } from "../../../../generic/atoms/icons/ChevronDownIcon.js";
-import { MenuAnchor } from "../../../../generic/atoms/navigation/MenuAnchor/MenuAnchor.js";
-import { MenuButton } from "../../../../generic/atoms/navigation/MenuButton/MenuButton.js";
-import { MenuPanel } from "../../../../generic/atoms/navigation/MenuPanel/MenuPanel.js";
-import { MenuList } from "../../../../generic/atoms/navigation/MenuList/MenuList.js";
-import { MenuItem } from "../../../../generic/atoms/navigation/MenuItem/MenuItem.js";
-import { MenuItemText } from "../../../../generic/atoms/navigation/MenuItemText/MenuItemText.js";
+import { ListItem } from "../../../../shared/atoms/layout/ListItem/ListItem.js";
+import { ChevronDownIcon } from "../../../../shared/atoms/icons/ChevronDownIcon.js";
+import { MenuAnchor } from "../../../../shared/atoms/navigation/MenuAnchor/MenuAnchor.js";
+import { MenuButton } from "../../../../shared/atoms/navigation/MenuButton/MenuButton.js";
+import { MenuPanel } from "../../../../shared/atoms/navigation/MenuPanel/MenuPanel.js";
+import { MenuList } from "../../../../shared/atoms/navigation/MenuList/MenuList.js";
+import { MenuItem } from "../../../../shared/atoms/navigation/MenuItem/MenuItem.js";
+import { MenuItemText } from "../../../../shared/atoms/navigation/MenuItemText/MenuItemText.js";
 import type { NavDropdownProps } from "./NavDropdown.type.js";
 
 /**

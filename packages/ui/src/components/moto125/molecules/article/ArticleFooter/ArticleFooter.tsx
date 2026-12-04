@@ -1,8 +1,8 @@
 "use client";
 
-import { Footer } from "../../../../generic/atoms/layout/Footer/Footer.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
+import { Footer } from "../../../../shared/atoms/layout/Footer/Footer.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { Badge } from "../../../../shared/atoms/feedback/Badge/Badge.js";
 import type { ArticleFooterProps } from "./ArticleFooter.type.js";
 
 /** Tag chips shown below article content. */

@@ -1,15 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { List } from "../../../../generic/atoms/layout/List/List.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
-import { Grid } from "../../../../generic/molecules/layout/Grid/Grid.js";
-import { GroupedList } from "../../../../generic/molecules/layout/GroupedList/GroupedList.js";
-import { GroupedGrid } from "../../../../generic/molecules/layout/GroupedGrid/GroupedGrid.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { List } from "../../../../shared/atoms/layout/List/List.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { SectionHeader } from "../../../../shared/molecules/content/SectionHeader/SectionHeader.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { Anchor } from "../../../../shared/atoms/actions/Anchor/Anchor.js";
+import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
+import { GroupedList } from "../../../../shared/molecules/layout/GroupedList/GroupedList.js";
+import { GroupedGrid } from "../../../../shared/molecules/layout/GroupedGrid/GroupedGrid.js";
 import { MotoMediaGridItem } from "../../../molecules/media/MotoMediaGridItem/MotoMediaGridItem.js";
 import { MotoMediaListItem } from "../../../molecules/media/MotoMediaListItem/MotoMediaListItem.js";
 import { MotoCatalogFilterBar } from "../../catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";

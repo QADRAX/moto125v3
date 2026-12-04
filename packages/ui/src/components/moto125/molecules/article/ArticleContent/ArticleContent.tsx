@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
 import { ArticleMarkdown } from "../../../organisms/content/ArticleMarkdown/ArticleMarkdown.js";
 import { FortalezasDebilidadesBlock } from "../../moto/FortalezasDebilidadesBlock/FortalezasDebilidadesBlock.js";
 import { PrestacionesBlock } from "../../moto/PrestacionesBlock/PrestacionesBlock.js";

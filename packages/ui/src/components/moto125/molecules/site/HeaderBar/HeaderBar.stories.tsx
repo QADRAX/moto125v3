@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { HeaderBar } from "./HeaderBar";
 import { SITE, SITE_SHELL_LABELS } from "@/__stories__/site";
-import { Box } from "../../../../generic/atoms/layout/Box/Box";
+import { Box } from "../../../../shared/atoms/layout/Box/Box";
 
 const meta: Meta<typeof HeaderBar> = {
   title: "Moto125/Molecules/Site/HeaderBar",

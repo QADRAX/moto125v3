@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
-import { Table } from "../../../../generic/atoms/data/Table/Table.js";
-import { TableBody } from "../../../../generic/atoms/data/TableBody/TableBody.js";
+import { Table } from "../../../../shared/atoms/data/Table/Table.js";
+import { TableBody } from "../../../../shared/atoms/data/TableBody/TableBody.js";
 import { ProsConsTableRow } from "./ProsConsTableRow.js";
 
 describe("ProsConsTableRow", () => {

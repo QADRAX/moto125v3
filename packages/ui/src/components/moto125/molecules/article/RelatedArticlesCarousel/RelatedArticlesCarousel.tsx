@@ -1,11 +1,11 @@
 "use client";
 
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
-import { Show } from "../../../../generic/atoms/layout/Show/Show.js";
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
-import { SectionHeader } from "../../../../generic/molecules/content/SectionHeader/SectionHeader.js";
-import { AutoCarousel } from "../../../../generic/organisms/media/AutoCarousel/AutoCarousel.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Container } from "../../../../shared/atoms/layout/Container/Container.js";
+import { Show } from "../../../../shared/atoms/layout/Show/Show.js";
+import { Anchor } from "../../../../shared/atoms/actions/Anchor/Anchor.js";
+import { SectionHeader } from "../../../../shared/molecules/content/SectionHeader/SectionHeader.js";
+import { AutoCarousel } from "../../../../shared/organisms/media/AutoCarousel/AutoCarousel.js";
 import { ArticleMediaCard } from "../../media/ArticleMediaCard/ArticleMediaCard.js";
 import type { RelatedArticlesCarouselProps } from "./RelatedArticlesCarousel.type.js";
 

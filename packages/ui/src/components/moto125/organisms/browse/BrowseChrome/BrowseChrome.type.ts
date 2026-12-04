@@ -1,5 +1,5 @@
 import type * as React from "react";
-import type { StickyDockPlacement } from "../../../../generic/molecules/layout/StickyDock/StickyDock.type.js";
+import type { StickyDockPlacement } from "../../../../shared/molecules/layout/StickyDock/StickyDock.type.js";
 
 /** Serializable payload registered by {@link BrowseLayout} into the site chrome layer. */
 export type BrowseChromePayload = {

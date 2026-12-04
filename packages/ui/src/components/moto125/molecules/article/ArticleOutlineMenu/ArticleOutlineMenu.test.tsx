@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { renderWithUi, screen, waitFor } from "@/__test__/renderWithUi.js";
 import { ExclusiveOpenProvider } from "../../../../../hooks/useExclusiveOpen.js";
 import { ArticleOutlineMenu } from "./ArticleOutlineMenu.js";
-import { MENU_MOTION_MS } from "../../../../generic/molecules/navigation/Menu/Menu.constants.js";
+import { MENU_MOTION_MS } from "../../../../shared/molecules/navigation/Menu/Menu.constants.js";
 
 describe("ArticleOutlineMenu", () => {
   it("renders nothing without items", () => {

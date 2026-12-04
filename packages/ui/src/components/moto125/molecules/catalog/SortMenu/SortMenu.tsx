@@ -1,9 +1,9 @@
 "use client";
 
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { SortIcon } from "../../../../generic/atoms/icons/SortIcon.js";
-import { MenuOption } from "../../../../generic/atoms/navigation/MenuOption/MenuOption.js";
-import { Menu } from "../../../../generic/molecules/navigation/Menu/Menu.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { SortIcon } from "../../../../shared/atoms/icons/SortIcon.js";
+import { MenuOption } from "../../../../shared/atoms/navigation/MenuOption/MenuOption.js";
+import { Menu } from "../../../../shared/molecules/navigation/Menu/Menu.js";
 import { SORT_MENU_ICON_SIZE, optionDirection } from "./SortMenu.utils.js";
 import type { SortMenuProps } from "./SortMenu.type.js";
 

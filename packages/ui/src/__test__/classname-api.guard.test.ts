@@ -12,14 +12,14 @@ const componentsRoot = path.join(srcRoot, "components");
  * Generated from packages/ui debt at ban-public-classname kickoff.
  */
 const TW_OUTSIDE_ATOMS_BASELINE = new Set([
-  "generic/molecules/media/ZoomableImage/ZoomableImage.tsx",
+  "shared/molecules/media/ZoomableImage/ZoomableImage.tsx",
 ]);
 
 const CLASSNAME_PROP_BASELINE = new Set([
   "types/slots.ts",
   /** Atom composition channel (Button/IconButton → ButtonBase; Text → Anchor). */
-  "generic/atoms/actions/Anchor/Anchor.type.ts",
-  "generic/atoms/actions/ButtonBase/ButtonBase.type.ts",
+  "shared/atoms/actions/Anchor/Anchor.type.ts",
+  "shared/atoms/actions/ButtonBase/ButtonBase.type.ts",
 ]);
 
 const CLASSNAME_HELPER_BASELINE = new Set<string>([]);
@@ -64,14 +64,14 @@ function hasTwOutsideAtoms(text: string): boolean {
 }
 
 describe("classname / Tailwind API guardrails", () => {
-  it("does not expand Tailwind/cn/class strings outside generic/atoms", () => {
+  it("does not expand Tailwind/cn/class strings outside shared/atoms", () => {
     const files = walk(
-      path.join(componentsRoot, "generic"),
+      path.join(componentsRoot, "shared"),
       isProductTs,
     ).filter((f) => {
       const r = relComp(f);
       return (
-        r.startsWith("generic/molecules/") || r.startsWith("generic/organisms/")
+        r.startsWith("shared/molecules/") || r.startsWith("shared/organisms/")
       );
     });
     const offenders: string[] = [];
@@ -115,7 +115,7 @@ describe("classname / Tailwind API guardrails", () => {
     for (const file of files) {
       const r = relComp(file);
       // MenuPanel surface string is an atom impl detail — allow until absorbed.
-      if (r.startsWith("generic/atoms/")) continue;
+      if (r.startsWith("shared/atoms/")) continue;
       const text = fs.readFileSync(file, "utf8");
       if (
         /export (?:const|function) \w*ClassName\b/.test(text) ||

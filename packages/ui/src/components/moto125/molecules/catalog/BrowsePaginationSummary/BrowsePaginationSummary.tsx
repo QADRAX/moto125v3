@@ -1,7 +1,7 @@
 "use client";
 
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { PaginationPageSize } from "../../../../generic/molecules/navigation/PaginationPageSize/PaginationPageSize.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { PaginationPageSize } from "../../../../shared/molecules/navigation/PaginationPageSize/PaginationPageSize.js";
 import { formatMessage } from "../../../../../messages/merge.js";
 import type { BrowsePaginationSummaryProps } from "./BrowsePaginationSummary.type.js";
 

@@ -3,7 +3,7 @@ export {
   PAGE_FRAME_DEFAULT_STICKY_TOP,
   PAGINATION_DOCK_HEIGHT_PX,
   PAGINATION_DOCK_OFFSET,
-} from "../../../../generic/molecules/layout/PageFrame/PageFrame.constants.js";
+} from "../../../../shared/molecules/layout/PageFrame/PageFrame.constants.js";
 
 export { normalizeCatalogBreadcrumbs } from "../../../../../utils/catalog/breadcrumbs.js";
 

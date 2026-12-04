@@ -1,9 +1,9 @@
 "use client";
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 
-import { Show } from "../../../../generic/atoms/layout/Show/Show.js";
-import { Anchor } from "../../../../generic/atoms/actions/Anchor/Anchor.js";
-import { Section } from "../../../../generic/molecules/content/Section/Section.js";
+import { Show } from "../../../../shared/atoms/layout/Show/Show.js";
+import { Anchor } from "../../../../shared/atoms/actions/Anchor/Anchor.js";
+import { Section } from "../../../../shared/molecules/content/Section/Section.js";
 import { ArticleEmphasisGrid } from "../../media/ArticleEmphasisGrid/ArticleEmphasisGrid.js";
 import type { ArticleCategorySectionProps } from "./ArticleCategorySection.type.js";
 

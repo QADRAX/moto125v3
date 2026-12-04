@@ -1,12 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { ListItem } from "../../../../generic/atoms/layout/ListItem/ListItem.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { IconButton } from "../../../../generic/atoms/actions/IconButton/IconButton.js";
-import { VisuallyHidden } from "../../../../generic/atoms/typography/VisuallyHidden/VisuallyHidden.js";
-import { SearchIcon } from "../../../../generic/atoms/icons/SearchIcon.js";
-import { SearchDialog } from "../../../../generic/molecules/feedback/SearchDialog/SearchDialog.js";
+import { ListItem } from "../../../../shared/atoms/layout/ListItem/ListItem.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { IconButton } from "../../../../shared/atoms/actions/IconButton/IconButton.js";
+import { VisuallyHidden } from "../../../../shared/atoms/typography/VisuallyHidden/VisuallyHidden.js";
+import { SearchIcon } from "../../../../shared/atoms/icons/SearchIcon.js";
+import { SearchDialog } from "../../../../shared/molecules/feedback/SearchDialog/SearchDialog.js";
 import type { HeaderSearchProps } from "./HeaderSearch.type.js";
 
 export function HeaderSearch({ onSearch, labels }: HeaderSearchProps) {

@@ -1,8 +1,8 @@
 "use client";
 
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Container } from "../../../../generic/atoms/layout/Container/Container.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Container } from "../../../../shared/atoms/layout/Container/Container.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
 import { useMinBreakpoint } from "../../../../../hooks/useMinBreakpoint.js";
 import { MobileHeaderBar } from "../MobileHeaderBar/MobileHeaderBar.js";
 import { HeaderBrand } from "../HeaderBrand/HeaderBrand.js";

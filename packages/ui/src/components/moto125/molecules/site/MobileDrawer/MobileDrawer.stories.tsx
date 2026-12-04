@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { MobileDrawer } from "./MobileDrawer";
-import { Button } from "../../../../generic/atoms/actions/Button/Button";
+import { Button } from "../../../../shared/atoms/actions/Button/Button";
 import { SITE, SITE_SHELL_LABELS } from "@/__stories__/site";
 
 const meta: Meta<typeof MobileDrawer> = {

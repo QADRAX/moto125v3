@@ -1,5 +1,5 @@
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Card } from "../../../../generic/atoms/surfaces/Card/Card.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Card } from "../../../../shared/atoms/surfaces/Card/Card.js";
 import type { CatalogCardShellProps } from "./CatalogCardShell.type.js";
 
 /**

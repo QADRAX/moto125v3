@@ -1,4 +1,4 @@
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
 import { HERO_BACKDROP_GRADIENT } from "./HeroBackdrop.constants.js";
 import type { HeroBackdropProps } from "./HeroBackdrop.type.js";
 

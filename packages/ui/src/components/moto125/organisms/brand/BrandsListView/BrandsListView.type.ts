@@ -1,6 +1,6 @@
 import type { Article, Company, Moto } from "@moto125/domain-types";
-import type { BreadcrumbItem } from "../../../../generic/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
-import type { PaginationProps } from "../../../../generic/molecules/navigation/Pagination/Pagination.type.js";
+import type { BreadcrumbItem } from "../../../../shared/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
+import type { PaginationProps } from "../../../../shared/molecules/navigation/Pagination/Pagination.type.js";
 import type { BrandListItem } from "../../../../../utils/catalog/brandCatalog.js";
 import type {
   BrandCatalogQuery,

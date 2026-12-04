@@ -1,11 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { Box } from "../../../../generic/atoms/layout/Box/Box.js";
-import { Stack } from "../../../../generic/atoms/layout/Stack/Stack.js";
-import { Text } from "../../../../generic/atoms/typography/Text/Text.js";
-import { Badge } from "../../../../generic/atoms/feedback/Badge/Badge.js";
-import { ScrollImmersiveHero } from "../../../../generic/molecules/media/ScrollImmersiveHero/ScrollImmersiveHero.js";
+import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
+import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { Badge } from "../../../../shared/atoms/feedback/Badge/Badge.js";
+import { ScrollImmersiveHero } from "../../../../shared/molecules/media/ScrollImmersiveHero/ScrollImmersiveHero.js";
 import { useMinBreakpoint } from "../../../../../hooks/useMinBreakpoint.js";
 import { HeroTitle } from "../../../atoms/hero/HeroTitle/HeroTitle.js";
 import { HeroMeta } from "../../../atoms/hero/HeroMeta/HeroMeta.js";
