@@ -4,7 +4,11 @@ import { cache } from "react";
 import { notFound } from "next/navigation";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import type { Article } from "@moto125/api-client";
-import { buildArticleWatchDockData, esMessages } from "@moto125/ui";
+import {
+  buildArticleWatchDockData,
+  computeArticleDescription,
+  esMessages,
+} from "@moto125/ui";
 import { pickArticleBySlug } from "@/server/selectors";
 import { getMirrorState } from "@/server/dataMirror";
 import { projectArticlesForListCard } from "@/server/projectArticleCard";
@@ -14,7 +18,6 @@ import {
   selectRelatedFromIndex,
 } from "@/server/articleRelationIndex";
 import { getThumbnailUrl, mediaUrl } from "@/utils/utils";
-import { computeArticleDescription } from "@/utils/extractArticleDescription";
 import ArticleJsonLd from "@/components/seo/ArticleJsonLd";
 import ArticleDetailClient from "@/components/article/ArticleDetailClient";
 

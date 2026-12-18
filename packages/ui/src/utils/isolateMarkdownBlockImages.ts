@@ -1,3 +1,5 @@
+import { findMarkdownImages } from "./markdownImages.js";
+
 /**
  * Ensures markdown images outside GFM tables (and code fences) sit in their
  * own paragraph so inline/legacy content cannot share a line with body text.
@@ -12,9 +14,9 @@ export function isolateMarkdownBlockImages(markdown: string): string {
   let inFence = false;
   let inTable = false;
 
-  const imgRe = /!\[[^\]]*]\([^)]+\)/g;
   const isTableLine = (trimmed: string) =>
-    trimmed.startsWith("|") || /^\|?[\s:|-]+\|[\s:|-]*$/.test(trimmed);
+    trimmed.startsWith("|") ||
+    (trimmed.includes("|") && /^[\s:|-]+$/.test(trimmed));
   const isListItem = (line: string) => /^\s*(?:[-*+]|\d+[.)])\s+/.test(line);
   const isFence = (trimmed: string) =>
     trimmed.startsWith("```") || trimmed.startsWith("~~~");
@@ -57,22 +59,19 @@ export function isolateMarkdownBlockImages(markdown: string): string {
       inTable = false;
     }
 
-    if (isListItem(line) || !imgRe.test(line)) {
-      imgRe.lastIndex = 0;
+    const images = isListItem(line) ? [] : findMarkdownImages(line);
+    if (images.length === 0) {
       out.push(line);
       continue;
     }
-    imgRe.lastIndex = 0;
 
     const parts: string[] = [];
     let last = 0;
-    let match: RegExpExecArray | null;
-    const re = /!\[[^\]]*]\([^)]+\)/g;
-    while ((match = re.exec(line)) !== null) {
-      const before = line.slice(last, match.index).trim();
+    for (const { start, end } of images) {
+      const before = line.slice(last, start).trim();
       if (before) parts.push(before);
-      parts.push(match[0]!);
-      last = match.index + match[0]!.length;
+      parts.push(line.slice(start, end));
+      last = end;
     }
     const after = line.slice(last).trim();
     if (after) parts.push(after);
@@ -84,8 +83,10 @@ export function isolateMarkdownBlockImages(markdown: string): string {
     }
   }
 
-  return out
-    .join("\n")
-    .replace(/\n{3,}/g, "\n\n")
-    .replace(/^\n+|\n+$/g, "");
+  const joined = out.join("\n").replace(/\n{3,}/g, "\n\n");
+  let from = 0;
+  let to = joined.length;
+  while (from < to && joined[from] === "\n") from += 1;
+  while (to > from && joined[to - 1] === "\n") to -= 1;
+  return joined.slice(from, to);
 }

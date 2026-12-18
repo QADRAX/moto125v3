@@ -2,7 +2,11 @@ import type {
   Article,
   ArticleContentBlock,
   TextContentBlock,
-} from "@moto125/api-client";
+} from "@moto125/domain-types";
+import {
+  markdownToPlainText,
+  unwrapMarkdownLinks,
+} from "../../utils/markdownToPlainText.js";
 
 type Options = { maxLength?: number };
 
@@ -13,7 +17,7 @@ function isTextBlock(b: ArticleContentBlock): b is TextContentBlock {
   );
 }
 
-function truncateAtWord(input: string, max = 170): string {
+function truncateAtWord(input: string, max: number): string {
   const s = input.trim().replace(/\s+/g, " ");
   if (s.length <= max) return s;
   const cut = s.slice(0, max);
@@ -31,24 +35,19 @@ export function extractArticleDescriptionFromMarkdown(
 ): string | null {
   if (!md || !md.trim()) return null;
   const max = opts?.maxLength ?? 170;
+  const source = unwrapMarkdownLinks(md);
 
-  const em =
-    md.match(/<em[^>]*>([\s\S]*?)<\/em>/i)?.[1]?.replace(/<[^>]+>/g, "").trim() ||
-    md.match(/\*([^*\n]{12,}?)\*/)?.[1]?.trim() ||
-    md.match(/_([^_\n]{12,}?)_/)?.[1]?.trim();
+  const em = markdownToPlainText(
+    source.match(/<em[^>]*>([\s\S]*?)<\/em>/i)?.[1] ||
+      source.match(/\*([^*\n]{12,}?)\*/)?.[1] ||
+      source.match(/_([^_\n]{12,}?)_/)?.[1] ||
+      "",
+  );
   if (em) return truncateAtWord(em, max);
 
-  const firstPara = md
+  const firstPara = source
     .split(/\n{2,}/)
-    .map((chunk) =>
-      chunk
-        .replace(/^#{1,6}\s+/gm, "")
-        .replace(/!\[[^\]]*]\([^)]*\)/g, "")
-        .replace(/\[[^\]]*]\([^)]*\)/g, "$1")
-        .replace(/[*_`>#-]/g, "")
-        .replace(/<[^>]+>/g, "")
-        .trim(),
-    )
+    .map(markdownToPlainText)
     .find((s) => s.length > 20);
 
   return firstPara ? truncateAtWord(firstPara, max) : null;

@@ -24,6 +24,11 @@ function parseTimeToSeconds(v?: string | null): number | undefined {
   return h * 3600 + mnt * 60 + s;
 }
 
+/** Exact domain or one of its subdomains (`www.`, `m.`, `music.`). */
+function isHost(host: string, domain: string): boolean {
+  return host === domain || host.endsWith(`.${domain}`);
+}
+
 function extractIdAndParams(input: string): {
   id: string | null;
   list?: string;
@@ -47,12 +52,12 @@ function extractIdAndParams(input: string): {
       search.get("t") ?? search.get("start") ?? undefined,
     );
 
-    if (host.includes("youtu.be")) {
+    if (isHost(host, "youtu.be")) {
       id = path.replace("/", "") || null;
       return { id, list, start, si };
     }
 
-    if (host.includes("youtube.com") || host.includes("youtube-nocookie.com")) {
+    if (isHost(host, "youtube.com") || isHost(host, "youtube-nocookie.com")) {
       const parts = path.split("/").filter(Boolean);
       if (path === "/watch") {
         id = search.get("v");

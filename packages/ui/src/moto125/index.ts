@@ -10,6 +10,10 @@ export {
   selectArticlesForMotoType,
 } from "./utils/selectEntityArticles.js";
 export type { SelectEntityArticlesOpts } from "./utils/selectEntityArticles.js";
+export {
+  computeArticleDescription,
+  extractArticleDescriptionFromMarkdown,
+} from "./utils/articleDescription.js";
 export { splitMotoArticles } from "./utils/splitMotoArticles.js";
 export type { MotoArticles } from "./utils/splitMotoArticles.js";
 
