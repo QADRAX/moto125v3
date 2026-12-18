@@ -27,16 +27,16 @@ export function toUpperCamelCase(input?: string | null): string {
     .join(" ");
 }
 
+/** Must match `@moto125/ui` slugify (catalog links/cards). */
 export function slugify(input?: string | null): string {
   if (!input) return "";
   return input
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-zA-Z0-9\s-]/g, "")
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase()
     .trim()
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-")
-    .toLowerCase();
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }
 
 export function matchesType(a: Article, typeFilter?: string): boolean {
@@ -46,10 +46,6 @@ export function matchesType(a: Article, typeFilter?: string): boolean {
   return slugify(name) === slugify(typeFilter);
 }
 
-
-export function isExternalUrl(url?: string | null): boolean {
-  return !!url && /^https?:\/\//i.test(url);
-}
 
 export function resolveArticleHref(a: Article): string {
   const slug = a.slug ?? String(a.documentId ?? a.id ?? "");

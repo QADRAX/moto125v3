@@ -1,7 +1,36 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import {
+  Box,
+  Button,
+  Dialog,
+  DialogHeader,
+  DialogSection,
+  Grid,
+  Heading,
+  Image,
+  Overlay,
+  Text,
+} from "@moto125/ui";
 import { useConsentDialog } from "./useConsentDialog";
+
+const CONSENT_CATEGORIES = [
+  {
+    title: "Necesarias",
+    description:
+      "Esenciales para el funcionamiento básico. No se usan con fines publicitarios.",
+  },
+  {
+    title: "Analítica (GA4)",
+    description:
+      "Nos ayuda a entender qué contenidos funcionan mejor para seguir mejorando.",
+  },
+  {
+    title: "Publicidad",
+    description:
+      "Personalización de anuncios y medición de campañas (opcional).",
+  },
+];
 
 export default function ConsentDialog({
   gaId,
@@ -20,136 +49,95 @@ export default function ConsentDialog({
   brandName?: string;
   privacyHref?: string;
 }) {
-  const { open, setOpen, acceptAnalytics, acceptAll, denyAll } = useConsentDialog({
+  const { open, acceptAnalytics, acceptAll, denyAll } = useConsentDialog({
     gaId,
     cookieName,
     denyTtlHours,
     grantTtlDays,
   });
 
-  const panelRef = useRef<HTMLDivElement>(null);
-
-  // Close with ESC -> deny
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") denyAll();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, denyAll]);
-
-  // Backdrop click -> deny
-  function onBackdropMouseDown(e: React.MouseEvent<HTMLDivElement>) {
-    if (e.target === e.currentTarget) denyAll();
-  }
-
-  if (!open) return null;
-
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="consent-title"
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/55 px-4"
-      onMouseDown={onBackdropMouseDown}
-    >
-      <div
-        ref={panelRef}
-        className="w-full max-w-[720px] rounded-2xl bg-white shadow-2xl ring-1 ring-black/10 overflow-hidden"
+    <>
+      <Overlay variant="backdrop" open={open} onClose={denyAll} aria-hidden />
+      <Dialog
+        open={open}
+        onClose={denyAll}
+        placement="center"
+        size="lg"
+        aria-labelledby="consent-title"
+        aria-describedby="consent-description"
       >
-        {/* Header */}
-        <div className="flex items-center gap-3 px-6 pt-6">
-          {logoSrc ? (
-            <img
-              src={logoSrc}
-              alt={brandName}
-              className="h-9 w-auto rounded-md bg-white"
-              loading="eager"
-            />
-          ) : (
-            <span className="text-lg font-semibold">{brandName}</span>
-          )}
-
-          <div className="ml-auto">
-            {/* Close (deny) */}
-            <button
-              aria-label="Cerrar y continuar sin aceptar"
-              onClick={denyAll}
-              className="rounded-lg p-2 text-gray-500 hover:bg-gray-100"
-            >
-              ✕
-            </button>
-          </div>
-        </div>
-
-        {/* Body */}
-        <div className="px-6 pb-6">
-          <h2 id="consent-title" className="mt-2 text-2xl font-semibold">
-            ¿Nos ayudas a mejorar {brandName}?
-          </h2>
-
-          <p className="mt-2 text-sm text-gray-700 leading-relaxed">
-            Usamos cookies para medir el uso del sitio y, opcionalmente, para publicidad.
-            Sin tu permiso, no activamos analítica ni publicidad. Puedes cambiar tu elección en
-            cualquier momento desde “Preferencias de cookies” en el pie de página.
-          </p>
-
-          <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="rounded-xl border border-gray-200 p-4">
-              <h3 className="font-medium">Necesarias</h3>
-              <p className="mt-1 text-xs text-gray-600">
-                Esenciales para el funcionamiento básico. No se usan con fines publicitarios.
-              </p>
-            </div>
-            <div className="rounded-xl border border-gray-200 p-4">
-              <h3 className="font-medium">Analítica (GA4)</h3>
-              <p className="mt-1 text-xs text-gray-600">
-                Nos ayuda a entender qué contenidos funcionan mejor para seguir mejorando.
-              </p>
-            </div>
-            <div className="rounded-xl border border-gray-200 p-4">
-              <h3 className="font-medium">Publicidad</h3>
-              <p className="mt-1 text-xs text-gray-600">
-                Personalización de anuncios y medición de campañas (opcional).
-              </p>
-            </div>
-          </div>
-
-          {/* Buttons */}
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <button
-              onClick={denyAll}
-              className="rounded-lg px-4 py-2 text-white bg-gray-900 hover:opacity-90"
-            >
-              Continuar sin aceptar
-            </button>
-            <button
-              onClick={acceptAnalytics}
-              className="rounded-lg px-4 py-2 border border-gray-300 hover:bg-gray-50"
-            >
-              Solo analítica
-            </button>
-            <button
-              onClick={acceptAll}
-              className="rounded-lg px-4 py-2 text-white bg-[#F39C12] hover:opacity-90"
-            >
-              Aceptar todo
-            </button>
-          </div>
-
-          <p className="mt-4 text-xs text-gray-500">
+        <DialogHeader
+          leading={
+            logoSrc ? (
+              <Box mb="sm">
+                <Image
+                  src={logoSrc}
+                  alt={brandName}
+                  fit="contain"
+                  boxHeight="sm"
+                  boxWidth="auto"
+                  reveal={false}
+                />
+              </Box>
+            ) : null
+          }
+          title={`¿Nos ayudas a mejorar ${brandName}?`}
+          titleId="consent-title"
+          onClose={denyAll}
+          closeLabel="Cerrar y continuar sin aceptar"
+        />
+        <DialogSection variant="body">
+          <Text variant="caption" tone="default" id="consent-description">
+            Usamos cookies para medir el uso del sitio y, opcionalmente, para
+            publicidad. Sin tu permiso, no activamos analítica ni publicidad.
+            Puedes cambiar tu elección en cualquier momento desde “Preferencias
+            de cookies” en el pie de página.
+          </Text>
+          <Box my="md">
+            <Grid columns={1} columnsSm={3} gap="sm">
+              {CONSENT_CATEGORIES.map(({ title, description }) => (
+                <Box key={title} border="default" rounded="lg" p="md">
+                  <Heading level={3} appearance="rowTitle">
+                    {title}
+                  </Heading>
+                  <Text variant="meta" mt="xs" mb="none">
+                    {description}
+                  </Text>
+                </Box>
+              ))}
+            </Grid>
+          </Box>
+          <Text variant="meta" mb="none">
             Más información en nuestra{" "}
-            <a
+            <Text
+              component="a"
+              variant="meta"
+              tone="primary"
               href={privacyHref}
-              className="underline decoration-[#F39C12] underline-offset-2 hover:opacity-90"
+              underline="always"
             >
               Política de privacidad
-            </a>
+            </Text>
             .
-          </p>
-        </div>
-      </div>
-    </div>
+          </Text>
+        </DialogSection>
+        <DialogSection variant="footer">
+          <Grid columns={1} columnsSm={3} gap="sm">
+            <Button color="default" onClick={denyAll}>
+              Continuar sin aceptar
+            </Button>
+            <Button
+              variant="outlined"
+              color="default"
+              onClick={acceptAnalytics}
+            >
+              Solo analítica
+            </Button>
+            <Button onClick={acceptAll}>Aceptar todo</Button>
+          </Grid>
+        </DialogSection>
+      </Dialog>
+    </>
   );
 }

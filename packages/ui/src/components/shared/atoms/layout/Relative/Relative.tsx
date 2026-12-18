@@ -1,0 +1,7 @@
+import { Box } from "../Box/Box.js";
+import type { RelativeProps } from "./Relative.type.js";
+
+/** `position: relative` wrapper — prefer over Box + sx position. */
+export function Relative({ children }: RelativeProps) {
+  return <Box sx={{ position: "relative" }}>{children}</Box>;
+}

@@ -1,6 +1,6 @@
 # @moto125/moto125-ui
 
-Aplicación **Next.js 14** que sirve como **UI principal** de [moto125.cc](https://www.moto125.cc). 
+Aplicación **Next.js 16** que sirve como **UI principal** de [moto125.cc](https://www.moto125.cc). 
  
 Está optimizada para SEO, genera sitemaps dinámicos, feeds RSS/JSON y se integra con el sistema de **content-cache** para un arranque rápido y rehidratación de datos desde Strapi.  
 
@@ -8,7 +8,7 @@ Está optimizada para SEO, genera sitemaps dinámicos, feeds RSS/JSON y se integ
 
 ## Características principales
 
-- **Next.js 14** con `app/` router  
+- **Next.js 16** con `app/` router  
 - **Tailwind CSS 4** + tipografía optimizada  
 - **Integración con Content Cache** (vía `@moto125/content-cache` y `@moto125/content-cache-worker`)  
 - **Sitemaps**: generación de sitemaps globales y por tema (`/sitemap.xml`, `/sitemap/[id]`)  

@@ -1,5 +1,7 @@
 "use client";
 
+import { ButtonBase, Text } from "@moto125/ui";
+
 export default function ResetConsentButton({
   cookieName = "m125-consent",
   label = "Restablecer preferencias de cookies",
@@ -29,13 +31,10 @@ export default function ResetConsentButton({
   }
 
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="p-0 bg-transparent border-0 text-left hover:underline"
-      aria-label="Restablecer preferencias de cookies"
-    >
-      {label}
-    </button>
+    <ButtonBase onClick={onClick}>
+      <Text component="span" variant="caption" mb="none">
+        {label}
+      </Text>
+    </ButtonBase>
   );
 }

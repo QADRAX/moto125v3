@@ -19,5 +19,8 @@
     "clean": "rimraf dist",
     "dev": "tsc -w",
     "lint": "echo \"(lint shared)\""
+  },
+  "dependencies": {
+    "@moto125/domain-types": "workspace:*"
   }
 }

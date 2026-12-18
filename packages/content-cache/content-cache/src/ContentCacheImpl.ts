@@ -68,6 +68,14 @@ export class ContentCacheImpl implements ContentCache {
         );
       }
       await this.refresh();
+    } else if (
+      loadedFromSnapshot &&
+      opts.refreshInBackgroundAfterSnapshot !== false &&
+      this.sdkInit
+    ) {
+      void this.refresh().catch((e: unknown) => {
+        this.errors.fromUnknown(e, "unknown");
+      });
     }
 
     this.scheduler.start();

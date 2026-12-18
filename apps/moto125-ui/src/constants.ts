@@ -1,4 +1,12 @@
-export const PAGE_SIZE = 12;
+import {
+  DEFAULT_PAGE_SIZE,
+  DEFAULT_PAGE_SIZE_OPTIONS,
+} from "@moto125/ui";
+
+/** Default list page size (also sitemap). */
+export const PAGE_SIZE = DEFAULT_PAGE_SIZE;
+
+export const PAGE_SIZE_OPTIONS = DEFAULT_PAGE_SIZE_OPTIONS;
 
 export const COOKIES_CONSENT_DENY_TTL_HOURS = 24;
 export const COOKIES_CONSENT_GRANT_TTL_DAYS = 180;

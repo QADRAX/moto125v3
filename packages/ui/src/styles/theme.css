@@ -1,0 +1,919 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@source "../**/*.{ts,tsx}";
+/*
+ * Spacing scale of `sxToClassName` (none/xs/sm/md/lg/xl -> 0/1/2/4/6/8). Those
+ * classes are built at runtime, so the scanner cannot see them: list them here.
+ */
+@source inline("{p,m}{,x,y,t,b,l,r}-{0,1,2,4,6,8}");
+
+@theme {
+  --font-heading: "Roboto Condensed", system-ui, -apple-system, "Segoe UI",
+    Arial, sans-serif;
+  --font-body: "Lato", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-2: #f3f3f3;
+  --color-border: #e6e6e6;
+  --color-text: #444444;
+  --color-muted: #5b6270;
+  /** Form control outline: 3:1 against surface (WCAG 1.4.11). */
+  --color-border-strong: #8c8c8c;
+  --color-heading: #111111;
+  --color-primary: #f39c12;
+  --color-primary-dark: #d35400;
+  /** Brand accent for text and focus rings: 4.5:1 on light surfaces. */
+  --color-primary-text: #b34700;
+  --color-focus: #b34700;
+  /** Search match highlight. */
+  --color-highlight: #fde9c8;
+  --color-success: #15803d;
+  --color-danger: #b91c1c;
+
+  --max-width-page: 1200px;
+  /** Main page column — narrower than shell (header / dock / footer). */
+  --max-width-main: 960px;
+  /** Bleed sections (related rails) — between main and shell. */
+  --max-width-wide: 1120px;
+  --max-w-content: 72ch;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  /** Dialogs: the only surfaces above a scrim. */
+  --shadow-dialog: 0 16px 48px rgba(0, 0, 0, 0.2);
+
+  --text-base: clamp(0.95rem, 0.35vw + 0.85rem, 1.05rem);
+  --text-lg: clamp(1.05rem, 0.45vw + 0.95rem, 1.2rem);
+  --text-xl: clamp(1.25rem, 0.9vw + 1.05rem, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.4vw + 1.1rem, 2rem);
+  --text-3xl: clamp(1.9rem, 2vw + 1.2rem, 2.6rem);
+  --text-4xl: clamp(2.3rem, 3vw + 1.3rem, 3.2rem);
+
+  --tracking-wide-1: 0.01em;
+
+  --duration-fast: 150ms;
+  --duration-normal: 280ms;
+  /* Keep in sync with MEDIA_REVEAL_* in mediaReveal.ts */
+  --duration-media: 700ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-media: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-media-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-media-in: cubic-bezier(0.7, 0, 0.84, 0);
+}
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  html,
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  body {
+    font-family:
+      var(--font-body),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family:
+      var(--font-heading),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
+    color: var(--color-heading);
+    letter-spacing: var(--tracking-wide-1);
+    line-height: 1.25;
+    margin-top: 1.2em;
+    margin-bottom: 0.6em;
+  }
+}
+
+@layer base {
+  mark {
+    background-color: var(--color-highlight);
+    color: var(--color-heading);
+    border-radius: 2px;
+  }
+
+  .prose {
+    max-width: var(--max-w-content);
+    --tw-prose-body: var(--color-text);
+    --tw-prose-headings: var(--color-heading);
+    --tw-prose-links: var(--color-primary-text);
+    --tw-prose-bold: var(--color-heading);
+    --tw-prose-hr: var(--color-border);
+    --tw-prose-quotes: var(--color-heading);
+    --tw-prose-quote-borders: var(--color-primary);
+    --tw-prose-captions: #666666;
+    --tw-prose-code: var(--color-heading);
+    --tw-prose-th-borders: var(--color-border);
+    --tw-prose-td-borders: var(--color-border);
+  }
+
+  .prose :where(h1, h2, h3, h4, h5, h6) {
+    font-family:
+      var(--font-heading),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
+    color: var(--color-heading);
+    font-weight: 700;
+    letter-spacing: var(--tracking-wide-1);
+    text-transform: uppercase;
+  }
+
+  /* Autolink-wrapped headings: inherit chrome look, no underline */
+  .prose :where(h1, h2, h3, h4, h5, h6) a {
+    color: var(--color-heading);
+    text-decoration: none;
+    font-weight: inherit;
+  }
+
+  .prose :where(h1, h2, h3, h4, h5, h6) a:hover,
+  .prose :where(h1, h2, h3, h4, h5, h6) a:focus-visible {
+    color: var(--color-primary);
+  }
+
+  .prose :where(p, li) {
+    font-family:
+      var(--font-body),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
+    font-size: var(--text-base);
+  }
+
+  /*
+   * Markdown image grids (e.g. "Con lupa"): equal columns + uniform thumbnails.
+   * table-layout:fixed ignores intrinsic image width so col1 doesn't dominate.
+   */
+  .prose :where(table) {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  .prose :where(th, td) {
+    vertical-align: top;
+    width: auto;
+    overflow: hidden;
+    word-break: break-word;
+  }
+
+  .prose :where(td) a,
+  .prose :where(th) a {
+    display: block;
+    max-width: 100%;
+  }
+
+  .prose :where(td, th) [role="button"] {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .prose :where(td, th) img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+/**
+ * Sticky-dock breadcrumb rail — fixed height matches dock bar; inline ↔ compact
+ * layers crossfade in place (no vertical resize).
+ */
+@layer components {
+  [data-breadcrumb-rail] {
+    font-family:
+      var(--font-heading),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
+    font-size: clamp(0.8125rem, 0.9vw + 0.6rem, 1.125rem);
+    font-weight: 700;
+    letter-spacing: var(--tracking-wide-1);
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-heading);
+  }
+
+  [data-breadcrumb-rail] [data-breadcrumb-sep] {
+    font-size: 0.82em;
+    color: var(--color-heading);
+    opacity: 0.8;
+  }
+
+  [data-breadcrumb-rail] [data-breadcrumb-layer="compact"] {
+    font-size: clamp(0.6875rem, 0.7vw + 0.5rem, 0.875rem);
+  }
+
+  [data-breadcrumb-rail]
+    [data-breadcrumb-layer="compact"]
+    [data-breadcrumb-compact-title] {
+    font-size: 1.15em;
+    color: var(--color-heading);
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family:
+      var(--font-heading),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
+  }
+
+  .font-body {
+    font-family:
+      var(--font-body),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
+  }
+
+  .focus-primary {
+    @apply focus:text-[var(--color-primary)] focus-visible:text-[var(--color-primary)] focus-visible:ring-2 focus-visible:ring-[var(--color-primary)] transition-colors;
+  }
+
+  .hover-primary {
+    @apply hover:text-[var(--color-primary)] transition-colors;
+  }
+
+  /**
+   * Article watch-dock marks (brand logos + YouTube) — fixed responsive box
+   * over the bottom fade; zoom on hover / press / open / active.
+   * Never put overflow-x:auto on the marks row: it creates a scrollport that
+   * also clips vertical overflow (cut-off tops + spurious horizontal scroll).
+   */
+  [data-action-dock] {
+    --article-dock-mark-w: 4rem; /* 64px */
+    --article-dock-mark-h: 2.5rem; /* 40px */
+    --article-dock-mark-scale-hover: 1.08;
+    --article-dock-mark-scale-active: 1.12;
+  }
+
+  @media (min-width: 640px) {
+    [data-action-dock] {
+      --article-dock-mark-w: 4.75rem; /* 76px */
+      --article-dock-mark-h: 2.875rem; /* 46px */
+    }
+  }
+
+  @media (min-width: 1024px) {
+    [data-action-dock] {
+      --article-dock-mark-w: 5.5rem; /* 88px */
+      --article-dock-mark-h: 3.25rem; /* 52px */
+    }
+  }
+
+  /* Multi-brand: denser marks + room between them for hover scale. */
+  [data-action-dock][data-action-dock-crowded] {
+    --article-dock-mark-w: 3rem; /* 48px */
+    --article-dock-mark-h: 1.875rem; /* 30px */
+    --article-dock-mark-scale-hover: 1.06;
+    --article-dock-mark-scale-active: 1.1;
+  }
+
+  @media (min-width: 640px) {
+    [data-action-dock][data-action-dock-crowded] {
+      --article-dock-mark-w: 3.5rem;
+      --article-dock-mark-h: 2.125rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    [data-action-dock][data-action-dock-crowded] {
+      --article-dock-mark-w: 4rem;
+      --article-dock-mark-h: 2.5rem;
+    }
+  }
+
+  [data-article-dock-mark] {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: var(--article-dock-mark-w);
+    height: var(--article-dock-mark-h);
+    /* Peek into fade without relying on overflow of a scrollport. */
+    margin-top: calc(var(--article-dock-mark-h) * -0.28);
+    transform-origin: center bottom;
+    transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* YouTube control — compact icon, not logo-sized. */
+  [data-article-dock-mark="icon"] {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: -0.25rem;
+  }
+
+  @media (min-width: 640px) {
+    [data-article-dock-mark="icon"] {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+  }
+
+  [data-article-dock-mark] img,
+  [data-article-dock-mark] svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  [data-article-dock-mark-fallback] {
+    width: auto;
+    height: auto;
+    margin-top: 0;
+    max-width: var(--article-dock-mark-w);
+  }
+
+  button:hover [data-article-dock-mark],
+  button:focus-visible [data-article-dock-mark],
+  button[aria-expanded="true"] [data-article-dock-mark],
+  button[aria-pressed="true"] [data-article-dock-mark] {
+    transform: scale(var(--article-dock-mark-scale-hover));
+  }
+
+  button:active [data-article-dock-mark] {
+    transform: scale(var(--article-dock-mark-scale-active));
+  }
+
+  [data-action-dock-brands] {
+    gap: 0.75rem;
+  }
+
+  [data-action-dock][data-action-dock-crowded] [data-action-dock-brands] {
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    [data-action-dock][data-action-dock-crowded] [data-action-dock-brands] {
+      gap: 1.25rem;
+    }
+  }
+
+  /* YouTube PiP chrome — light icons over the video. */
+  [data-floating-media-chrome] button,
+  [data-floating-media-resize] {
+    color: #fff;
+  }
+
+  /**
+   * Menu sheet (<sm): full-bleed overlay; larger type + hit targets for touch.
+   * Drill-in covers portal into the surface so they fill the sheet.
+   */
+  [data-menu-surface][data-menu-layout="sheet"] {
+    display: flex;
+    flex-direction: column;
+    min-width: 0 !important;
+    max-width: none;
+    font-size: 1.0625rem; /* 17px base — bumps em-based labels */
+    padding-block: 0.35rem;
+  }
+
+  [data-menu-surface][data-menu-layout="sheet"] [role="menuitem"],
+  [data-menu-surface][data-menu-layout="sheet"] [role="option"] {
+    min-height: 2.875rem;
+    padding-block: 0.7rem;
+    padding-inline: 1rem;
+    gap: 0.5rem;
+    font-size: 1em;
+    line-height: 1.25;
+  }
+
+  /* Compact / label utilities inside the sheet → readable body size */
+  [data-menu-surface][data-menu-layout="sheet"] .text-sm {
+    font-size: 1em;
+    line-height: 1.3;
+  }
+
+  [data-menu-surface][data-menu-layout="sheet"] .text-xs {
+    font-size: 0.875em;
+    line-height: 1.3;
+  }
+
+  [data-menu-surface][data-menu-layout="sheet"] .text-\[10px\] {
+    font-size: 0.75em;
+  }
+
+  /* Section / placeholder rows */
+  [data-menu-surface][data-menu-layout="sheet"] [role="presentation"],
+  [data-menu-surface][data-menu-layout="sheet"] li {
+    font-size: 0.9375em;
+  }
+
+  /* Search field in drill-in facets */
+  [data-menu-surface][data-menu-layout="sheet"] input[type="search"] {
+    font-size: 1em;
+    min-height: 2.75rem;
+    padding-block: 0.65rem;
+  }
+
+  [data-menu-surface] [data-menu-drill] {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+    min-width: 0 !important;
+    z-index: 80;
+  }
+}
+
+@layer components {
+  /**
+   * Media-query chrome (header layers / dock labels).
+   * Resting visibility follows CSS breakpoints (no JS SSR false→true flash).
+   * Transitions arm only when <html data-ui-mq-motion> is set (after first paint).
+   */
+  [data-ui-mq-layer] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  [data-ui-mq-layer="until-md"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  [data-ui-mq-layer="from-md"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (min-width: 768px) {
+    [data-ui-mq-layer="until-md"] {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    [data-ui-mq-layer="from-md"] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  html[data-ui-mq-motion] [data-ui-mq-layer] {
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /**
+   * Variable-height mq stack (article hero meta, …).
+   * Active layer stays in flow; inactive is absolute so height follows the
+   * visible layout. Opacity still crossfades after `data-ui-mq-motion`.
+   */
+  [data-ui-mq-stack] {
+    position: relative;
+    display: grid;
+    width: 100%;
+  }
+
+  [data-ui-mq-stack] > [data-ui-mq-layer] {
+    grid-area: 1 / 1;
+    inset: auto;
+    width: 100%;
+    height: auto;
+  }
+
+  [data-ui-mq-stack] > [data-ui-mq-layer="until-md"] {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  [data-ui-mq-stack] > [data-ui-mq-layer="from-md"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (min-width: 768px) {
+    [data-ui-mq-stack] > [data-ui-mq-layer="until-md"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    [data-ui-mq-stack] > [data-ui-mq-layer="from-md"] {
+      position: relative;
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  /**
+   * Article hero intro — on small viewports the block is centered in the stage
+   * while copy stays left-aligned; from `md` it stretches like the classic hero.
+   */
+  [data-article-hero-intro] {
+    width: fit-content;
+    max-width: min(18rem, 100%);
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  @media (min-width: 768px) {
+    [data-article-hero-intro] {
+      width: 100%;
+      max-width: none;
+      margin-inline: 0;
+    }
+  }
+
+  [data-ui-inline-from] {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+    max-width: 0;
+    opacity: 0;
+    margin-inline-start: -0.375rem;
+    pointer-events: none;
+  }
+
+  @media (min-width: 640px) {
+    [data-ui-inline-from="sm"] {
+      max-width: 12rem;
+      opacity: var(--ui-inline-label-opacity, 0.8);
+      margin-inline-start: 0;
+      pointer-events: auto;
+    }
+  }
+
+  @media (min-width: 768px) {
+    [data-ui-inline-from="md"] {
+      max-width: 12rem;
+      opacity: var(--ui-inline-label-opacity, 0.8);
+      margin-inline-start: 0;
+      pointer-events: auto;
+    }
+  }
+
+  [data-dock-actions-compact="true"] [data-ui-inline-from] {
+    max-width: 0;
+    opacity: 0;
+    margin-inline-start: -0.375rem;
+    pointer-events: none;
+  }
+
+  html[data-ui-mq-motion] [data-ui-inline-from] {
+    transition:
+      opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      max-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      margin-inline-start 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /**
+   * Responsive reveal — hard hide for Show / layout that must leave flow.
+   * Animated chrome (header / dock labels) uses media-query layers above.
+   */
+  .ui-reveal-from-sm {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .ui-reveal-from-sm {
+      display: block;
+    }
+  }
+
+  .ui-reveal-from-md {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .ui-reveal-from-md {
+      display: block;
+    }
+  }
+
+  .ui-reveal-from-lg {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .ui-reveal-from-lg {
+      display: block;
+    }
+  }
+
+  .ui-reveal-until-sm {
+    display: block;
+  }
+  @media (min-width: 640px) {
+    .ui-reveal-until-sm {
+      display: none;
+    }
+  }
+
+  .ui-reveal-until-md {
+    display: block;
+  }
+  @media (min-width: 768px) {
+    .ui-reveal-until-md {
+      display: none;
+    }
+  }
+
+  .ui-reveal-until-lg {
+    display: block;
+  }
+  @media (min-width: 1024px) {
+    .ui-reveal-until-lg {
+      display: none;
+    }
+  }
+
+  .ui-reveal-flex-from-sm {
+    display: none;
+  }
+  @media (min-width: 640px) {
+    .ui-reveal-flex-from-sm {
+      display: flex;
+    }
+  }
+
+  .ui-reveal-flex-from-md {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .ui-reveal-flex-from-md {
+      display: flex;
+    }
+  }
+
+  .ui-reveal-flex-from-lg {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .ui-reveal-flex-from-lg {
+      display: flex;
+    }
+  }
+
+  /**
+   * Sticky-dock chrome split:
+   * - leading capped at 50%
+   * - actions size to content; labels collapse when natural width > ~50% of bar
+   * - action children must not flex-shrink or Tipo gets clipped without compacting
+   */
+  [data-page-chrome-leading] {
+    max-width: 50%;
+    min-width: 0;
+  }
+
+  [data-page-chrome-actions] {
+    flex-shrink: 0;
+    font-family:
+      var(--font-heading),
+      system-ui,
+      -apple-system,
+      "Segoe UI",
+      Arial,
+      sans-serif;
+    font-size: clamp(0.8125rem, 0.9vw + 0.6rem, 1.125rem);
+    font-weight: 700;
+    letter-spacing: var(--tracking-wide-1);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  [data-page-chrome-actions] > * {
+    flex-shrink: 0;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /** Square primary scrollbar for dock menus / submenu lists. */
+  [data-menu-scroll] {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) transparent;
+  }
+
+  [data-menu-scroll]::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  [data-menu-scroll]::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  [data-menu-scroll]::-webkit-scrollbar-thumb {
+    background-color: var(--color-primary);
+    border-radius: 0;
+  }
+
+  [data-menu-scroll]::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  /**
+   * Menu presence motion:
+   * - parents (`data-menu-axis=y`): vertical scale from the top-right
+   * - nested (`data-menu-axis=x`): horizontal scale from the parent edge
+   */
+  [data-menu-axis="y"] {
+    transform-origin: top right;
+    transition:
+      opacity 200ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+      transform 200ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  [data-menu-axis="y"][data-state="closed"] {
+    opacity: 0;
+    transform: scaleY(0.92);
+    pointer-events: none;
+  }
+
+  [data-menu-axis="y"][data-state="open"] {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  [data-menu-axis="x"] {
+    transform-origin: right top;
+    transition:
+      opacity 200ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+      transform 200ms var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  [data-menu-axis="x"][data-flyout="right"] {
+    transform-origin: left top;
+  }
+
+  [data-menu-axis="x"][data-state="closed"] {
+    opacity: 0;
+    transform: scaleX(0.92);
+    pointer-events: none;
+  }
+
+  [data-menu-axis="x"][data-state="open"] {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .cursor-grab {
+    cursor: grab;
+  }
+
+  .cursor-grabbing {
+    cursor: grabbing;
+  }
+
+  .dragging {
+    cursor: grabbing;
+  }
+
+  /**
+   * Media reveal — transition classes must stay stable (do not toggle transition
+   * in the same commit as width/height/opacity or the browser skips the animation).
+   * Keep durations/easings in sync with mediaReveal.ts.
+   */
+  .ui-media-box {
+    transition:
+      width var(--duration-media, 700ms)
+        var(--ease-media-out, cubic-bezier(0.16, 1, 0.3, 1)),
+      height var(--duration-media, 700ms)
+        var(--ease-media-out, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+
+  .ui-media-fade {
+    transition: opacity var(--duration-media, 700ms)
+      var(--ease-media-out, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+
+  .ui-media-skeleton {
+    background-color: transparent;
+    background-image: linear-gradient(
+      105deg,
+      transparent 0%,
+      transparent 38%,
+      color-mix(in srgb, var(--color-muted, #6b7280) 14%, transparent) 48%,
+      color-mix(in srgb, var(--color-surface, #fff) 55%, transparent) 52%,
+      color-mix(in srgb, var(--color-muted, #6b7280) 14%, transparent) 56%,
+      transparent 62%,
+      transparent 100%
+    );
+    background-size: 240% 100%;
+    background-repeat: no-repeat;
+    animation: ui-media-skeleton-shimmer calc(var(--duration-media, 700ms) * 2)
+      linear infinite;
+  }
+
+  @keyframes ui-media-skeleton-shimmer {
+    0% {
+      background-position: 120% 0;
+    }
+    100% {
+      background-position: -120% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* Keep transitions available for Storybook demos; only quiet the shimmer. */
+    .ui-media-skeleton {
+      animation: none;
+      background-image: none;
+      background-color: color-mix(
+        in srgb,
+        var(--color-muted, #6b7280) 8%,
+        transparent
+      );
+    }
+  }
+
+  /** Dialog enter motion (scrim fade + panel rise). */
+  .ui-scrim-in {
+    animation: ui-fade-in var(--duration-fast, 150ms) ease-out;
+  }
+
+  .ui-dialog-in {
+    animation: ui-dialog-in 180ms var(--ease-out, ease-out);
+  }
+
+  @keyframes ui-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes ui-dialog-in {
+    from {
+      opacity: 0;
+      scale: 0.98;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-scrim-in,
+    .ui-dialog-in {
+      animation: none;
+    }
+  }
+
+  /* ScrollImmersiveHero — sticky stage only (media box sized in JS). */
+  .ui-scroll-immersive-track {
+    position: relative;
+    width: 100%;
+  }
+
+  .ui-scroll-immersive-stage {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: var(--color-bg);
+  }
+}

@@ -11,7 +11,8 @@ import {
   buildStatic,
 } from "@/utils/sitemapUtils";
 
-export const revalidate = 86400;
+// The content mirror is not loaded during `next build`: prerendering would ship it empty.
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const state = await getMirrorState();

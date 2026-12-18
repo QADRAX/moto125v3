@@ -1,0 +1,89 @@
+"use client";
+
+import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { SortIcon } from "../../../../shared/atoms/icons/SortIcon.js";
+import { MenuOption } from "../../../../shared/atoms/navigation/MenuOption/MenuOption.js";
+import { MenuOptionCheck } from "../../../../shared/atoms/navigation/MenuOptionCheck/MenuOptionCheck.js";
+import { MenuOptionLabel } from "../../../../shared/atoms/navigation/MenuOptionLabel/MenuOptionLabel.js";
+import { Menu } from "../../../../shared/molecules/navigation/Menu/Menu.js";
+import { SORT_MENU_ICON_SIZE, optionDirection } from "./SortMenu.utils.js";
+import type { SortMenuProps } from "./SortMenu.type.js";
+
+/** moto125 sealed sort control for browse chrome (same dock IconButton chrome as ViewMenu). */
+export function SortMenu({
+  label,
+  value,
+  options,
+  onChange,
+  defaultValue,
+  placement = "bottom",
+}: SortMenuProps) {
+  const fallbackDefault = defaultValue ?? options[0]?.value;
+  const selected =
+    options.find((opt) => opt.value === value) ??
+    options.find((opt) => opt.value === fallbackDefault) ??
+    options[0];
+  const selectedLabel = selected?.label ?? label;
+  const direction =
+    selected?.direction ?? optionDirection(selected?.value ?? value);
+  const isCustom = Boolean(
+    value && fallbackDefault != null && value !== fallbackDefault,
+  );
+  const triggerLabel = `${label}: ${selectedLabel}`;
+
+  return (
+    <Menu
+      aria-label={label}
+      exclusiveId="sort"
+      placement={placement}
+      align="right"
+      size="sm"
+      closeOnSelect
+      triggerActive={isCustom}
+      triggerLabel={triggerLabel}
+      triggerChildren={
+        <>
+          <SortIcon size={SORT_MENU_ICON_SIZE} direction={direction} />
+          <Text
+            component="span"
+            variant="dockAction"
+            truncate
+            maxWidth="sm"
+            inlineFrom="sm"
+            mb="none"
+            opacity={isCustom ? "full" : undefined}
+          >
+            {label}
+          </Text>
+        </>
+      }
+    >
+      {options.map((opt) => {
+        const selectedOpt = opt.value === value;
+        const dir = opt.direction ?? optionDirection(opt.value);
+        return (
+          <MenuOption
+            key={opt.value}
+            selected={selectedOpt}
+            density="compact"
+            onClick={() => onChange(opt.value)}
+          >
+            <MenuOptionCheck checked={selectedOpt} accent />
+            <MenuOptionLabel tone="heading">{opt.label}</MenuOptionLabel>
+            {dir !== "neutral" ? (
+              <Text
+                component="span"
+                variant="meta"
+                tone={selectedOpt ? "primary" : "muted"}
+                shrink={0}
+                aria-hidden
+              >
+                {dir === "asc" ? "↑" : "↓"}
+              </Text>
+            ) : null}
+          </MenuOption>
+        );
+      })}
+    </Menu>
+  );
+}

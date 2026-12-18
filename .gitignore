@@ -82,7 +82,7 @@ ssl
 nbproject
 public/uploads/*
 !public/uploads/.gitkeep
-.tsbuildinfo
+*.tsbuildinfo
 .eslintcache
 
 ############################
@@ -122,6 +122,10 @@ yarn-error.log
 ############################
 
 .agents/*
+# Versioned: UI component rules (enforced by packages/ui architecture guard)
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/moto125-ui-components/
 docs/editorial
 
 ############################
@@ -153,3 +157,8 @@ build
 /packages/migration/.snapshots/
 .next
 /apps/moto125-ui/.cache
+
+############################
+# @moto125/ui local full mirror (optional)
+############################
+/packages/ui/fixtures/mirror.json
