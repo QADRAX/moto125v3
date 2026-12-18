@@ -1,0 +1,1 @@
+export const VIEW_MENU_OPTION_ICON_SIZE = 16;

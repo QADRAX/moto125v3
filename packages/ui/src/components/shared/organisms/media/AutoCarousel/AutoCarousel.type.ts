@@ -1,0 +1,20 @@
+import type { ReactNode } from "react";
+import type { SlotableComponentProps } from "../../../../../types/slots.js";
+import type { AutoCarouselSlotMap } from "./AutoCarousel.styles.js";
+
+/**
+ * Props for {@link AutoCarousel}: horizontal carousel with auto-rotation and mouse drag.
+ */
+export type AutoCarouselOwnProps = {
+  /** Slide nodes (one per `<li>`). */
+  children: ReactNode[] | ReactNode;
+  intervalMs?: number;
+  pauseOnHover?: boolean;
+  pauseOnTouchDrag?: boolean;
+  snap?: boolean;
+  /** Accessible name for the carousel region. */
+  ariaLabel?: string;
+};
+
+export type AutoCarouselProps = AutoCarouselOwnProps &
+  SlotableComponentProps<AutoCarouselSlotMap>;

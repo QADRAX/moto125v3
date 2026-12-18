@@ -6,7 +6,7 @@ export async function saveSnapshot(filePath: string, mirrorState?: ContentCacheS
   if (!mirrorState) return;
   const dir = dirname(filePath);
   await mkdir(dir, { recursive: true });
-  await writeFile(filePath, JSON.stringify(mirrorState, null, 2), "utf8");
+  await writeFile(filePath, JSON.stringify(mirrorState), "utf8");
 }
 
 export async function loadSnapshot(filePath: string): Promise<ContentCacheState> {

@@ -2,7 +2,8 @@ import "server-only";
 import { getMirrorState } from "@/server/dataMirror";
 import { getThumbnailUrl, mediaUrl } from "@/utils/utils";
 
-export const revalidate = 1800; // 30 min
+// The content mirror is not loaded during `next build`: prerendering would ship it empty.
+export const dynamic = "force-dynamic";
 
 function abs(base: string, path: string) {
   const clean = base.endsWith("/") ? base.slice(0, -1) : base;

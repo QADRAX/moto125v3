@@ -5,7 +5,7 @@
 ---
 
 Este repositorio contiene el código fuente de **moto125.cc**, revista en español sobre motocicletas de 125cc.  
-Tras pasar por **Joomla** y **WordPress**, esta tercera versión usa **Strapi v5** como *headless CMS* y **Next.js 14** como frontend, con un **sistema de caché de contenido en memoria** para SSR rápido y resiliente.
+Tras pasar por **Joomla** y **WordPress**, esta tercera versión usa **Strapi v5** como *headless CMS* y **Next.js 16** como frontend, con un **sistema de caché de contenido en memoria** para SSR rápido y resiliente.
 
 > ⚠️ **Importante**: aquí sólo está la **arquitectura técnica** (código). El **contenido editorial** (artículos, imágenes y base de datos) es privado y no forma parte del repo.
 
@@ -34,11 +34,13 @@ pnpm start:ui           # producción local UI
 moto125v3/
 ├── apps/
 │   ├── moto125-strapi/      # Backend (Strapi v5)
-│   └── moto125-ui/          # Frontend (Next.js 14)
+│   └── moto125-ui/          # Frontend (Next.js 16)
 └── packages/
     ├── admin-api-client/    # Cliente Admin API de Strapi
     ├── api-client/          # SDK tipado para API pública
     ├── content-cache/       # Sistema de caché
+    ├── domain-types/        # Tipos de dominio compartidos
+    ├── ui/                  # Sistema de diseño (Storybook: pnpm dev:storybook)
     └── migration/           # Scripts migración (fuera del workspace; ver su README)
 ```
 

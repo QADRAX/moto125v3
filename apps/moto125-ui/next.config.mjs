@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
+  transpilePackages: ["@moto125/ui"],
   serverExternalPackages: [
     "@moto125/content-cache",
     "@moto125/content-cache-worker",

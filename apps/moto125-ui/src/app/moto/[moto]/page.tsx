@@ -2,29 +2,37 @@ import "server-only";
 import { notFound } from "next/navigation";
 import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import type { Moto } from "@moto125/api-client";
+import {
+  buildCatalogPopularityIndex,
+  findMotoGenerations,
+  findRelatedByBrand,
+  findRelatedByType,
+  flattenMotoPopularity,
+  motoCatalogHref,
+  parseMotoCatalogSearchParams,
+  selectArticlesForMoto,
+  serializeMotoCatalogQuery,
+  buildMotoDetailTrail,
+  esMessages,
+  slugify,
+  splitMotoArticles,
+  MotoView,
+} from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
-import { getThumbnailUrl, slugify } from "@/utils/utils";
-import MotoHeader from "@/components/motos/MotoHeader";
-import MotoSpecs from "@/components/motos/MotoSpecs";
-import Breadcrumbs from "@/components/common/Breadcrumbs";
-import { Container } from "@/components/common/Container";
+import { getThumbnailUrl } from "@/utils/utils";
 import { MotoProductJsonLdFromMoto } from "@/components/seo/MotoProductJsonLd";
-import MotoImageGallery from "@/components/motos/MotoImageGallery";
-import RelatedArticles from "@/components/articles/RelatedArticles";
 
 function findMotoByParam(
   state: ContentCacheRootState,
-  param: string
+  param: string,
 ): Moto | null {
   const motos = state?.data?.motos ?? [];
   return motos.find((m) => m.moto125Id === param) ?? null;
 }
 
-export async function generateMetadata(
-  props: {
-    params: Promise<{ moto: string }>;
-  }
-) {
+export async function generateMetadata(props: {
+  params: Promise<{ moto: string }>;
+}) {
   const params = await props.params;
   const state = await getMirrorState();
   const moto = findMotoByParam(state, params.moto);
@@ -49,53 +57,90 @@ export async function generateMetadata(
   };
 }
 
-export default async function MotoDetailPage(
-  props: {
-    params: Promise<{ moto: string }>;
-  }
-) {
+export default async function MotoDetailPage(props: {
+  params: Promise<{ moto: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const params = await props.params;
+  const searchParams = await props.searchParams;
   const state: ContentCacheRootState = await getMirrorState();
   const moto = findMotoByParam(state, params.moto);
 
   if (!moto) notFound();
 
+  const catalogQuery = parseMotoCatalogSearchParams(searchParams);
+  const hrefQuery = serializeMotoCatalogQuery(catalogQuery);
+
+  const allMotos = state?.data?.motos ?? [];
   const mc = moto.motoType?.motoClass ?? null;
   const mt = moto.motoType ?? null;
 
-  const crumbs: Array<{ label: string; href?: string }> = [
-    { label: "Motos", href: "/motos" },
-  ];
+  const brandPath = moto.company
+    ? `/marcas/${slugify(moto.company.name)}`
+    : undefined;
 
-  if (mc?.name) {
-    const classSlug = slugify(mc.name);
-    crumbs.push({ label: mc.name, href: `/motos/${classSlug}` });
-  }
+  const crumbs = buildMotoDetailTrail({
+    copy: {
+      classes: esMessages.motos.classesCrumb,
+    },
+    className: mc?.name,
+    type: mt,
+    brandName: moto.company?.name,
+    brandHref: brandPath,
+    motoLabel: moto.fullName ?? moto.modelName,
+    hrefQuery,
+  });
 
-  if (mt?.name || mt?.fullName) {
-    const typeLabel = mt?.fullName ?? mt?.name!;
+  let typeListPath: string | undefined;
+  if (mc?.name && (mt?.name || mt?.fullName)) {
     const typeSlug = slugify(mt?.name ?? mt?.fullName ?? "");
-    const baseSegments = ["", "motos"];
-    if (mc?.name) baseSegments.push(slugify(mc.name));
-    const typeHref = baseSegments.concat(typeSlug).join("/");
-    crumbs.push({ label: typeLabel, href: typeHref });
+    typeListPath = `/motos/${slugify(mc.name)}/${typeSlug}`;
   }
 
-  if (moto.company) {
-    const companyNameSlug = slugify(moto.company.name);
-    crumbs.push({ label: moto.company.name, href: `/marcas/${companyNameSlug}` });
-  }
+  const generations = findMotoGenerations(allMotos, moto);
+  const popularityByMotoId = flattenMotoPopularity(
+    buildCatalogPopularityIndex(state.data?.articles, { motos: allMotos }),
+  );
+  const relatedByType = findRelatedByType(allMotos, moto, {
+    activeOnly: true,
+    sameEngine: true,
+    limit: 8,
+    popularityByMotoId,
+  });
+  const relatedByBrand = findRelatedByBrand(allMotos, moto, {
+    activeOnly: true,
+    limit: 8,
+    popularityByMotoId,
+  });
 
-  crumbs.push({ label: moto.fullName ?? moto.modelName });
+  const relatedByTypeHref = typeListPath
+    ? motoCatalogHref(typeListPath, {
+        ...catalogQuery,
+        activeOnly: true,
+      })
+    : undefined;
+
+  const motoArticles = selectArticlesForMoto(state.data?.articles, moto, {
+    embedded: moto.articles,
+  });
+  const { about, mentions } = splitMotoArticles(motoArticles, moto);
 
   return (
-    <Container>
+    <>
       <MotoProductJsonLdFromMoto moto={moto} />
-      <Breadcrumbs items={crumbs} />
-      <MotoHeader moto={moto} />
-      <MotoSpecs ficha={moto.fichaTecnica ?? {}} />
-      {moto.articles && <RelatedArticles articles={moto.articles} />}
-      <MotoImageGallery moto={moto} />
-    </Container>
+      <MotoView
+        moto={moto}
+        breadcrumbs={crumbs}
+        relatedArticles={about.slice(0, 6)}
+        mentionArticles={mentions.slice(0, 24)}
+        articlesTotal={motoArticles.length}
+        generations={generations}
+        relatedByType={relatedByType}
+        relatedByTypeHref={relatedByTypeHref}
+        relatedByBrand={relatedByBrand}
+        relatedByBrandHref={brandPath}
+        hrefQuery={hrefQuery}
+      />
+    </>
   );
 }

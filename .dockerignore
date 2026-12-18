@@ -17,3 +17,4 @@ apps/**/.env
 apps/**/.env.*
 **/.next/cache
 **/*.log
+packages/ui/fixtures/mirror.json
