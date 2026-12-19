@@ -1,5 +1,6 @@
 import {
   SCROLL_IMMERSIVE_BLUR_FROM_PX,
+  SCROLL_IMMERSIVE_COMPACT_QUERY,
   SCROLL_IMMERSIVE_HEADER_FALLBACK_PX,
   SCROLL_IMMERSIVE_HEADER_SELECTOR,
   SCROLL_IMMERSIVE_HERO_MAX_PX,
@@ -85,6 +86,12 @@ export function smoothProgressToward(
   const next = current + (target - current) * alpha;
   if (Math.abs(target - next) < snap) return target;
   return next;
+}
+
+/** True when the hero is laid out by CSS alone (no scroll scrub). */
+export function isCompactViewport(): boolean {
+  if (typeof window === "undefined" || !window.matchMedia) return false;
+  return window.matchMedia(SCROLL_IMMERSIVE_COMPACT_QUERY).matches;
 }
 
 export function measureChromeTop(
@@ -179,7 +186,7 @@ export function scrimGradient(progress: number): string {
 /**
  * Stage → page hero; blur+scrim dark→clear.
  * Overlay seats flex-end + large bottom pad (optical mid at start → settles
- * on the cover). Horizontal centering of the intro block is CSS on narrow.
+ * on the cover).
  */
 export function scrubStyles(
   progress: number,

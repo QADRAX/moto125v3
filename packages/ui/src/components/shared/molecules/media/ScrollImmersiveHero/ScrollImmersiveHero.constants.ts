@@ -24,6 +24,14 @@ export const SCROLL_IMMERSIVE_HEADER_FALLBACK_PX = 56;
 
 export const SCROLL_IMMERSIVE_HEADER_SELECTOR = "#main-header";
 
+/**
+ * Viewports that get the static in-flow hero instead of the sticky scrub: the
+ * settled cover is far shorter than the screen there, so scrubbing leaves a
+ * blank band under it. Keep in sync with the same query in `theme.css`.
+ */
+export const SCROLL_IMMERSIVE_COMPACT_QUERY =
+  "(max-width: 767.98px), (orientation: portrait)";
+
 /** Media blur at progress 0 → 0 at progress 1. */
 export const SCROLL_IMMERSIVE_BLUR_FROM_PX = 16;
 

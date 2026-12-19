@@ -10,6 +10,8 @@ import type { ScrollImmersiveHeroProps } from "./ScrollImmersiveHero.type.js";
 /**
  * Short sticky scrub: blurred/dark fullscreen → sharp page hero.
  * Title stays left-aligned and settles bottom-left.
+ * On phones and portrait screens it is a plain in-flow cover with the title
+ * fading in below it, so the content under the hero is visible from the start.
  */
 export function ScrollImmersiveHero({
   src,

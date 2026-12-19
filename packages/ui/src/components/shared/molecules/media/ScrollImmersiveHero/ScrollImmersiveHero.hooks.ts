@@ -1,8 +1,12 @@
 import * as React from "react";
-import { SCROLL_IMMERSIVE_DEFAULT_TRACK_VH } from "./ScrollImmersiveHero.constants.js";
+import {
+  SCROLL_IMMERSIVE_COMPACT_QUERY,
+  SCROLL_IMMERSIVE_DEFAULT_TRACK_VH,
+} from "./ScrollImmersiveHero.constants.js";
 import {
   endHeroHeight,
   geometryKey,
+  isCompactViewport,
   measureChromeTop,
   measureViewportWidth,
   progressFromTrack,
@@ -10,6 +14,9 @@ import {
   smoothProgressToward,
   trackHeightForScrub,
 } from "./ScrollImmersiveHero.utils.js";
+
+/** Pre-paint track height, read by `theme.css` outside compact viewports. */
+const TRACK_HEIGHT_VAR = "--scroll-immersive-track-height";
 
 export type UseScrollImmersiveHeroOptions = {
   src?: string;
@@ -37,6 +44,7 @@ type Nodes = {
  * Sticky scrub under the nav: blur+dark → sharp settled hero; title → bottom-left.
  * Soft-follows scroll progress; snaps geometry on resize so mid-scrub viewport
  * changes don’t leave a stale frame.
+ * Compact viewports skip the scrub entirely; `theme.css` lays the hero out.
  */
 export function useScrollImmersiveHero({
   trackVh,
@@ -217,7 +225,7 @@ export function useScrollImmersiveHero({
 
   const ensureLoop = React.useCallback(() => {
     const { track, stage } = nodesRef.current;
-    if (!track || !stage) return;
+    if (!track || !stage || isCompactViewport()) return;
     syncPaint();
     if (loopOnRef.current) return;
     loopOnRef.current = true;
@@ -236,10 +244,37 @@ export function useScrollImmersiveHero({
     snapNextRef.current = true;
   }, []);
 
+  /** Drop every scrub style so the compact CSS layout applies untouched. */
+  const clearPaint = React.useCallback(() => {
+    for (const node of Object.values(nodesRef.current)) {
+      if (!node) continue;
+      const trackHeight = node.style.getPropertyValue(TRACK_HEIGHT_VAR);
+      node.removeAttribute("style");
+      if (trackHeight) node.style.setProperty(TRACK_HEIGHT_VAR, trackHeight);
+    }
+    lastTrackHeightPxRef.current = 0;
+    lastAppliedProgressRef.current = -1;
+    lastGeoRef.current = "";
+  }, []);
+
   React.useLayoutEffect(() => {
-    syncPaint();
     ensureLoop();
-  }, [syncPaint, ensureLoop]);
+  }, [ensureLoop]);
+
+  React.useEffect(() => {
+    const mql = window.matchMedia?.(SCROLL_IMMERSIVE_COMPACT_QUERY);
+    if (!mql) return;
+    const onChange = () => {
+      if (mql.matches) {
+        stopLoop();
+        clearPaint();
+      } else {
+        ensureLoop();
+      }
+    };
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, [clearPaint, ensureLoop, stopLoop]);
 
   React.useEffect(() => {
     const onResize = () => requestSnap();
@@ -332,10 +367,7 @@ export function useScrollImmersiveHero({
   const overlayRef = React.useCallback(
     (node: HTMLDivElement | null) => {
       nodesRef.current.overlay = node;
-      if (node) {
-        node.style.opacity = "1";
-        ensureLoop();
-      }
+      if (node) ensureLoop();
     },
     [ensureLoop],
   );
@@ -346,11 +378,10 @@ export function useScrollImmersiveHero({
     mediaRef,
     scrimRef,
     overlayRef,
+    // A variable, not `height`: only the non-compact CSS consumes it, so the
+    // server markup is already right on phones.
     trackStyle: {
-      position: "relative",
-      width: "100%",
-      maxWidth: "100%",
-      height: `${(trackVh ?? SCROLL_IMMERSIVE_DEFAULT_TRACK_VH) * 100}dvh`,
-    },
+      [TRACK_HEIGHT_VAR]: `${(trackVh ?? SCROLL_IMMERSIVE_DEFAULT_TRACK_VH) * 100}dvh`,
+    } as React.CSSProperties,
   };
 }

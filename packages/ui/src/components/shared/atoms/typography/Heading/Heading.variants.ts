@@ -42,11 +42,11 @@ export const headingVariants = cva(
         subsection: "m-0 font-semibold text-lg",
         hero: "m-0 font-bold uppercase leading-tight text-white drop-shadow text-2xl sm:text-3xl md:text-4xl",
         /**
-         * Article immersive hero — short measure + tight leading on small
-         * viewports for a taller title block; from `md` matches classic `hero`.
+         * Article immersive hero — balanced lines and tight leading on small
+         * viewports, where titles wrap; from `md` matches classic `hero`.
          */
         heroArticle:
-          "m-0 max-w-[15ch] text-left font-bold uppercase leading-[0.95] tracking-[var(--tracking-wide-1)] text-white drop-shadow text-[length:clamp(1.85rem,7.5vw,2.75rem)] md:max-w-none md:leading-tight md:text-4xl",
+          "m-0 text-left text-balance font-bold uppercase leading-[1.05] tracking-[var(--tracking-wide-1)] text-white drop-shadow text-[length:clamp(1.6rem,7vw,2.5rem)] md:leading-tight md:text-4xl",
         heroCompact:
           "m-0 font-bold uppercase leading-tight text-white drop-shadow text-xl",
         brand: "m-0 font-semibold leading-tight text-[length:var(--text-3xl)]",
