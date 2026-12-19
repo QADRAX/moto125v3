@@ -2,8 +2,8 @@ import * as React from "react";
 import { cn } from "../../../../utils/cn.js";
 import type { IconProps } from "./Icon.type.js";
 
-/** Three-column grid density icon. */
-export function Grid3Icon({ size = 18, ...props }: IconProps) {
+/** Rows with a thumbnail — list view of media content. */
+export function MediaListIcon({ size = 18, ...props }: IconProps) {
   return (
     <svg
       width={size}
@@ -14,11 +14,12 @@ export function Grid3Icon({ size = 18, ...props }: IconProps) {
       {...props}
     >
       <path
-        d="M3 4h5v16H3V4zm6.5 0h5v16h-5V4zM16 4h5v16h-5V4z"
-        fill="none"
+        d="M4 4h6v6H4zM4 14h6v6H4zM14 7h6M14 17h6"
         stroke="currentColor"
         strokeWidth="2"
+        strokeLinecap="round"
         strokeLinejoin="round"
+        fill="none"
       />
     </svg>
   );

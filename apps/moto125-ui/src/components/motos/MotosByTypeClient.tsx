@@ -75,7 +75,7 @@ function syncKeyOf(props: MotosByTypeClientProps): string {
     props.pagination?.pageSize ?? "",
     props.title,
     ids,
-    serializeMotoCatalogQuery(props.query),
+    JSON.stringify(serializeMotoCatalogQuery(props.query)),
   ].join("|");
 }
 

@@ -4,6 +4,8 @@ export type ArticlePageHeroLabels = {
   authorLabel: string;
   photosLabel: string;
   actionLabel: string;
+  /** Label of the scroll cue; omitted = no cue. */
+  readCue?: string;
 };
 
 /** Props for {@link ArticlePageHero}: cover, title, and meta for an article detail page. */

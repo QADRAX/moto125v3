@@ -20,6 +20,11 @@ export type ScrollImmersiveHeroOwnProps = {
   href?: string;
   /** `aria-label` for the link; defaults to `alt`. */
   linkAriaLabel?: string;
+  /**
+   * Shows a button at the foot of the first screen that scrolls to the content
+   * below the hero. It fades out as soon as the page scrolls.
+   */
+  scrollCueLabel?: string;
   /** Overlay content (title / meta). */
   children?: React.ReactNode;
 };

@@ -30,7 +30,7 @@ export const badgeVariants = cva(
       {
         variant: "filled",
         color: "primary",
-        class: "bg-[var(--color-primary)] text-[var(--color-heading)]",
+        class: "bg-[var(--color-primary)] text-white",
       },
       {
         variant: "filled",

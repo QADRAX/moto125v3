@@ -156,23 +156,11 @@ export {
 export type { CatalogSortOption, CatalogSortDirection } from "./sortOptions.js";
 
 export {
-  normalizeCatalogView,
   normalizeCatalogGroup,
-  isListView,
-  gridPropsForView,
-  autoFillGridPropsForView,
-  entityGridPropsForView,
-  motoTypeViewOptions,
-  brandIndexViewOptions,
-  articleViewOptions,
 } from "./viewOptions.js";
 export type {
   CatalogViewIconId,
   CatalogViewOption,
-  CatalogGridDensity,
-  GridPropsForView,
-  AutoFillGridPropsForView,
-  EntityGridColumnProps,
 } from "./viewOptions.js";
 
 export {
@@ -209,9 +197,6 @@ export type {
 export type {
   CatalogBrowseSortConfig,
   CatalogBrowseSortOption,
-  CatalogBrowseViewConfig,
-  CatalogBrowseViewSecondary,
-  CatalogViewMode as CatalogBrowseChromeViewMode,
 } from "./browseChrome.js";
 
 export { normalizeCatalogBreadcrumbs } from "./breadcrumbs.js";

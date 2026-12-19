@@ -26,7 +26,6 @@ export function taxonomyAsMotoQuery(q: TaxonomyNavQuery): MotoCatalogQuery {
     powertrain: q.powertrain,
     engineType: q.engineType,
     normativa: q.normativa,
-    view: q.view,
   };
 }
 

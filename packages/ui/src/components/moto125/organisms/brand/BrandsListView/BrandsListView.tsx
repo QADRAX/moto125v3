@@ -3,15 +3,12 @@
 import * as React from "react";
 import type { Moto } from "@moto125/domain-types";
 import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
-import { List } from "../../../../shared/atoms/layout/List/List.js";
 import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
 import { Pagination } from "../../../../shared/molecules/navigation/Pagination/Pagination.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { BrowsePaginationSummary } from "../../../molecules/catalog/BrowsePaginationSummary/BrowsePaginationSummary.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
-import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import { CompanyMediaCard } from "../../../molecules/media/CompanyMediaCard/CompanyMediaCard.js";
-import { CompanyMediaListItem } from "../../../molecules/media/CompanyMediaListItem/CompanyMediaListItem.js";
 import { BrandCatalogFilterBar } from "../../../organisms/catalog/BrandCatalogFilterBar/BrandCatalogFilterBar.js";
 import {
   useUi,
@@ -21,16 +18,12 @@ import { useBrowseQueryState } from "../../../../../hooks/useBrowseQueryState.js
 import { formatMessage } from "../../../../../messages/merge.js";
 import {
   asBrandSort,
-  gridPropsForView,
   brandCatalogHref,
-  brandIndexViewOptions,
   brandSortOptions,
   buildBrandFacetOptions,
   buildBrandListItems,
   countBrandFiltersBadge,
   filterBrandListItems,
-  isListView,
-  normalizeCatalogView,
   serializeBrandCatalogQuery,
 } from "../../../../../utils/catalog/index.js";
 import type { BrandCatalogQuery } from "../../../../../utils/catalog/types.js";
@@ -118,7 +111,6 @@ export function BrandsListView({
     [query],
   );
 
-  const viewMode = normalizeCatalogView(query.view);
   const showFilters =
     enableFilters && (hasMotoUniverse || Boolean(controlledFacets));
   const filterBarProps = {
@@ -188,17 +180,6 @@ export function BrandsListView({
           onChange={(value) => patchQuery({ sort: asBrandSort(value) })}
         />
       }
-      view={
-        <ViewMenu
-          label={m.catalog.viewToggle}
-          value={viewMode}
-          options={brandIndexViewOptions(m.catalog)}
-          defaultValue="grid-3"
-          onChange={(value) =>
-            patchQuery({ view: normalizeCatalogView(value) })
-          }
-        />
-      }
       pagination={
         pagination && !interactive && pagination.totalPages > 1 ? (
           <Pagination
@@ -217,24 +198,8 @@ export function BrandsListView({
         <Text component="p" variant="muted" opacity="muted">
           {m.catalog.emptyFiltered}
         </Text>
-      ) : isListView(viewMode) ? (
-        <List gap="sm">
-          {filtered.map((item) => (
-            <CompanyMediaListItem
-              key={item.company.documentId}
-              company={item.company}
-              hrefQuery={hrefQuery}
-              badgeLabel={brandModelCountLabel(
-                query.includeHistorical ? item.totalCount : item.activeCount,
-                m.motos.noModels,
-                m.motos.modelCount,
-                formatMessage,
-              )}
-            />
-          ))}
-        </List>
       ) : (
-        <Grid {...gridPropsForView(viewMode)} gap="md">
+        <Grid columns={2} columnsMd={3} columnsLg={4} gap="md">
           {filtered.map((item) => (
             <CompanyMediaCard
               key={item.company.documentId}

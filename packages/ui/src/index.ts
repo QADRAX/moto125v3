@@ -129,15 +129,7 @@ export {
   ARTICLE_TYPE_SCOPE_ALL,
   articleTypePath,
   buildArticleTypeMenuOptions,
-  normalizeCatalogView,
   normalizeCatalogGroup,
-  isListView,
-  gridPropsForView,
-  autoFillGridPropsForView,
-  entityGridPropsForView,
-  motoTypeViewOptions,
-  brandIndexViewOptions,
-  articleViewOptions,
   DEFAULT_CATALOG_VIEW,
 } from "./utils/catalog/index.js";
 export type {
@@ -165,10 +157,6 @@ export type {
   CatalogGroupMode,
   CatalogViewOption,
   CatalogViewIconId,
-  CatalogGridDensity,
-  GridPropsForView,
-  AutoFillGridPropsForView,
-  EntityGridColumnProps,
   CatalogArticleTypeMenuOption,
   ArticleTypeMenuInput,
 } from "./utils/catalog/index.js";

@@ -2,6 +2,7 @@ import type { Article } from "@moto125/domain-types";
 import type {
   ArticleCatalogQuery,
   ArticleFacetOptions,
+  CatalogViewMode,
 } from "../../../../../utils/catalog/types.js";
 import type { PaginationProps } from "../../../../shared/molecules/navigation/Pagination/Pagination.type.js";
 import type { BreadcrumbItem } from "../../../../shared/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
@@ -28,6 +29,10 @@ export type ArticlesListViewOwnProps = {
   pathname?: string;
   query?: ArticleCatalogQuery;
   facets?: ArticleFacetOptions;
+  /** Escaped excerpts by `documentId`, shown in the list view. */
+  excerpts?: Record<string, string>;
+  /** Called when the reader switches view, so the host can remember it. */
+  onViewChange?: (view: CatalogViewMode) => void;
   onQueryChange?: (query: ArticleCatalogQuery) => void;
   /**
    * Article type options for the dock scope menu (excluding the “all” option,

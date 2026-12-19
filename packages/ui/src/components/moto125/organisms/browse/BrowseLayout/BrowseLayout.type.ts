@@ -70,7 +70,4 @@ export type CatalogBrowseLayoutProps = BrowseLayoutProps;
 export type {
   CatalogBrowseSortConfig,
   CatalogBrowseSortOption,
-  CatalogBrowseViewConfig,
-  CatalogBrowseViewSecondary,
-  CatalogViewMode,
 } from "../../../../../utils/catalog/browseChrome.js";

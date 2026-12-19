@@ -2,16 +2,13 @@
 
 import * as React from "react";
 import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
-import { List } from "../../../../shared/atoms/layout/List/List.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
 import { Pagination } from "../../../../shared/molecules/navigation/Pagination/Pagination.js";
 import { MotoMediaGridItem } from "../../../molecules/media/MotoMediaGridItem/MotoMediaGridItem.js";
-import { MotoMediaListItem } from "../../../molecules/media/MotoMediaListItem/MotoMediaListItem.js";
 import { MotoCatalogFilterBar } from "../../../organisms/catalog/MotoCatalogFilterBar/MotoCatalogFilterBar.js";
 import { BrowsePaginationSummary } from "../../../molecules/catalog/BrowsePaginationSummary/BrowsePaginationSummary.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
-import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
 import {
   useUi,
   useUiMessages,
@@ -23,13 +20,9 @@ import { buildMotoFacetOptions } from "../../../../../utils/catalog/facets.js";
 import { buildCatalogIconIndex } from "../../../../../utils/catalog/catalogIcons.js";
 import {
   asMotoSort,
-  gridPropsForView,
   countMotoFiltersBadge,
-  isListView,
   motoCatalogHref,
   motoSortOptions,
-  motoTypeViewOptions,
-  normalizeCatalogView,
   serializeMotoCatalogQuery,
 } from "../../../../../utils/catalog/index.js";
 import type { MotoCatalogQuery } from "../../../../../utils/catalog/types.js";
@@ -125,9 +118,6 @@ export function MotosByTypeView({
     [query],
   );
 
-  const viewMode = normalizeCatalogView(query.view);
-  const density = gridPropsForView(viewMode);
-  const listMode = isListView(viewMode);
   const filterBarProps = {
     query,
     facets,
@@ -197,17 +187,6 @@ export function MotosByTypeView({
           onChange={(value) => patchQuery({ sort: asMotoSort(value) })}
         />
       }
-      view={
-        <ViewMenu
-          label={m.catalog.viewToggle}
-          value={viewMode}
-          options={motoTypeViewOptions(m.catalog)}
-          defaultValue="grid-3"
-          onChange={(value) =>
-            patchQuery({ view: normalizeCatalogView(value) })
-          }
-        />
-      }
       pagination={
         pagination && !interactive && pagination.totalPages > 1 ? (
           <Pagination
@@ -226,18 +205,8 @@ export function MotosByTypeView({
         <Text component="p" variant="muted" opacity="muted">
           {emptyMessage ?? m.catalog.emptyFiltered}
         </Text>
-      ) : listMode ? (
-        <List gap="sm">
-          {visible.map((moto) => (
-            <MotoMediaListItem
-              key={moto.documentId}
-              moto={moto}
-              hrefQuery={hrefQuery}
-            />
-          ))}
-        </List>
       ) : (
-        <Grid {...density} gap="lg">
+        <Grid columns={2} columnsMd={3} gap="lg">
           {visible.map((moto) => (
             <MotoMediaGridItem
               key={moto.documentId}

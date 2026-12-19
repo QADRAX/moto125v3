@@ -17,7 +17,7 @@ import {
   parseSearchQuery,
 } from "./normalize.js";
 import { legacyToPowertrain } from "./powertrain.js";
-import { normalizeCatalogGroup, normalizeCatalogView } from "./viewOptions.js";
+import { normalizeCatalogGroup } from "./viewOptions.js";
 
 export type SearchParamsLike = {
   get(name: string): string | null;
@@ -74,17 +74,10 @@ function parseMotoSort(raw: string | null): MotoCatalogSort | undefined {
   return undefined;
 }
 
+/** Old density links (`grid-2`, `grid-3`, `grid-4`) open the grid. */
 function parseCatalogView(raw: string | null): CatalogViewMode | undefined {
-  if (
-    raw === "list" ||
-    raw === "grid-2" ||
-    raw === "grid-3" ||
-    raw === "grid-4" ||
-    raw === "grid"
-  ) {
-    return normalizeCatalogView(raw);
-  }
-  return undefined;
+  if (raw === "list") return "list";
+  return raw?.startsWith("grid") ? "grid" : undefined;
 }
 
 function parseCatalogGroup(raw: string | null): CatalogGroupMode | undefined {
@@ -168,7 +161,6 @@ export function parseMotoCatalogSearchParams(
   const priceMin = parseOptionalInt(first(params, "priceMin"));
   const priceMax = parseOptionalInt(first(params, "priceMax"));
   const sort = parseMotoSort(first(params, "sort"));
-  const view = parseCatalogView(first(params, "view"));
   const group = parseCatalogGroup(first(params, "group"));
 
   return {
@@ -185,7 +177,6 @@ export function parseMotoCatalogSearchParams(
     priceMin,
     priceMax,
     sort,
-    view,
     group,
   };
 }
@@ -268,8 +259,6 @@ export function serializeMotoCatalogQuery(
   if (query.sort && query.sort !== "default") {
     out.sort = query.sort === "name" ? "name-asc" : query.sort;
   }
-  const view = query.view ? normalizeCatalogView(query.view) : undefined;
-  if (view && view !== "grid-3") out.view = view;
   if (query.group === "type") out.group = "type";
 
   void opts;
@@ -289,8 +278,7 @@ export function serializeArticleCatalogQuery(
   if (query.sort && query.sort !== "date-desc") {
     out.sort = query.sort === "title" ? "title-asc" : query.sort;
   }
-  const view = query.view ? normalizeCatalogView(query.view) : undefined;
-  if (view && view !== "grid-3") out.view = view;
+  if (query.view === "list") out.view = "list";
   return out;
 }
 
@@ -419,7 +407,6 @@ export function parseBrandCatalogSearchParams(
           : moto.sort === "default"
             ? "default"
             : undefined),
-    view: moto.view,
   };
 }
 
@@ -441,7 +428,6 @@ export function serializeBrandCatalogQuery(
     powertrain: query.powertrain,
     engineType: query.engineType,
     sort: brandSort,
-    view: query.view,
     includeActive: query.withActiveMotos !== false,
     includeHistorical: query.includeHistorical === true,
   });
