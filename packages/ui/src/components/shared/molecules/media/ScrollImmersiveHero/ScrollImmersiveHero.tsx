@@ -1,6 +1,7 @@
 "use client";
 
 import { Box } from "../../../atoms/layout/Box/Box.js";
+import { ScrollCue } from "../../../atoms/actions/ScrollCue/ScrollCue.js";
 import { Container } from "../../../atoms/layout/Container/Container.js";
 import { useSlots } from "../../../../../types/useSlots.js";
 import { useScrollImmersiveHero } from "./ScrollImmersiveHero.hooks.js";
@@ -17,12 +18,21 @@ export function ScrollImmersiveHero({
   trackVh,
   href,
   linkAriaLabel,
+  scrollCueLabel,
   children,
   slots,
   slotProps,
 }: ScrollImmersiveHeroProps) {
-  const { trackRef, stageRef, mediaRef, scrimRef, overlayRef, trackStyle } =
-    useScrollImmersiveHero({ src, trackVh });
+  const {
+    trackRef,
+    stageRef,
+    mediaRef,
+    scrimRef,
+    overlayRef,
+    cueRef,
+    scrollToContent,
+    trackStyle,
+  } = useScrollImmersiveHero({ src, trackVh });
 
   const slot = useSlots(scrollImmersiveHeroStyles, {
     slots,
@@ -74,6 +84,15 @@ export function ScrollImmersiveHero({
           layers
         )}
       </Box>
+      {scrollCueLabel ? (
+        <ScrollCue
+          ref={cueRef}
+          onClick={scrollToContent}
+          data-scroll-immersive-cue=""
+        >
+          {scrollCueLabel}
+        </ScrollCue>
+      ) : null}
     </Box>
   );
 }

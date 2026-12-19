@@ -89,7 +89,6 @@ export default async function MotosTypesByClassPage(props: {
     powertrain: motoQuery.powertrain,
     engineType: motoQuery.engineType,
     normativa: motoQuery.normativa,
-    view: motoQuery.view,
   };
 
   const filteredTypes = filterMotoTypes(types, motos, query);

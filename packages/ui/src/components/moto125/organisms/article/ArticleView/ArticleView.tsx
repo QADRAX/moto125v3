@@ -94,6 +94,7 @@ export function ArticleView({
               authorLabel: m.article.authorLabel,
               photosLabel: m.article.photosLabel,
               actionLabel: m.article.actionLabel,
+              readCue: m.article.readCue,
             }}
           />
         </Box>

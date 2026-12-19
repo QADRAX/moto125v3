@@ -4,11 +4,11 @@ import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
 import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
 import { MenuOption } from "../../../../shared/atoms/navigation/MenuOption/MenuOption.js";
 import { MenuOptionCheck } from "../../../../shared/atoms/navigation/MenuOptionCheck/MenuOptionCheck.js";
-import { resolveViewIcon } from "../ViewMenu/ViewMenu.utils.js";
+import { resolveViewIcon } from "./ViewMenuOptionList.utils.js";
 import { VIEW_MENU_OPTION_ICON_SIZE } from "./ViewMenuOptionList.constants.js";
 import type { ViewMenuOptionListProps } from "./ViewMenuOptionList.type.js";
 
-/** Option rows for {@link ViewMenu} (layout / density choices). */
+/** Option rows for {@link GroupMenu}. */
 export function ViewMenuOptionList({
   options,
   value,

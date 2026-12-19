@@ -1,15 +1,29 @@
 import * as React from "react";
-import { SCROLL_IMMERSIVE_DEFAULT_TRACK_VH } from "./ScrollImmersiveHero.constants.js";
 import {
+  SCROLL_IMMERSIVE_CUE_FADE,
+  SCROLL_IMMERSIVE_DEFAULT_TRACK_VH,
+} from "./ScrollImmersiveHero.constants.js";
+import {
+  compactLayers,
+  compactScrub,
+  compactSmoothAlpha,
   endHeroHeight,
   geometryKey,
+  isCompactViewport,
   measureChromeTop,
   measureViewportWidth,
   progressFromTrack,
   scrubStyles,
   smoothProgressToward,
   trackHeightForScrub,
+  type CompactScrub,
 } from "./ScrollImmersiveHero.utils.js";
+
+/** Track height before JS measures; `theme.css` sets the variable on compact. */
+function trackCssHeight(trackVh?: number): string {
+  const vh = (trackVh ?? SCROLL_IMMERSIVE_DEFAULT_TRACK_VH) * 100;
+  return `var(--scroll-immersive-track-height, ${vh}dvh)`;
+}
 
 export type UseScrollImmersiveHeroOptions = {
   src?: string;
@@ -22,6 +36,8 @@ export type UseScrollImmersiveHeroResult = {
   mediaRef: (node: HTMLImageElement | null) => void;
   scrimRef: (node: HTMLDivElement | null) => void;
   overlayRef: (node: HTMLDivElement | null) => void;
+  cueRef: React.RefObject<HTMLButtonElement | null>;
+  scrollToContent: () => void;
   trackStyle: React.CSSProperties;
 };
 
@@ -37,6 +53,9 @@ type Nodes = {
  * Sticky scrub under the nav: blur+dark → sharp settled hero; title → bottom-left.
  * Soft-follows scroll progress; snaps geometry on resize so mid-scrub viewport
  * changes don’t leave a stale frame.
+ * On compact viewports the stage is pinned at its settled height and its layers
+ * overflow it, clipped by the one-screen track. The browser alone then keeps the
+ * content attached and the stage still, even on frames where JS runs late.
  */
 export function useScrollImmersiveHero({
   trackVh,
@@ -48,12 +67,15 @@ export function useScrollImmersiveHero({
     scrim: null,
     overlay: null,
   });
+  const cueRef = React.useRef<HTMLButtonElement>(null);
   const rafRef = React.useRef(0);
   const loopOnRef = React.useRef(false);
   const targetProgressRef = React.useRef(0);
   const displayedProgressRef = React.useRef(0);
   const lastAppliedProgressRef = React.useRef(-1);
   const lastGeoRef = React.useRef("");
+  const lastTickRef = React.useRef(0);
+  const lastStageHeightRef = React.useRef<number | undefined>(undefined);
   const snapNextRef = React.useRef(true);
   const resizeObserverRef = React.useRef<ResizeObserver | null>(null);
   /** Cover width/height once decoded — drives settled stage aspect. */
@@ -62,18 +84,35 @@ export function useScrollImmersiveHero({
   /** Ignore ResizeObserver callbacks caused by our own track height writes. */
   const ignoreTrackResizeRef = React.useRef(false);
 
-  const paint = React.useCallback((progress: number, geo: string) => {
+  const paint = React.useCallback((
+    progress: number,
+    geo: string,
+    compact?: CompactScrub,
+  ) => {
     const { track, stage, media, scrim, overlay } = nodesRef.current;
     if (!stage) return;
 
     const [vw, ah, chrome, aspectToken] = geo.split("|").map(Number);
     const imageAspect =
       aspectToken > 0 ? aspectToken : imageAspectRef.current;
-    const styles = scrubStyles(progress, vw, ah, chrome, imageAspect);
+    const styles = scrubStyles(
+      progress,
+      vw,
+      ah,
+      chrome,
+      imageAspect,
+      compact?.stageHeight,
+    );
 
     // Keep track scroll distance = stage height travel (one scrub phase, less gap).
     // Explicit `trackVh` opts out and keeps a fixed dvh track.
-    if (track && trackVh == null) {
+    if (track && compact) {
+      // Back to the one-screen track from `theme.css`.
+      if (lastTrackHeightPxRef.current !== 0) {
+        track.style.height = trackCssHeight(trackVh);
+        lastTrackHeightPxRef.current = 0;
+      }
+    } else if (track && trackVh == null) {
       const settled = endHeroHeight(vw, ah, imageAspect);
       const nextTrackH = trackHeightForScrub(ah, settled);
       if (Math.abs(lastTrackHeightPxRef.current - nextTrackH) > 0.5) {
@@ -118,6 +157,7 @@ export function useScrollImmersiveHero({
     if (scrim) {
       scrim.style.position = "absolute";
       scrim.style.inset = "0";
+      scrim.style.height = "auto";
       scrim.style.pointerEvents = "none";
       scrim.style.background = styles.scrim.background;
       scrim.style.zIndex = "1";
@@ -139,16 +179,40 @@ export function useScrollImmersiveHero({
       overlay.style.transform = "none";
       overlay.style.zIndex = "2";
       overlay.style.transition = "none";
+      overlay.style.willChange = compact ? "transform" : "auto";
+    }
+
+    if (compact) {
+      const layers = compactLayers(progress, compact);
+      stage.style.height = `${compact.settledHeight}px`;
+      stage.style.overflow = "visible";
+      if (media) media.style.height = `${layers.mediaHeight}px`;
+      if (scrim) scrim.style.height = `${layers.mediaHeight}px`;
+      if (overlay) {
+        overlay.style.justifyContent = "flex-start";
+        overlay.style.paddingTop = "0";
+        overlay.style.paddingBottom = "0";
+        overlay.style.transform = `translateY(${layers.titleTop.toFixed(2)}px)`;
+      }
+    }
+
+    const cue = cueRef.current;
+    if (cue) {
+      const opacity = Math.max(0, 1 - progress / SCROLL_IMMERSIVE_CUE_FADE);
+      cue.style.opacity = opacity.toFixed(3);
+      // Hidden, not just transparent: no stray taps or tab stop mid-article.
+      cue.style.visibility = opacity > 0 ? "visible" : "hidden";
     }
 
     lastAppliedProgressRef.current = progress;
     lastGeoRef.current = geo;
+    lastStageHeightRef.current = compact?.stageHeight;
   }, [trackVh]);
 
   const sampleTarget = React.useCallback(() => {
-    const { track } = nodesRef.current;
+    const { track, overlay } = nodesRef.current;
     if (!track) {
-      return { target: 0, geo: "" };
+      return { target: 0, geo: "", compact: undefined };
     }
 
     const chromeTop = measureChromeTop();
@@ -157,6 +221,29 @@ export function useScrollImmersiveHero({
     const availableHeight = Math.max(viewportHeight - chromeTop, 1);
     const trackRect = track.getBoundingClientRect();
     const trackHeight = trackRect.height || track.offsetHeight || 1;
+
+    if (isCompactViewport()) {
+      // Sized from the track (`svh`), not the window: the address bar hiding
+      // mid-scroll must not move the page.
+      const compact = compactScrub(
+        trackRect.top,
+        trackHeight,
+        chromeTop,
+        endHeroHeight(viewportWidth, trackHeight, imageAspectRef.current),
+        (overlay?.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0,
+      );
+      return {
+        target: compact.progress,
+        geo: geometryKey(
+          viewportWidth,
+          trackHeight,
+          chromeTop,
+          imageAspectRef.current,
+        ),
+        compact,
+      };
+    }
+
     const target = progressFromTrack(
       trackRect.top,
       trackHeight,
@@ -169,35 +256,40 @@ export function useScrollImmersiveHero({
       chromeTop,
       imageAspectRef.current,
     );
-    return { target, geo };
+    return { target, geo, compact: undefined };
   }, []);
 
-  const tick = React.useCallback(() => {
+  const tick = React.useCallback((now: number) => {
+    // Capped so a background tab does not resume with one big step.
+    const dt = Math.min(Math.max(now - lastTickRef.current, 0), 50);
+    lastTickRef.current = now;
     const { track, stage } = nodesRef.current;
     if (!track || !stage) {
       rafRef.current = window.requestAnimationFrame(tick);
       return;
     }
 
-    const { target, geo } = sampleTarget();
+    const { target, geo, compact } = sampleTarget();
     targetProgressRef.current = target;
 
     const geoChanged = geo !== lastGeoRef.current;
     if (geoChanged || snapNextRef.current) {
       displayedProgressRef.current = target;
       snapNextRef.current = false;
-      paint(target, geo);
+      paint(target, geo, compact);
     } else {
       const next = smoothProgressToward(
         displayedProgressRef.current,
         target,
+        compact ? compactSmoothAlpha(dt) : undefined,
       );
       displayedProgressRef.current = next;
       if (
         Math.abs(next - lastAppliedProgressRef.current) >= 0.0004 ||
-        geoChanged
+        next !== lastAppliedProgressRef.current ||
+        compact?.stageHeight !== lastStageHeightRef.current
       ) {
-        paint(next, geo);
+        paint(next, geo, compact);
       }
     }
 
@@ -208,11 +300,11 @@ export function useScrollImmersiveHero({
   const syncPaint = React.useCallback(() => {
     const { track, stage } = nodesRef.current;
     if (!track || !stage) return;
-    const { target, geo } = sampleTarget();
+    const { target, geo, compact } = sampleTarget();
     targetProgressRef.current = target;
     displayedProgressRef.current = target;
     snapNextRef.current = false;
-    paint(target, geo);
+    paint(target, geo, compact);
   }, [paint, sampleTarget]);
 
   const ensureLoop = React.useCallback(() => {
@@ -340,17 +432,31 @@ export function useScrollImmersiveHero({
     [ensureLoop],
   );
 
+  /** Compact keeps the settled cover on screen: the text fits under it. */
+  const scrollToContent = React.useCallback(() => {
+    const { track } = nodesRef.current;
+    if (!track) return;
+    const { compact } = sampleTarget();
+    const contentTop = track.getBoundingClientRect().bottom + window.scrollY;
+    window.scrollTo({
+      top: contentTop - measureChromeTop() - (compact?.settledHeight ?? 0),
+      behavior: "smooth",
+    });
+  }, [sampleTarget]);
+
   return {
     trackRef,
     stageRef,
     mediaRef,
     scrimRef,
     overlayRef,
+    cueRef,
+    scrollToContent,
     trackStyle: {
       position: "relative",
       width: "100%",
       maxWidth: "100%",
-      height: `${(trackVh ?? SCROLL_IMMERSIVE_DEFAULT_TRACK_VH) * 100}dvh`,
+      height: trackCssHeight(trackVh),
     },
   };
 }

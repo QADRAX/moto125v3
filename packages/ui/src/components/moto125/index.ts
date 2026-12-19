@@ -303,6 +303,11 @@ export {
   ARTICLE_TYPE_MENU_ICON_SIZE,
 } from "./molecules/catalog/ArticleTypeMenu/ArticleTypeMenu.constants.js";
 
+export { ViewToggle } from "./molecules/catalog/ViewToggle/ViewToggle.js";
+export type {
+  ViewToggleLabels,
+  ViewToggleProps,
+} from "./molecules/catalog/ViewToggle/ViewToggle.type.js";
 export { GroupMenu } from "./molecules/catalog/GroupMenu/GroupMenu.js";
 export type { GroupMenuProps } from "./molecules/catalog/GroupMenu/GroupMenu.type.js";
 

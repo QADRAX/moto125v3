@@ -4,7 +4,7 @@ import { renderWithUi, screen, waitFor } from "@/__test__/renderWithUi.js";
 import { BrowseLayout } from "./BrowseLayout.js";
 import { SiteLayout } from "../../site/SiteLayout/SiteLayout.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
-import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
+import { ViewToggle } from "../../../molecules/catalog/ViewToggle/ViewToggle.js";
 import { normalizeCatalogBreadcrumbs } from "../../../../../utils/catalog/breadcrumbs.js";
 import { MENU_MOTION_MS } from "../../../../shared/molecules/navigation/Menu/Menu.constants.js";
 
@@ -67,16 +67,14 @@ describe("BrowseLayout", () => {
           />
         }
         view={
-          <ViewMenu
-            label="View"
-            value="grid-3"
-            defaultValue="grid-3"
-            options={[
-              { value: "list", label: "Lista", icon: "list" },
-              { value: "grid-2", label: "2 columnas", icon: "grid-2" },
-              { value: "grid-3", label: "3 columnas", icon: "grid-3" },
-              { value: "grid-4", label: "4 columnas", icon: "grid-4" },
-            ]}
+          <ViewToggle
+            value="grid"
+            labels={{
+              grid: "Cuadrícula",
+              list: "Lista",
+              showGrid: "Ver en cuadrícula",
+              showList: "Ver en lista",
+            }}
             onChange={onView}
           />
         }
@@ -87,8 +85,7 @@ describe("BrowseLayout", () => {
 
     expect(screen.getByRole("button", { name: /filtros|filters/i })).toBeTruthy();
     expect(screen.getByRole("button", { name: /sort/i })).toBeTruthy();
-    await user.click(screen.getByRole("button", { name: /view/i }));
-    await user.click(screen.getByRole("option", { name: /lista/i }));
+    await user.click(screen.getByRole("button", { name: "Ver en lista" }));
     expect(onView).toHaveBeenCalledWith("list");
   });
 

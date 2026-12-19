@@ -105,7 +105,11 @@ export function ArticlePageHero({ article, labels }: ArticlePageHeroProps) {
     Boolean(dateNode) || Boolean(typeNode) || creditParts.length > 0;
 
   return (
-    <ScrollImmersiveHero src={imageUrl} alt={title}>
+    <ScrollImmersiveHero
+      src={imageUrl}
+      alt={title}
+      scrollCueLabel={labels.readCue}
+    >
       <Box data-article-hero-intro="">
         <HeroTitle>{title}</HeroTitle>
         {hasMeta ? (

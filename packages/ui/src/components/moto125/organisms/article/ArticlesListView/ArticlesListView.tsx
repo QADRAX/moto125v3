@@ -8,13 +8,13 @@ import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
 import { Pagination } from "../../../../shared/molecules/navigation/Pagination/Pagination.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { ArticleMediaCard } from "../../../molecules/media/ArticleMediaCard/ArticleMediaCard.js";
-import { RelatedArticleRow } from "../../../molecules/article/RelatedArticleRow/RelatedArticleRow.js";
+import { SearchResultRow } from "../../../molecules/search/SearchResultRow/SearchResultRow.js";
 import { ArticleCatalogFilterBar } from "../../../organisms/catalog/ArticleCatalogFilterBar/ArticleCatalogFilterBar.js";
 import { ArticleTypeMenu } from "../../../molecules/catalog/ArticleTypeMenu/ArticleTypeMenu.js";
 import { ARTICLE_TYPE_MENU_ALL } from "../../../molecules/catalog/ArticleTypeMenu/ArticleTypeMenu.constants.js";
 import { BrowsePaginationSummary } from "../../../molecules/catalog/BrowsePaginationSummary/BrowsePaginationSummary.js";
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
-import { ViewMenu } from "../../../molecules/catalog/ViewMenu/ViewMenu.js";
+import { ViewToggle } from "../../../molecules/catalog/ViewToggle/ViewToggle.js";
 import {
   useUi,
   useUiMessages,
@@ -27,13 +27,10 @@ import {
   articleCatalogHref,
   articleSortOptions,
   articleTypePath,
-  articleViewOptions,
   asArticleSort,
   buildArticleTypeMenuOptions,
-  gridPropsForView,
   countArticleFiltersBadge,
-  isListView,
-  normalizeCatalogView,
+  DEFAULT_CATALOG_VIEW,
 } from "../../../../../utils/catalog/index.js";
 import type { ArticleCatalogQuery } from "../../../../../utils/catalog/types.js";
 import { pageSizeQueryRecord } from "../../../../shared/molecules/navigation/Pagination/Pagination.utils.js";
@@ -50,6 +47,8 @@ export function ArticlesListView({
   query: controlledQuery,
   facets: controlledFacets,
   onQueryChange: controlledOnChange,
+  excerpts,
+  onViewChange,
   enableFilters = true,
   articleTypes,
   activeTipo,
@@ -127,7 +126,7 @@ export function ArticlesListView({
     enableFilters &&
     (interactive || Boolean(pathname && controlledQuery && controlledFacets));
 
-  const viewMode = normalizeCatalogView(query.view);
+  const viewMode = query.view ?? DEFAULT_CATALOG_VIEW;
   const filterBarProps = {
     query,
     facets,
@@ -230,14 +229,18 @@ export function ArticlesListView({
       }
       view={
         showFilters ? (
-          <ViewMenu
-            label={m.catalog.viewToggle}
+          <ViewToggle
             value={viewMode}
-            options={articleViewOptions(m.catalog)}
-            defaultValue="grid-3"
-            onChange={(value) =>
-              patchQuery({ view: normalizeCatalogView(value) })
-            }
+            labels={{
+              grid: m.catalog.viewGrid,
+              list: m.catalog.viewList,
+              showGrid: m.catalog.viewShowGrid,
+              showList: m.catalog.viewShowList,
+            }}
+            onChange={(view) => {
+              onViewChange?.(view);
+              patchQuery({ view });
+            }}
           />
         ) : undefined
       }
@@ -259,18 +262,20 @@ export function ArticlesListView({
         <Text component="p" variant="muted" opacity="muted">
           {emptyMessage ?? m.catalog.emptyFiltered}
         </Text>
-      ) : isListView(viewMode) ? (
-        <List gap="sm">
+      ) : viewMode === "list" ? (
+        <List gap="none" divided>
           {(visible as Article[]).map((article) => (
-            <RelatedArticleRow
+            <SearchResultRow
               key={article.documentId}
+              appearance="catalog"
               article={article}
-              fallbackTitle={m.related.articleFallback}
+              snippetHtml={excerpts?.[article.documentId]}
+              Link={Link}
             />
           ))}
         </List>
       ) : (
-        <Grid {...gridPropsForView(viewMode)} gap="md">
+        <Grid columns={1} columnsSm={2} columnsLg={3} gap="md">
           {(visible as Article[]).map((article) => (
             <ArticleMediaCard
               key={article.documentId}

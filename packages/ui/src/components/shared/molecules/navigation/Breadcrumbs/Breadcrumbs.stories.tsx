@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { BrowseLayout } from "../../../../moto125/organisms/browse/BrowseLayout/BrowseLayout";
 import { SortMenu } from "../../../../moto125/molecules/catalog/SortMenu/SortMenu";
-import { ViewMenu } from "../../../../moto125/molecules/catalog/ViewMenu/ViewMenu";
+import { ViewToggle } from "../../../../moto125/molecules/catalog/ViewToggle/ViewToggle";
 
 const meta: Meta<typeof Breadcrumbs> = {
   title: "Shared/Molecules/Navigation/Breadcrumbs",
@@ -75,14 +75,14 @@ export const ArticleTrailWithDockActions: Story = {
         />
       }
       view={
-        <ViewMenu
-          label="Vista"
-          value="grid-3"
-          defaultValue="grid-3"
-          options={[
-            { value: "list", label: "Lista", icon: "list" },
-            { value: "grid-3", label: "Media", icon: "grid-3" },
-          ]}
+        <ViewToggle
+          value="grid"
+          labels={{
+            grid: "Cuadrícula",
+            list: "Lista",
+            showGrid: "Ver en cuadrícula",
+            showList: "Ver en lista",
+          }}
           onChange={() => undefined}
         />
       }
