@@ -1,6 +1,8 @@
 import {
   SCROLL_IMMERSIVE_BLUR_FROM_PX,
   SCROLL_IMMERSIVE_COMPACT_QUERY,
+  SCROLL_IMMERSIVE_COMPACT_SMOOTH_MS,
+  SCROLL_IMMERSIVE_COMPACT_TITLE_PAD_PX,
   SCROLL_IMMERSIVE_HEADER_FALLBACK_PX,
   SCROLL_IMMERSIVE_HEADER_SELECTOR,
   SCROLL_IMMERSIVE_HERO_MAX_PX,
@@ -88,10 +90,71 @@ export function smoothProgressToward(
   return next;
 }
 
-/** True when the hero is laid out by CSS alone (no scroll scrub). */
 export function isCompactViewport(): boolean {
   if (typeof window === "undefined" || !window.matchMedia) return false;
   return window.matchMedia(SCROLL_IMMERSIVE_COMPACT_QUERY).matches;
+}
+
+export type CompactScrub = {
+  progress: number;
+  /** Visible part of the hero below the header; follows the scroll exactly. */
+  stageHeight: number;
+  trackHeight: number;
+  settledHeight: number;
+  titleHeight: number;
+};
+
+/**
+ * Compact scrub: the track is one screen tall and the hero is whatever part of
+ * it is still below the header, so no gap can open under it. Progress reaches 1
+ * exactly when that part is down to the settled size.
+ */
+export function compactScrub(
+  trackTop: number,
+  trackHeight: number,
+  chromeTop: number,
+  settledHeight: number,
+  titleHeight: number,
+): CompactScrub {
+  const settled = Math.min(
+    trackHeight,
+    Math.max(settledHeight, titleHeight + SCROLL_IMMERSIVE_COMPACT_TITLE_PAD_PX),
+  );
+  const scrolled = chromeTop - trackTop;
+  return {
+    progress: clamp01(scrolled / Math.max(trackHeight - settled, 1)),
+    stageHeight: Math.min(trackHeight, Math.max(settled, trackHeight - scrolled)),
+    trackHeight,
+    settledHeight: settled,
+    titleHeight,
+  };
+}
+
+/**
+ * Title and cover for a smoothed `progress`. Both are placed from the stage's
+ * top, never from the visible height: that one jumps with every scroll step, and
+ * a title hanging from it would jump too before easing back.
+ */
+export function compactLayers(
+  progress: number,
+  { stageHeight, trackHeight, settledHeight, titleHeight }: CompactScrub,
+): { titleTop: number; mediaHeight: number } {
+  const t = clamp01(progress);
+  const start = trackHeight * 0.58 - titleHeight;
+  const end = settledHeight - 24 - titleHeight;
+  return {
+    // Fast flicks can outrun the follow; then the stage edge carries the title.
+    titleTop: Math.max(
+      0,
+      Math.min(lerp(start, end, t), stageHeight - 8 - titleHeight),
+    ),
+    mediaHeight: Math.max(stageHeight, lerp(trackHeight, settledHeight, t)),
+  };
+}
+
+/** Per-frame follow factor for a frame of `dt` ms. */
+export function compactSmoothAlpha(dt: number): number {
+  return 1 - Math.exp(-dt / SCROLL_IMMERSIVE_COMPACT_SMOOTH_MS);
 }
 
 export function measureChromeTop(
@@ -186,7 +249,7 @@ export function scrimGradient(progress: number): string {
 /**
  * Stage → page hero; blur+scrim dark→clear.
  * Overlay seats flex-end + large bottom pad (optical mid at start → settles
- * on the cover).
+ * on the cover). Horizontal centering of the intro block is CSS on narrow.
  */
 export function scrubStyles(
   progress: number,
@@ -194,6 +257,8 @@ export function scrubStyles(
   availableHeight: number,
   chromeTop: number,
   imageAspect?: number | null,
+  /** Overrides the eased stage height (compact viewports). */
+  stageHeight?: number,
 ): HeroScrubStyles {
   const t = easeProgress(progress);
   const optical = easeOptical(progress);
@@ -203,6 +268,7 @@ export function scrubStyles(
     availableHeight,
     imageAspect,
   );
+  const height = stageHeight ?? frame.height;
   const posX = lerp(45, 50, t);
   const posY = lerp(45, 50, t);
   const blur = lerp(SCROLL_IMMERSIVE_BLUR_FROM_PX, 0, optical);
@@ -210,7 +276,7 @@ export function scrubStyles(
   // flex-end + left: large bottom pad ≈ mid at start → settles on the cover.
   // Keeps credits over the media as the stage shortens (avoids clipping into
   // the track band below).
-  const midPad = Math.max(24, frame.height * 0.42);
+  const midPad = Math.max(24, height * 0.42);
   const padBottom = lerp(midPad, 24, optical);
   const padTop = 12;
 
@@ -218,7 +284,7 @@ export function scrubStyles(
     stage: {
       top: `${chromeTop}px`,
       width: `${frame.width}px`,
-      height: `${frame.height}px`,
+      height: `${height}px`,
       marginLeft: `${frame.left}px`,
     },
     media: {

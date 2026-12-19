@@ -151,6 +151,11 @@ export type {
   IconButtonOwnProps,
 } from "./atoms/actions/IconButton/IconButton.type.js";
 
+export { ScrollCue } from "./atoms/actions/ScrollCue/ScrollCue.js";
+export type {
+  ScrollCueProps,
+  ScrollCueOwnProps,
+} from "./atoms/actions/ScrollCue/ScrollCue.type.js";
 export { ButtonBase } from "./atoms/actions/ButtonBase/ButtonBase.js";
 export type {
   ButtonBaseProps,
@@ -317,9 +322,7 @@ export {
   FilterIcon,
   SortIcon,
   GridIcon,
-  Grid2Icon,
-  Grid3Icon,
-  Grid4Icon,
+  MediaListIcon,
   ListIcon,
   OutlineIcon,
   GripIcon,

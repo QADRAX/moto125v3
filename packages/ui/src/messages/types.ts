@@ -76,6 +76,8 @@ export type UiMessages = {
     authorLabel: string;
     photosLabel: string;
     actionLabel: string;
+    /** Hero button that scrolls down to the article. */
+    readCue: string;
     videoTitle: string;
     videoEmbed: string;
     relatedMotos: string;
@@ -215,18 +217,12 @@ export type UiMessages = {
     sortTitle: string;
     sortTitleAsc: string;
     sortTitleDesc: string;
-    viewToggle: string;
     groupToggle: string;
     viewGrid: string;
     viewList: string;
-    viewListDesc: string;
-    viewGrid2: string;
-    viewGrid2Desc: string;
-    viewGrid3: string;
-    viewGrid3Desc: string;
-    viewGrid4: string;
-    viewGrid4Desc: string;
-    viewLayoutSection: string;
+    /** Accessible names of the view switch. */
+    viewShowGrid: string;
+    viewShowList: string;
     viewGroupSection: string;
     viewGroupFlat: string;
     viewGroupFlatDesc: string;

@@ -547,9 +547,23 @@
     }
   }
 
+  /**
+   * Article hero intro — on small viewports the block is centered in the stage
+   * while copy stays left-aligned; from `md` it stretches like the classic hero.
+   */
   [data-article-hero-intro] {
-    width: 100%;
+    width: fit-content;
+    max-width: min(18rem, 100%);
+    margin-inline: auto;
     text-align: left;
+  }
+
+  @media (min-width: 768px) {
+    [data-article-hero-intro] {
+      width: 100%;
+      max-width: none;
+      margin-inline: 0;
+    }
   }
 
   [data-ui-inline-from] {
@@ -889,87 +903,47 @@
   }
 
   /**
-   * ScrollImmersiveHero: sticky scrub, painted from JS.
-   * Compact viewports (query shared with SCROLL_IMMERSIVE_COMPACT_QUERY) get a
-   * static hero instead: sharp cover, title fading in under it, no JS.
+   * ScrollImmersiveHero (painted from JS). Compact viewports (query shared with
+   * SCROLL_IMMERSIVE_COMPACT_QUERY) use a track of exactly one screen that
+   * clips the pinned cover, so the content below stays attached to it.
    */
-  [data-scroll-immersive-track] {
-    position: relative;
-    width: 100%;
-    height: var(--scroll-immersive-track-height, auto);
-  }
-
   @media (max-width: 767.98px), (orientation: portrait) {
     [data-scroll-immersive-track] {
-      height: auto;
-    }
-
-    [data-scroll-immersive-stage] {
-      position: relative;
+      /* 3.5rem: site header. */
+      --scroll-immersive-track-height: calc(100svh - 3.5rem);
+      /* `clip`, not `hidden`: a scroll container would break the sticky stage. */
       overflow: hidden;
+      overflow: clip;
       background-color: #111;
     }
+  }
 
-    /* Fixed ratio: no layout shift while the cover loads. */
-    [data-scroll-immersive-media] {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 3 / 2;
-      max-height: 62svh;
-      object-fit: cover;
-      user-select: none;
-    }
+  /* Foot of the first screen; JS fades it out with the scroll. */
+  [data-scroll-immersive-cue] {
+    position: absolute;
+    z-index: 3;
+    top: calc(100svh - 3.5rem - 5rem);
+    left: 50%;
+    translate: -50% 0;
+  }
 
-    [data-scroll-immersive-scrim] {
-      display: none;
-    }
-
-    [data-scroll-immersive-overlay] {
-      position: relative;
-      padding-block: 1.5rem;
-    }
-
-    /* Opaque below the fade, so it also hides the drifting cover. */
-    [data-scroll-immersive-media] ~ [data-scroll-immersive-overlay] {
-      margin-top: -4rem;
-      padding-top: 3rem;
-      background: linear-gradient(
-        180deg,
-        rgb(17 17 17 / 0) 0,
-        rgb(17 17 17 / 0.8) 2.75rem,
-        rgb(17 17 17) 4rem
-      );
+  /* Phones in landscape: the title already reaches the foot of the screen. */
+  @media (max-width: 767.98px) and (max-height: 430px) {
+    [data-scroll-immersive-cue] {
+      /* Beats the button's own display utility. */
+      display: none !important;
     }
   }
 
-  @media (max-width: 767.98px) and (prefers-reduced-motion: no-preference),
-    (orientation: portrait) and (prefers-reduced-motion: no-preference) {
-    [data-scroll-immersive-media] {
-      animation: ui-hero-settle 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    /* Depth while scrolling away; browsers without it just scroll. */
-    @supports (animation-timeline: scroll()) {
-      [data-scroll-immersive-media] {
-        animation:
-          ui-hero-settle 900ms cubic-bezier(0.22, 1, 0.36, 1) both,
-          ui-hero-drift linear both;
-        animation-timeline: auto, scroll(root);
-        animation-range: normal, 0 30rem;
-      }
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-scroll-cue {
+      animation: ui-scroll-cue 1.8s ease-in-out infinite;
     }
   }
 
-  @keyframes ui-hero-settle {
-    from {
-      scale: 1.08;
-    }
-  }
-
-  @keyframes ui-hero-drift {
-    to {
-      translate: 0 7.5rem;
+  @keyframes ui-scroll-cue {
+    50% {
+      translate: 0 0.375rem;
     }
   }
 }

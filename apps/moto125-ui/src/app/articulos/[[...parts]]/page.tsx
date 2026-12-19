@@ -15,6 +15,7 @@ import { paginate } from "@/server/pagination";
 import { parseListPageParts } from "@/server/parseListPageParts";
 import ArticlesListClient from "@/components/articles/ArticlesListClient";
 import { listArticleTypeOptions } from "@/server/articleTypes";
+import { articleExcerpts, resolveArticlesView } from "@/server/articlesView";
 import { projectArticlesForListCard } from "@/server/projectArticleCard";
 import { parsePageSize } from "@/utils/pageSize";
 
@@ -51,7 +52,11 @@ export default async function ArticulosListPage(props: Props) {
 
   const state: ContentCacheRootState = await getMirrorState();
   const universe = state.data.articles ?? [];
-  const query = parseArticleCatalogSearchParams(searchParams);
+  const parsedQuery = parseArticleCatalogSearchParams(searchParams);
+  const query = {
+    ...parsedQuery,
+    view: await resolveArticlesView(parsedQuery),
+  };
   const facets = buildArticleFacetOptions(
     universe,
     query,
@@ -74,6 +79,7 @@ export default async function ArticulosListPage(props: Props) {
       }
       titleVisuallyHidden={pageNum > 1}
       articles={projectArticlesForListCard(slice)}
+      excerpts={articleExcerpts(slice, query.view)}
       breadcrumbs={buildArticlesIndexTrail(esMessages.nav.articulos)}
       pathname={pathname}
       query={query}

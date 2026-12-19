@@ -22,16 +22,10 @@ export type ArticleCatalogSort =
 /** Sort modes for brand index. `default` = popularidad por artículos. */
 export type BrandCatalogSort = "default" | "name" | "name-asc" | "name-desc";
 
-/**
- * Catalog list presentation.
- * - `list` — dense rows
- * - `grid-2` / `grid-3` / `grid-4` — responsive column density
- * - legacy `grid` normalizes to `grid-3`
- */
-export type CatalogViewMode = "list" | "grid-2" | "grid-3" | "grid-4" | "grid";
+/** Article list presentation. Columns per screen are not a user choice. */
+export type CatalogViewMode = "list" | "grid";
 
-/** Default grid density (1 / sm:2 / lg:3). */
-export const DEFAULT_CATALOG_VIEW: Exclude<CatalogViewMode, "grid"> = "grid-3";
+export const DEFAULT_CATALOG_VIEW: CatalogViewMode = "grid";
 
 /** Brand moto grouping. Absent = flat list (default). */
 export type CatalogGroupMode = "type";
@@ -67,7 +61,6 @@ export type MotoCatalogQuery = {
   priceMin?: number;
   priceMax?: number;
   sort?: MotoCatalogSort;
-  view?: CatalogViewMode;
   /** Brand detail: group motos by type (`type`) or flat (absent). */
   group?: CatalogGroupMode;
 };
@@ -97,7 +90,6 @@ export type BrandCatalogQuery = {
   /** @deprecated Prefer `powertrain`. */
   engineType?: MotoEngineType[];
   sort?: BrandCatalogSort;
-  view?: CatalogViewMode;
 };
 
 /** Taxonomy (class/type) navigation filters. */
@@ -112,7 +104,6 @@ export type TaxonomyNavQuery = {
   engineType?: MotoEngineType[];
   /** @deprecated Prefer `powertrain`. */
   normativa?: MotoNormativa[];
-  view?: CatalogViewMode;
 };
 
 export type FacetOption = {

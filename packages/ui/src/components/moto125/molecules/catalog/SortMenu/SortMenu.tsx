@@ -9,7 +9,7 @@ import { Menu } from "../../../../shared/molecules/navigation/Menu/Menu.js";
 import { SORT_MENU_ICON_SIZE, optionDirection } from "./SortMenu.utils.js";
 import type { SortMenuProps } from "./SortMenu.type.js";
 
-/** moto125 sealed sort control for browse chrome (same dock IconButton chrome as ViewMenu). */
+/** moto125 sealed sort control for browse chrome (same dock IconButton chrome as ViewToggle). */
 export function SortMenu({
   label,
   value,

@@ -1,6 +1,6 @@
 import type * as React from "react";
 
-export type MediaThumbSize = "xs" | "sm" | "md" | "lg";
+export type MediaThumbSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 /** `photo` / `cover` = fill box (cover); `logo` = contain. Outer size is shared. */
 export type MediaThumbVariant = "photo" | "logo" | "cover";

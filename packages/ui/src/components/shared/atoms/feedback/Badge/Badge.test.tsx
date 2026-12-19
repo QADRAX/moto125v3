@@ -11,6 +11,7 @@ describe("Badge", () => {
   it("applies filled primary styles", () => {
     renderWithUi(<Badge variant="filled">Tag</Badge>);
     expect(screen.getByText("Tag").className).toContain("var(--color-primary)");
+    expect(screen.getByText("Tag").className).toContain("text-white");
   });
 
   it("applies outlined variant with border", () => {

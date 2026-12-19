@@ -25,12 +25,21 @@ export const SCROLL_IMMERSIVE_HEADER_FALLBACK_PX = 56;
 export const SCROLL_IMMERSIVE_HEADER_SELECTOR = "#main-header";
 
 /**
- * Viewports that get the static in-flow hero instead of the sticky scrub: the
- * settled cover is far shorter than the screen there, so scrubbing leaves a
- * blank band under it. Keep in sync with the same query in `theme.css`.
+ * Viewports where the settled cover is much shorter than the screen. The stage
+ * shrinks 1:1 with the scroll there, so the content below stays attached to it
+ * instead of leaving a blank band. Keep in sync with the query in `theme.css`.
  */
 export const SCROLL_IMMERSIVE_COMPACT_QUERY =
   "(max-width: 767.98px), (orientation: portrait)";
+
+/** Vertical room kept around the title when it is taller than the cover. */
+export const SCROLL_IMMERSIVE_COMPACT_TITLE_PAD_PX = 40;
+
+/** Time constant of the compact scrub's soft follow (any refresh rate). */
+export const SCROLL_IMMERSIVE_COMPACT_SMOOTH_MS = 90;
+
+/** Share of the scrub over which the scroll cue fades out. */
+export const SCROLL_IMMERSIVE_CUE_FADE = 0.2;
 
 /** Media blur at progress 0 → 0 at progress 1. */
 export const SCROLL_IMMERSIVE_BLUR_FROM_PX = 16;

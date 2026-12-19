@@ -1,6 +1,7 @@
 "use client";
 
 import { Box } from "../../../atoms/layout/Box/Box.js";
+import { ScrollCue } from "../../../atoms/actions/ScrollCue/ScrollCue.js";
 import { Container } from "../../../atoms/layout/Container/Container.js";
 import { useSlots } from "../../../../../types/useSlots.js";
 import { useScrollImmersiveHero } from "./ScrollImmersiveHero.hooks.js";
@@ -10,8 +11,6 @@ import type { ScrollImmersiveHeroProps } from "./ScrollImmersiveHero.type.js";
 /**
  * Short sticky scrub: blurred/dark fullscreen → sharp page hero.
  * Title stays left-aligned and settles bottom-left.
- * On phones and portrait screens it is a plain in-flow cover with the title
- * fading in below it, so the content under the hero is visible from the start.
  */
 export function ScrollImmersiveHero({
   src,
@@ -19,12 +18,21 @@ export function ScrollImmersiveHero({
   trackVh,
   href,
   linkAriaLabel,
+  scrollCueLabel,
   children,
   slots,
   slotProps,
 }: ScrollImmersiveHeroProps) {
-  const { trackRef, stageRef, mediaRef, scrimRef, overlayRef, trackStyle } =
-    useScrollImmersiveHero({ src, trackVh });
+  const {
+    trackRef,
+    stageRef,
+    mediaRef,
+    scrimRef,
+    overlayRef,
+    cueRef,
+    scrollToContent,
+    trackStyle,
+  } = useScrollImmersiveHero({ src, trackVh });
 
   const slot = useSlots(scrollImmersiveHeroStyles, {
     slots,
@@ -76,6 +84,15 @@ export function ScrollImmersiveHero({
           layers
         )}
       </Box>
+      {scrollCueLabel ? (
+        <ScrollCue
+          ref={cueRef}
+          onClick={scrollToContent}
+          data-scroll-immersive-cue=""
+        >
+          {scrollCueLabel}
+        </ScrollCue>
+      ) : null}
     </Box>
   );
 }

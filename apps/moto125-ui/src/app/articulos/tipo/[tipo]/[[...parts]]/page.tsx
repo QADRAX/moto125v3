@@ -17,6 +17,7 @@ import { parseListPageParts } from "@/server/parseListPageParts";
 import { toUpperCamelCase } from "@/utils/utils";
 import ArticlesListClient from "@/components/articles/ArticlesListClient";
 import { listArticleTypeOptions } from "@/server/articleTypes";
+import { articleExcerpts, resolveArticlesView } from "@/server/articlesView";
 import { projectArticlesForListCard } from "@/server/projectArticleCard";
 import { parsePageSize } from "@/utils/pageSize";
 
@@ -50,7 +51,11 @@ export default async function ArticulosTipoListPage(props: Props) {
 
   const state: ContentCacheRootState = await getMirrorState();
   const universe = state.data.articles ?? [];
-  const baseQuery = parseArticleCatalogSearchParams(searchParams);
+  const parsedQuery = parseArticleCatalogSearchParams(searchParams);
+  const baseQuery = {
+    ...parsedQuery,
+    view: await resolveArticlesView(parsedQuery),
+  };
   const filterQuery = {
     ...baseQuery,
     tipos: [params.tipo.toLowerCase()],
@@ -73,6 +78,7 @@ export default async function ArticulosTipoListPage(props: Props) {
     <ArticlesListClient
       title={pageNum > 1 ? `${human} — Página ${info.page}` : human}
       articles={projectArticlesForListCard(slice)}
+      excerpts={articleExcerpts(slice, baseQuery.view)}
       breadcrumbs={buildArticlesByTypeTrail({
         articlesLabel: esMessages.nav.articulos,
         typeLabel: human,

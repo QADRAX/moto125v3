@@ -74,7 +74,7 @@ function syncKeyOf(props: BrandsListClientProps): string {
     props.pagination?.totalPages ?? 1,
     props.pagination?.pageSize ?? "",
     ids,
-    serializeBrandCatalogQuery(props.query),
+    JSON.stringify(serializeBrandCatalogQuery(props.query)),
   ].join("|");
 }
 

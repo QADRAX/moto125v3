@@ -11,12 +11,15 @@ import {
 } from "@moto125/ui";
 import type { Article } from "@moto125/api-client";
 import { createPersistentList } from "@/components/browse/createPersistentList";
+import { rememberArticlesView } from "@/utils/articlesView";
 import { withPageSizeQuery } from "@/utils/pageSize";
 
 export type ArticlesListClientProps = {
   title: string;
   articles: Article[];
   titleVisuallyHidden?: boolean;
+  /** Escaped excerpts by `documentId` (list view). */
+  excerpts?: Record<string, string>;
   pathname: string;
   query: ArticleCatalogQuery;
   facets: ArticleFacetOptions;
@@ -46,6 +49,7 @@ function toViewProps({
 }: ArticlesListClientProps): ViewProps {
   return {
     allEmphasis: true,
+    onViewChange: rememberArticlesView,
     pathname,
     query,
     articleTypes,
@@ -79,7 +83,7 @@ function syncKeyOf(props: ArticlesListClientProps): string {
     props.activeTipo ?? "",
     props.title,
     ids,
-    serializeArticleCatalogQuery(props.query),
+    JSON.stringify(serializeArticleCatalogQuery(props.query)),
   ].join("|");
 }
 

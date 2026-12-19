@@ -1,8 +1,7 @@
-import { act } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { fireEvent } from "@testing-library/react";
 import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
 import { ScrollImmersiveHero } from "./ScrollImmersiveHero.js";
-import { SCROLL_IMMERSIVE_COMPACT_QUERY } from "./ScrollImmersiveHero.constants.js";
 
 describe("ScrollImmersiveHero", () => {
   it("renders track, stage, media and overlay", () => {
@@ -54,55 +53,49 @@ describe("ScrollImmersiveHero on compact viewports", () => {
     window.matchMedia = original;
   });
 
-  function mockCompact(initial: boolean) {
-    const listeners = new Set<() => void>();
-    const state = { matches: initial };
-    window.matchMedia = vi.fn((query: string) => ({
-      get matches() {
-        return query === SCROLL_IMMERSIVE_COMPACT_QUERY && state.matches;
-      },
-      media: query,
-      addEventListener: (_: string, cb: () => void) => listeners.add(cb),
-      removeEventListener: (_: string, cb: () => void) => listeners.delete(cb),
+  it("keeps the sticky scrub and leaves the track height to CSS", () => {
+    window.matchMedia = vi.fn(() => ({
+      matches: true,
     })) as unknown as typeof window.matchMedia;
-    return (matches: boolean) =>
-      act(() => {
-        state.matches = matches;
-        listeners.forEach((cb) => cb());
-      });
-  }
-
-  function renderHero() {
     const { container } = renderWithUi(
       <ScrollImmersiveHero src="https://example.com/cover.jpg" alt="Portada">
         <h1>Titular</h1>
       </ScrollImmersiveHero>,
     );
-    const get = (name: string) =>
-      container.querySelector<HTMLElement>(`[data-scroll-immersive-${name}]`)!;
-    return { track: get("track"), stage: get("stage"), media: get("media") };
-  }
+    const track = container.querySelector<HTMLElement>(
+      "[data-scroll-immersive-track]",
+    )!;
+    const stage = container.querySelector<HTMLElement>(
+      "[data-scroll-immersive-stage]",
+    )!;
+    expect(stage.style.position).toBe("sticky");
+    expect(track.style.height).not.toMatch(/px$/);
+  });
+});
 
-  it("leaves layout to CSS: no sticky stage, blur or tall track", () => {
-    mockCompact(true);
-    const { track, stage, media } = renderHero();
-    expect(stage.style.position).toBe("");
-    expect(media.style.filter).toBe("");
-    expect(track.style.height).toBe("");
+describe("ScrollImmersiveHero scroll cue", () => {
+  it("scrolls to the content when pressed", () => {
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    renderWithUi(
+      <ScrollImmersiveHero alt="Portada" scrollCueLabel="Leer artículo">
+        <h1>Titular</h1>
+      </ScrollImmersiveHero>,
+    );
+    // By text: jsdom has no layout, so the scrub reads as finished and the cue
+    // is hidden from the accessibility tree.
+    fireEvent.click(screen.getByText("Leer artículo"));
+    expect(scrollTo).toHaveBeenCalledWith(
+      expect.objectContaining({ behavior: "smooth" }),
+    );
+    scrollTo.mockRestore();
   });
 
-  it("clears and restores the scrub when the viewport changes", () => {
-    const setCompact = mockCompact(false);
-    const { track, stage, media } = renderHero();
-    expect(stage.style.position).toBe("sticky");
-    expect(media.style.filter).not.toBe("");
-
-    setCompact(true);
-    expect(stage.style.position).toBe("");
-    expect(media.style.filter).toBe("");
-    expect(track.style.height).toBe("");
-
-    setCompact(false);
-    expect(stage.style.position).toBe("sticky");
+  it("is absent without a label", () => {
+    renderWithUi(
+      <ScrollImmersiveHero alt="Portada">
+        <h1>Titular</h1>
+      </ScrollImmersiveHero>,
+    );
+    expect(screen.queryByRole("button", { hidden: true })).toBeNull();
   });
 });

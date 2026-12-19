@@ -24,4 +24,10 @@ export const LIST_PX = {
     h: 108,
     cssW: "clamp(6.5rem, 22vw, 9rem)",
   },
+  /** Article catalog rows. */
+  xl: {
+    w: 208,
+    h: 156,
+    cssW: "clamp(7rem, 24vw, 13rem)",
+  },
 } as const;

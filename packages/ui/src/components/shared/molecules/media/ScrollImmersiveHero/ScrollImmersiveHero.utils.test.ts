@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  compactLayers,
+  compactScrub,
   easeProgress,
   endHeroHeight,
   frameAtProgress,
@@ -122,5 +124,48 @@ describe("scrubStyles", () => {
     const b = scrimGradient(1);
     expect(a).not.toBe(b);
     expect(b).toContain("rgba(0,0,0,0.000)");
+  });
+});
+
+describe("compactScrub", () => {
+  const at = (scrolled: number, title = 180) =>
+    compactScrub(56 - scrolled, 756, 56, 260, title);
+
+  it("fills the screen at the top of the page", () => {
+    expect(at(0)).toMatchObject({ progress: 0, stageHeight: 756 });
+  });
+
+  it("keeps the stage bottom on the track bottom until it settles", () => {
+    for (let y = 0; y <= 496; y += 31) {
+      const trackBottom = 56 - y + 756;
+      expect(56 + at(y).stageHeight).toBe(trackBottom);
+    }
+    expect(at(496)).toMatchObject({ progress: 1, stageHeight: 260 });
+  });
+
+  it("settles taller when the title does not fit the cover", () => {
+    expect(at(700, 320).stageHeight).toBe(360);
+  });
+});
+
+describe("compactLayers", () => {
+  const at = (scrolled: number) => compactScrub(56 - scrolled, 756, 56, 260, 180);
+
+  it("does not move the title when a scroll step only changes the stage", () => {
+    const before = compactLayers(0.2, at(100)).titleTop;
+    expect(compactLayers(0.2, at(200)).titleTop).toBe(before);
+  });
+
+  it("keeps title and cover filling the stage when the follow lags", () => {
+    for (const [progress, y] of [[0, 496], [0.3, 400], [1, 0]] as const) {
+      const scrub = at(y);
+      const { titleTop, mediaHeight } = compactLayers(progress, scrub);
+      expect(titleTop + 180).toBeLessThanOrEqual(scrub.stageHeight);
+      expect(mediaHeight).toBeGreaterThanOrEqual(scrub.stageHeight);
+    }
+  });
+
+  it("seats the title at the bottom of the settled cover", () => {
+    expect(compactLayers(1, at(496)).titleTop).toBe(260 - 24 - 180);
   });
 });
