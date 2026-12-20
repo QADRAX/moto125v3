@@ -232,6 +232,7 @@ export function sxToClassName(sx?: Sx | null): string | undefined {
     sx.gap && gapMap[sx.gap],
     sx.spaceY && spaceYMap[sx.spaceY],
     sx.itemsStretch && "items-stretch",
+    sx.equalRows && "auto-rows-fr",
     sx.breakWords && "break-all",
     sx.lineClamp === 2 && "line-clamp-2",
     sx.lineClamp === 3 && "line-clamp-3",

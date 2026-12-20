@@ -13,14 +13,20 @@ import {
   selectArticlesForMoto,
   serializeMotoCatalogQuery,
   buildMotoDetailTrail,
+  closestRivals,
+  compareHref,
   esMessages,
   slugify,
   splitMotoArticles,
   MotoView,
 } from "@moto125/ui";
+import { getCompareMotos } from "@/server/compareMotos";
 import { getMirrorState } from "@/server/dataMirror";
 import { getThumbnailUrl } from "@/utils/utils";
 import { MotoProductJsonLdFromMoto } from "@/components/seo/MotoProductJsonLd";
+
+/** One row of comparisons. */
+const RIVALS_SHOWN = 4;
 
 function findMotoByParam(
   state: ContentCacheRootState,
@@ -125,6 +131,9 @@ export default async function MotoDetailPage(props: {
   });
   const { about, mentions } = splitMotoArticles(motoArticles, moto);
 
+  const compareMotos = getCompareMotos(state);
+  const comparable = compareMotos.find(({ id }) => id === moto.moto125Id);
+
   return (
     <>
       <MotoProductJsonLdFromMoto moto={moto} />
@@ -139,6 +148,12 @@ export default async function MotoDetailPage(props: {
         relatedByTypeHref={relatedByTypeHref}
         relatedByBrand={relatedByBrand}
         relatedByBrandHref={brandPath}
+        compareHref={comparable ? compareHref([comparable.id]) : undefined}
+        rivals={
+          comparable
+            ? closestRivals(comparable, compareMotos, RIVALS_SHOWN)
+            : undefined
+        }
         hrefQuery={hrefQuery}
       />
     </>

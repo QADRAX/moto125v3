@@ -19,6 +19,7 @@ export function buildStatic(base: string, now: Date, articlesLen: number): Metad
     { path: "/articulos", changefreq: "daily", priority: 0.8 },
     { path: "/marcas", changefreq: "weekly", priority: 0.3 },
     { path: "/motos", changefreq: "weekly", priority: 0.5 },
+    { path: "/comparador", changefreq: "weekly", priority: 0.5 },
   ];
   for (const r of staticRoutes) {
     items.push({
@@ -169,6 +170,19 @@ export function buildMotos(base: string, now: Date, motos: any[]): MetadataRoute
     });
   }
   return items;
+}
+
+export function buildComparisons(
+  base: string,
+  now: Date,
+  pages: { path: string; lastModified?: Date }[],
+): MetadataRoute.Sitemap {
+  return pages.map(({ path, lastModified }) => ({
+    url: absoluteUrl(base, path),
+    lastModified: lastModified ?? now,
+    changeFrequency: "monthly",
+    priority: 0.5,
+  }));
 }
 
 export function buildLatest(base: string, now: Date, articles: any[]): MetadataRoute.Sitemap {

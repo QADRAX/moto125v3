@@ -7,6 +7,8 @@ import {
 import { formatMotoPrice } from "../../../../../utils/formatMotoPrice.js";
 import { slugify } from "../../../../../utils/slugify.js";
 import { Anchor } from "../../../../shared/atoms/actions/Anchor/Anchor.js";
+import { Button } from "../../../../shared/atoms/actions/Button/Button.js";
+import { SpecIcon } from "../../../../shared/atoms/icons/SpecIcon.js";
 import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
 import { PageHeader } from "../../../../shared/atoms/layout/PageHeader/PageHeader.js";
 import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
@@ -20,7 +22,12 @@ import { normativaLabel } from "../MotoGenerationStrip/MotoGenerationStrip.utils
 import type { MotoHeroProps } from "./MotoHero.type.js";
 
 /** Top of the moto page: photos beside name, price, key figures, generations. */
-export function MotoHero({ moto, generations, hrefQuery }: MotoHeroProps) {
+export function MotoHero({
+  moto,
+  generations,
+  compareHref,
+  hrefQuery,
+}: MotoHeroProps) {
   const m = useUiMessages();
   const { Link } = useUi();
   const brand = moto.company?.name;
@@ -86,6 +93,21 @@ export function MotoHero({ moto, generations, hrefQuery }: MotoHeroProps) {
               battery: m.motos.factBattery,
             }}
           />
+          {compareHref ? (
+            <Box>
+              <Button
+                component={Link}
+                href={compareHref}
+                variant="outlined"
+                color="default"
+              >
+                <Stack component="span" direction="row" align="center" gap="sm">
+                  <SpecIcon name="compare" size={20} />
+                  {m.compare.compareMoto}
+                </Stack>
+              </Button>
+            </Box>
+          ) : null}
           <MotoGenerationStrip
             current={moto}
             generations={generations ?? []}

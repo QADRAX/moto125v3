@@ -2,7 +2,7 @@
 
 import { Anchor } from "../../../atoms/actions/Anchor/Anchor.js";
 import { Nav } from "../../../atoms/layout/Nav/Nav.js";
-import { Stack } from "../../../atoms/layout/Stack/Stack.js";
+import { ScrollRail } from "../../../atoms/layout/ScrollRail/ScrollRail.js";
 import { Text } from "../../../atoms/typography/Text/Text.js";
 import { useActiveSection } from "../../../../../hooks/useActiveSection.js";
 import type { SectionNavProps } from "./SectionNav.type.js";
@@ -12,8 +12,8 @@ export function SectionNav({ items, ariaLabel }: SectionNavProps) {
   const active = useActiveSection(items.map((item) => item.id));
 
   return (
-    <Nav aria-label={ariaLabel}>
-      <Stack direction="row" align="center" nowrap>
+    <Nav variant="sections" aria-label={ariaLabel}>
+      <ScrollRail>
         {items.map((item) => (
           <Anchor
             key={item.id}
@@ -35,7 +35,7 @@ export function SectionNav({ items, ariaLabel }: SectionNavProps) {
             ) : null}
           </Anchor>
         ))}
-      </Stack>
+      </ScrollRail>
     </Nav>
   );
 }

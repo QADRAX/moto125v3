@@ -32,5 +32,6 @@ export function motoCatalogCardProps(
     imageAlt: image?.alternativeText ?? moto.modelName,
     imageFit: "cover",
     badge: price,
+    priceBadge: true,
   };
 }

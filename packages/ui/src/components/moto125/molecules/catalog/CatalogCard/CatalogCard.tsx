@@ -25,6 +25,7 @@ export function CatalogCard({
   imageAlt,
   imageFit = "cover",
   badge,
+  priceBadge = false,
   cornerBadge,
 }: CatalogCardProps) {
   const image = imageUrl ? (
@@ -60,7 +61,11 @@ export function CatalogCard({
               </Stack>
             )}
             {badge ? (
-              <CatalogCardMediaBadge>{badge}</CatalogCardMediaBadge>
+              <CatalogCardMediaBadge
+                placement={priceBadge ? "price" : "topLeft"}
+              >
+                {badge}
+              </CatalogCardMediaBadge>
             ) : null}
             {cornerBadge ? (
               <CatalogCardMediaBadge placement="topRight">

@@ -10,6 +10,7 @@ import type { PageFrameProps } from "./PageFrame.type.js";
  */
 export function PageFrame({
   chrome,
+  banner,
   children,
   pagination,
   title,
@@ -30,14 +31,18 @@ export function PageFrame({
     },
   });
 
+  const heading =
+    title != null ? <slot.title.Component {...slot.title.props} /> : null;
+
   return (
     <slot.root.Component {...slot.root.props}>
       <slot.scope.Component {...slot.scope.props}>
         {chrome}
+        {/* The page title goes before any other heading. */}
+        {banner != null ? heading : null}
+        {banner}
         <slot.content.Component {...slot.content.props}>
-          {title != null ? (
-            <slot.title.Component {...slot.title.props} />
-          ) : null}
+          {banner != null ? null : heading}
           {children != null ? (
             <slot.body.Component {...slot.body.props}>
               {children}

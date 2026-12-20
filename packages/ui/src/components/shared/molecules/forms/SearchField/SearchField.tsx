@@ -6,6 +6,7 @@ import { CloseIcon } from "../../../atoms/icons/CloseIcon.js";
 import { SearchIcon } from "../../../atoms/icons/SearchIcon.js";
 import { useSlots } from "../../../../../types/useSlots.js";
 import { searchFieldStyles } from "./SearchField.styles.js";
+import { hideKeyboard } from "./SearchField.utils.js";
 import type { SearchFieldProps } from "./SearchField.type.js";
 
 /** 48px search box: icon, text, spinner while pending and a clear button. */
@@ -14,6 +15,7 @@ export function SearchField({
   onValueChange,
   labels,
   pending = false,
+  live = false,
   name = "q",
   id,
   inputRef,
@@ -28,6 +30,7 @@ export function SearchField({
     slotProps,
     extras: {
       field: {
+        ...(live ? { density: "touch" as const, onKeyDown: hideKeyboard } : {}),
         ref,
         id,
         name,

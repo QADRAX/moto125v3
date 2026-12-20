@@ -12,10 +12,13 @@ export type BrowseBrandIdentity = {
 export type CatalogBrowseBrandIdentity = BrowseBrandIdentity;
 
 export type BrowseLayoutProps = {
+  /** Trail after the home page, which always goes first. */
   breadcrumbs?: BreadcrumbItem[];
   /** Page title — rendered as sr-only h1; trail last crumb is the visible title. */
   title?: React.ReactNode;
   titleAppearance?: "brand" | "page";
+  /** Full-width block between the dock and the page body. */
+  banner?: React.ReactNode;
   /** Optional brand chrome in the dock (logo + tooltip). */
   brandIdentity?: BrowseBrandIdentity;
   toolbar?: React.ReactNode;

@@ -1,6 +1,7 @@
 export type { IconProps } from "./Icon.type.js";
 export { MenuIcon } from "./MenuIcon.js";
 export { CloseIcon } from "./CloseIcon.js";
+export { HomeIcon } from "./HomeIcon.js";
 export { SearchIcon } from "./SearchIcon.js";
 export { FilterIcon } from "./FilterIcon.js";
 export { SortIcon } from "./SortIcon.js";
@@ -17,6 +18,8 @@ export { GroupTypeIcon } from "./GroupTypeIcon.js";
 export { ChevronDownIcon } from "./ChevronDownIcon.js";
 export { ChevronLeftIcon } from "./ChevronLeftIcon.js";
 export { ChevronRightIcon } from "./ChevronRightIcon.js";
+export { SpecIcon } from "./SpecIcon.js";
+export type { SpecIconName } from "./specIcon.constants.js";
 export { YouTubeIcon } from "./YouTubeIcon.js";
 export { PowertrainIcon } from "./PowertrainIcon.js";
 export { PowertrainCombustionIcon } from "./PowertrainCombustionIcon.js";

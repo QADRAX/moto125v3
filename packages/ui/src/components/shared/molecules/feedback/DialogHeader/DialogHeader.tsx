@@ -2,6 +2,7 @@ import { IconButton } from "../../../atoms/actions/IconButton/IconButton.js";
 import { DialogSection } from "../../../atoms/feedback/DialogSection/DialogSection.js";
 import { CloseIcon } from "../../../atoms/icons/CloseIcon.js";
 import { Box } from "../../../atoms/layout/Box/Box.js";
+import { Show } from "../../../atoms/layout/Show/Show.js";
 import { Stack } from "../../../atoms/layout/Stack/Stack.js";
 import { Heading } from "../../../atoms/typography/Heading/Heading.js";
 import { Text } from "../../../atoms/typography/Text/Text.js";
@@ -14,12 +15,19 @@ export function DialogHeader({
   description,
   descriptionId,
   leading,
+  action,
+  closeRef,
   onClose,
   closeLabel,
 }: DialogHeaderProps) {
   return (
     <DialogSection variant="header">
-      <Stack direction="row" align="start" justify="between" gap="md">
+      <Stack
+        direction="row"
+        align={leading || description ? "start" : "center"}
+        justify="between"
+        gap="md"
+      >
         <Box minWidthZero grow>
           {leading}
           <Heading level={2} appearance="dialog" id={titleId}>
@@ -31,7 +39,9 @@ export function DialogHeader({
             </Text>
           ) : null}
         </Box>
+        {action ? <Show from="sm">{action}</Show> : null}
         <IconButton
+          ref={closeRef}
           size="medium"
           aria-label={closeLabel}
           onClick={onClose}

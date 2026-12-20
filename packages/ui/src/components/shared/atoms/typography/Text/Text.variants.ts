@@ -18,6 +18,15 @@ export const textVariants = cva("", {
       /** Price headline on a product page. */
       price:
         "text-[length:var(--text-3xl)] font-heading font-bold leading-none text-[var(--color-heading)]",
+      /** Price over the photo of a card; grows with the card. */
+      priceChip:
+        "font-heading text-sm font-bold leading-none whitespace-nowrap tabular-nums text-white @min-[17rem]/catalog-card:text-base",
+      /** Big measured figure; digits keep their width while they change. */
+      figure:
+        "font-heading text-[length:var(--text-xl)] font-bold leading-none whitespace-nowrap tabular-nums text-[var(--color-heading)]",
+      /** Name over a narrow table column. */
+      columnName:
+        "font-heading text-[13px] font-bold break-words leading-tight text-[var(--color-heading)] md:text-base md:leading-tight",
       brandWordmarkBar: "text-lg font-heading text-[var(--color-heading)]",
       brandWordmarkCompact:
         "text-base font-heading text-[var(--color-heading)]",

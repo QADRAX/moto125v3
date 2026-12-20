@@ -1,4 +1,4 @@
-import { Container } from "@moto125/ui";
+import { BrowseLayout } from "@moto125/ui";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -13,7 +13,7 @@ export default async function CookiePolicyPage() {
   const updated = "27 de septiembre de 2025";
 
   return (
-    <Container>
+    <BrowseLayout breadcrumbs={[{ label: "Política de cookies" }]}>
       <header className="mb-8">
         <h1 className="text-3xl font-heading font-semibold">Política de cookies</h1>
         <p className="mt-2 text-sm text-gray-600">Última actualización: {updated}</p>
@@ -80,6 +80,6 @@ export default async function CookiePolicyPage() {
           <a href="mailto:info@moto125.cc">info@moto125.cc</a>.
         </p>
       </section>
-    </Container>
+    </BrowseLayout>
   );
 }

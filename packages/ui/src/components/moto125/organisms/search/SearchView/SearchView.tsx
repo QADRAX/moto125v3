@@ -126,6 +126,7 @@ export function SearchView({
     <BrowseLayout
       title={m.search.title}
       titleAppearance="page"
+      breadcrumbs={[{ label: m.search.title }]}
       filters={
         showArticleTools ? (
           <ArticleCatalogFilterBar
@@ -228,7 +229,7 @@ export function SearchView({
                 clear: m.search.clear,
               }}
             />
-            <Button type="submit" size="large">
+            <Button type="submit" variant="action" size="large">
               {m.search.submit}
             </Button>
           </Stack>

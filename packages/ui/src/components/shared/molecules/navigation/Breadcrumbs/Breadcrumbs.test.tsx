@@ -17,6 +17,21 @@ describe("Breadcrumbs", () => {
     expect(screen.getAllByText("Yamaha").length).toBeGreaterThan(0);
   });
 
+  it("shows the icon of a link, named after its label", () => {
+    renderWithUi(
+      <Breadcrumbs
+        items={[
+          { label: "Inicio", href: "/", icon: <svg data-testid="house" /> },
+          { label: "Motos" },
+        ]}
+      />,
+    );
+    const [home] = screen.getAllByRole("link", { name: "Inicio" });
+    expect(home).toHaveAttribute("href", "/");
+    expect(home).toContainElement(screen.getAllByTestId("house")[0]!);
+    expect(screen.queryByText("Inicio")).toBeNull();
+  });
+
   it("exposes a fixed-height rail for inline/compact layers", () => {
     renderWithUi(
       <Breadcrumbs

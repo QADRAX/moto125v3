@@ -248,6 +248,21 @@
 }
 
 @layer utilities {
+  /* Phone: the trail keeps over half the bar, the section links scroll. */
+  @media (width < 48rem) {
+    [data-page-chrome-leading]:has(
+        + [data-page-chrome-actions] [data-nav="sections"]
+      ) {
+      flex: 0 0 55%;
+    }
+
+    [data-page-chrome-actions]:has([data-nav="sections"]),
+    [data-page-chrome-actions] [data-nav="sections"] {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+
   .font-heading {
     font-family:
       var(--font-heading),
@@ -873,32 +888,73 @@
     }
   }
 
-  /** Dialog enter motion (scrim fade + panel rise). */
-  .ui-scrim-in {
-    animation: ui-fade-in var(--duration-fast, 150ms) ease-out;
+  /**
+   * Modal motion, from `data-state` (hooks/useModalPresence): the scrim fades,
+   * panels rise, and full-screen sheets come from the foot of the phone.
+   * Exits end before MODAL_EXIT_MS.
+   */
+  .ui-modal-scrim,
+  .ui-modal-panel,
+  .ui-modal-sheet,
+  .ui-modal-stage > * {
+    --modal-from: translateY(1.25rem) scale(0.96);
+    animation: ui-modal-in 280ms var(--ease-out, ease-out);
   }
 
-  .ui-dialog-in {
-    animation: ui-dialog-in 180ms var(--ease-out, ease-out);
+  .ui-modal-scrim {
+    --modal-from: none;
   }
 
-  @keyframes ui-fade-in {
-    from {
-      opacity: 0;
+  [data-state="closed"]:is(.ui-modal-scrim, .ui-modal-panel, .ui-modal-sheet),
+  .ui-modal-stage[data-state="closed"] > * {
+    animation: ui-modal-out 180ms ease-in forwards;
+  }
+
+  @media (max-width: 639.98px) {
+    .ui-modal-sheet {
+      --modal-from: translateY(100%);
+      animation-duration: 340ms;
+    }
+
+    .ui-modal-sheet[data-state="closed"] {
+      animation-duration: 200ms;
     }
   }
 
-  @keyframes ui-dialog-in {
-    from {
-      opacity: 0;
-      scale: 0.98;
-    }
-  }
-
+  /* Less motion is a plain fade, not a jump. */
   @media (prefers-reduced-motion: reduce) {
-    .ui-scrim-in,
-    .ui-dialog-in {
-      animation: none;
+    .ui-modal-scrim,
+    .ui-modal-panel,
+    .ui-modal-sheet,
+    .ui-modal-stage > * {
+      --modal-from: none;
+    }
+  }
+
+  @keyframes ui-modal-in {
+    from {
+      opacity: 0;
+      transform: var(--modal-from);
+    }
+  }
+
+  @keyframes ui-modal-out {
+    to {
+      opacity: 0;
+      transform: var(--modal-from);
+    }
+  }
+
+  /** Comparison bars growing from zero. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-bar-in {
+      animation: ui-bar-in 700ms var(--ease-out, ease-out);
+    }
+  }
+
+  @keyframes ui-bar-in {
+    from {
+      scale: 0 1;
     }
   }
 

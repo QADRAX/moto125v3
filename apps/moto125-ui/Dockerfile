@@ -20,7 +20,8 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0 \
-    CACHE_SNAPSHOT_PATH=/app/.cache/snapshot.json
+    CACHE_SNAPSHOT_PATH=/app/.cache/snapshot.json \
+    MEDIA_ORIGINS=https://moto125storage.blob.core.windows.net
 
 RUN apk add --no-cache tini
 

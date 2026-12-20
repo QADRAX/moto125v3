@@ -11,6 +11,10 @@ export type DialogHeaderOwnProps = {
   descriptionId?: string;
   /** Optional mark above the title (e.g. brand logo). */
   leading?: React.ReactNode;
+  /** Secondary action before the close button, from `sm`. */
+  action?: React.ReactNode;
+  /** Pass it to the dialog as `initialFocusRef` to start on the close button. */
+  closeRef?: React.RefObject<HTMLButtonElement | null>;
   onClose: () => void;
   closeLabel: string;
 };

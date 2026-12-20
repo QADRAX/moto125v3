@@ -34,17 +34,15 @@ export function MobileDrawer({
 
   return (
     <Portal>
-      {open ? (
-        <Show until="md">
-          <Overlay
-            variant="backdrop"
-            open
-            onClose={onClose}
-            zIndex="drawer"
-            aria-hidden="true"
-          />
-        </Show>
-      ) : null}
+      <Show until="md">
+        <Overlay
+          variant="backdrop"
+          open={open}
+          onClose={onClose}
+          zIndex="drawer"
+          aria-hidden="true"
+        />
+      </Show>
 
       <Aside
         ref={setNode}

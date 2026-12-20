@@ -2,7 +2,7 @@ import type { BreadcrumbItem } from "../../components/shared/molecules/navigatio
 
 const HOME_LABELS = new Set(["inicio", "home", "inicio / home"]);
 
-/** Drop home/Inicio crumbs — site logo covers that hop (moto125 product chrome). */
+/** Drop home/Inicio crumbs: `BrowseLayout` puts its own first, as an icon. */
 export function normalizeCatalogBreadcrumbs(
   items?: BreadcrumbItem[] | null,
 ): BreadcrumbItem[] {

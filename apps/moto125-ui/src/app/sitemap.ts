@@ -1,10 +1,12 @@
 import "server-only";
 import type { MetadataRoute } from "next";
+import { comparisonPages } from "@/server/compareSeo";
 import { getMirrorState } from "@/server/dataMirror";
 import {
   buildArticles,
   buildArticleTypes,
   buildCompanies,
+  buildComparisons,
   buildMotoClasses,
   buildMotos,
   buildMotoTypes,
@@ -39,5 +41,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...buildMotoClasses(base, now, classes),
     ...buildMotoTypes(base, now, types),
     ...buildMotos(base, now, motos),
+    ...buildComparisons(base, now, comparisonPages(state)),
   ];
 }

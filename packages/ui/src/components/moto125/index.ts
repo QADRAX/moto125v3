@@ -167,6 +167,8 @@ export type { MotoHeroProps } from "./organisms/moto/MotoHero/MotoHero.type.js";
 export { MotoArticlesSection } from "./organisms/moto/MotoArticlesSection/MotoArticlesSection.js";
 export type { MotoArticlesSectionProps } from "./organisms/moto/MotoArticlesSection/MotoArticlesSection.type.js";
 
+export { MotoRivals } from "./organisms/moto/MotoRivals/MotoRivals.js";
+export type { MotoRivalsProps } from "./organisms/moto/MotoRivals/MotoRivals.type.js";
 export { MotoAlternatives } from "./organisms/moto/MotoAlternatives/MotoAlternatives.js";
 export type {
   MotoAlternativesProps,
@@ -337,6 +339,63 @@ export type { MotosByTypeViewProps } from "./organisms/motos/MotosByTypeView/Mot
 
 export { MotoView } from "./organisms/moto/MotoView/MotoView.js";
 export type { MotoViewProps } from "./organisms/moto/MotoView/MotoView.type.js";
+
+export { CompareTypeMark } from "./molecules/compare/CompareTypeMark/CompareTypeMark.js";
+export type { CompareTypeMarkProps } from "./molecules/compare/CompareTypeMark/CompareTypeMark.type.js";
+
+export { CompareSlot } from "./molecules/compare/CompareSlot/CompareSlot.js";
+export type { CompareSlotProps } from "./molecules/compare/CompareSlot/CompareSlot.type.js";
+
+export { CompareLane } from "./molecules/compare/CompareLane/CompareLane.js";
+export type { CompareLaneProps } from "./molecules/compare/CompareLane/CompareLane.type.js";
+
+export { CompareMeasure } from "./molecules/compare/CompareMeasure/CompareMeasure.js";
+export type { CompareMeasureProps } from "./molecules/compare/CompareMeasure/CompareMeasure.type.js";
+
+export { CompareFitFigure } from "./molecules/compare/CompareFitFigure/CompareFitFigure.js";
+export type { CompareFitFigureProps } from "./molecules/compare/CompareFitFigure/CompareFitFigure.type.js";
+
+export { CompareSpecLabel } from "./molecules/compare/CompareSpecLabel/CompareSpecLabel.js";
+export type { CompareSpecLabelProps } from "./molecules/compare/CompareSpecLabel/CompareSpecLabel.type.js";
+
+export { CompareSpecTable } from "./molecules/compare/CompareSpecTable/CompareSpecTable.js";
+export type { CompareSpecTableProps } from "./molecules/compare/CompareSpecTable/CompareSpecTable.type.js";
+
+export { CompareMotoTraits } from "./molecules/compare/CompareMotoTraits/CompareMotoTraits.js";
+export type { CompareMotoTraitsProps } from "./molecules/compare/CompareMotoTraits/CompareMotoTraits.type.js";
+export { CompareMotoCard } from "./molecules/compare/CompareMotoCard/CompareMotoCard.js";
+export type { CompareMotoCardProps } from "./molecules/compare/CompareMotoCard/CompareMotoCard.type.js";
+
+
+export { CompareTypeGroups } from "./molecules/compare/CompareTypeGroups/CompareTypeGroups.js";
+export type { CompareTypeGroupsProps } from "./molecules/compare/CompareTypeGroups/CompareTypeGroups.type.js";
+
+export { CompareStage } from "./organisms/compare/CompareStage/CompareStage.js";
+export type { CompareStageProps } from "./organisms/compare/CompareStage/CompareStage.type.js";
+
+export { CompareRace } from "./organisms/compare/CompareRace/CompareRace.js";
+export type { CompareRaceProps } from "./organisms/compare/CompareRace/CompareRace.type.js";
+
+export { CompareRoad } from "./organisms/compare/CompareRoad/CompareRoad.js";
+export type { CompareRoadProps } from "./organisms/compare/CompareRoad/CompareRoad.type.js";
+
+export { CompareFitSection } from "./organisms/compare/CompareFitSection/CompareFitSection.js";
+export type { CompareFitSectionProps } from "./organisms/compare/CompareFitSection/CompareFitSection.type.js";
+
+export { CompareSpecsSection } from "./organisms/compare/CompareSpecsSection/CompareSpecsSection.js";
+export type { CompareSpecsSectionProps } from "./organisms/compare/CompareSpecsSection/CompareSpecsSection.type.js";
+
+export { CompareHome } from "./organisms/compare/CompareHome/CompareHome.js";
+export type { CompareHomeProps } from "./organisms/compare/CompareHome/CompareHome.type.js";
+
+export { ComparePicker } from "./organisms/compare/ComparePicker/ComparePicker.js";
+export type {
+  ComparePickerProps,
+  LoadCompareMotos,
+} from "./organisms/compare/ComparePicker/ComparePicker.type.js";
+
+export { CompareView } from "./organisms/compare/CompareView/CompareView.js";
+export type { CompareViewProps } from "./organisms/compare/CompareView/CompareView.type.js";
 
 export { ArticleSearchDialog } from "./organisms/search/ArticleSearchDialog/ArticleSearchDialog.js";
 export type {

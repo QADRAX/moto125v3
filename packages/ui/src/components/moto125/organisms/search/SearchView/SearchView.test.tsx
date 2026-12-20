@@ -23,7 +23,8 @@ describe("SearchView", () => {
       />,
     );
     expect(screen.getByRole("status").textContent).toContain("3 artículos");
-    expect(screen.getAllByRole("listitem").length).toBe(articles.length);
+    for (const { title } of articles)
+      expect(screen.getByRole("link", { name: title! })).toBeInTheDocument();
   });
 
   it("offers retry on error", async () => {

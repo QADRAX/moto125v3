@@ -25,6 +25,16 @@ describe("MotoHero", () => {
     expect(screen.getByText("En tiendas · Euro 5+ · 2025")).toBeInTheDocument();
   });
 
+  it("links to the comparator only when the moto can be compared", () => {
+    const { rerender } = renderWithUi(<MotoHero moto={motoDetailFull} />);
+    expect(screen.queryByRole("link", { name: "Comparar" })).toBeNull();
+    rerender(<MotoHero moto={motoDetailFull} compareHref="/comparador/77" />);
+    expect(screen.getByRole("link", { name: "Comparar" })).toHaveAttribute(
+      "href",
+      "/comparador/77",
+    );
+  });
+
   it("says when an on-sale price is unknown, also when the API sends 0", () => {
     renderWithUi(
       <MotoHero moto={{ ...motoDetailFull, active: true, priece: 0 }} />,

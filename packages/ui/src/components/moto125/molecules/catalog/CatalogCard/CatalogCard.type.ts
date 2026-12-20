@@ -21,6 +21,8 @@ export type CatalogCardOwnProps = {
   imageFit?: CatalogCardImageFit;
   /** Top-left media badge (price, count, type). */
   badge?: string;
+  /** The badge is a price: larger. */
+  priceBadge?: boolean;
   /** Top-right media badge. */
   cornerBadge?: string;
 };

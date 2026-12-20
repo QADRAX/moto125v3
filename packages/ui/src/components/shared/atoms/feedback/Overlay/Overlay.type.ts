@@ -12,7 +12,7 @@ export type OverlayOwnProps = {
   /** Theme-aware layout and color overrides. */
   sx?: Sx;
   zIndex?: LayoutSx["zIndex"];
-  /** When false, nothing is rendered. */
+  /** When false, it fades out and then nothing is rendered. */
   open?: boolean;
   /** Called when the backdrop receives a click (dismiss). */
   onClose?: () => void;

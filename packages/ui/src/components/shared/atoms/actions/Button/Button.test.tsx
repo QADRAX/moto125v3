@@ -27,6 +27,14 @@ describe("Button", () => {
     expect(btn.className).toContain("bg-transparent");
   });
 
+  it("slants the main action, without border nor round corners", () => {
+    renderWithUi(<Button variant="action">Save</Button>);
+    const { className } = screen.getByRole("button", { name: "Save" });
+    expect(className).toContain("-skew-x-12");
+    expect(className).toContain("text-white");
+    expect(className).not.toContain("rounded-md");
+  });
+
   it("applies size classes", () => {
     renderWithUi(<Button size="large">Save</Button>);
     const btn = screen.getByRole("button", { name: "Save" });

@@ -49,6 +49,11 @@ export const headingVariants = cva(
           "m-0 max-w-[15ch] text-left font-bold uppercase leading-[0.95] tracking-[var(--tracking-wide-1)] text-white drop-shadow text-[length:clamp(1.85rem,7.5vw,2.75rem)] md:max-w-none md:leading-tight md:text-4xl",
         heroCompact:
           "m-0 font-bold uppercase leading-tight text-white drop-shadow text-xl",
+        /** Visible title of a full-width page band. */
+        band: "m-0 font-bold uppercase leading-none text-[length:var(--text-4xl)]",
+        /** Group title over a heavy rule. */
+        ruled:
+          "m-0 border-b-2 border-[var(--color-heading)] pt-8 pb-2.5 font-bold text-[22px] leading-tight",
         brand: "m-0 font-semibold leading-tight text-[length:var(--text-3xl)]",
       },
     },

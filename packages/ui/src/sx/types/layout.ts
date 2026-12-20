@@ -88,6 +88,8 @@ export type LayoutSx = {
   breakWords?: boolean;
   lineClamp?: 2 | 3;
   itemsStretch?: boolean;
+  /** Every grid row as tall as the tallest. */
+  equalRows?: boolean;
   /** Single-line ellipsis (`truncate` utility). */
   truncate?: boolean;
   /** Hide horizontal scrollbar while keeping overflow scroll (chip rails). */

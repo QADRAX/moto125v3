@@ -16,6 +16,7 @@ export default function robots(): MetadataRoute.Robots {
       `${base}/sitemap/moto-classes.xml`,
       `${base}/sitemap/moto-types.xml`,
       `${base}/sitemap/motos.xml`,
+      `${base}/sitemap/comparisons.xml`,
       `${base}/sitemap/latest.xml`,
     ],
   };
