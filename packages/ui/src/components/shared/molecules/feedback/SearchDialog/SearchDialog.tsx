@@ -91,8 +91,6 @@ export function SearchDialog({
     },
   });
 
-  if (!open) return null;
-
   return (
     <>
       <slot.overlay.Component {...slot.overlay.props} />

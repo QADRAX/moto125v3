@@ -1,4 +1,5 @@
 import { esMessages } from "../../messages/es.js";
+import { COMPARE_PATH } from "../../utils/compare/url.js";
 
 export type NavMenuLink = {
   key: string;
@@ -16,9 +17,10 @@ export type ArticleTypeNavInput = {
   name?: string | null;
 };
 
-/** Primary site nav: Motos, Marcas, Artículos (flat links). */
+/** Primary site nav: Comparador, Motos, Marcas, Artículos (flat links). */
 export function buildPrimaryNav(): NavMenuItem[] {
   return [
+    { key: "comparador", label: esMessages.nav.comparador, href: COMPARE_PATH },
     { key: "motos", label: esMessages.nav.motos, href: "/motos" },
     { key: "marcas", label: esMessages.nav.marcas, href: "/marcas" },
     { key: "articulos", label: esMessages.nav.articulos, href: "/articulos" },

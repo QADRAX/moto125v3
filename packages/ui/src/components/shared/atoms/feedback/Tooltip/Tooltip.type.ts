@@ -1,9 +1,10 @@
 import type * as React from "react";
 
-/** Props for a hover/focus tooltip around non-button content. */
+/** Props for the name of a picture, shown on hover, focus or tap. */
 export type TooltipOwnProps = {
-  /** Visible tooltip copy. */
+  /** Visible copy, and the accessible name of the trigger. */
   label: string;
+  /** Picture to explain; hidden from assistive technology. */
   children: React.ReactNode;
 };
 

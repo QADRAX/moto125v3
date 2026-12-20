@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Container, Markdown } from "@moto125/ui";
+import { BrowseLayout, Markdown } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import { buildSiteMetadataFromConfig } from "@/server/seo";
 
@@ -25,8 +25,8 @@ export default async function AboutUsPage() {
   }
 
   return (
-    <Container>
+    <BrowseLayout breadcrumbs={[{ label: "Sobre nosotros" }]}>
       <Markdown source={contentMd} />
-    </Container>
+    </BrowseLayout>
   );
 }

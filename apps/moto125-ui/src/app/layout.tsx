@@ -63,10 +63,18 @@ export default async function RootLayout({
   const socialLinks = (
     [
       SOCIAL_LINKS.youtube
-        ? { href: SOCIAL_LINKS.youtube, label: "YouTube", icon: "youtube" as const }
+        ? {
+            href: SOCIAL_LINKS.youtube,
+            label: "YouTube",
+            icon: "youtube" as const,
+          }
         : null,
       SOCIAL_LINKS.github
-        ? { href: SOCIAL_LINKS.github, label: "GitHub", icon: "github" as const }
+        ? {
+            href: SOCIAL_LINKS.github,
+            label: "GitHub",
+            icon: "github" as const,
+          }
         : null,
       SOCIAL_LINKS.facebook
         ? {

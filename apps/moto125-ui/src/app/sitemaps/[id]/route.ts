@@ -1,11 +1,13 @@
 import "server-only";
 
 import type { MetadataRoute } from "next";
+import { comparisonPages } from "@/server/compareSeo";
 import { getMirrorState } from "@/server/dataMirror";
 import {
   buildArticles,
   buildArticleTypes,
   buildCompanies,
+  buildComparisons,
   buildLatest,
   buildMotoClasses,
   buildMotos,
@@ -91,6 +93,8 @@ export async function GET(
     items = buildMotoClasses(base, now, classes);
   else if (id === "moto-types") items = buildMotoTypes(base, now, types);
   else if (id === "motos") items = buildMotos(base, now, motos);
+  else if (id === "comparisons")
+    items = buildComparisons(base, now, comparisonPages(state));
   else if (id === "latest") items = buildLatest(base, now, articles);
   else if (id === "all") {
     items = [
@@ -101,6 +105,7 @@ export async function GET(
       ...buildMotoClasses(base, now, classes),
       ...buildMotoTypes(base, now, types),
       ...buildMotos(base, now, motos),
+      ...buildComparisons(base, now, comparisonPages(state)),
       ...buildLatest(base, now, articles),
     ];
   } else {

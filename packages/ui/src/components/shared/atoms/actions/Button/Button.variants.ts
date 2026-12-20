@@ -9,6 +9,9 @@ export const buttonVariants = cva(
         contained: "border-0",
         outlined: "border bg-[var(--color-surface)]",
         text: "bg-transparent border-0",
+        /** Main action of a screen: slanted box, white on the brand orange. */
+        action:
+          "-skew-x-12 border-0 bg-[var(--color-primary)] font-bold text-white hover:bg-[var(--color-primary-dark)]",
       },
       size: {
         small: "min-h-8 px-2.5 py-1 text-xs",

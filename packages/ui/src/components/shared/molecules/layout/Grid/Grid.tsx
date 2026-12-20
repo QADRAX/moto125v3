@@ -17,6 +17,7 @@ export function Grid({
   gap = "md",
   mt,
   itemsStretch,
+  equalRows,
   sx,
   slots,
   slotProps,
@@ -34,6 +35,7 @@ export function Grid({
       : {
           gap,
           ...(itemsStretch ? { itemsStretch: true } : {}),
+          ...(equalRows ? { equalRows: true } : {}),
           gridCols: columns,
           ...(columnsSm ? { gridColsSm: columnsSm } : {}),
           ...(columnsMd ? { gridColsMd: columnsMd } : {}),

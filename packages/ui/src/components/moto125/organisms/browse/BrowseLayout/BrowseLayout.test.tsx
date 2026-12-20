@@ -41,7 +41,12 @@ describe("BrowseLayout", () => {
     expect(
       screen.getByRole("navigation", { name: /miga de pan/i }),
     ).toBeTruthy();
-    expect(screen.queryByRole("link", { name: "Inicio" })).toBeNull();
+    // Only the house of the layout, not the one of the trail too.
+    expect(screen.getByRole("link", { name: "Inicio" })).toHaveAttribute(
+      "href",
+      "/",
+    );
+    expect(screen.queryByText("Inicio")).toBeNull();
     expect(document.querySelector("[data-pagination-dock-summary]")?.textContent).toBe(
       "12 resultados",
     );

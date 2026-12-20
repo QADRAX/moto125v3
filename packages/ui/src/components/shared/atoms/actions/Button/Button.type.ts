@@ -10,7 +10,7 @@ import type { EffectsSx } from "../../../../../sx/types/effects.js";
  * Extends {@link ButtonBaseOwnProps}; defaults `focusRing` to `"primary"`.
  */
 export type ButtonOwnProps = ButtonBaseOwnProps & {
-  /** Filled, outlined, or text-only chrome. */
+  /** Filled, outlined, text-only, or the slanted box of a main action. */
   variant?: ButtonVariantProps["variant"];
   /** Padding and typography scale. */
   size?: ButtonVariantProps["size"];
@@ -22,7 +22,7 @@ export type ButtonOwnProps = ButtonBaseOwnProps & {
   fontSize?: TypographySx["fontSize"];
   fontWeight?: TypographySx["fontWeight"];
   textTransform?: TypographySx["textTransform"];
-  /** @default "md" */
+  /** @default "md"; "none" for `action` */
   rounded?: EffectsSx["rounded"];
 };
 

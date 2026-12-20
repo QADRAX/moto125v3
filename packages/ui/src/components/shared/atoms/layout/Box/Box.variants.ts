@@ -16,6 +16,8 @@ export const boxShellVariants = cva("", {
         "absolute z-10 left-1.5 top-1.5 max-w-[calc(100%-0.75rem)] min-w-0 bg-black/55 px-1.5 py-0.5",
       catalogMediaBadgeTopRight:
         "absolute z-10 right-1.5 top-1.5 max-w-[calc(100%-0.75rem)] min-w-0 bg-black/55 px-1.5 py-0.5",
+      catalogMediaPrice:
+        "absolute z-10 top-1.5 left-1.5 max-w-[calc(100%-0.75rem)] min-w-0 bg-black/65 px-1.5 py-1",
       /** Establishes container queries for catalog tile type/badge scaling. */
       catalogCard:
         "@container/catalog-card relative flex h-full min-w-0 flex-col overflow-hidden",

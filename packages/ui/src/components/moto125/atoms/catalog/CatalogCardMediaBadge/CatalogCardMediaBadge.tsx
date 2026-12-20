@@ -14,9 +14,9 @@ export function CatalogCardMediaBadge({
     <Box shell={CATALOG_CARD_MEDIA_BADGE_SHELL[placement]}>
       <Text
         component="span"
-        variant="micro"
+        variant={placement === "price" ? "priceChip" : "micro"}
         tone="white"
-        weight="semibold"
+        weight={placement === "price" ? "bold" : "semibold"}
         leading="none"
         truncate
         minWidthZero

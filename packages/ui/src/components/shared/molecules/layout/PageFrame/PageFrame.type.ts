@@ -5,6 +5,8 @@ import type { PageFrameSlotMap } from "./PageFrame.styles.js";
 export type PageFrameOwnProps = {
   /** Sticky top dock (e.g. StickyDock). */
   chrome?: React.ReactNode;
+  /** Full-width block between the dock and the body. */
+  banner?: React.ReactNode;
   /** Page body. */
   children?: React.ReactNode;
   /** Bottom pagination dock (e.g. PaginationDock). */

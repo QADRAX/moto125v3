@@ -18,6 +18,9 @@ export const textFieldVariants = cva(
         comfortable: "",
         /** 48px search box. 16px text: iOS zooms the page on anything smaller. */
         large: "h-12 text-[16px]",
+        /** 44px touch field without outline, same text size. */
+        touch:
+          "h-11 rounded-full border-transparent bg-[var(--color-surface-2)] text-[16px] placeholder-shown:pr-3 hover:border-transparent",
         /** Compact field for menus / facet search. */
         compact: "rounded-none px-2 py-1.5 text-sm focus:ring-1",
         /** Borderless field — same type as menu item labels (`label` scale). */

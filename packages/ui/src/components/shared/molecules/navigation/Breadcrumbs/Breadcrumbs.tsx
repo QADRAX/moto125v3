@@ -82,8 +82,12 @@ export function Breadcrumbs({
                   </slot.separator.Component>
                 ) : null}
                 {item.href && !isLast ? (
-                  <slot.link.Component href={item.href} {...slot.link.props}>
-                    {item.label}
+                  <slot.link.Component
+                    href={item.href}
+                    aria-label={item.icon ? item.label : undefined}
+                    {...slot.link.props}
+                  >
+                    {item.icon ?? item.label}
                   </slot.link.Component>
                 ) : (
                   <slot.current.Component
@@ -108,9 +112,10 @@ export function Breadcrumbs({
                 <slot.link.Component
                   key={`compact-${item.label}-${index}`}
                   href={item.href}
+                  aria-label={item.icon ? item.label : undefined}
                   {...slot.link.props}
                 >
-                  {item.label}
+                  {item.icon ?? item.label}
                 </slot.link.Component>
               ) : (
                 <slot.current.Component

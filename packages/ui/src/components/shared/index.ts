@@ -342,7 +342,96 @@ export {
   powertrainIconKind,
   powertrainEuroBadge,
 } from "./atoms/icons/index.js";
-export type { IconProps, PowertrainIconKind } from "./atoms/icons/index.js";
+export { SpecIcon } from "./atoms/icons/index.js";
+export type {
+  IconProps,
+  PowertrainIconKind,
+  SpecIconName,
+} from "./atoms/icons/index.js";
+
+export { ColumnSet } from "./atoms/layout/ColumnSet/ColumnSet.js";
+export type {
+  ColumnSetProps,
+  ColumnSetOwnProps,
+} from "./atoms/layout/ColumnSet/ColumnSet.type.js";
+
+export { ScrollRail } from "./atoms/layout/ScrollRail/ScrollRail.js";
+export type {
+  ScrollRailProps,
+  ScrollRailOwnProps,
+} from "./atoms/layout/ScrollRail/ScrollRail.type.js";
+
+export { Silhouette } from "./atoms/media/Silhouette/Silhouette.js";
+export type {
+  SilhouetteProps,
+  SilhouetteOwnProps,
+} from "./atoms/media/Silhouette/Silhouette.type.js";
+
+export { ScaleFigure } from "./atoms/media/ScaleFigure/ScaleFigure.js";
+export type {
+  ScaleFigureProps,
+  ScaleFigureOwnProps,
+} from "./atoms/media/ScaleFigure/ScaleFigure.type.js";
+
+export { LogoBox } from "./atoms/media/LogoBox/LogoBox.js";
+export type {
+  LogoBoxProps,
+  LogoBoxOwnProps,
+} from "./atoms/media/LogoBox/LogoBox.type.js";
+
+export { MeterBar } from "./atoms/data/MeterBar/MeterBar.js";
+export type {
+  MeterBarProps,
+  MeterBarOwnProps,
+} from "./atoms/data/MeterBar/MeterBar.type.js";
+
+export { ChoiceTileSkeleton } from "./atoms/actions/ChoiceTileSkeleton/ChoiceTileSkeleton.js";
+export type {
+  ChoiceTileSkeletonProps,
+  ChoiceTileSkeletonOwnProps,
+} from "./atoms/actions/ChoiceTileSkeleton/ChoiceTileSkeleton.type.js";
+
+export { PageBand } from "./atoms/layout/PageBand/PageBand.js";
+export type {
+  PageBandProps,
+  PageBandOwnProps,
+} from "./atoms/layout/PageBand/PageBand.type.js";
+
+export { ShowcaseRow } from "./atoms/media/ShowcaseRow/ShowcaseRow.js";
+export type {
+  ShowcaseRowProps,
+  ShowcaseRowOwnProps,
+} from "./atoms/media/ShowcaseRow/ShowcaseRow.type.js";
+
+export { SpeedGauge } from "./atoms/data/SpeedGauge/SpeedGauge.js";
+export type {
+  SpeedGaugeProps,
+  SpeedGaugeOwnProps,
+} from "./atoms/data/SpeedGauge/SpeedGauge.type.js";
+
+export { RaceTrack } from "./atoms/data/RaceTrack/RaceTrack.js";
+export type {
+  RaceTrackProps,
+  RaceTrackOwnProps,
+} from "./atoms/data/RaceTrack/RaceTrack.type.js";
+
+export { SegmentedControl } from "./atoms/forms/SegmentedControl/SegmentedControl.js";
+export type {
+  SegmentedControlProps,
+  SegmentedControlOwnProps,
+} from "./atoms/forms/SegmentedControl/SegmentedControl.type.js";
+
+export { Slider } from "./atoms/forms/Slider/Slider.js";
+export type {
+  SliderProps,
+  SliderOwnProps,
+} from "./atoms/forms/Slider/Slider.type.js";
+
+export { ChoiceTile } from "./atoms/actions/ChoiceTile/ChoiceTile.js";
+export type {
+  ChoiceTileProps,
+  ChoiceTileOwnProps,
+} from "./atoms/actions/ChoiceTile/ChoiceTile.type.js";
 
 export { SectionHeader } from "./molecules/content/SectionHeader/SectionHeader.js";
 export type {

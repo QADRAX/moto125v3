@@ -1,4 +1,5 @@
 import type { Article, Moto } from "@moto125/domain-types";
+import type { CompareMoto } from "../../../../../utils/compare/types.js";
 import type { BreadcrumbItem } from "../../../../shared/molecules/navigation/Breadcrumbs/Breadcrumbs.type.js";
 
 export type MotoViewOwnProps = {
@@ -18,6 +19,10 @@ export type MotoViewOwnProps = {
   /** Other motos of the same brand. */
   relatedByBrand?: Moto[];
   relatedByBrandHref?: string;
+  /** Comparator with this moto; only when it has figures to compare. */
+  compareHref?: string;
+  /** Motos to offer a comparison with. */
+  rivals?: CompareMoto[];
   /** Preserves inbound catalog filters on internal links. */
   hrefQuery?: Record<string, string>;
 };

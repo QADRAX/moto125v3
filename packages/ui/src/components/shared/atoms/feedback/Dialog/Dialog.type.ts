@@ -7,11 +7,11 @@ import type { DialogVariantProps } from "./Dialog.variants.js";
 export type DialogOwnProps = {
   /** Vertical placement of the dialog panel. */
   placement?: DialogVariantProps["placement"];
-  /** Max width: 28rem / 36rem / 42rem (default `lg`). */
+  /** Max width: 28rem / 36rem / 42rem / 66rem (default `lg`). */
   size?: DialogVariantProps["size"];
   /** Theme-aware layout and color overrides. */
   sx?: Sx;
-  /** When false, nothing is rendered. */
+  /** When false, it animates out and then nothing is rendered. */
   open?: boolean;
   /** Called on Escape. Wire the same handler to Overlay for backdrop clicks. */
   onClose?: () => void;

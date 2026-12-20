@@ -19,7 +19,7 @@ export const Button = React.forwardRef(function Button(
     fontSize,
     fontWeight,
     textTransform,
-    rounded = "md",
+    rounded = variant === "action" ? "none" : "md",
     children,
     ...rest
   } = props;

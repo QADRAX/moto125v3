@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Portal } from "../Portal/Portal.js";
+import { useModalPresence } from "../../../../../hooks/useModalPresence.js";
 import { cn } from "../../../../../utils/cn.js";
 import { sxToClassName } from "../../../../../utils/sx.js";
 import { overlayVariants } from "./Overlay.variants.js";
@@ -18,7 +19,8 @@ export function Overlay({
   children,
   ...rest
 }: OverlayProps) {
-  if (!open) return null;
+  const { mounted, stateProps } = useModalPresence(open);
+  if (!mounted) return null;
 
   return (
     <Portal>
@@ -30,6 +32,7 @@ export function Overlay({
         )}
         onClick={onClose}
         {...rest}
+        {...stateProps}
       >
         {children}
       </Component>

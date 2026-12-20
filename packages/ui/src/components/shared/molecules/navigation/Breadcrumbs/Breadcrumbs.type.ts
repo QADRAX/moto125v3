@@ -1,3 +1,4 @@
+import type * as React from "react";
 import type { SlotableComponentProps } from "../../../../../types/slots.js";
 import type { BreadcrumbsSlotMap } from "./Breadcrumbs.styles.js";
 
@@ -5,6 +6,8 @@ import type { BreadcrumbsSlotMap } from "./Breadcrumbs.styles.js";
 export type BreadcrumbItem = {
   label: string;
   href?: string;
+  /** Shown instead of the label of a link, which then only names it. */
+  icon?: React.ReactNode;
 };
 
 /**

@@ -5,7 +5,7 @@ export const asideVariants = cva("", {
     variant: {
       default: "",
       drawer:
-        "fixed inset-y-0 left-0 z-[1000] flex w-72 max-w-[85vw] flex-col border-r border-[var(--color-border)] bg-white transition-transform md:hidden",
+        "fixed inset-y-0 left-0 z-[1000] flex w-72 max-w-[85vw] flex-col border-r border-[var(--color-border)] bg-white transition-transform duration-[280ms] ease-[var(--ease-out)] md:hidden",
     },
     open: {
       true: "",

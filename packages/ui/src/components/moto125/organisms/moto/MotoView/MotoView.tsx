@@ -9,6 +9,7 @@ import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
 import { MotoAlternatives } from "../MotoAlternatives/MotoAlternatives.js";
 import { MotoArticlesSection } from "../MotoArticlesSection/MotoArticlesSection.js";
 import { MotoHero } from "../MotoHero/MotoHero.js";
+import { MotoRivals } from "../MotoRivals/MotoRivals.js";
 import { MOTO_SECTION_IDS } from "./MotoView.constants.js";
 import type { MotoViewProps } from "./MotoView.type.js";
 
@@ -24,6 +25,8 @@ export function MotoView({
   relatedByTypeHref,
   relatedByBrand = [],
   relatedByBrandHref,
+  compareHref,
+  rivals = [],
   hrefQuery,
 }: MotoViewProps) {
   const m = useUiMessages();
@@ -56,12 +59,18 @@ export function MotoView({
         ) : undefined
       }
     >
-      <MotoHero moto={moto} generations={generations} hrefQuery={hrefQuery} />
+      <MotoHero
+        moto={moto}
+        generations={generations}
+        compareHref={compareHref}
+        hrefQuery={hrefQuery}
+      />
       <MotoFichaTecnicaBlock
         id={MOTO_SECTION_IDS.specs}
         ficha={moto.fichaTecnica}
         labels={{ ...m.fichaTecnica, noData: m.common.noData }}
       />
+      <MotoRivals motoId={moto.moto125Id} rivals={rivals} />
       {articlesCount > 0 ? (
         <MotoArticlesSection
           id={MOTO_SECTION_IDS.articles}

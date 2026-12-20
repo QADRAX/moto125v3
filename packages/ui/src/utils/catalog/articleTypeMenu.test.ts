@@ -41,9 +41,14 @@ describe("article type scope", () => {
 });
 
 describe("buildPrimaryNav", () => {
-  it("returns flat Motos / Marcas / Artículos links", () => {
+  it("returns flat Comparador / Motos / Marcas / Artículos links", () => {
     const nav = buildPrimaryNav();
-    expect(nav.map((i) => i.key)).toEqual(["motos", "marcas", "articulos"]);
+    expect(nav.map((i) => i.key)).toEqual([
+      "comparador",
+      "motos",
+      "marcas",
+      "articulos",
+    ]);
     expect(nav.every((i) => "href" in i && i.href)).toBe(true);
     expect(nav.every((i) => !("children" in i && i.children))).toBe(true);
   });

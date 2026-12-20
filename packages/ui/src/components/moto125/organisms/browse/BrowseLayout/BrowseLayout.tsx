@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
 import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
+import { HomeIcon } from "../../../../shared/atoms/icons/HomeIcon.js";
 import { Image } from "../../../../shared/atoms/media/Image/Image.js";
 import { Breadcrumbs } from "../../../../shared/molecules/navigation/Breadcrumbs/Breadcrumbs.js";
 import { StickyDock } from "../../../../shared/molecules/layout/StickyDock/StickyDock.js";
@@ -29,6 +30,7 @@ export function BrowseLayout({
   breadcrumbs,
   title,
   titleAppearance = "brand",
+  banner,
   brandIdentity,
   toolbar,
   search,
@@ -118,7 +120,17 @@ export function BrowseLayout({
             : { grow: true as const, maxWidth: "full" as const })}
         >
           {hasTrail ? (
-            <Breadcrumbs items={trail} ariaLabel={crumbAria} />
+            <Breadcrumbs
+              items={[
+                {
+                  label: m.nav.home,
+                  href: "/",
+                  icon: <HomeIcon size={16} />,
+                },
+                ...trail,
+              ]}
+              ariaLabel={crumbAria}
+            />
           ) : title != null ? (
             <Box
               minWidthZero
@@ -244,6 +256,7 @@ export function BrowseLayout({
     <PageFrame
       title={title}
       titleAppearance={titleAppearance}
+      banner={banner}
       flush={revealPast}
       chrome={
         hasDockChrome && !useSiteChrome ? (

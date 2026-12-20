@@ -19,6 +19,8 @@ export type GridOwnProps = {
   mt?: NonNullable<Sx["mt"]>;
   /** When true, grid items stretch to equal row height (fixed mode). */
   itemsStretch?: boolean;
+  /** Every row as tall as the tallest (fixed mode). */
+  equalRows?: boolean;
   sx?: Sx;
 };
 

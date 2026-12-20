@@ -160,6 +160,7 @@ export type {
   CatalogArticleTypeMenuOption,
   ArticleTypeMenuInput,
 } from "./utils/catalog/index.js";
+export * from "./utils/compare/index.js";
 export type { PolymorphicProps, OverrideProps } from "./types/polymorphic.js";
 export type { TypographyOwnProps } from "./types/typography.js";
 export type { ControlOwnProps } from "./types/control.js";

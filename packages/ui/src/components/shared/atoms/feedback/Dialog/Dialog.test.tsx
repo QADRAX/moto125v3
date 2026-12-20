@@ -22,6 +22,16 @@ describe("Dialog", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("leaves with its last content, out of reach, and then unmounts", async () => {
+    const { rerender } = renderWithUi(<Dialog open>Results</Dialog>);
+    const dialog = await screen.findByRole("dialog");
+    rerender(<Dialog open={false}>Nothing</Dialog>);
+    expect(dialog).toHaveTextContent("Results");
+    expect(dialog).toHaveAttribute("data-state", "closed");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
+  });
+
   it("applies placement variant classes", async () => {
     renderWithUi(
       <Dialog open placement="center">

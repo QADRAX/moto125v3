@@ -8,4 +8,11 @@ describe("Skeleton", () => {
     const el = container.querySelector<HTMLElement>("[aria-hidden]");
     expect(el?.style.width).toBe("40px");
   });
+
+  it("can take the height of a text line", () => {
+    const { container } = renderWithUi(<Skeleton line width={40} />);
+    expect(
+      container.querySelector(".h-\\[1lh\\] > [aria-hidden]"),
+    ).not.toBeNull();
+  });
 });

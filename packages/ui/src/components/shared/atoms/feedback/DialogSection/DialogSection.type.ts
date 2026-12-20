@@ -8,4 +8,5 @@ export type DialogSectionOwnProps = {
 };
 
 export type DialogSectionProps = DialogSectionOwnProps &
-  Pick<React.HTMLAttributes<HTMLDivElement>, "id" | "aria-busy">;
+  Pick<React.HTMLAttributes<HTMLDivElement>, "id" | "aria-busy"> &
+  React.RefAttributes<HTMLDivElement>;

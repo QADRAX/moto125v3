@@ -9,7 +9,11 @@ export function Nav({
   "aria-label": ariaLabel,
 }: NavProps) {
   return (
-    <nav className={cn(navVariants({ variant }))} aria-label={ariaLabel}>
+    <nav
+      className={cn(navVariants({ variant }))}
+      data-nav={variant}
+      aria-label={ariaLabel}
+    >
       {children}
     </nav>
   );
