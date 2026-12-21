@@ -131,6 +131,8 @@ export {
   buildArticleTypeMenuOptions,
   normalizeCatalogGroup,
   DEFAULT_CATALOG_VIEW,
+  buildCatalogLinks,
+  EMPTY_CATALOG_LINKS,
 } from "./utils/catalog/index.js";
 export type {
   MotoCatalogSort,
@@ -159,6 +161,8 @@ export type {
   CatalogViewIconId,
   CatalogArticleTypeMenuOption,
   ArticleTypeMenuInput,
+  CatalogLinks,
+  CatalogTests,
 } from "./utils/catalog/index.js";
 export * from "./utils/compare/index.js";
 export type { PolymorphicProps, OverrideProps } from "./types/polymorphic.js";
@@ -187,6 +191,7 @@ export {
   UiProvider,
   useUi,
   useUiMessages,
+  useCatalogLinks,
 } from "./contexts/UiProvider/index.js";
 export type {
   UiLinkProps,

@@ -1,3 +1,9 @@
+import type { CompareWinKey } from "../utils/compare/rank.js";
+import type {
+  RankingGroupKey,
+  RankingMetricKey,
+} from "../utils/compare/ranking.js";
+
 export type DeepPartial<T> = {
   [K in keyof T]?: T[K] extends readonly (infer U)[]
     ? readonly U[]
@@ -65,6 +71,34 @@ export type UiMessages = {
   };
   home: {
     featuredAria: string;
+    ranking: {
+      /** Whole titles: their wording changes with the group; `{count}` is how many motos. */
+      titles: Record<RankingGroupKey, Record<RankingMetricKey, string>>;
+      groups: Record<RankingGroupKey, string>;
+      metrics: Record<RankingMetricKey, string>;
+      kicker: string;
+      /** Link to the comparator. */
+      more: string;
+      groupAria: string;
+      metricAria: string;
+      /** Name of the scrolling list of the other places. */
+      listAria: string;
+      source: string;
+      /** Comparison of the first motos. */
+      /** Cue on the first place, which leads to its test. */
+      readTest: string;
+    };
+    types: {
+      title: string;
+      more: string;
+      description: string;
+      from: string;
+    };
+    brands: {
+      title: string;
+      more: string;
+      description: string;
+    };
   };
   related: {
     carouselTitle: string;
@@ -195,6 +229,13 @@ export type UiMessages = {
     facetPrice: string;
     facetArticleType: string;
     facetMoto: string;
+    facetMotoType: string;
+    facetMotoClass: string;
+    /** Seal of the motos we tested; `{name}` is the moto. */
+    cardLinks: {
+      tested: string;
+      readTest: string;
+    };
     facetTag: string;
     facetAvailability: string;
     yearFrom: string;

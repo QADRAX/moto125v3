@@ -23,6 +23,11 @@
   --color-heading: #111111;
   --color-primary: #f39c12;
   --color-primary-dark: #d35400;
+  /** Text over the fill color, on light and dark surfaces. */
+  --color-on-primary: #111111;
+  /* Second and third places; the first is the brand color (gold). */
+  --color-medal-silver: #cfd4dc;
+  --color-medal-bronze: #d39a62;
   /** Brand accent for text and focus rings: 4.5:1 on light surfaces. */
   --color-primary-text: #b34700;
   --color-focus: #b34700;
@@ -959,6 +964,44 @@
   }
 
   /**
+   * A ranking shown again (other class or figure): the first place rises,
+   * then each of the others, one after another.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .ui-stagger > * > :first-child,
+    .ui-stagger li {
+      animation: ui-rise-in 460ms var(--ease-out, ease-out) both;
+    }
+
+    .ui-stagger li:nth-child(1) {
+      animation-delay: 90ms;
+    }
+
+    .ui-stagger li:nth-child(2) {
+      animation-delay: 160ms;
+    }
+
+    .ui-stagger li:nth-child(3) {
+      animation-delay: 230ms;
+    }
+
+    .ui-stagger li:nth-child(4) {
+      animation-delay: 300ms;
+    }
+
+    .ui-stagger li:nth-child(n + 5) {
+      animation-delay: 370ms;
+    }
+  }
+
+  @keyframes ui-rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  /**
    * ScrollImmersiveHero (painted from JS). Compact viewports (query shared with
    * SCROLL_IMMERSIVE_COMPACT_QUERY) use a track of exactly one screen that
    * clips the pinned cover, so the content below stays attached to it.
@@ -1000,6 +1043,46 @@
   @keyframes ui-scroll-cue {
     50% {
       translate: 0 0.375rem;
+    }
+  }
+
+  /**
+   * SnapGrid cells, driven by the scroll: they rise a little as they come up
+   * the page, and settle as they are swiped in on phones. Without support they just show.
+   */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+      .ui-cascade > * {
+        animation: ui-cascade-up linear both;
+        animation-timeline: view();
+        animation-range: entry 0px entry 200px;
+      }
+
+      .ui-cascade > :nth-child(even) {
+        animation-range: entry 40px entry 260px;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) and (max-width: 639.98px) {
+      .ui-cascade > * {
+        animation: ui-cascade-in linear both;
+        animation-timeline: view(inline);
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+
+  @keyframes ui-cascade-up {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+
+  @keyframes ui-cascade-in {
+    from {
+      opacity: 0.6;
+      transform: scale(0.95);
     }
   }
 }

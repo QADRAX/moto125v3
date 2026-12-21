@@ -11,8 +11,8 @@ export function motoBrandIndex(
 }
 
 /**
- * Merge a patch; changing `marcas` prunes `motos` to the selected brands
- * (or clears them when no brand is left).
+ * Merge a patch; choosing brands drops the motos of other brands. With no
+ * brand chosen, the motos stay: they can be picked without one.
  */
 export function patchArticleQuery(
   query: ArticleCatalogQuery,
@@ -21,9 +21,7 @@ export function patchArticleQuery(
 ): ArticleCatalogQuery {
   const next: ArticleCatalogQuery = { ...query, ...patch };
   if ("marcas" in patch) {
-    if (!next.marcas?.length) {
-      next.motos = undefined;
-    } else if (next.motos?.length) {
+    if (next.marcas?.length && next.motos?.length) {
       const kept = next.motos.filter((id) => {
         const brand = motoBrandById.get(id);
         return brand != null && next.marcas!.includes(brand);

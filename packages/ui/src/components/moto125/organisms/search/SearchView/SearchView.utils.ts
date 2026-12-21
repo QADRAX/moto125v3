@@ -28,7 +28,7 @@ export type ActiveSearchFilter = {
   next: ArticleCatalogQuery;
 };
 
-/** Removable chips for the brands and models narrowing the article results. */
+/** Removable chips for the brands, types and models narrowing the article results. */
 export function activeSearchFilters(
   query: ArticleCatalogQuery,
   facets: ArticleFacetOptions | undefined,
@@ -42,11 +42,29 @@ export function activeSearchFilters(
     ...(query.marcas ?? []).map((value) => ({
       key: `marca:${value}`,
       label: labelOf(facets?.marcas, value),
-      // Models hang from their brand, so they go with it.
+      // The models of that brand go with it.
       next: {
         ...query,
         marcas: query.marcas?.filter((v) => v !== value),
-        motos: undefined,
+        motos: query.motos?.filter(
+          (id) => facets?.motos.find((o) => o.value === id)?.meta !== value,
+        ),
+      },
+    })),
+    ...(query.clasesMoto ?? []).map((value) => ({
+      key: `claseMoto:${value}`,
+      label: labelOf(facets?.clasesMoto, value),
+      next: {
+        ...query,
+        clasesMoto: query.clasesMoto?.filter((v) => v !== value),
+      },
+    })),
+    ...(query.tiposMoto ?? []).map((value) => ({
+      key: `tipoMoto:${value}`,
+      label: labelOf(facets?.tiposMoto, value),
+      next: {
+        ...query,
+        tiposMoto: query.tiposMoto?.filter((v) => v !== value),
       },
     })),
     ...(query.motos ?? []).map((value) => ({

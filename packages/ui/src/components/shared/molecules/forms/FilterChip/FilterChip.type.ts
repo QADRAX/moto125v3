@@ -14,6 +14,8 @@ export type FilterChipOwnProps = {
   Link?: UiLinkComponent | "a";
   onClick?: React.MouseEventHandler;
   children: React.ReactNode;
+  /** Drawing before the words. */
+  icon?: React.ReactNode;
   disabled?: boolean;
 };
 

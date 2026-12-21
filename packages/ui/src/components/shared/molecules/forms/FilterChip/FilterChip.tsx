@@ -14,6 +14,7 @@ export function FilterChip({
   Link: LinkComponent = "a",
   onClick,
   children,
+  icon,
   disabled,
   slots,
   slotProps,
@@ -56,6 +57,7 @@ export function FilterChip({
 
   return (
     <slot.root.Component {...slot.root.props}>
+      {icon}
       <slot.label.Component {...slot.label.props}>
         {children}
       </slot.label.Component>

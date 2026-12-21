@@ -5,15 +5,18 @@ import {
   type RenderResult,
 } from "@testing-library/react";
 import { UiProvider } from "../contexts/UiProvider/UiProvider.js";
-
-function Wrapper({ children }: { children: React.ReactNode }) {
-  return <UiProvider>{children}</UiProvider>;
-}
+import type { CatalogLinks } from "../utils/catalog/catalogLinks.js";
 
 export function renderWithUi(
   ui: React.ReactElement,
-  options?: Omit<RenderOptions, "wrapper">,
+  {
+    catalogLinks,
+    ...options
+  }: Omit<RenderOptions, "wrapper"> & { catalogLinks?: CatalogLinks } = {},
 ): RenderResult {
+  function Wrapper({ children }: { children: React.ReactNode }) {
+    return <UiProvider catalogLinks={catalogLinks}>{children}</UiProvider>;
+  }
   return render(ui, { wrapper: Wrapper, ...options });
 }
 

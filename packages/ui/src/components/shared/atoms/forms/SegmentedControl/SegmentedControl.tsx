@@ -7,6 +7,7 @@ import type { SegmentedControlProps } from "./SegmentedControl.type.js";
 /** One switch with equal sides and a thumb that slides to the chosen one. */
 export function SegmentedControl({
   options,
+  icons,
   value,
   onValueChange,
   ...rest
@@ -16,7 +17,7 @@ export function SegmentedControl({
   return (
     <div
       role="radiogroup"
-      className="relative grid h-11 shrink-0 auto-cols-fr grid-flow-col rounded-full bg-[var(--color-surface-2)] p-1"
+      className="relative grid h-11 w-full shrink-0 auto-cols-fr grid-flow-col rounded-full bg-[var(--color-surface-2)] p-1 sm:w-auto"
       {...rest}
     >
       {index >= 0 ? (
@@ -33,9 +34,9 @@ export function SegmentedControl({
         <label
           key={option}
           className={cn(
-            "relative flex cursor-pointer items-center justify-center rounded-full px-3 font-heading text-[15px] leading-none font-bold transition-colors select-none sm:px-5 has-focus-visible:ring-2 has-focus-visible:ring-[var(--color-focus)]",
+            "relative flex min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-full px-2 font-heading text-sm sm:text-[15px] leading-none font-bold transition-colors select-none sm:px-5 has-focus-visible:ring-2 has-focus-visible:ring-[var(--color-focus)]",
             option === value
-              ? "text-[var(--color-heading)]"
+              ? "text-[var(--color-on-primary)]"
               : "text-[var(--color-muted)] hover:text-[var(--color-heading)]",
           )}
         >
@@ -46,6 +47,7 @@ export function SegmentedControl({
             checked={option === value}
             onChange={() => onValueChange(option)}
           />
+          {icons?.[option]}
           {option}
         </label>
       ))}

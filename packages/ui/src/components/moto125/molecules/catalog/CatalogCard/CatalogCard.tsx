@@ -5,6 +5,7 @@ import { Heading } from "../../../../shared/atoms/typography/Heading/Heading.js"
 import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
 import { CardActionArea } from "../../../../shared/atoms/surfaces/CardActionArea/CardActionArea.js";
 import { CardMedia } from "../../../../shared/atoms/surfaces/CardMedia/CardMedia.js";
+import { StampLink } from "../../../../shared/atoms/actions/StampLink/StampLink.js";
 import { CatalogCardShell } from "../../../atoms/catalog/CatalogCardShell/CatalogCardShell.js";
 import { CatalogCardTitleBar } from "../../../atoms/catalog/CatalogCardTitleBar/CatalogCardTitleBar.js";
 import { CatalogCardMediaBadge } from "../../../atoms/catalog/CatalogCardMediaBadge/CatalogCardMediaBadge.js";
@@ -14,6 +15,7 @@ import type { CatalogCardProps } from "./CatalogCard.type.js";
 /**
  * Catalog tile: 16:9 media with overlay badges + hover title bar, whole card
  * is a link. Shared by moto, brand and taxonomy cards.
+ * A seal over the picture (tested motos) leads elsewhere.
  */
 export function CatalogCard({
   href,
@@ -27,6 +29,7 @@ export function CatalogCard({
   badge,
   priceBadge = false,
   cornerBadge,
+  stamp,
 }: CatalogCardProps) {
   const image = imageUrl ? (
     <Image
@@ -106,6 +109,11 @@ export function CatalogCard({
           </CatalogCardTitleBar>
         </Stack>
       </CardActionArea>
+      {stamp ? (
+        <Box shell="catalogMediaStamp">
+          <StampLink {...stamp} />
+        </Box>
+      ) : null}
     </CatalogCardShell>
   );
 }

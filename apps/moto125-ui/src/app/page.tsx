@@ -1,8 +1,5 @@
-import {
-  HomeView,
-  mapArticleToFeaturedItem,
-  slugify,
-} from "@moto125/ui";
+import { HomeView, mapArticleToFeaturedItem, slugify } from "@moto125/ui";
+import { getHomeMotos } from "@/server/homeMotos";
 import { pickLatestArticles } from "@/server/selectors";
 import { getMirrorState } from "@/server/dataMirror";
 
@@ -20,15 +17,23 @@ export default async function Home() {
   const [hero, ...rest] = featuredPool;
 
   const categoryDefs = [
-    ["PRUEBAS", "ÚLTIMAS PRUEBAS"],
-    ["ACTUALIDAD", "ÚLTIMAS NOVEDADES"],
-    ["INICIACIÓN", "ÚLTIMOS REPORTAJES"],
+    [
+      "PRUEBAS",
+      "Últimas pruebas",
+      "Las probamos a fondo y medimos sus prestaciones.",
+    ],
+    [
+      "ACTUALIDAD",
+      "Actualidad",
+      "Lanzamientos, salones y noticias del mundo 125.",
+    ],
   ] as const;
 
-  const categories = categoryDefs.map(([type, title]) => {
+  const categories = categoryDefs.map(([type, title, description]) => {
     const articles = pickLatestArticles(state, 10, type);
     return {
       title,
+      description,
       moreHref: `/articulos/tipo/${slugify(type)}`,
       articles,
     };
@@ -36,6 +41,7 @@ export default async function Home() {
 
   return (
     <HomeView
+      {...await getHomeMotos(state)}
       featured={{
         hero: mapArticleToFeaturedItem(hero),
         items: rest.map(mapArticleToFeaturedItem),

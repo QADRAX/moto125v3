@@ -30,6 +30,14 @@ export const SPEC_ICON_PATHS = {
   share:
     "M10 14a4 4 0 0 0 6 .5l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.5l-3 3a4 4 0 0 0 5.700 5.700L12 17",
   compare: "M12 3v18M4 7h5M4 12h5M4 17h5M15 7h5M15 12h5M15 17h5",
+  /** Models on sale. */
+  moto: `${circle(5.5, 16, 3.5)}${circle(18.5, 16, 3.5)}M5.500 16l4-6h6l3 6M9.500 10 8.500 7H6.500M15.500 10l1.500-4h2.500`,
+  /** Articles, news. */
+  news: "M4 5h13v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM17 9h3v10a2 2 0 0 1-2 2M7.500 9h6M7.500 13h6M7.500 17h4",
+  /** Checked, tested. */
+  check: "M5 12.500 10 17.500 19 7",
+  /** Page of a brand. */
+  brand: `M3 6h18v12H3zM13 10h5M13 14h3${circle(8, 11, 2)}M5 16c.500-1.500 1.700-2.300 3-2.300s2.500.800 3 2.300`,
 } as const;
 
 export type SpecIconName = keyof typeof SPEC_ICON_PATHS;

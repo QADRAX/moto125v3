@@ -21,7 +21,7 @@ export function HeaderNav({
   return (
     <Nav variant="header">
       <List
-        gap="md"
+        gap="none"
         direction="row"
         wrap={false}
         align="center"

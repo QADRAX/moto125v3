@@ -1,3 +1,5 @@
+import type { CardStamp } from "../../../../../moto125/utils/cardLinks.js";
+
 /**
  * How the image sits in the 16:9 media box:
  * - `cover`: photo fills the box (motos).
@@ -25,6 +27,8 @@ export type CatalogCardOwnProps = {
   priceBadge?: boolean;
   /** Top-right media badge. */
   cornerBadge?: string;
+  /** Seal over the top right that is a link of its own (tested motos). */
+  stamp?: CardStamp;
 };
 
 export type CatalogCardProps = CatalogCardOwnProps;

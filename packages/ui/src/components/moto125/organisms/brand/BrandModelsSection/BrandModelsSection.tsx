@@ -1,8 +1,13 @@
 "use client";
 
+import { motoTestStamp } from "../../../../../moto125/utils/cardLinks.js";
+
 import * as React from "react";
 import type { Moto } from "@moto125/domain-types";
-import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
+import {
+  useCatalogLinks,
+  useUiMessages,
+} from "../../../../../contexts/UiProvider/UiProvider.js";
 import {
   asMotoSort,
   clearMotoCatalogQuery,
@@ -34,6 +39,7 @@ export function BrandModelsSection({
   popularityByMotoId,
 }: BrandModelsSectionProps) {
   const m = useUiMessages();
+  const { tests } = useCatalogLinks();
   const models = React.useMemo(
     () => selectBrandModels(motos, query, popularityByMotoId),
     [motos, query, popularityByMotoId],
@@ -72,6 +78,12 @@ export function BrandModelsSection({
           moto={moto}
           hrefQuery={hrefQuery}
           hideBrand
+          stamp={motoTestStamp(
+            moto,
+            [moto.company?.name, moto.modelName].filter(Boolean).join(" "),
+            tests,
+            m.catalog.cardLinks,
+          )}
         />
       ))}
     </Grid>

@@ -134,6 +134,22 @@ export function filterArticles(
     ) {
       return false;
     }
+    if (
+      !matchesSlugList(
+        (a.relatedMotos ?? []).map((m) => m?.motoType?.name),
+        query.tiposMoto,
+      )
+    ) {
+      return false;
+    }
+    if (
+      !matchesSlugList(
+        (a.relatedMotos ?? []).map((m) => m?.motoType?.motoClass?.name),
+        query.clasesMoto,
+      )
+    ) {
+      return false;
+    }
     if (query.motos?.length) {
       const ids = (a.relatedMotos ?? [])
         .map((m) => m?.moto125Id)

@@ -7,10 +7,16 @@ export function MotoMediaGridItem({
   moto,
   hrefQuery,
   hideBrand,
+  stamp,
 }: MotoMediaGridItemProps) {
   return (
     <Box width="full" height="full" hoverScale="subtle">
-      <MotoMediaCard moto={moto} hrefQuery={hrefQuery} hideBrand={hideBrand} />
+      <MotoMediaCard
+        moto={moto}
+        hrefQuery={hrefQuery}
+        hideBrand={hideBrand}
+        stamp={stamp}
+      />
     </Box>
   );
 }

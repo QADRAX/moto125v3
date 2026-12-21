@@ -56,6 +56,59 @@ export const esMessages: UiMessages = {
   },
   home: {
     featuredAria: "Destacados",
+    ranking: {
+      titles: {
+        moto: {
+          speed: "Top {count} motos más rápidas",
+          consumption: "Top {count} motos que menos gastan",
+          range: "Top {count} motos con más autonomía",
+          weight: "Top {count} motos más ligeras",
+        },
+        scooter: {
+          speed: "Top {count} scooters más rápidos",
+          consumption: "Top {count} scooters que menos gastan",
+          range: "Top {count} scooters con más autonomía",
+          weight: "Top {count} scooters más ligeros",
+        },
+        electric: {
+          speed: "Top {count} eléctricas más rápidas",
+          consumption: "Top {count} eléctricas que menos gastan",
+          range: "Top {count} eléctricas con más autonomía",
+          weight: "Top {count} eléctricas más ligeras",
+        },
+      },
+      groups: {
+        moto: "Motos",
+        scooter: "Scooters",
+        electric: "Eléctricas",
+      },
+      metrics: {
+        speed: "Velocidad",
+        consumption: "Consumo",
+        range: "Autonomía",
+        weight: "Peso",
+      },
+      kicker: "Medido en nuestras pruebas",
+      more: "Ir al comparador",
+      groupAria: "Clase",
+      metricAria: "Clasificar por",
+      listAria: "Resto de la clasificación",
+      source:
+        "Modelos a la venta para el carnet A1, cada uno con su prueba propia.",
+      readTest: "Leer la prueba",
+    },
+    types: {
+      title: "Encuentra tu 125",
+      more: "Ver todas",
+      description: "Todos los modelos a la venta, por tipo de moto.",
+      from: "desde {price}",
+    },
+    brands: {
+      title: "Marcas",
+      more: "Ver todas",
+      description:
+        "Las que más salen en nuestros últimos artículos, con modelos a la venta.",
+    },
   },
   related: {
     carouselTitle: "te puede interesar",
@@ -246,6 +299,12 @@ export const esMessages: UiMessages = {
     facetPrice: "Precio",
     facetArticleType: "Tipo de artículo",
     facetMoto: "Moto",
+    facetMotoType: "Tipo de moto",
+    facetMotoClass: "Clase de moto",
+    cardLinks: {
+      tested: "Probada",
+      readTest: "Probada por moto125: leer la prueba de {name}",
+    },
     facetTag: "Etiqueta",
     facetAvailability: "Disponibilidad",
     yearFrom: "Desde",

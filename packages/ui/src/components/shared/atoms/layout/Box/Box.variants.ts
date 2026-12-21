@@ -16,6 +16,17 @@ export const boxShellVariants = cva("", {
         "absolute z-10 left-1.5 top-1.5 max-w-[calc(100%-0.75rem)] min-w-0 bg-black/55 px-1.5 py-0.5",
       catalogMediaBadgeTopRight:
         "absolute z-10 right-1.5 top-1.5 max-w-[calc(100%-0.75rem)] min-w-0 bg-black/55 px-1.5 py-0.5",
+      /** Ranking: first place, then the others one after another (on each change). */
+      rankingStagger: "ui-stagger",
+      /** Panel of the other places of a ranking; its width decides the thumbs. */
+      rankingPanel:
+        "@container/ranking relative h-full min-w-0 overflow-hidden rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)]",
+      /** Inside of the ranking panel, as it scrolls. */
+      rankingPanelInner: "px-4 py-1 sm:px-6",
+      /** Thumb of a ranking row, only where the panel leaves room for it. */
+      rankingThumb: "hidden shrink-0 @min-[26rem]/ranking:block",
+      /** Seal over the top right of a catalog card, above its link. */
+      catalogMediaStamp: "absolute z-20 right-1.5 top-1.5",
       catalogMediaPrice:
         "absolute z-10 top-1.5 left-1.5 max-w-[calc(100%-0.75rem)] min-w-0 bg-black/65 px-1.5 py-1",
       /** Establishes container queries for catalog tile type/badge scaling. */

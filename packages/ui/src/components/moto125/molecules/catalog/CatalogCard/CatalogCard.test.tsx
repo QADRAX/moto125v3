@@ -56,4 +56,26 @@ describe("CatalogCard", () => {
     );
     expect(container.querySelector("img")).toBeNull();
   });
+
+  it("leads to the test by its seal", () => {
+    renderWithUi(
+      <CatalogCard
+        href="/moto/1"
+        ariaLabel="Sérac 125"
+        title="Sérac 125"
+        stamp={{
+          href: "/prueba-serac",
+          label: "Probada",
+          ariaLabel: "Probada por moto125: leer la prueba",
+        }}
+      />,
+    );
+    expect(screen.getByRole("link", { name: "Sérac 125" })).toHaveAttribute(
+      "href",
+      "/moto/1",
+    );
+    expect(
+      screen.getByRole("link", { name: "Probada por moto125: leer la prueba" }),
+    ).toHaveAttribute("href", "/prueba-serac");
+  });
 });

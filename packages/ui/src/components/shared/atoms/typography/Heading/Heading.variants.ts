@@ -20,7 +20,7 @@ export const headingVariants = cva(
         cardEmphasis:
           "m-0 font-bold uppercase leading-tight text-[length:var(--text-lg)] transition-colors text-[var(--color-heading)]",
         cardEmphasisLarge:
-          "m-0 font-bold uppercase leading-tight text-[length:var(--text-2xl)] transition-colors text-[var(--color-heading)] mt-1 mb-2",
+          "m-0 font-bold uppercase leading-tight text-[length:var(--text-lg)] sm:text-[length:var(--text-2xl)] transition-colors text-[var(--color-heading)] sm:mt-1 sm:mb-2",
         cardLogoTitle:
           // Same order as breadcrumb rail; cqi keeps dense grid tiles readable.
           "m-0 block min-w-0 font-bold uppercase leading-none tracking-[var(--tracking-wide-1)] text-[length:clamp(0.8125rem,6.5cqi,1.125rem)] transition-colors text-inherit",
@@ -51,6 +51,9 @@ export const headingVariants = cva(
           "m-0 font-bold uppercase leading-tight text-white drop-shadow text-xl",
         /** Visible title of a full-width page band. */
         band: "m-0 font-bold uppercase leading-none text-[length:var(--text-4xl)]",
+        /** Title of a page section that opens with SectionIntro. */
+        display:
+          "m-0 font-bold uppercase leading-[1.05] tracking-[var(--tracking-wide-1)] text-[length:clamp(1.5rem,1.1vw+1.15rem,2.125rem)]",
         /** Group title over a heavy rule. */
         ruled:
           "m-0 border-b-2 border-[var(--color-heading)] pt-8 pb-2.5 font-bold text-[22px] leading-tight",

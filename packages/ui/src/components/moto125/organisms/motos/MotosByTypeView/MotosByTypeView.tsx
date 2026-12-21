@@ -1,5 +1,7 @@
 "use client";
 
+import { motoTestStamp } from "../../../../../moto125/utils/cardLinks.js";
+
 import * as React from "react";
 import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
 import { BrowseLayout } from "../../browse/BrowseLayout/BrowseLayout.js";
@@ -11,6 +13,7 @@ import { BrowsePaginationSummary } from "../../../molecules/catalog/BrowsePagina
 import { SortMenu } from "../../../molecules/catalog/SortMenu/SortMenu.js";
 import {
   useUi,
+  useCatalogLinks,
   useUiMessages,
 } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { useBrowseQueryState } from "../../../../../hooks/useBrowseQueryState.js";
@@ -51,6 +54,7 @@ export function MotosByTypeView({
   emptyMessage,
 }: MotosByTypeViewProps) {
   const m = useUiMessages();
+  const { tests } = useCatalogLinks();
   const { navigate, Link } = useUi();
 
   const { query, setQuery, patchQuery, interactive } =
@@ -212,6 +216,12 @@ export function MotosByTypeView({
               key={moto.documentId}
               moto={moto}
               hrefQuery={hrefQuery}
+              stamp={motoTestStamp(
+                moto,
+                [moto.company?.name, moto.modelName].filter(Boolean).join(" "),
+                tests,
+                m.catalog.cardLinks,
+              )}
             />
           ))}
         </Grid>

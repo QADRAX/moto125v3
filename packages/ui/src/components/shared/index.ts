@@ -379,6 +379,16 @@ export type {
   LogoBoxOwnProps,
 } from "./atoms/media/LogoBox/LogoBox.type.js";
 
+export { ScrollPane } from "./atoms/layout/ScrollPane/ScrollPane.js";
+export type {
+  ScrollPaneProps,
+  ScrollPaneOwnProps,
+} from "./atoms/layout/ScrollPane/ScrollPane.type.js";
+export { RankMark } from "./atoms/data/RankMark/RankMark.js";
+export type {
+  RankMarkProps,
+  RankMarkOwnProps,
+} from "./atoms/data/RankMark/RankMark.type.js";
 export { MeterBar } from "./atoms/data/MeterBar/MeterBar.js";
 export type {
   MeterBarProps,
@@ -628,3 +638,27 @@ export type {
 
 export { AutoCarousel } from "./organisms/media/AutoCarousel/AutoCarousel.js";
 export type { AutoCarouselProps } from "./organisms/media/AutoCarousel/AutoCarousel.type.js";
+
+export { SnapGrid } from "./atoms/layout/SnapGrid/SnapGrid.js";
+export type {
+  SnapGridProps,
+  SnapGridOwnProps,
+} from "./atoms/layout/SnapGrid/SnapGrid.type.js";
+
+export { LinkTile } from "./atoms/surfaces/LinkTile/LinkTile.js";
+export type {
+  LinkTileProps,
+  LinkTileOwnProps,
+} from "./atoms/surfaces/LinkTile/LinkTile.type.js";
+
+export { SectionIntro } from "./molecules/content/SectionIntro/SectionIntro.js";
+export type {
+  SectionIntroProps,
+  SectionIntroOwnProps,
+} from "./molecules/content/SectionIntro/SectionIntro.type.js";
+
+export { StampLink } from "./atoms/actions/StampLink/StampLink.js";
+export type {
+  StampLinkProps,
+  StampLinkOwnProps,
+} from "./atoms/actions/StampLink/StampLink.type.js";

@@ -29,8 +29,6 @@ export function slimArticleForCard(article: Article): Article {
   };
 }
 
-export function slimArticlesForCards(
-  articles: readonly Article[],
-): Article[] {
+export function slimArticlesForCards(articles: readonly Article[]): Article[] {
   return articles.map(slimArticleForCard);
 }

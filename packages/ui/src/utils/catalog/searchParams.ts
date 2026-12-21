@@ -186,6 +186,8 @@ export function parseArticleCatalogSearchParams(
 ): ArticleCatalogQuery {
   const q = parseSearchQuery(first(params, "q")) || undefined;
   const marcas = parseCsvParam(first(params, "marca"));
+  const tiposMoto = parseCsvParam(first(params, "tipoMoto"));
+  const clasesMoto = parseCsvParam(first(params, "claseMoto"));
   const motos = parseCsvParam(first(params, "moto"));
   const sort = parseArticleSort(first(params, "sort"));
   const view = parseCatalogView(first(params, "view"));
@@ -193,6 +195,8 @@ export function parseArticleCatalogSearchParams(
   return {
     q,
     marcas: marcas.length ? marcas : undefined,
+    tiposMoto: tiposMoto.length ? tiposMoto : undefined,
+    clasesMoto: clasesMoto.length ? clasesMoto : undefined,
     motos: motos.length ? motos : undefined,
     sort,
     view,
@@ -273,6 +277,10 @@ export function serializeArticleCatalogQuery(
   // Type scope lives in the path (`/articulos/tipo/[tipo]`), not query string.
   const marca = joinCsvParam(query.marcas);
   if (marca) out.marca = marca;
+  const tipoMoto = joinCsvParam(query.tiposMoto);
+  if (tipoMoto) out.tipoMoto = tipoMoto;
+  const claseMoto = joinCsvParam(query.clasesMoto);
+  if (claseMoto) out.claseMoto = claseMoto;
   const moto = joinCsvParam(query.motos);
   if (moto) out.moto = moto;
   if (query.sort && query.sort !== "date-desc") {
@@ -376,6 +384,8 @@ export function hasActiveArticleFilters(query: ArticleCatalogQuery): boolean {
   return Boolean(
     query.q ||
       query.marcas?.length ||
+      query.tiposMoto?.length ||
+      query.clasesMoto?.length ||
       query.motos?.length ||
       (query.sort && query.sort !== "date-desc"),
   );

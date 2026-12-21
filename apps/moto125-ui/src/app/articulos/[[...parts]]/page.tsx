@@ -18,6 +18,7 @@ import { listArticleTypeOptions } from "@/server/articleTypes";
 import { articleExcerpts, resolveArticlesView } from "@/server/articlesView";
 import { projectArticlesForListCard } from "@/server/projectArticleCard";
 import { parsePageSize } from "@/utils/pageSize";
+import { getArticlesWithClasses } from "@/server/articlesWithClasses";
 
 type Props = {
   params: Promise<{ parts?: string[] }>;
@@ -51,7 +52,7 @@ export default async function ArticulosListPage(props: Props) {
   if (pageNum == null) notFound();
 
   const state: ContentCacheRootState = await getMirrorState();
-  const universe = state.data.articles ?? [];
+  const universe = getArticlesWithClasses(state);
   const parsedQuery = parseArticleCatalogSearchParams(searchParams);
   const query = {
     ...parsedQuery,

@@ -16,6 +16,7 @@ import { catalogIconsFromState } from "@/server/catalogIconsFromState";
 import { getMirrorState } from "@/server/dataMirror";
 import { projectArticleForListCard } from "@/server/projectArticleCard";
 import { parsePageSize, withPageSizeQuery } from "@/utils/pageSize";
+import { getArticlesWithClasses } from "@/server/articlesWithClasses";
 
 export const dynamic = "force-dynamic";
 
@@ -44,7 +45,7 @@ export default async function SearchPage(props: Props) {
   let page = Math.max(1, Number(first(searchParams, "p")) || 1);
 
   const state = await getMirrorState();
-  const articles = state?.data?.articles ?? [];
+  const articles = state ? getArticlesWithClasses(state) : [];
   const motos = state?.data?.motos ?? [];
   const companies = state?.data?.companies ?? [];
 
