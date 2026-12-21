@@ -88,19 +88,19 @@ export const esMessages: UiMessages = {
         range: "Autonomía",
         weight: "Peso",
       },
-      kicker: "Medido en nuestras pruebas",
+      kicker: "Datos reales medidos por nuestro equipo",
       more: "Ir al comparador",
       groupAria: "Clase",
       metricAria: "Clasificar por",
       listAria: "Resto de la clasificación",
       source:
-        "Modelos a la venta para el carnet A1, cada uno con su prueba propia.",
+        "Motos para el carnet A1. Haz clic en cualquiera para leer su prueba.",
       readTest: "Leer la prueba",
     },
     types: {
       title: "Encuentra tu 125",
       more: "Ver todas",
-      description: "Todos los modelos a la venta, por tipo de moto.",
+      description: "Todos los modelos a la venta en España, por tipo de moto.",
       from: "desde {price}",
     },
     brands: {
