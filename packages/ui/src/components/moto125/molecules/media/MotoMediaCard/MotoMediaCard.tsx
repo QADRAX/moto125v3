@@ -10,6 +10,12 @@ export function MotoMediaCard({
   moto,
   hrefQuery,
   hideBrand,
+  stamp,
 }: MotoMediaCardProps) {
-  return <CatalogCard {...motoCatalogCardProps(moto, hrefQuery, hideBrand)} />;
+  return (
+    <CatalogCard
+      {...motoCatalogCardProps(moto, hrefQuery, hideBrand)}
+      stamp={stamp}
+    />
+  );
 }

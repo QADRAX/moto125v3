@@ -7,8 +7,9 @@ export const anchorVariants = cva("transition-colors", {
       inherit: "no-underline",
       breadcrumbCrumb:
         "shrink-0 whitespace-nowrap no-underline text-[length:0.82em] font-bold uppercase leading-none tracking-[var(--tracking-wide-1)] text-[var(--color-heading)] opacity-80 transition-opacity hover:opacity-100",
+      /** Link of the top bar; the bar stretches it to its whole height. */
       navItem:
-        "px-3 py-1 no-underline font-heading text-[length:clamp(0.8125rem,0.9vw+0.6rem,1.125rem)] font-bold uppercase tracking-[var(--tracking-wide-1)] leading-none text-[var(--color-heading)] opacity-80 transition-opacity hover:opacity-100 hover:bg-black/5",
+        "px-4 py-1 no-underline font-heading text-[length:clamp(0.8125rem,0.9vw+0.6rem,1.125rem)] font-bold uppercase tracking-[var(--tracking-wide-1)] leading-none text-[var(--color-heading)] opacity-80 transition-opacity hover:opacity-100 hover:bg-black/5",
       /** Title link that makes its whole `ListItem interactive` row clickable. */
       stretched:
         "no-underline outline-none after:absolute after:inset-0 after:content-[''] hover:underline hover:underline-offset-2 focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-[var(--color-focus)]",

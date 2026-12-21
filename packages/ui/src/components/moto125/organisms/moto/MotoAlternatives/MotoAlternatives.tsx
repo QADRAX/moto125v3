@@ -1,8 +1,11 @@
 "use client";
 
+import { motoTestStamp } from "../../../../../moto125/utils/cardLinks.js";
+
 import * as React from "react";
 import {
   useUi,
+  useCatalogLinks,
   useUiMessages,
 } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { Button } from "../../../../shared/atoms/actions/Button/Button.js";
@@ -22,6 +25,7 @@ export function MotoAlternatives({
   hrefQuery,
 }: MotoAlternativesProps) {
   const m = useUiMessages();
+  const { tests } = useCatalogLinks();
   const { Link } = useUi();
   const [selectedId, setSelectedId] = React.useState(groups[0]?.id);
   const available = groups.filter((group) => group.motos.length > 0);
@@ -76,6 +80,12 @@ export function MotoAlternatives({
             key={moto.documentId}
             moto={moto}
             hrefQuery={hrefQuery}
+            stamp={motoTestStamp(
+              moto,
+              [moto.company?.name, moto.modelName].filter(Boolean).join(" "),
+              tests,
+              m.catalog.cardLinks,
+            )}
           />
         ))}
       </Grid>

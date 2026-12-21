@@ -26,7 +26,7 @@ import {
   patchArticleQuery,
 } from "./ArticleCatalogFilterBar.utils.js";
 
-/** Article facets (marca → moto) on the shared catalog filter shell. */
+/** Article facets (brand, class and type of moto, moto) on the shared catalog filter shell. */
 export function ArticleCatalogFilterBar({
   query,
   facets,
@@ -84,13 +84,54 @@ export function ArticleCatalogFilterBar({
           }
         />
       ) : null}
-      {(query.marcas?.length ?? 0) > 0 && facets.motos.length > 0 ? (
+      {facets.clasesMoto.length > 0 ? (
+        <MenuSubmenu
+          id="clasesMoto"
+          label={m.catalog.facetMotoClass}
+          options={mapFacetSelectOptions(facets.clasesMoto, {
+            showIcons: true,
+            iconVariant: "plain",
+          })}
+          value={query.clasesMoto}
+          multiple
+          labels={labels}
+          onChange={(clasesMoto) =>
+            apply({
+              clasesMoto: Array.isArray(clasesMoto) ? clasesMoto : undefined,
+            })
+          }
+        />
+      ) : null}
+      {facets.tiposMoto.length > 0 ? (
+        <MenuSubmenu
+          id="tiposMoto"
+          label={m.catalog.facetMotoType}
+          options={mapFacetSelectOptions(facets.tiposMoto, {
+            showIcons: true,
+            iconVariant: "plain",
+          })}
+          value={query.tiposMoto}
+          multiple
+          searchable
+          labels={labels}
+          onChange={(tiposMoto) =>
+            apply({
+              tiposMoto: Array.isArray(tiposMoto) ? tiposMoto : undefined,
+            })
+          }
+        />
+      ) : null}
+      {facets.motos.length > 0 ? (
         <MenuSubmenu
           id="motos"
           label={m.catalog.facetMoto}
-          options={mapFacetSelectOptions(facets.motos)}
+          // Count of articles beside each moto; its brand stays for pruning.
+          options={mapFacetSelectOptions(
+            facets.motos.map((o) => ({ ...o, meta: undefined })),
+          )}
           value={query.motos}
           multiple
+          searchable
           labels={labels}
           onChange={(motos) =>
             apply({ motos: Array.isArray(motos) ? motos : undefined })

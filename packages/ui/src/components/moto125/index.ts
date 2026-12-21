@@ -83,9 +83,6 @@ export type {
   CatalogCardImageFit,
 } from "./molecules/catalog/CatalogCard/CatalogCard.type.js";
 
-export { HomeFeaturedGrid } from "./molecules/home/HomeFeaturedGrid/HomeFeaturedGrid.js";
-export type { HomeFeaturedGridProps } from "./molecules/home/HomeFeaturedGrid/HomeFeaturedGrid.type.js";
-
 export { ArticleMediaCard } from "./molecules/media/ArticleMediaCard/ArticleMediaCard.js";
 export type {
   ArticleMediaCardProps,
@@ -316,6 +313,33 @@ export type { GroupMenuProps } from "./molecules/catalog/GroupMenu/GroupMenu.typ
 export { ArticlesListView } from "./organisms/article/ArticlesListView/ArticlesListView.js";
 export type { ArticlesListViewProps } from "./organisms/article/ArticlesListView/ArticlesListView.type.js";
 
+export { HomeLinkTile } from "./molecules/home/HomeLinkTile/HomeLinkTile.js";
+export type { HomeLinkTileProps } from "./molecules/home/HomeLinkTile/HomeLinkTile.type.js";
+
+export { RankingLeader } from "./molecules/home/RankingLeader/RankingLeader.js";
+export type { RankingLeaderProps } from "./molecules/home/RankingLeader/RankingLeader.type.js";
+
+export { RankingRow } from "./molecules/home/RankingRow/RankingRow.js";
+export type { RankingRowProps } from "./molecules/home/RankingRow/RankingRow.type.js";
+
+export { HomeLead } from "./molecules/home/HomeLead/HomeLead.js";
+export type { HomeLeadProps } from "./molecules/home/HomeLead/HomeLead.type.js";
+
+export { HomeSection } from "./organisms/home/HomeSection/HomeSection.js";
+export type { HomeSectionProps } from "./organisms/home/HomeSection/HomeSection.type.js";
+
+export { HomeRankings } from "./organisms/home/HomeRankings/HomeRankings.js";
+export type { HomeRankingsProps } from "./organisms/home/HomeRankings/HomeRankings.type.js";
+
+export { HomeTypes } from "./organisms/home/HomeTypes/HomeTypes.js";
+export type { HomeTypesProps } from "./organisms/home/HomeTypes/HomeTypes.type.js";
+
+export { HomeBrands } from "./organisms/home/HomeBrands/HomeBrands.js";
+export type {
+  HomeBrand,
+  HomeBrandsProps,
+} from "./organisms/home/HomeBrands/HomeBrands.type.js";
+
 export { HomeView } from "./organisms/home/HomeView/HomeView.js";
 export type {
   HomeViewProps,
@@ -365,7 +389,6 @@ export { CompareMotoTraits } from "./molecules/compare/CompareMotoTraits/Compare
 export type { CompareMotoTraitsProps } from "./molecules/compare/CompareMotoTraits/CompareMotoTraits.type.js";
 export { CompareMotoCard } from "./molecules/compare/CompareMotoCard/CompareMotoCard.js";
 export type { CompareMotoCardProps } from "./molecules/compare/CompareMotoCard/CompareMotoCard.type.js";
-
 
 export { CompareTypeGroups } from "./molecules/compare/CompareTypeGroups/CompareTypeGroups.js";
 export type { CompareTypeGroupsProps } from "./molecules/compare/CompareTypeGroups/CompareTypeGroups.type.js";

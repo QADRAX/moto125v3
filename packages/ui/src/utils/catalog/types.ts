@@ -69,6 +69,10 @@ export type ArticleCatalogQuery = {
   q?: string;
   tipos?: string[];
   marcas?: string[];
+  /** Slugs of the types of the motos the article is about. */
+  tiposMoto?: string[];
+  /** Slugs of the classes of the motos the article is about. */
+  clasesMoto?: string[];
   motos?: string[];
   /** @deprecated Tag filters removed from UI; ignored if present in URLs. */
   tags?: string[];
@@ -134,7 +138,11 @@ export type MotoFacetOptions = {
 export type ArticleFacetOptions = {
   tipos: FacetOption[];
   marcas: FacetOption[];
-  /** Nested under selected marcas (empty when no marca filter). */
+  /** Types of the motos the articles are about. */
+  tiposMoto: FacetOption[];
+  /** Classes of the motos the articles are about. */
+  clasesMoto: FacetOption[];
+  /** Motos the articles are about, narrowed to the brands and types chosen. */
   motos: FacetOption[];
   /** @deprecated Always empty; tag facets removed. */
   tags: FacetOption[];

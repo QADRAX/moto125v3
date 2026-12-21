@@ -34,7 +34,7 @@ export const buttonVariants = cva(
         variant: "contained",
         color: "primary",
         class:
-          "bg-[var(--color-primary)] text-[var(--color-heading)] hover:brightness-95",
+          "bg-[var(--color-primary)] text-[var(--color-on-primary)] hover:brightness-95",
       },
       {
         variant: "contained",

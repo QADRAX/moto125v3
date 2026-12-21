@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { buildPrimaryNav, mediaUrl } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import { buildSiteMetadataFromConfig } from "@/server/seo";
+import { getCatalogLinks } from "@/server/catalogLinks";
 import { UiAppProvider } from "@/components/providers/UiAppProvider";
 import SiteShell from "@/components/site/SiteShell";
 import GATag from "@/components/googleAnalytics/GATag";
@@ -93,7 +94,7 @@ export default async function RootLayout({
         <ConsentBootstrap />
         {gaId ? <GATag gaId={gaId} /> : null}
 
-        <UiAppProvider>
+        <UiAppProvider catalogLinks={getCatalogLinks(state)}>
           <SiteShell
             siteName={siteName}
             logoUrl={logoSrc}

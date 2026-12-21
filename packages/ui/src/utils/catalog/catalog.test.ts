@@ -12,6 +12,8 @@ import {
   motoCatalogHref,
   toggleFacetValue,
   findMotoGenerations,
+  parseArticleCatalogSearchParams,
+  serializeArticleCatalogQuery,
 } from "./index.js";
 
 function moto(
@@ -370,6 +372,105 @@ describe("filterArticles", () => {
     ];
     const result = filterArticles(list, { marcas: ["yamaha"] });
     expect(result.map((a) => a.documentId)).toEqual(["a1"]);
+  });
+});
+
+describe("articles by type of moto and by moto", () => {
+  const ref = (id: string, brand: string, type: string) =>
+    ({
+      moto125Id: id,
+      fullName: `${brand} ${id}`,
+      company: { name: brand },
+      motoType: { name: type },
+    }) as unknown as Moto;
+  const list: Article[] = [
+    article({
+      documentId: "naked",
+      slug: "naked",
+      relatedCompanies: [
+        { name: "Yamaha" },
+        { name: "Honda" },
+      ] as Article["relatedCompanies"],
+      relatedMotos: [
+        ref("1", "Yamaha", "Moto naked"),
+        ref("2", "Honda", "Moto naked"),
+      ],
+    }),
+    article({
+      documentId: "scooter",
+      slug: "scooter",
+      relatedMotos: [ref("3", "Honda", "Scooter urbano")],
+    }),
+    article({ documentId: "none", slug: "none" }),
+  ];
+  const ids = (query: Parameters<typeof filterArticles>[1]) =>
+    filterArticles(list, query).map((a) => a.documentId);
+
+  it("filters by the type of the motos the article is about", () => {
+    expect(ids({ tiposMoto: ["moto-naked"] })).toEqual(["naked"]);
+    expect(ids({ tiposMoto: ["moto-naked", "scooter-urbano"] })).toEqual([
+      "naked",
+      "scooter",
+    ]);
+  });
+
+  it("offers the types, and the motos without choosing a brand first", () => {
+    const facets = buildArticleFacetOptions(list, {});
+    expect(facets.tiposMoto.map((o) => [o.value, o.count])).toEqual([
+      ["moto-naked", 1],
+      ["scooter-urbano", 1],
+    ]);
+    expect(facets.motos.map((o) => o.value)).toEqual(["2", "3", "1"]);
+  });
+
+  it("offers only the motos of the brands and types chosen", () => {
+    expect(
+      buildArticleFacetOptions(list, { tiposMoto: ["moto-naked"] }).motos.map(
+        (o) => o.value,
+      ),
+    ).toEqual(["2", "1"]);
+    expect(
+      buildArticleFacetOptions(list, {
+        marcas: ["honda"],
+        tiposMoto: ["moto-naked"],
+      }).motos.map((o) => o.value),
+    ).toEqual(["2"]);
+  });
+
+  it("filters by the class of the motos, kept in the URL", () => {
+    const withClass: Article[] = list.map((item) => ({
+      ...item,
+      relatedMotos: item.relatedMotos?.map((m) => ({
+        ...m,
+        motoType: {
+          ...m.motoType,
+          motoClass: {
+            name: m.motoType?.name?.startsWith("Scooter") ? "Scooter" : "Moto",
+          },
+        },
+      })) as Article["relatedMotos"],
+    }));
+    expect(
+      filterArticles(withClass, { clasesMoto: ["scooter"] }).map(
+        (x) => x.documentId,
+      ),
+    ).toEqual(["scooter"]);
+    expect(
+      buildArticleFacetOptions(withClass, {}).clasesMoto.map((o) => o.value),
+    ).toEqual(["moto", "scooter"]);
+    expect(
+      serializeArticleCatalogQuery(
+        parseArticleCatalogSearchParams({ claseMoto: "scooter" }),
+      ),
+    ).toEqual({ claseMoto: "scooter" });
+  });
+
+  it("keeps the type in the URL", () => {
+    const query = parseArticleCatalogSearchParams({ tipoMoto: "moto-naked" });
+    expect(query.tiposMoto).toEqual(["moto-naked"]);
+    expect(serializeArticleCatalogQuery(query)).toEqual({
+      tipoMoto: "moto-naked",
+    });
   });
 });
 

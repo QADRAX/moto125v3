@@ -1,4 +1,5 @@
 import type * as React from "react";
+import type { CatalogLinks } from "../../utils/catalog/catalogLinks.js";
 import type { DeepPartial, UiMessages } from "../../messages/types.js";
 import type { UiLinkProps } from "../../types/link.js";
 
@@ -12,6 +13,8 @@ export type UiContextValue = {
   /** Soft navigation when available (e.g. Next.js `router.push`). */
   navigate: UiNavigate;
   messages: UiMessages;
+  /** The tests the catalog cards link to. */
+  catalogLinks: CatalogLinks;
 };
 
 export type UiProviderProps = {
@@ -24,4 +27,6 @@ export type UiProviderProps = {
   navigate?: UiNavigate;
   /** Partial override of default Spanish UI messages (deep-merged). */
   messages?: DeepPartial<UiMessages>;
+  /** The tests of the motos, worked out by the host from its articles. */
+  catalogLinks?: CatalogLinks;
 };

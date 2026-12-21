@@ -1,8 +1,11 @@
 "use client";
 
+import { motoTestStamp } from "../../../../../moto125/utils/cardLinks.js";
+
 import * as React from "react";
 import {
   useUi,
+  useCatalogLinks,
   useUiMessages,
 } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { formatMessage } from "../../../../../messages/merge.js";
@@ -70,6 +73,7 @@ export function SearchView({
   pagination,
 }: SearchViewProps) {
   const m = useUiMessages();
+  const { tests } = useCatalogLinks();
   const { Link, navigate } = useUi();
   const [text, setText] = React.useState(query);
   const [pending, startTransition] = React.useTransition();
@@ -338,6 +342,14 @@ export function SearchView({
                   hrefQuery={
                     motoQuery ? serializeMotoCatalogQuery(motoQuery) : undefined
                   }
+                  stamp={motoTestStamp(
+                    moto,
+                    [moto.company?.name, moto.modelName]
+                      .filter(Boolean)
+                      .join(" "),
+                    tests,
+                    m.catalog.cardLinks,
+                  )}
                 />
               ))}
             </Grid>
