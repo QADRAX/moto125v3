@@ -16,6 +16,7 @@ import {
 } from "@moto125/ui";
 import { getMirrorState } from "@/server/dataMirror";
 import { BrandJsonLdFromCompany } from "@/components/seo/BrandJsonLd";
+import { mediaUrl } from "@/utils/utils";
 
 function findCompanyBySlug(
   state: ContentCacheRootState,
@@ -42,11 +43,25 @@ export async function generateMetadata(props: {
   const state = await getMirrorState();
   const company = findCompanyBySlug(state, params.brand);
   if (!company) return { title: "Marca no encontrada" };
+  const count = getMotosByCompany(state, company).length;
+  const title = `${company.name}: motos y scooters 125`;
+  const description =
+    company.description?.trim() ||
+    `${count > 1 ? `Los ${count} modelos` : "Los modelos"} de 125 cc de ${company.name}: precios, ficha técnica, pruebas y comparativas en Moto125.cc.`;
+  const canonical = "/marcas/" + params.brand;
+  const logo = mediaUrl(company.image?.url);
   return {
-    title: company.name,
-    description: company.description ?? undefined,
-    openGraph: { title: company.name },
-    alternates: { canonical: "/marcas/" + params.brand },
+    title,
+    description,
+    openGraph: {
+      type: "website",
+      title,
+      description,
+      url: canonical,
+      images: logo ? [{ url: logo }] : undefined,
+    },
+    twitter: { title, description },
+    alternates: { canonical },
   };
 }
 

@@ -9,6 +9,9 @@ import type { ArticleOutlineItem } from "./ArticleOutlineMenu.type.js";
 const OUTLINE_TARGET_SELECTOR = `${ARTICLE_OUTLINE_HEADING_SELECTOR}, ${ARTICLE_OUTLINE_SECTION_SELECTOR}`;
 
 function headingLevel(el: HTMLElement): number {
+  // Article bodies render `#` one tag down and keep the depth here.
+  const declared = Number(el.dataset.outlineLevel);
+  if (declared >= 1) return declared;
   const tag = el.tagName.toLowerCase();
   if (tag === "h1") return 1;
   if (tag === "h2") return 2;

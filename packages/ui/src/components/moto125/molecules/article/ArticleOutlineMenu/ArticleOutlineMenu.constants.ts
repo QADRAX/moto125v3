@@ -15,6 +15,6 @@ export const ARTICLE_OUTLINE_SCROLL_OFFSET_PX = 112;
 
 /** Markdown ATX headings (`#` … `####`) rendered with rehype-slug ids. */
 export const ARTICLE_OUTLINE_HEADING_SELECTOR =
-  "h1[id], h2[id], h3[id], h4[id]";
+  "h1[id], h2[id], h3[id], h4[id], h5[id]";
 
 export const ARTICLE_OUTLINE_SECTION_SELECTOR = "[data-article-section][id]";

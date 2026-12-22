@@ -34,7 +34,7 @@ export async function generateMetadata(
       pageNum > 1
         ? `${typeTitle} — ${mc.name} (Página ${pageNum})`
         : `${typeTitle} — ${mc.name}`,
-    description: `Listado de motos ${mt.name} (${mc.name}).`,
+    description: `${mc.name} ${typeTitle.toLowerCase()} de 125 cc: todos los modelos con precio, ficha técnica, pruebas y comparativas en Moto125.cc.${pageNum > 1 ? ` Página ${pageNum}.` : ""}`,
     alternates: {
       canonical: pageNum <= 1 ? base : `${base}/p/${pageNum}`,
     },

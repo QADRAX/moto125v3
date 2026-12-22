@@ -1,3 +1,4 @@
+import { describeMoto } from "@/server/motoSeo";
 import { getMirrorState } from "@/server/dataMirror";
 import JsonLd from "./JsonLd";
 import { mediaUrl } from "@/utils/utils";
@@ -110,7 +111,7 @@ export async function MotoProductJsonLdFromMoto({ moto }: { moto: Moto }) {
     <MotoProductJsonLd
       url={url}
       name={moto.fullName ?? moto.modelName}
-      description={moto.description ?? undefined}
+      description={describeMoto(moto, state)}
       images={img ? [img] : undefined}
       sku={moto.moto125Id}
       brandName={moto.company?.name ?? undefined}

@@ -44,7 +44,7 @@ export async function generateMetadata(props: {
   if (!mc) return { title: "Clase no encontrada" };
   return {
     title: formatMessage(esMessages.motos.typesTitle, { class: mc.name }),
-    description: `Explora tipos de ${mc.name}.`,
+    description: `${mc.name} de 125 cc por tipo: modelos, precios, ficha técnica, pruebas y comparativas en Moto125.cc.`,
     alternates: { canonical: "/motos/" + params.class },
   };
 }

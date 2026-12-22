@@ -6,6 +6,7 @@ import type { ContentCacheRootState } from "@moto125/content-cache-core";
 import type { Article } from "@moto125/api-client";
 import {
   buildArticleWatchDockData,
+  ARTICLE_DESCRIPTION_MAX_LENGTH,
   computeArticleDescription,
   esMessages,
 } from "@moto125/ui";
@@ -32,7 +33,7 @@ export async function generateMetadata(props: {
   const state = await getMirrorState();
   const article = pickArticleBySlug(state, params.slug);
   if (!article) return { title: "Artículo no encontrado" };
-  const description = descriptionFor(article, 700);
+  const description = descriptionFor(article, ARTICLE_DESCRIPTION_MAX_LENGTH);
   const title = article.title || article.slug;
   const cover = getThumbnailUrl(article.coverImage);
 

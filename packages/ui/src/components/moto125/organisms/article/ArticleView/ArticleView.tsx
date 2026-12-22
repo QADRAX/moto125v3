@@ -59,6 +59,7 @@ export function ArticleView({
       breadcrumbs={trail}
       title={title}
       titleAppearance="page"
+      titleHeading={false}
       dockReveal="past-sentinel"
       dockRevealSentinelRef={heroRef}
       outline={

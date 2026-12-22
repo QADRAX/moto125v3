@@ -14,9 +14,10 @@ describe("ArticleView", () => {
     renderWithUi(
       <ArticleView article={articleDetailFullData} relatedArticles={[]} />,
     );
-    expect(screen.getAllByRole("heading", { level: 1 }).length).toBeGreaterThan(
-      0,
-    );
+    // The hero holds the page's only h1.
+    expect(
+      screen.getAllByRole("heading", { level: 1, name: articleDetailFullData.title }),
+    ).toHaveLength(1);
   });
 
   it("keeps video out of the body and closed in the watch dock until toggled", async () => {

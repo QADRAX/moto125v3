@@ -39,7 +39,10 @@ export async function generateMetadata(
 
   return {
     title,
-    description: "Listado de artículos de moto125.cc",
+    description:
+      pageNum > 1
+        ? `Pruebas, noticias y reportajes de motos y scooters de 125 cc. Página ${pageNum}.`
+        : "Pruebas, noticias y reportajes de motos y scooters de 125 cc: todo lo publicado en Moto125.cc, del último lanzamiento a la prueba a fondo.",
     alternates: { canonical },
     robots: { index: true, follow: true },
   };

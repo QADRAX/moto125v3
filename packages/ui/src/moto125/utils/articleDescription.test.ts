@@ -43,6 +43,38 @@ describe("extractArticleDescriptionFromMarkdown", () => {
     ).toBe("Vuelve al salón de este año.");
   });
 
+  it("keeps bold runs inside the italic lead", () => {
+    expect(
+      describeMd(
+        "[![banner](https://example.com/b.gif)](https://example.com)*Llegamos al **final de la prueba** con el scooter **Daelim XQ1**.*![foto](https://example.com/f.jpg)***Pie de foto*** Resto.",
+      ),
+    ).toBe("Llegamos al final de la prueba con el scooter Daelim XQ1.");
+  });
+
+  it("ignores italics in the middle of the text", () => {
+    expect(
+      describeMd(
+        "La **Honda PCX** da un gran salto con el *Smart Key* y un *nuevo chasis* este año.",
+      ),
+    ).toBe(
+      "La Honda PCX da un gran salto con el Smart Key y un nuevo chasis este año.",
+    );
+  });
+
+  it("skips headings and photo captions", () => {
+    expect(
+      describeMd(
+        "# **Primer vistazo**\n\n![a](https://example.com/a.jpg)***La moto en el salón*** Zontes presenta su nuevo scooter de 125 cc.",
+      ),
+    ).toBe("Zontes presenta su nuevo scooter de 125 cc.");
+  });
+
+  it("keeps descriptions to what a search result shows", () => {
+    expect(
+      describeMd("palabra ".repeat(60))!.length,
+    ).toBeLessThanOrEqual(161);
+  });
+
   it("truncates at a word", () => {
     const out = describeMd("palabra ".repeat(40), { maxLength: 100 })!;
     expect(out.endsWith("palabra…")).toBe(true);
