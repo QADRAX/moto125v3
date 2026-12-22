@@ -1,6 +1,6 @@
 {
   "name": "@moto125/strapi",
-  "version": "3.0.1",
+  "version": "3.2.0",
   "description": "A Strapi application",
   "scripts": {
     "build": "strapi build",
@@ -10,31 +10,31 @@
     "strapi": "strapi"
   },
   "dependencies": {
-    "@_sh/strapi-plugin-ckeditor": "^6.0.3",
-    "@azure/storage-blob": "^12.28.0",
-    "@strapi/plugin-cloud": "5.23.6",
-    "@strapi/plugin-documentation": "5.23.6",
-    "@strapi/plugin-graphql": "5.23.6",
-    "@strapi/plugin-users-permissions": "5.23.6",
-    "@strapi/strapi": "5.23.6",
-    "axios": "^1.10.0",
-    "mime-types": "^3.0.1",
-    "pg": "^8.16.0",
+    "@_sh/strapi-plugin-ckeditor": "^8.0.0",
+    "@azure/storage-blob": "^12.34.0",
+    "@strapi/plugin-cloud": "5.67.0",
+    "@strapi/plugin-documentation": "5.67.0",
+    "@strapi/plugin-graphql": "5.67.0",
+    "@strapi/plugin-users-permissions": "5.67.0",
+    "@strapi/strapi": "5.67.0",
+    "axios": "^1.22.0",
+    "mime-types": "^3.0.2",
+    "pg": "^8.23.1",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
-    "react-router-dom": "^6.0.0",
-    "strapi-provider-upload-azure-storage": "^3.4.0",
-    "styled-components": "^6.0.0"
+    "react-router-dom": "^6.30.3",
+    "strapi-provider-upload-azure-storage": "^3.5.0",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
-    "@types/node": "^20",
+    "@types/node": "^22",
     "@types/react": "^18",
     "@types/react-dom": "^18",
-    "tsx": "^4.20.5",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   },
   "engines": {
-    "node": ">=20 <=22.x.x",
+    "node": ">=22 <23",
     "pnpm": ">=9"
   },
   "strapi": {
