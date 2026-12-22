@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { renderWithUi, screen } from "@/__test__/renderWithUi.js";
 import { ArticleContent } from "./ArticleContent.js";
 import { articleContentLabels } from "./ArticleContent.utils.js";
+import { collectArticleOutlineItems } from "../../../molecules/article/ArticleOutlineMenu/ArticleOutlineMenu.utils.js";
 import { esMessages } from "../../../../../messages/es.js";
 
 const labels = articleContentLabels(esMessages);
@@ -25,12 +26,10 @@ describe("ArticleContent", () => {
     ).toBeInTheDocument();
   });
 
-  it("omits video and related sections when show flags are false", () => {
+  it("closes with the video, the moto and the brand, in that order", () => {
     renderWithUi(
       <ArticleContent
         labels={labels}
-        showVideo={false}
-        showRelated={false}
         youtubeLink="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
         motos={
           [
@@ -68,8 +67,25 @@ describe("ArticleContent", () => {
       />,
     );
     expect(screen.getByRole("heading", { name: "Solo body" })).toBeTruthy();
+    expect(
+      collectArticleOutlineItems(document.body).map((item) => item.label),
+    ).toEqual(["Solo body", "Vídeo", "Ficha de la moto", "La marca"]);
+  });
+
+  it("leaves out a video link that is not from YouTube", () => {
+    renderWithUi(
+      <ArticleContent
+        labels={labels}
+        youtubeLink="https://example.com/video"
+        blocks={[
+          {
+            id: 1,
+            __component: "article-content.text-content",
+            Text: "Texto",
+          },
+        ]}
+      />,
+    );
     expect(document.getElementById("article-video")).toBeNull();
-    expect(document.getElementById("article-related-motos")).toBeNull();
-    expect(document.getElementById("article-related-companies")).toBeNull();
   });
 });

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi, afterEach } from "vitest";
 import { activeOutlineIdFromScroll } from "./ArticleOutlineMenu.hooks.js";
+import { ARTICLE_OUTLINE_SCROLL_OFFSET_PX } from "./ArticleOutlineMenu.constants.js";
 import {
   activeArticleOutlineLabel,
   collectArticleOutlineItems,
@@ -203,7 +204,7 @@ describe("scrollToArticleOutlineId", () => {
     scrollToArticleOutlineId("intro");
 
     expect(scrollTo).toHaveBeenCalledWith({
-      top: 200 + 300 - 112,
+      top: 200 + 300 - ARTICLE_OUTLINE_SCROLL_OFFSET_PX,
       behavior: "smooth",
     });
   });

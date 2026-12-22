@@ -130,7 +130,7 @@ Storybook no incluye `@storybook/test`: callbacks de stories como `() => {}`.
 ## Referencias canónicas
 
 - Atom: `shared/atoms/actions/Button`
-- Molecule Open: `shared/molecules/content/SectionHeader`
+- Molecule Open: `shared/molecules/media/YouTubeEmbed`
 - Binder moto125: `moto125/molecules/media/ArticleMediaCard`
 - Shell + hook contra duplicación: `moto125/organisms/catalog/CatalogFilterBar` + `src/hooks/useCatalogQueryNavigation`
 - Filas de menú: `MenuOption` + `MenuOptionCheck` + `MenuOptionLabel`

@@ -20,7 +20,7 @@ describe("ArticleView", () => {
     ).toHaveLength(1);
   });
 
-  it("keeps video out of the body and closed in the watch dock until toggled", async () => {
+  it("shows the video at the end of the body and keeps the dock player closed until toggled", async () => {
     const article = {
       ...articleDetailFullData,
       youtubeLink: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
@@ -72,7 +72,7 @@ describe("ArticleView", () => {
       />,
     );
 
-    expect(document.getElementById("article-video")).toBeNull();
+    expect(document.getElementById("article-video")).toBeInTheDocument();
     expect(document.querySelector("[data-action-dock]")).toBeTruthy();
     expect(document.querySelector("[data-floating-media-player]")).toBeNull();
     expect(

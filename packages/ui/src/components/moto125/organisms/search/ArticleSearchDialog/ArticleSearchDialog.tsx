@@ -18,7 +18,6 @@ import {
   searchOptionId,
 } from "../../../../shared/molecules/feedback/SearchDialog/SearchDialog.utils.js";
 import { relatedArticleHref } from "../../../molecules/article/RelatedArticleRow/RelatedArticleRow.utils.js";
-import { SearchDialogHints } from "../../../molecules/search/SearchDialogHints/SearchDialogHints.js";
 import { SearchRowSkeleton } from "../../../molecules/search/SearchRowSkeleton/SearchRowSkeleton.js";
 import { SearchSuggestionOption } from "../../../molecules/search/SearchSuggestionOption/SearchSuggestionOption.js";
 import { searchTabHref } from "../SearchView/SearchView.utils.js";
@@ -97,15 +96,6 @@ export function ArticleSearchDialog({
         clear: m.search.clear,
         close: m.common.close,
       }}
-      footer={
-        <SearchDialogHints
-          labels={{
-            navigate: m.search.hintNavigate,
-            open: m.search.hintOpen,
-            close: m.search.hintClose,
-          }}
-        />
-      }
     >
       {!searchArticles ? null : error ? (
         <EmptyState

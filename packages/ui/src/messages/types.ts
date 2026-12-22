@@ -55,9 +55,6 @@ export type UiMessages = {
     suggestionsResults: string;
     /** Template with `{count}`. */
     viewAll: string;
-    hintNavigate: string;
-    hintOpen: string;
-    hintClose: string;
     brandPlaceholder: string;
     brandAria: string;
   };
@@ -114,8 +111,14 @@ export type UiMessages = {
     readCue: string;
     videoTitle: string;
     videoEmbed: string;
+    /** Section title when the article is about one moto. */
+    relatedMoto: string;
     relatedMotos: string;
+    /** Section title when the article is about one brand. */
+    relatedCompany: string;
     relatedCompanies: string;
+    motoSheetLink: string;
+    brandSheetLink: string;
     /** Dock outline / TOC trigger label. */
     outlineLabel: string;
     /** Outline root row — jumps to article start (not the article title). */

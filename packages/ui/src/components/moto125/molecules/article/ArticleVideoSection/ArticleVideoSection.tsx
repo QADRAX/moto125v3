@@ -15,7 +15,7 @@ export function ArticleVideoSection({
     <Section
       id={ARTICLE_SECTION_IDS.video}
       data-article-section={heading}
-      scrollMargin
+      scrollMargin="dock"
       title={heading}
       mt="none"
       mb="lg"

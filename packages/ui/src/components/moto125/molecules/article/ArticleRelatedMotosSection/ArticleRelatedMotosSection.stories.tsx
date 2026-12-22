@@ -6,6 +6,7 @@ import {
   fixtureMirrorStats,
 } from "../../../../../__stories__/fixtureControls";
 import { esMessages } from "../../../../../messages/es";
+import { articleContentLabels } from "../../../organisms/article/ArticleContent/ArticleContent.utils";
 
 type StoryArgs = { limit: number };
 
@@ -23,6 +24,8 @@ export const FromMirror: Story = {
     <ArticleRelatedMotosSection
       motos={listMotos({ activeOnly: true }).slice(0, limit)}
       heading={esMessages.article.relatedMotos}
+      sheetLabels={articleContentLabels(esMessages).motoSheet}
+      Link="a"
     />
   ),
 };

@@ -31,7 +31,7 @@ export const Heading = React.forwardRef(function Heading(
   const Component = component ?? levelToTag[tagLevel];
   /**
    * Appearances that ship their own font-size must not also apply `level` size
-   * (Tailwind class conflict — e.g. sectionHeader text-lg vs level-2 text-3xl).
+   * (Tailwind class conflict — e.g. subsection text-lg vs level-2 text-3xl).
    */
   const appearanceOwnsSize =
     appearance !== "default" &&

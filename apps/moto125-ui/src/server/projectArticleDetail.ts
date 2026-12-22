@@ -1,6 +1,11 @@
 import "server-only";
 
-import type { Article, ArticleContentBlock } from "@moto125/api-client";
+import type {
+  Article,
+  ArticleContentBlock,
+  Company,
+  Moto,
+} from "@moto125/api-client";
 
 function slimFile<T extends { formats?: unknown } | null | undefined>(
   file: T,
@@ -21,11 +26,49 @@ function slimContentBlock(block: ArticleContentBlock): ArticleContentBlock {
   };
 }
 
+/** What the brand block at the end of the article shows. */
+function slimCompany(company: Company): Company {
+  const { id, documentId, name, active, createdAt, updatedAt } = company;
+  return {
+    id,
+    documentId,
+    name,
+    active,
+    createdAt,
+    updatedAt,
+    image: slimFile(company.image),
+  };
+}
+
+/** What the moto block shows: the specs only when there is a single moto. */
+function slimMoto(moto: Moto, withSpecs: boolean): Moto {
+  return {
+    id: moto.id,
+    documentId: moto.documentId,
+    moto125Id: moto.moto125Id,
+    modelName: moto.modelName,
+    fullName: moto.fullName,
+    year: moto.year,
+    priece: moto.priece,
+    active: moto.active,
+    normativa: moto.normativa,
+    createdAt: moto.createdAt,
+    updatedAt: moto.updatedAt,
+    images: moto.images?.slice(0, 1).map(slimFile),
+    company: moto.company
+      ? { ...slimCompany(moto.company), image: undefined }
+      : moto.company,
+    fichaTecnica: withSpecs ? moto.fichaTecnica : undefined,
+  };
+}
+
 /**
  * Article payload for the detail client boundary.
- * Drops related entity graphs + image `formats` so RSC serialization stays small.
+ * Trims related entities + image `formats` so RSC serialization stays small.
  */
 export function projectArticleForDetailClient(article: Article): Article {
+  const motos = (article.relatedMotos ?? []).filter(Boolean);
+  const companies = (article.relatedCompanies ?? []).filter(Boolean);
   return {
     id: article.id,
     documentId: article.documentId,
@@ -53,7 +96,7 @@ export function projectArticleForDetailClient(article: Article): Article {
         }
       : article.articleType,
     content: (article.content ?? []).map(slimContentBlock),
-    relatedMotos: undefined,
-    relatedCompanies: undefined,
+    relatedMotos: motos.map((moto) => slimMoto(moto, motos.length === 1)),
+    relatedCompanies: companies.map(slimCompany),
   };
 }

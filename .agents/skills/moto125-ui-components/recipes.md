@@ -80,7 +80,7 @@ export function Name({ slots, slotProps, labels, ...rest }: NameProps) {
 - Un nivel de slots. Sin Tailwind ni `*ClassName` en `styles.ts`.
 - Floating: [floating-layers.md](floating-layers.md).
 
-Referencia: `shared/molecules/content/SectionHeader`.
+Referencia: `shared/molecules/media/YouTubeEmbed`.
 
 ## 4. Molecule / organism shared Sealed
 

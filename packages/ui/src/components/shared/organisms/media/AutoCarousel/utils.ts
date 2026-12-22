@@ -6,7 +6,9 @@ export function getOffsets(root: HTMLUListElement | null) {
   const lis = Array.from(
     root.querySelectorAll<HTMLLIElement>("li[data-index]"),
   );
-  const offsets = lis.map((li) => li.offsetLeft);
+  // `offsetLeft` counts from the page: measure from the start of the list.
+  const start = lis[0]?.offsetLeft ?? 0;
+  const offsets = lis.map((li) => li.offsetLeft - start);
   const sl = root.scrollLeft;
   let idx = 0;
   for (let i = 0; i < offsets.length; i++) {
@@ -19,10 +21,9 @@ export function getOffsets(root: HTMLUListElement | null) {
 /** Smoothly scrolls the list to a given item index. */
 export function scrollToIndex(root: HTMLUListElement | null, nextIdx: number) {
   if (!root) return;
-  const lis = root.querySelectorAll<HTMLLIElement>("li[data-index]");
-  const target = lis[nextIdx];
-  if (!target) return;
-  root.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+  const left = getOffsets(root).offsets[nextIdx];
+  if (left == null) return;
+  root.scrollTo({ left, behavior: "smooth" });
 }
 
 /**

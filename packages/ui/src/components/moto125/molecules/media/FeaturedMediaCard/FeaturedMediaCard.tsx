@@ -15,7 +15,7 @@ export function FeaturedMediaCard({
   size = "hero",
 }: FeaturedMediaCardProps) {
   const styles = FEATURED_SIZE_STYLES[size];
-  const isHero = size === "hero" || size === "lead";
+  const isHero = size === "hero";
 
   return (
     <Card variant="flat" group>

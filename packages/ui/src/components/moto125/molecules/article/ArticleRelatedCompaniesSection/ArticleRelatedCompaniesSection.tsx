@@ -1,34 +1,41 @@
 "use client";
 
-import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
-import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
 import { Section } from "../../../../shared/molecules/content/Section/Section.js";
+import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
 import { CompanyMediaCard } from "../../media/CompanyMediaCard/CompanyMediaCard.js";
+import { ArticleBrandSheet } from "../ArticleBrandSheet/ArticleBrandSheet.js";
 import { ARTICLE_SECTION_IDS } from "../../../../../moto125/articleSections.constants.js";
 import type { ArticleRelatedCompaniesSectionProps } from "./ArticleRelatedCompaniesSection.type.js";
 
-/** Article body section listing related brands as media cards. */
+/** Brands of an article: the full sheet of a single one, cards for several. */
 export function ArticleRelatedCompaniesSection({
   companies,
   heading,
+  sheetLabels,
+  Link,
 }: ArticleRelatedCompaniesSectionProps) {
-  if (!companies.length) return null;
+  const [first] = companies;
 
-  return (
+  return first ? (
     <Section
       id={ARTICLE_SECTION_IDS.relatedCompanies}
       data-article-section={heading}
-      scrollMargin
+      scrollMargin="dock"
       title={heading}
-      mt="none"
+      mt="lg"
     >
-      <Stack direction="row" wrap justify="center" gap="md">
-        {companies.map((c) => (
-          <Box key={c.documentId ?? c.id} width="full" maxWidth="sm">
-            <CompanyMediaCard company={c} />
-          </Box>
-        ))}
-      </Stack>
+      {companies.length === 1 ? (
+        <ArticleBrandSheet company={first} labels={sheetLabels} Link={Link} />
+      ) : (
+        <Grid columns={2} columnsMd={4} gap="md">
+          {companies.map((company) => (
+            <CompanyMediaCard
+              key={company.documentId ?? company.id}
+              company={company}
+            />
+          ))}
+        </Grid>
+      )}
     </Section>
-  );
+  ) : null;
 }

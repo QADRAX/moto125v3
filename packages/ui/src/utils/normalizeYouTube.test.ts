@@ -21,3 +21,9 @@ describe("normalizeYouTube", () => {
     expect(normalizeYouTube(input).id).not.toBe("abc123");
   });
 });
+
+it("reads old links stored without protocol", () => {
+  expect(
+    normalizeYouTube("//www.youtube.com/embed/dQw4w9WgXcQ?rel=0").id,
+  ).toBe("dQw4w9WgXcQ");
+});

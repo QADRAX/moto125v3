@@ -30,7 +30,7 @@ function outlineLabel(el: HTMLElement): string {
 /**
  * Collect body outline entries (document order): markdown `#`–`####` and
  * structural `[data-article-section]` blocks. Skips headings nested inside
- * those structural sections (e.g. SectionHeader pills).
+ * those structural sections (their own title).
  */
 export function collectArticleOutlineItems(
   root: ParentNode,
