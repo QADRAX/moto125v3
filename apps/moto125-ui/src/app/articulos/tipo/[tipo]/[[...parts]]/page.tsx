@@ -22,6 +22,16 @@ import { projectArticlesForListCard } from "@/server/projectArticleCard";
 import { parsePageSize } from "@/utils/pageSize";
 import { getArticlesWithClasses } from "@/server/articlesWithClasses";
 
+/** What each section is about, for search results. */
+const TYPE_DESCRIPTIONS: Record<string, string> = {
+  pruebas:
+    "Pruebas a fondo de motos y scooters de 125 cc: prestaciones medidas, consumo, comportamiento y precio, para elegir con datos.",
+  actualidad:
+    "Noticias de motos y scooters de 125 cc: lanzamientos, salones como EICMA, precios y novedades del mercado español.",
+  reportajes:
+    "Reportajes sobre motos de 125 cc: rutas, pruebas de larga duración, historia y consejos para conducir con carnet B.",
+};
+
 type Props = {
   params: Promise<{ tipo: string; parts?: string[] }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
@@ -35,9 +45,13 @@ export async function generateMetadata(
   const pageNum = parseListPageParts(params.parts) ?? 1;
   const human = toUpperCamelCase(params.tipo);
   const base = `/articulos/tipo/${params.tipo}`;
+  const lead =
+    TYPE_DESCRIPTIONS[params.tipo] ??
+    `${human}: artículos sobre motos y scooters de 125 cc en Moto125.cc.`;
   return {
     title:
       pageNum > 1 ? `Artículos de ${human} (Página ${pageNum})` : `Artículos de ${human}`,
+    description: pageNum > 1 ? `${lead} Página ${pageNum}.` : lead,
     alternates: {
       canonical: pageNum <= 1 ? base : `${base}/p/${pageNum}`,
     },

@@ -15,7 +15,7 @@ describe("RelatedArticlesCarousel", () => {
       />,
     );
     expect(
-      screen.getByRole("heading", { name: "te puede interesar" }),
+      screen.getByRole("heading", { name: "Te puede interesar" }),
     ).toBeInTheDocument();
   });
 });

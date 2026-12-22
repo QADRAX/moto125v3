@@ -1,5 +1,5 @@
 import { Box } from "../../../atoms/layout/Box/Box.js";
-import { SectionHeader } from "../SectionHeader/SectionHeader.js";
+import { SectionIntro } from "../SectionIntro/SectionIntro.js";
 import type { SectionProps } from "./Section.type.js";
 import {
   PAGE_FRAME_CHROME_HEIGHT_PX,
@@ -7,7 +7,7 @@ import {
 } from "../../layout/PageFrame/PageFrame.constants.js";
 
 /**
- * Page section landmark with optional SectionHeader.
+ * Page section landmark with optional SectionIntro.
  */
 export function Section({
   children,
@@ -40,9 +40,7 @@ export function Section({
           : undefined
       }
     >
-      {title != null ? (
-        <SectionHeader action={action}>{title}</SectionHeader>
-      ) : null}
+      {title != null ? <SectionIntro title={title} action={action} /> : null}
       {children}
     </Box>
   );

@@ -59,6 +59,7 @@ export function ArticleView({
       breadcrumbs={trail}
       title={title}
       titleAppearance="page"
+      titleHeading={false}
       dockReveal="past-sentinel"
       dockRevealSentinelRef={heroRef}
       outline={
@@ -107,8 +108,6 @@ export function ArticleView({
             motos={article.relatedMotos}
             companies={article.relatedCompanies}
             markdownComponents={markdownComponents}
-            showVideo={false}
-            showRelated={false}
             labels={articleContentLabels(m)}
           />
           <ArticleFooter article={article} />

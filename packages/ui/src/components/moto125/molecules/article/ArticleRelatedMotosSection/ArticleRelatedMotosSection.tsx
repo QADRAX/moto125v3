@@ -1,34 +1,38 @@
 "use client";
 
-import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
-import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
 import { Section } from "../../../../shared/molecules/content/Section/Section.js";
+import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
 import { MotoMediaGridItem } from "../../media/MotoMediaGridItem/MotoMediaGridItem.js";
+import { ArticleMotoSheet } from "../ArticleMotoSheet/ArticleMotoSheet.js";
 import { ARTICLE_SECTION_IDS } from "../../../../../moto125/articleSections.constants.js";
 import type { ArticleRelatedMotosSectionProps } from "./ArticleRelatedMotosSection.type.js";
 
-/** Article body section listing related motos as media cards. */
+/** Motos of an article: the full sheet of a single one, cards for several. */
 export function ArticleRelatedMotosSection({
   motos,
   heading,
+  sheetLabels,
+  Link,
 }: ArticleRelatedMotosSectionProps) {
-  if (!motos.length) return null;
+  const [first] = motos;
 
-  return (
+  return first ? (
     <Section
       id={ARTICLE_SECTION_IDS.relatedMotos}
       data-article-section={heading}
-      scrollMargin
+      scrollMargin="dock"
       title={heading}
-      mt="none"
+      mt="lg"
     >
-      <Stack direction="row" wrap justify="center" gap="md">
-        {motos.map((moto) => (
-          <Box key={moto.documentId ?? moto.id} width="full" maxWidth="sm">
-            <MotoMediaGridItem moto={moto} />
-          </Box>
-        ))}
-      </Stack>
+      {motos.length === 1 ? (
+        <ArticleMotoSheet moto={first} labels={sheetLabels} Link={Link} />
+      ) : (
+        <Grid columns={2} columnsMd={3} gap="md">
+          {motos.map((moto) => (
+            <MotoMediaGridItem key={moto.documentId ?? moto.id} moto={moto} />
+          ))}
+        </Grid>
+      )}
     </Section>
-  );
+  ) : null;
 }

@@ -29,7 +29,7 @@ export const CarouselList = forwardRef<
         cursor: draggingMouse ? "grabbing" : "grab",
       }}
       style={{
-        touchAction: "pan-x",
+        touchAction: "pan-x pan-y",
         scrollSnapType: snapping ? "x mandatory" : "none",
       }}
       aria-roledescription="carousel"

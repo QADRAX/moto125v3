@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { useUi } from "../../../../../contexts/UiProvider/UiProvider.js";
+import { normalizeYouTube } from "../../../../../utils/normalizeYouTube.js";
 import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
 import { Stack } from "../../../../shared/atoms/layout/Stack/Stack.js";
 import { ArticleMarkdown } from "../../content/ArticleMarkdown/ArticleMarkdown.js";
@@ -12,7 +14,8 @@ import { ArticleRelatedCompaniesSection } from "../../../molecules/article/Artic
 import type { ArticleContentProps } from "./ArticleContent.type.js";
 
 /**
- * Article body composer: CMS blocks + optional video and related entity sections.
+ * Article body composer: CMS blocks, then the video, the motos and the brands
+ * it is about.
  * Organism: composes the `ArticleMarkdown` organism and the article/moto blocks.
  */
 export const ArticleContent = React.forwardRef<
@@ -27,16 +30,14 @@ export const ArticleContent = React.forwardRef<
     companies,
     labels,
     markdownComponents,
-    showVideo = true,
-    showRelated = true,
   },
   ref,
 ) {
-  const showVideoSection = showVideo && Boolean(youtubeLink);
-  const showMotos = showRelated && Boolean(motos?.length);
-  const showCompanies = showRelated && Boolean(companies?.length);
+  const { Link } = useUi();
+  const video =
+    youtubeLink && normalizeYouTube(youtubeLink).embedUrl ? youtubeLink : null;
 
-  if (!blocks?.length && !showVideoSection && !showMotos && !showCompanies) {
+  if (!blocks?.length && !video && !motos?.length && !companies?.length) {
     return null;
   }
 
@@ -77,25 +78,35 @@ export const ArticleContent = React.forwardRef<
         }
       })}
 
-      {showVideoSection ? (
+      {video ? (
         <ArticleVideoSection
-          src={youtubeLink!}
+          src={video}
           title={youtubeTitle ?? labels.videoEmbed}
           heading={labels.videoTitle}
         />
       ) : null}
 
-      {showMotos ? (
+      {motos?.length ? (
         <ArticleRelatedMotosSection
-          motos={motos!}
-          heading={labels.relatedMotos}
+          motos={motos}
+          heading={
+            motos.length === 1 ? labels.relatedMoto : labels.relatedMotos
+          }
+          sheetLabels={labels.motoSheet}
+          Link={Link}
         />
       ) : null}
 
-      {showCompanies ? (
+      {companies?.length ? (
         <ArticleRelatedCompaniesSection
-          companies={companies!}
-          heading={labels.relatedCompanies}
+          companies={companies}
+          heading={
+            companies.length === 1
+              ? labels.relatedCompany
+              : labels.relatedCompanies
+          }
+          sheetLabels={labels.brandSheet}
+          Link={Link}
         />
       ) : null}
     </Stack>

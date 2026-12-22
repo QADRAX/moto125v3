@@ -443,12 +443,6 @@ export type {
   ChoiceTileOwnProps,
 } from "./atoms/actions/ChoiceTile/ChoiceTile.type.js";
 
-export { SectionHeader } from "./molecules/content/SectionHeader/SectionHeader.js";
-export type {
-  SectionHeaderProps,
-  SectionHeaderOwnProps,
-} from "./molecules/content/SectionHeader/SectionHeader.type.js";
-
 export { SectionHeading } from "./molecules/content/SectionHeading/SectionHeading.js";
 export type {
   SectionHeadingProps,
@@ -645,11 +639,23 @@ export type {
   SnapGridOwnProps,
 } from "./atoms/layout/SnapGrid/SnapGrid.type.js";
 
+export { LinkPanel } from "./atoms/surfaces/LinkPanel/LinkPanel.js";
+export type {
+  LinkPanelProps,
+  LinkPanelOwnProps,
+} from "./atoms/surfaces/LinkPanel/LinkPanel.type.js";
+
 export { LinkTile } from "./atoms/surfaces/LinkTile/LinkTile.js";
 export type {
   LinkTileProps,
   LinkTileOwnProps,
 } from "./atoms/surfaces/LinkTile/LinkTile.type.js";
+
+export { MoreLink } from "./molecules/navigation/MoreLink/MoreLink.js";
+export type {
+  MoreLinkProps,
+  MoreLinkOwnProps,
+} from "./molecules/navigation/MoreLink/MoreLink.type.js";
 
 export { SectionIntro } from "./molecules/content/SectionIntro/SectionIntro.js";
 export type {

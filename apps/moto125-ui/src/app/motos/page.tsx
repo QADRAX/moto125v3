@@ -76,7 +76,8 @@ export default async function MotosClassesPage(props: {
 export async function generateMetadata() {
   return {
     title: esMessages.motos.classesTitle,
-    description: "Explora scooters y motos por clase.",
+    description:
+      "Catálogo de motos y scooters de 125 cc por clase y tipo: precios, ficha técnica, pruebas y comparativas para conducir con carnet B.",
     alternates: { canonical: "/motos" },
   };
 }

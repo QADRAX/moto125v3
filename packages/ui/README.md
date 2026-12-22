@@ -23,7 +23,7 @@ src/components/
 ## Imports
 
 ```ts
-import { MediaCard, SectionHeader, UiProvider } from "@moto125/ui";
+import { MediaCard, SectionIntro, UiProvider } from "@moto125/ui";
 import { ArticleMediaCard } from "@moto125/ui/moto125";
 import "@moto125/ui/styles.css";
 ```

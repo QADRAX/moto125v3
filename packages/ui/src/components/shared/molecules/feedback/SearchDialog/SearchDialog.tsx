@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { DialogSection } from "../../../atoms/feedback/DialogSection/DialogSection.js";
-import { Show } from "../../../atoms/layout/Show/Show.js";
 import { VisuallyHidden } from "../../../atoms/typography/VisuallyHidden/VisuallyHidden.js";
 import { DialogHeader } from "../DialogHeader/DialogHeader.js";
 import { useSlots } from "../../../../../types/useSlots.js";
@@ -12,7 +11,7 @@ import { searchListboxId } from "./SearchDialog.utils.js";
 import type { SearchDialogProps } from "./SearchDialog.type.js";
 
 /**
- * Search palette: header, combobox field, scrolling results and footer.
+ * Search palette: header, combobox field and scrolling results.
  * The host owns the query and the results; focus stays in the field while the
  * arrow keys move `activeIndex`.
  */
@@ -24,7 +23,6 @@ export function SearchDialog({
   onSubmit,
   labels,
   children,
-  footer,
   optionCount = 0,
   activeIndex = -1,
   onActiveIndexChange,
@@ -113,12 +111,6 @@ export function SearchDialog({
           <DialogSection variant="list" aria-busy={pending}>
             {children}
           </DialogSection>
-        ) : null}
-        {footer != null ? (
-          // Keyboard hints: no use (and no room) on phones.
-          <Show from="sm">
-            <DialogSection variant="footer">{footer}</DialogSection>
-          </Show>
         ) : null}
       </slot.dialog.Component>
     </>

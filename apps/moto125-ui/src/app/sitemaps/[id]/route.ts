@@ -5,6 +5,7 @@ import { comparisonPages } from "@/server/compareSeo";
 import { getMirrorState } from "@/server/dataMirror";
 import {
   buildArticles,
+  contentLastModified,
   buildArticleTypes,
   buildCompanies,
   buildComparisons,
@@ -71,7 +72,6 @@ export async function GET(
     state?.data?.config?.canonicalUrl ||
     process.env.NEXT_PUBLIC_SITE_URL ||
     "https://www.moto125.cc";
-  const now = new Date();
 
   const articles = state?.data?.articles ?? [];
   const companies = (state?.data?.companies ?? []).filter(
@@ -81,6 +81,7 @@ export async function GET(
   const types = state?.data?.taxonomies?.motoTypes ?? [];
   const articleTypes = state?.data?.taxonomies?.articleTypes ?? [];
   const motos = state?.data?.motos ?? [];
+  const now = contentLastModified(articles, motos, companies);
 
   let items: MetadataRoute.Sitemap = [];
 

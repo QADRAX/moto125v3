@@ -3,9 +3,9 @@ import type { SpaceScale } from "../../../../../sx/types/space.js";
 
 export type SectionOwnProps = {
   children: React.ReactNode;
-  /** Optional title rendered via SectionHeader. */
+  /** Optional title rendered via SectionIntro. */
   title?: React.ReactNode;
-  /** Trailing action for SectionHeader. */
+  /** Trailing action for SectionIntro. */
   action?: React.ReactNode;
   /** Accessible name when title is absent or not text. */
   "aria-label"?: string;

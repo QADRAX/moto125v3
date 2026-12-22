@@ -1,11 +1,11 @@
 import type * as React from "react";
 import type { FeaturedMediaItem } from "../../media/FeaturedMediaCard/FeaturedMediaCard.type.js";
 
-/** Props for {@link HomeLead}: the stories that open the home page. */
-export type HomeLeadOwnProps = {
+/** Props for {@link HomeFeaturedGrid}: home hero plus secondary featured tiles. */
+export type HomeFeaturedGridOwnProps = {
   hero: FeaturedMediaItem;
   items: FeaturedMediaItem[];
 };
 
-export type HomeLeadProps = HomeLeadOwnProps &
+export type HomeFeaturedGridProps = HomeFeaturedGridOwnProps &
   Pick<React.HTMLAttributes<HTMLElement>, "aria-label">;

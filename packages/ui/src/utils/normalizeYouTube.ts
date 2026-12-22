@@ -40,7 +40,10 @@ function extractIdAndParams(input: string): {
   }
 
   try {
-    const url = new URL(input);
+    // Old articles store the link without protocol: `//www.youtube.com/…`.
+    const url = new URL(
+      /^https?:/i.test(input) ? input : `https://${input.replace(/^\/+/, "")}`,
+    );
     const host = url.hostname;
     const path = url.pathname;
     const search = url.searchParams;
@@ -75,7 +78,7 @@ function extractIdAndParams(input: string): {
     // fallthrough
   }
 
-  return { id: input?.trim() || null };
+  return { id: null };
 }
 
 function buildWatchUrl(
@@ -113,7 +116,7 @@ export function normalizeYouTube(
   input: string,
   { privacyEnhanced = false, preserveSiInWatch = true }: NormalizeOptions = {},
 ): NormalizedYouTube {
-  const { id, list, start, si } = extractIdAndParams(input);
+  const { id, list, start, si } = extractIdAndParams(input.trim());
   const watchUrl = buildWatchUrl(id, {
     start,
     list,

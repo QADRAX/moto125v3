@@ -3,7 +3,7 @@
 import { useUiMessages } from "../../../../../contexts/UiProvider/UiProvider.js";
 import { Box } from "../../../../shared/atoms/layout/Box/Box.js";
 import { Container } from "../../../../shared/atoms/layout/Container/Container.js";
-import { HomeLead } from "../../../molecules/home/HomeLead/HomeLead.js";
+import { HomeFeaturedGrid } from "../../../molecules/home/HomeFeaturedGrid/HomeFeaturedGrid.js";
 import { ArticleEmphasisGrid } from "../../../molecules/media/ArticleEmphasisGrid/ArticleEmphasisGrid.js";
 import { HomeBrands } from "../HomeBrands/HomeBrands.js";
 import { HomeRankings } from "../HomeRankings/HomeRankings.js";
@@ -12,7 +12,7 @@ import { HomeTypes } from "../HomeTypes/HomeTypes.js";
 import type { HomeViewProps } from "./HomeView.type.js";
 
 /**
- * Home page: the news first, edge to edge, then a way into the catalog for those choosing a
+ * Home page: the news first, then a way into the catalog for those choosing a
  * moto, our tests followed by what we measured in them, the rest of the
  * articles, and the brands last.
  */
@@ -38,7 +38,7 @@ export function HomeView({
 
   return (
     <>
-      <HomeLead
+      <HomeFeaturedGrid
         aria-label={m.home.featuredAria}
         hero={featured.hero}
         items={featured.items}

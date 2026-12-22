@@ -17,6 +17,11 @@ export type BrowseLayoutProps = {
   /** Page title — rendered as sr-only h1; trail last crumb is the visible title. */
   title?: React.ReactNode;
   titleAppearance?: "brand" | "page";
+  /**
+   * Render `title` as the page h1. Turn off when the page shows its own h1
+   * (an article hero): a page should have exactly one.
+   */
+  titleHeading?: boolean;
   /** Full-width block between the dock and the page body. */
   banner?: React.ReactNode;
   /** Optional brand chrome in the dock (logo + tooltip). */

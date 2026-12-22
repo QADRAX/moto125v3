@@ -8,6 +8,26 @@ function absoluteUrl(base: string, path: string) {
   return `${cleanBase}${path.startsWith("/") ? "" : "/"}${path}`;
 }
 
+/**
+ * When the content last changed: the date for pages that list it. The time of
+ * the request would tell crawlers every page changes on every visit, and they
+ * stop trusting the sitemap's dates.
+ */
+export function contentLastModified(
+  ...collections: ReadonlyArray<ReadonlyArray<any>>
+): Date {
+  let latest = 0;
+  for (const items of collections) {
+    for (const item of items) {
+      for (const value of [item?.updatedAt, item?.publicationDate, item?.publishedAt]) {
+        const time = value ? Date.parse(value) : NaN;
+        if (time > latest) latest = time;
+      }
+    }
+  }
+  return latest ? new Date(latest) : new Date();
+}
+
 export function buildStatic(base: string, now: Date, articlesLen: number): MetadataRoute.Sitemap {
   const items: MetadataRoute.Sitemap = [];
   const staticRoutes: Array<{

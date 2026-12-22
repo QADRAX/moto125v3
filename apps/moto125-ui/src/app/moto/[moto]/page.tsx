@@ -22,6 +22,7 @@ import {
 } from "@moto125/ui";
 import { getCompareMotos } from "@/server/compareMotos";
 import { getMirrorState } from "@/server/dataMirror";
+import { describeMoto } from "@/server/motoSeo";
 import { getThumbnailUrl } from "@/utils/utils";
 import { MotoProductJsonLdFromMoto } from "@/components/seo/MotoProductJsonLd";
 
@@ -48,15 +49,23 @@ export async function generateMetadata(props: {
     ? getThumbnailUrl(moto.images[0])
     : undefined;
 
+  const title = moto.fullName ?? moto.modelName;
+  const description = describeMoto(moto, state);
+
   return {
-    title: moto.fullName ?? moto.modelName,
-    description: moto.description ?? undefined,
+    title,
+    description,
     openGraph: {
-      type: "article",
+      type: "website",
+      url: "/moto/" + params.moto,
+      title,
+      description,
       images: cover ? [{ url: cover }] : undefined,
     },
     twitter: {
       card: "summary_large_image",
+      title,
+      description,
       images: cover ? [cover] : undefined,
     },
     alternates: { canonical: "/moto/" + params.moto },

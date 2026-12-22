@@ -30,6 +30,7 @@ export function BrowseLayout({
   breadcrumbs,
   title,
   titleAppearance = "brand",
+  titleHeading = true,
   banner,
   brandIdentity,
   toolbar,
@@ -254,7 +255,7 @@ export function BrowseLayout({
 
   return (
     <PageFrame
-      title={title}
+      title={titleHeading ? title : undefined}
       titleAppearance={titleAppearance}
       banner={banner}
       flush={revealPast}

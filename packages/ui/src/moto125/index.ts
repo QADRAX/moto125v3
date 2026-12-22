@@ -11,6 +11,7 @@ export {
 } from "./utils/selectEntityArticles.js";
 export type { SelectEntityArticlesOpts } from "./utils/selectEntityArticles.js";
 export {
+  ARTICLE_DESCRIPTION_MAX_LENGTH,
   computeArticleDescription,
   extractArticleDescriptionFromMarkdown,
 } from "./utils/articleDescription.js";

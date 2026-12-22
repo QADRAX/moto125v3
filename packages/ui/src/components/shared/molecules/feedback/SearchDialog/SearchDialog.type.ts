@@ -19,8 +19,6 @@ export type SearchDialogOwnProps = {
   labels: SearchDialogLabels;
   /** Results: pass rows of `ListboxOption` with ids from `optionId`. */
   children?: React.ReactNode;
-  /** Hints or secondary actions under the results. */
-  footer?: React.ReactNode;
   /** Number of options rendered in `children` (arrow key range). */
   optionCount?: number;
   /** Highlighted option, `-1` when the input itself is current. */

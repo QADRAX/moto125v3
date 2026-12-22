@@ -17,6 +17,7 @@ import { Text } from "../../../../shared/atoms/typography/Text/Text.js";
 import { Grid } from "../../../../shared/molecules/layout/Grid/Grid.js";
 import { MotoImageGallery } from "../../../molecules/moto/MotoImageGallery/MotoImageGallery.js";
 import { MotoKeyFacts } from "../../../molecules/moto/MotoKeyFacts/MotoKeyFacts.js";
+import { motoKeyFactsLabels } from "../../../molecules/moto/MotoKeyFacts/MotoKeyFacts.utils.js";
 import { MotoGenerationStrip } from "../MotoGenerationStrip/MotoGenerationStrip.js";
 import { normativaLabel } from "../MotoGenerationStrip/MotoGenerationStrip.utils.js";
 import type { MotoHeroProps } from "./MotoHero.type.js";
@@ -85,13 +86,7 @@ export function MotoHero({
           ) : null}
           <MotoKeyFacts
             ficha={moto.fichaTecnica}
-            labels={{
-              power: m.motos.factPower,
-              weight: m.motos.factWeight,
-              seat: m.motos.factSeat,
-              tank: m.motos.factTank,
-              battery: m.motos.factBattery,
-            }}
+            labels={motoKeyFactsLabels(m.motos)}
           />
           {compareHref ? (
             <Box>

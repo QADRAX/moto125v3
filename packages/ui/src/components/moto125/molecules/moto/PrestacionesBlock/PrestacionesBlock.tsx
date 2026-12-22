@@ -27,7 +27,7 @@ export function PrestacionesBlock({
     <Section
       id={ARTICLE_SECTION_IDS.prestaciones}
       data-article-section={labels.title}
-      scrollMargin
+      scrollMargin="dock"
       title={labels.title}
       mt="lg"
     >

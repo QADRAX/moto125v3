@@ -34,7 +34,7 @@ export const articleMarkdownComponents: Components = createMarkdownComponents(
         />
       );
     },
-    p: ({ children, ...props }) => {
+    p: ({ children, node: _node, ...props }) => {
       const kids = React.Children.toArray(children).filter(
         (c) => !(typeof c === "string" && !c.trim()),
       );

@@ -36,9 +36,6 @@ export const headingVariants = cva(
         /** Plain page-section title (`SectionHeading`): 22–26px. */
         sectionTitle:
           "m-0 font-bold leading-tight tracking-normal text-[length:clamp(1.375rem,1vw+1.1rem,1.625rem)]",
-        /** Pill section bar title (moto125-ui SectionHeader: text-lg). */
-        sectionHeader:
-          "m-0 font-bold uppercase text-lg tracking-[var(--tracking-wide-1)]",
         subsection: "m-0 font-semibold text-lg",
         hero: "m-0 font-bold uppercase leading-tight text-white drop-shadow text-2xl sm:text-3xl md:text-4xl",
         /**

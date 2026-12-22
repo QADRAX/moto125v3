@@ -206,8 +206,6 @@ export { SearchRowSkeleton } from "./molecules/search/SearchRowSkeleton/SearchRo
 export type { SearchRowSkeletonProps } from "./molecules/search/SearchRowSkeleton/SearchRowSkeleton.type.js";
 export { SearchSuggestionOption } from "./molecules/search/SearchSuggestionOption/SearchSuggestionOption.js";
 export type { SearchSuggestionOptionProps } from "./molecules/search/SearchSuggestionOption/SearchSuggestionOption.type.js";
-export { SearchDialogHints } from "./molecules/search/SearchDialogHints/SearchDialogHints.js";
-export type { SearchDialogHintsProps } from "./molecules/search/SearchDialogHints/SearchDialogHints.type.js";
 export { SearchResultRow } from "./molecules/search/SearchResultRow/SearchResultRow.js";
 export type { SearchResultRowProps } from "./molecules/search/SearchResultRow/SearchResultRow.type.js";
 
@@ -246,6 +244,12 @@ export type { ArticleFooterProps } from "./molecules/article/ArticleFooter/Artic
 
 export { ArticleVideoSection } from "./molecules/article/ArticleVideoSection/ArticleVideoSection.js";
 export type { ArticleVideoSectionProps } from "./molecules/article/ArticleVideoSection/ArticleVideoSection.type.js";
+
+export { ArticleMotoSheet } from "./molecules/article/ArticleMotoSheet/ArticleMotoSheet.js";
+export type { ArticleMotoSheetProps } from "./molecules/article/ArticleMotoSheet/ArticleMotoSheet.type.js";
+
+export { ArticleBrandSheet } from "./molecules/article/ArticleBrandSheet/ArticleBrandSheet.js";
+export type { ArticleBrandSheetProps } from "./molecules/article/ArticleBrandSheet/ArticleBrandSheet.type.js";
 
 export { ArticleRelatedMotosSection } from "./molecules/article/ArticleRelatedMotosSection/ArticleRelatedMotosSection.js";
 export type { ArticleRelatedMotosSectionProps } from "./molecules/article/ArticleRelatedMotosSection/ArticleRelatedMotosSection.type.js";
@@ -322,8 +326,8 @@ export type { RankingLeaderProps } from "./molecules/home/RankingLeader/RankingL
 export { RankingRow } from "./molecules/home/RankingRow/RankingRow.js";
 export type { RankingRowProps } from "./molecules/home/RankingRow/RankingRow.type.js";
 
-export { HomeLead } from "./molecules/home/HomeLead/HomeLead.js";
-export type { HomeLeadProps } from "./molecules/home/HomeLead/HomeLead.type.js";
+export { HomeFeaturedGrid } from "./molecules/home/HomeFeaturedGrid/HomeFeaturedGrid.js";
+export type { HomeFeaturedGridProps } from "./molecules/home/HomeFeaturedGrid/HomeFeaturedGrid.type.js";
 
 export { HomeSection } from "./organisms/home/HomeSection/HomeSection.js";
 export type { HomeSectionProps } from "./organisms/home/HomeSection/HomeSection.type.js";

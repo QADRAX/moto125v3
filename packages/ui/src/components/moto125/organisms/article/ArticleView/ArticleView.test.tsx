@@ -14,12 +14,13 @@ describe("ArticleView", () => {
     renderWithUi(
       <ArticleView article={articleDetailFullData} relatedArticles={[]} />,
     );
-    expect(screen.getAllByRole("heading", { level: 1 }).length).toBeGreaterThan(
-      0,
-    );
+    // The hero holds the page's only h1.
+    expect(
+      screen.getAllByRole("heading", { level: 1, name: articleDetailFullData.title }),
+    ).toHaveLength(1);
   });
 
-  it("keeps video out of the body and closed in the watch dock until toggled", async () => {
+  it("shows the video at the end of the body and keeps the dock player closed until toggled", async () => {
     const article = {
       ...articleDetailFullData,
       youtubeLink: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
@@ -71,7 +72,7 @@ describe("ArticleView", () => {
       />,
     );
 
-    expect(document.getElementById("article-video")).toBeNull();
+    expect(document.getElementById("article-video")).toBeInTheDocument();
     expect(document.querySelector("[data-action-dock]")).toBeTruthy();
     expect(document.querySelector("[data-floating-media-player]")).toBeNull();
     expect(

@@ -16,27 +16,27 @@ export function createDefaultMarkdownComponents(
   options: DefaultMarkdownComponentsOptions = {},
 ): Components {
   return {
-    h1: ({ children, ...props }) => (
+    h1: ({ children, node: _node, ...props }) => (
       <Heading level={1} sx={proseHeadingSx[1]} {...(props as object)}>
         {children}
       </Heading>
     ),
-    h2: ({ children, ...props }) => (
+    h2: ({ children, node: _node, ...props }) => (
       <Heading level={2} sx={proseHeadingSx[2]} {...(props as object)}>
         {children}
       </Heading>
     ),
-    h3: ({ children, ...props }) => (
+    h3: ({ children, node: _node, ...props }) => (
       <Heading level={3} sx={proseHeadingSx[3]} {...(props as object)}>
         {children}
       </Heading>
     ),
-    h4: ({ children, ...props }) => (
+    h4: ({ children, node: _node, ...props }) => (
       <Heading level={4} sx={proseHeadingSx[4]} {...(props as object)}>
         {children}
       </Heading>
     ),
-    p: ({ children, ...props }) => (
+    p: ({ children, node: _node, ...props }) => (
       <Text
         component="p"
         variant="body"
@@ -46,7 +46,7 @@ export function createDefaultMarkdownComponents(
         {children}
       </Text>
     ),
-    ul: ({ children, ...props }) => (
+    ul: ({ children, node: _node, ...props }) => (
       <Box
         component="ul"
         sx={{ my: "md", listStyle: "disc", pl: "lg" }}
@@ -55,7 +55,7 @@ export function createDefaultMarkdownComponents(
         {children}
       </Box>
     ),
-    ol: ({ children, ...props }) => (
+    ol: ({ children, node: _node, ...props }) => (
       <Box
         component="ol"
         sx={{ my: "md", listStyle: "decimal", pl: "lg" }}
@@ -64,12 +64,12 @@ export function createDefaultMarkdownComponents(
         {children}
       </Box>
     ),
-    li: ({ children, ...props }) => (
+    li: ({ children, node: _node, ...props }) => (
       <Box component="li" sx={{ my: "xs" }} {...(props as object)}>
         {children}
       </Box>
     ),
-    blockquote: ({ children, ...props }) => (
+    blockquote: ({ children, node: _node, ...props }) => (
       <Box
         component="blockquote"
         sx={{
@@ -84,7 +84,7 @@ export function createDefaultMarkdownComponents(
         {children}
       </Box>
     ),
-    table: ({ children, ...props }) => (
+    table: ({ children, node: _node, ...props }) => (
       <Box sx={{ my: "md", overflow: "xAuto" }}>
         <Box
           component="table"
@@ -99,7 +99,7 @@ export function createDefaultMarkdownComponents(
         </Box>
       </Box>
     ),
-    th: ({ children, ...props }) => (
+    th: ({ children, node: _node, ...props }) => (
       <Box
         component="th"
         sx={{
@@ -114,7 +114,7 @@ export function createDefaultMarkdownComponents(
         {children}
       </Box>
     ),
-    td: ({ children, ...props }) => (
+    td: ({ children, node: _node, ...props }) => (
       <Box
         component="td"
         sx={{ py: "sm", px: "sm", verticalAlign: "top" }}
@@ -123,7 +123,7 @@ export function createDefaultMarkdownComponents(
         {children}
       </Box>
     ),
-    a: ({ children, href, ...props }) => (
+    a: ({ children, href, node: _node, ...props }) => (
       <MarkdownLink
         href={href}
         linkComponent={options.linkComponent}

@@ -1,5 +1,7 @@
 import type { Components } from "react-markdown";
 import type { ArticleContentBlock, Company, Moto } from "@moto125/domain-types";
+import type { ArticleBrandSheetLabels } from "../../../molecules/article/ArticleBrandSheet/ArticleBrandSheet.type.js";
+import type { ArticleMotoSheetLabels } from "../../../molecules/article/ArticleMotoSheet/ArticleMotoSheet.type.js";
 import type { FortalezasDebilidadesLabels } from "../../../molecules/moto/FortalezasDebilidadesBlock/FortalezasDebilidadesBlock.type.js";
 import type { PrestacionesLabels } from "../../../molecules/moto/PrestacionesBlock/PrestacionesBlock.type.js";
 
@@ -7,15 +9,18 @@ import type { PrestacionesLabels } from "../../../molecules/moto/PrestacionesBlo
 export type ArticleContentLabels = {
   videoTitle: string;
   videoEmbed: string;
+  relatedMoto: string;
   relatedMotos: string;
+  relatedCompany: string;
   relatedCompanies: string;
+  motoSheet: ArticleMotoSheetLabels;
+  brandSheet: ArticleBrandSheetLabels;
   fortalezas: FortalezasDebilidadesLabels;
   prestaciones: PrestacionesLabels;
 };
 
 /**
- * Props for {@link ArticleContent}: article body (CMS blocks, optional related).
- * Video / related entities can be suppressed when hosted in the watch dock.
+ * Props for {@link ArticleContent}: CMS blocks, video, motos and brands.
  */
 export type ArticleContentOwnProps = {
   blocks?: ArticleContentBlock[] | null;
@@ -26,10 +31,6 @@ export type ArticleContentOwnProps = {
   labels: ArticleContentLabels;
   /** Forwarded to each {@link ArticleMarkdown} block. */
   markdownComponents?: Partial<Components>;
-  /** When false, omit in-body YouTube section (default true). */
-  showVideo?: boolean;
-  /** When false, omit related motos/companies sections (default true). */
-  showRelated?: boolean;
 };
 
 export type ArticleContentProps = ArticleContentOwnProps;

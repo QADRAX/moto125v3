@@ -26,7 +26,7 @@ export function FortalezasDebilidadesBlock({
     <Section
       id={ARTICLE_SECTION_IDS.prosCons}
       data-article-section={sectionTitle}
-      scrollMargin
+      scrollMargin="dock"
       title={sectionTitle}
       mt="lg"
     >

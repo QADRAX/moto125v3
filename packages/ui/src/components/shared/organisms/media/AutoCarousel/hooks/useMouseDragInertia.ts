@@ -1,9 +1,21 @@
 "use client";
 
 import { useEffect, type RefObject } from "react";
+import {
+  glidePosition,
+  glideTarget,
+  releaseVelocity,
+  type DragSample,
+} from "../drag.utils.js";
+
+/** Pixels the mouse moves before a press becomes a drag instead of a click. */
+const DRAG_THRESHOLD = 6;
+/** The click that ends a drag comes right after it: ignore it. */
+const SUPPRESS_CLICK_MS = 180;
 
 /**
- * Mouse-only drag with activation threshold, inertia and optional snap.
+ * Drag with the mouse as if it were a finger: the list follows the pointer and,
+ * on release, glides in one movement to the card where the throw ends.
  * Touch scrolling stays native.
  */
 export function useMouseDragInertia(
@@ -30,174 +42,130 @@ export function useMouseDragInertia(
     const el = listRef.current;
     if (!el) return;
 
-    let isDown = false;
+    let pointerId: number | null = null;
     let isDragging = false;
-    let didCapture = false;
     let startX = 0;
     let startScroll = 0;
-    let lastX = 0;
-    let lastT = 0;
-    let velocity = 0;
+    let samples: DragSample[] = [];
     let rafId: number | null = null;
     let suppressClicksUntil = 0;
 
-    const DRAG_CLICK_THRESHOLD = 8;
-    const FRICTION = 0.95;
-    const MIN_VELOCITY = 0.05;
-    const SUPPRESS_WINDOW_MS = 180;
+    const stopGlide = () => {
+      if (rafId == null) return;
+      cancelAnimationFrame(rafId);
+      rafId = null;
+      setInertiaRunning(false);
+    };
 
-    const cancelMomentum = () => {
-      if (rafId != null) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
+    const glide = (velocity: number) => {
+      const from = el.scrollLeft;
+      const to = glideTarget({
+        from,
+        velocity,
+        max: el.scrollWidth - el.clientWidth,
+        offsets: snap ? getOffsets().offsets : [],
+      });
+      const reduced = window.matchMedia?.(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      if (reduced || Math.abs(to - from) < 1) {
+        el.scrollLeft = to;
+        return;
       }
-    };
 
-    const snapToNearest = () => {
-      if (!snap) return;
-      const host = listRef.current;
-      if (!host) return;
-      const { offsets } = getOffsets();
-      if (!offsets.length) return;
-      const targetIdx = offsets.reduce((best, off, i) => {
-        const d = Math.abs(off - host.scrollLeft);
-        return d < Math.abs(offsets[best] - host.scrollLeft) ? i : best;
-      }, 0);
-      host.scrollTo({ left: offsets[targetIdx], behavior: "smooth" });
-    };
-
-    const momentum = () => {
-      const host = listRef.current;
-      if (!host) return;
-
-      cancelMomentum();
       setInertiaRunning(true);
-
-      const step = (tPrev: number) => {
-        rafId = requestAnimationFrame((tNow) => {
-          const dt = Math.max(1, tNow - tPrev);
-          host.scrollLeft -= velocity * dt;
-          velocity *= FRICTION;
-
-          const atBoundary =
-            host.scrollLeft <= 0 ||
-            host.scrollLeft + host.clientWidth >= host.scrollWidth;
-
-          if (Math.abs(velocity) < MIN_VELOCITY || atBoundary) {
-            setInertiaRunning(false);
-            snapToNearest();
-            rafId = null;
-            return;
-          }
-          step(tNow);
-        });
+      const start = performance.now();
+      const step = (now: number) => {
+        const position = glidePosition(from, to, now - start);
+        el.scrollLeft = position;
+        if (position === to) {
+          rafId = null;
+          setInertiaRunning(false);
+        } else {
+          rafId = requestAnimationFrame(step);
+        }
       };
-
-      rafId = requestAnimationFrame((t) => step(t));
+      rafId = requestAnimationFrame(step);
     };
 
     const onPointerDown = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" || e.button !== 0) return;
-
-      cancelMomentum();
-      isDown = true;
+      stopGlide();
+      pointerId = e.pointerId;
       isDragging = false;
-      didCapture = false;
       startX = e.clientX;
       startScroll = el.scrollLeft;
-      lastX = e.clientX;
-      lastT = performance.now();
-      velocity = 0;
-
+      samples = [{ x: e.clientX, t: performance.now() }];
       window.addEventListener("pointermove", onPointerMove);
-      window.addEventListener("pointerup", onPointerUp);
-      window.addEventListener("pointercancel", onPointerUp);
-      window.addEventListener("pointerleave", onPointerUp);
-    };
-
-    const activateDrag = (e: PointerEvent) => {
-      if (isDragging) return;
-      isDragging = true;
-      setDraggingMouse(true);
-      if (pauseOnTouchDrag) setPaused(true);
-      el.classList.add("dragging");
-      if (!didCapture) {
-        el.setPointerCapture?.(e.pointerId);
-        didCapture = true;
-      }
+      window.addEventListener("pointerup", onPointerEnd);
+      window.addEventListener("pointercancel", onPointerEnd);
     };
 
     const onPointerMove = (e: PointerEvent) => {
-      if (!isDown || e.pointerType !== "mouse") return;
-
-      const nowX = e.clientX;
-      const dx = nowX - startX;
-
+      if (e.pointerId !== pointerId) return;
       if (!isDragging) {
-        if (Math.abs(dx) > DRAG_CLICK_THRESHOLD) {
-          activateDrag(e);
-        } else {
-          return;
-        }
+        if (Math.abs(e.clientX - startX) <= DRAG_THRESHOLD) return;
+        isDragging = true;
+        // Start from here, so the list does not jump by the threshold.
+        startX = e.clientX;
+        // Before React renders it: snapping would fight the first moves.
+        el.style.scrollSnapType = "none";
+        el.setPointerCapture?.(e.pointerId);
+        setDraggingMouse(true);
       }
-
       e.preventDefault();
-      el.scrollLeft = startScroll - dx;
-
-      const nowT = performance.now();
-      const dt = nowT - lastT;
-      if (dt > 0) {
-        velocity = (nowX - lastX) / dt;
-        lastX = nowX;
-        lastT = nowT;
-      }
+      el.scrollLeft = startScroll - (e.clientX - startX);
+      samples = [...samples.slice(-9), { x: e.clientX, t: performance.now() }];
     };
 
-    const onPointerUp = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse" || !isDown) return;
-      isDown = false;
-
-      if (isDragging) {
-        suppressClicksUntil = performance.now() + SUPPRESS_WINDOW_MS;
-        el.classList.remove("dragging");
-        if (didCapture) {
-          el.releasePointerCapture?.(e.pointerId);
-          didCapture = false;
-        }
-
-        if (Math.abs(velocity) > 0.01) momentum();
-        else snapToNearest();
-
-        setTimeout(() => {
-          setDraggingMouse(false);
-          if (pauseOnTouchDrag) setPaused(false);
-        }, 40);
-      }
-
+    const release = () => {
+      pointerId = null;
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerup", onPointerUp);
-      window.removeEventListener("pointercancel", onPointerUp);
-      window.removeEventListener("pointerleave", onPointerUp);
+      window.removeEventListener("pointerup", onPointerEnd);
+      window.removeEventListener("pointercancel", onPointerEnd);
+    };
+
+    const onPointerEnd = (e: PointerEvent) => {
+      if (e.pointerId !== pointerId) return;
+      release();
+      if (!isDragging) return;
+      isDragging = false;
+      suppressClicksUntil = performance.now() + SUPPRESS_CLICK_MS;
+      glide(releaseVelocity(samples, performance.now()));
+      setDraggingMouse(false);
     };
 
     const onClickCapture = (e: MouseEvent) => {
-      if (performance.now() <= suppressClicksUntil) {
-        e.preventDefault();
-        e.stopPropagation();
-      }
+      if (performance.now() > suppressClicksUntil) return;
+      e.preventDefault();
+      e.stopPropagation();
     };
+
+    // The cards are links with photos: the browser would start dragging those
+    // and cancel our gesture.
+    const onDragStart = (e: DragEvent) => e.preventDefault();
+
+    const onTouchStart = () => pauseOnTouchDrag && setPaused(true);
+    const onTouchEnd = () => pauseOnTouchDrag && setPaused(false);
 
     el.addEventListener("pointerdown", onPointerDown);
     el.addEventListener("click", onClickCapture, true);
+    el.addEventListener("dragstart", onDragStart);
+    el.addEventListener("wheel", stopGlide, { passive: true });
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchend", onTouchEnd);
+    el.addEventListener("touchcancel", onTouchEnd);
 
     return () => {
-      cancelMomentum();
+      release();
+      if (rafId != null) cancelAnimationFrame(rafId);
       el.removeEventListener("pointerdown", onPointerDown);
       el.removeEventListener("click", onClickCapture, true);
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerup", onPointerUp);
-      window.removeEventListener("pointercancel", onPointerUp);
-      window.removeEventListener("pointerleave", onPointerUp);
+      el.removeEventListener("dragstart", onDragStart);
+      el.removeEventListener("wheel", stopGlide);
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchend", onTouchEnd);
+      el.removeEventListener("touchcancel", onTouchEnd);
     };
   }, [
     listRef,
