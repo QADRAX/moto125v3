@@ -154,7 +154,6 @@ build
 
 */migration/data
 /db
-/packages/migration/.snapshots/
 .next
 /apps/moto125-ui/.cache
 
