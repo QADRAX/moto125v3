@@ -1,0 +1,120 @@
+diff --git a/dist/development/chunk-DY2WSBV7.js b/dist/development/chunk-DY2WSBV7.js
+index 1e6d7636b684ba9b237e2003235d46193fa6f404..22756f01f3bfc674340ed2336a7687d276dbd93a 100644
+--- a/dist/development/chunk-DY2WSBV7.js
++++ b/dist/development/chunk-DY2WSBV7.js	
+@@ -1013,9 +1013,7 @@ function getPathContributingMatches(matches) {
+ }
+ function getResolveToMatches(matches) {
+   let pathMatches = getPathContributingMatches(matches);
+-  return pathMatches.map(
+-    (match, idx) => idx === pathMatches.length - 1 ? match.pathname : match.pathnameBase
+-  );
++  return pathMatches.map((match) => match.pathnameBase);
+ }
+ function resolveTo(toArg, routePathnames, locationPathname, isPathRelative = false) {
+   let to;
+diff --git a/dist/development/chunk-RDDDY3DX.mjs b/dist/development/chunk-RDDDY3DX.mjs
+index b0aaed8affa89bca7997c22ab2e2979d419968dd..303a0960ce7f99f7aca970e47dbf4c189a44b65e 100644
+--- a/dist/development/chunk-RDDDY3DX.mjs
++++ b/dist/development/chunk-RDDDY3DX.mjs	
+@@ -1013,9 +1013,7 @@ function getPathContributingMatches(matches) {
+ }
+ function getResolveToMatches(matches) {
+   let pathMatches = getPathContributingMatches(matches);
+-  return pathMatches.map(
+-    (match, idx) => idx === pathMatches.length - 1 ? match.pathname : match.pathnameBase
+-  );
++  return pathMatches.map((match) => match.pathnameBase);
+ }
+ function resolveTo(toArg, routePathnames, locationPathname, isPathRelative = false) {
+   let to;
+diff --git a/dist/development/index-react-server.js b/dist/development/index-react-server.js
+index e1ed151deb15f9d10bf15cb7abf7bbcec2eea3ee..f3ee7fc13719978e56f7876f4b29e3a4c45d98cb 100644
+--- a/dist/development/index-react-server.js
++++ b/dist/development/index-react-server.js	
+@@ -873,9 +873,7 @@ function getPathContributingMatches(matches) {
+ }
+ function getResolveToMatches(matches) {
+   let pathMatches = getPathContributingMatches(matches);
+-  return pathMatches.map(
+-    (match, idx) => idx === pathMatches.length - 1 ? match.pathname : match.pathnameBase
+-  );
++  return pathMatches.map((match) => match.pathnameBase);
+ }
+ function resolveTo(toArg, routePathnames, locationPathname, isPathRelative = false) {
+   let to;
+diff --git a/dist/development/index-react-server.mjs b/dist/development/index-react-server.mjs
+index 868404dda8f64acf76a7ba06dae49d52240233bb..c7cd1ea081dc4d2c4e13071fdb4fcf4bdba7fdaa 100644
+--- a/dist/development/index-react-server.mjs
++++ b/dist/development/index-react-server.mjs	
+@@ -852,9 +852,7 @@ function getPathContributingMatches(matches) {
+ }
+ function getResolveToMatches(matches) {
+   let pathMatches = getPathContributingMatches(matches);
+-  return pathMatches.map(
+-    (match, idx) => idx === pathMatches.length - 1 ? match.pathname : match.pathnameBase
+-  );
++  return pathMatches.map((match) => match.pathnameBase);
+ }
+ function resolveTo(toArg, routePathnames, locationPathname, isPathRelative = false) {
+   let to;
+diff --git a/dist/production/chunk-DHIEYQLA.js b/dist/production/chunk-DHIEYQLA.js
+index 62812d4dfa91be9514f71ec083593a6375baa7e9..e092a9d5fd99e97b64a76254be54e7242add2cf3 100644
+--- a/dist/production/chunk-DHIEYQLA.js
++++ b/dist/production/chunk-DHIEYQLA.js	
+@@ -1013,9 +1013,7 @@ function getPathContributingMatches(matches) {
+ }
+ function getResolveToMatches(matches) {
+   let pathMatches = getPathContributingMatches(matches);
+-  return pathMatches.map(
+-    (match, idx) => idx === pathMatches.length - 1 ? match.pathname : match.pathnameBase
+-  );
++  return pathMatches.map((match) => match.pathnameBase);
+ }
+ function resolveTo(toArg, routePathnames, locationPathname, isPathRelative = false) {
+   let to;
+diff --git a/dist/production/chunk-FVV5QAH2.mjs b/dist/production/chunk-FVV5QAH2.mjs
+index def6c46d6824374661909fb6fd273f3e1f067b91..8e06465dd05ba95c91a9190fbbc69f5d9046acd5 100644
+--- a/dist/production/chunk-FVV5QAH2.mjs
++++ b/dist/production/chunk-FVV5QAH2.mjs	
+@@ -1013,9 +1013,7 @@ function getPathContributingMatches(matches) {
+ }
+ function getResolveToMatches(matches) {
+   let pathMatches = getPathContributingMatches(matches);
+-  return pathMatches.map(
+-    (match, idx) => idx === pathMatches.length - 1 ? match.pathname : match.pathnameBase
+-  );
++  return pathMatches.map((match) => match.pathnameBase);
+ }
+ function resolveTo(toArg, routePathnames, locationPathname, isPathRelative = false) {
+   let to;
+diff --git a/dist/production/index-react-server.js b/dist/production/index-react-server.js
+index e1ed151deb15f9d10bf15cb7abf7bbcec2eea3ee..f3ee7fc13719978e56f7876f4b29e3a4c45d98cb 100644
+--- a/dist/production/index-react-server.js
++++ b/dist/production/index-react-server.js	
+@@ -873,9 +873,7 @@ function getPathContributingMatches(matches) {
+ }
+ function getResolveToMatches(matches) {
+   let pathMatches = getPathContributingMatches(matches);
+-  return pathMatches.map(
+-    (match, idx) => idx === pathMatches.length - 1 ? match.pathname : match.pathnameBase
+-  );
++  return pathMatches.map((match) => match.pathnameBase);
+ }
+ function resolveTo(toArg, routePathnames, locationPathname, isPathRelative = false) {
+   let to;
+diff --git a/dist/production/index-react-server.mjs b/dist/production/index-react-server.mjs
+index 868404dda8f64acf76a7ba06dae49d52240233bb..c7cd1ea081dc4d2c4e13071fdb4fcf4bdba7fdaa 100644
+--- a/dist/production/index-react-server.mjs
++++ b/dist/production/index-react-server.mjs	
+@@ -852,9 +852,7 @@ function getPathContributingMatches(matches) {
+ }
+ function getResolveToMatches(matches) {
+   let pathMatches = getPathContributingMatches(matches);
+-  return pathMatches.map(
+-    (match, idx) => idx === pathMatches.length - 1 ? match.pathname : match.pathnameBase
+-  );
++  return pathMatches.map((match) => match.pathnameBase);
+ }
+ function resolveTo(toArg, routePathnames, locationPathname, isPathRelative = false) {
+   let to;

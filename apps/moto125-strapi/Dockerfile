@@ -10,6 +10,7 @@ RUN apk add --no-cache python3 make g++ libc6-compat
 RUN corepack enable
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml turbo.json ./
+COPY patches ./patches
 COPY apps ./apps
 COPY packages ./packages
 
