@@ -13,7 +13,9 @@ function esc(s?: string | null) {
   return (s ?? "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 function pickDate(a: any, now = new Date()) {
   return new Date(

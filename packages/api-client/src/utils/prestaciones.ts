@@ -7,7 +7,8 @@ export function parseAccMetric(input?: string) {
   if (!input) return null;
   const normalized = input.replace(/\./g, '').replace(',', '.');
   const main = normalized.match(/([\d.]+)\s*([a-zA-Z/%°]+)?/);
-  const extra = normalized.match(/\(([\d.]+)\s*([^)]+)\)/);
+  // The unit cannot start with a digit nor contain "(": keeps the match linear.
+  const extra = normalized.match(/\(([\d.]+)([^\d.()][^()]*)\)/);
   return {
     value: main ? Number(main[1]) : null,
     unit: main?.[2] ?? null,

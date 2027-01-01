@@ -21,9 +21,11 @@ module.exports = ({ env }) => ({
       shadowCRUD: true,
       v4CompatibilityMode: false,
       apolloServer: {
-        introspection: true,
+        introspection: env("NODE_ENV") !== "production",
       },
-      maxLimit: -1,
+      defaultLimit: 25,
+      maxLimit: 100,
+      depthLimit: 10,
     },
   },
   "moto125-cache-refresh": {
