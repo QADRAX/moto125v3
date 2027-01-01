@@ -40,8 +40,7 @@ moto125v3/
     ├── api-client/          # SDK tipado para API pública
     ├── content-cache/       # Sistema de caché
     ├── domain-types/        # Tipos de dominio compartidos
-    ├── ui/                  # Sistema de diseño (Storybook: pnpm dev:storybook)
-    └── migration/           # Scripts migración (fuera del workspace; ver su README)
+    └── ui/                  # Sistema de diseño (Storybook: pnpm dev:storybook)
 ```
 
 ### Documentación por módulo
@@ -57,7 +56,6 @@ moto125v3/
     - Cliente (Next/Node) → [`packages/content-cache/content-cache/README.md`](packages/content-cache/content-cache/README.md)
     - Núcleo (tipos + hydrate + snapshots) → [`packages/content-cache/content-cache-core/README.md`](packages/content-cache/content-cache-core/README.md)
     - Worker thread (hidratación + IO) → [`packages/content-cache/content-cache-worker/README.md`](packages/content-cache/content-cache-worker/README.md)
-  - **Migración / backfill** (archivado, no en workspace) → [`packages/migration/README.md`](packages/migration/README.md)
 
 
 ## Licencia

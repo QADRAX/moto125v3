@@ -31,7 +31,6 @@
   "homepage": "https://github.com/QADRAX/moto125v3#readme",
   "devDependencies": {
     "rimraf": "^6.0.1",
-    "ts-node": "^10.9.2",
     "turbo": "^2.5.4",
     "typescript": "^5.9.2"
   },

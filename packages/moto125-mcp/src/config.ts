@@ -11,7 +11,7 @@ export interface AdminEnv {
 }
 
 /**
- * Credenciales Content API (mismas que migraciones / api-client).
+ * Credenciales Content API (mismas que api-client).
  */
 export function loadContentEnv(): ContentEnv {
   const baseUrl = (
@@ -36,7 +36,7 @@ export function loadContentEnv(): ContentEnv {
 }
 
 /**
- * Credenciales Admin API (mismas que packages/migration).
+ * Credenciales Admin API.
  * Token directo o email+password (login).
  */
 export function loadAdminEnv(): AdminEnv {
