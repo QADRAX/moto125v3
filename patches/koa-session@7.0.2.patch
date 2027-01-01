@@ -1,0 +1,194 @@
+diff --git a/dist/commonjs/index.js b/dist/commonjs/index.js
+index 57242f6f9525830889c2f9e23525024bcd6a6bf4..23b7614f856e2e1c7ee0da2ba20d16e5126d64ee 100644
+--- a/dist/commonjs/index.js
++++ b/dist/commonjs/index.js	
+@@ -79,16 +79,12 @@ exports.SessionOptions = zod_1.default.object({
+          * get the external key
+          * `(ctx) => string`
+          */
+-        get: zod_1.default.function()
+-            .args(zod_1.default.any())
+-            .returns(zod_1.default.string()),
++        get: zod_1.default.custom((value) => typeof value === 'function'),
+         /**
+          * set the external key
+          * `(ctx, key) => void`
+          */
+-        set: zod_1.default.function()
+-            .args(zod_1.default.any(), zod_1.default.string())
+-            .returns(zod_1.default.void()),
++        set: zod_1.default.custom((value) => typeof value === 'function'),
+     }).optional(),
+     /**
+      * session storage is dependent on your external store
+@@ -98,23 +94,17 @@ exports.SessionOptions = zod_1.default.object({
+          * get session data by key
+          * `(key, maxAge, { rolling, ctx }) => sessionData | Promise<sessionData>`
+          */
+-        get: zod_1.default.function()
+-            .args(zod_1.default.string(), zod_1.default.number(), zod_1.default.object({ rolling: zod_1.default.boolean(), ctx: zod_1.default.any() }))
+-            .returns(zod_1.default.promise(zod_1.default.any())),
++        get: zod_1.default.custom((value) => typeof value === 'function'),
+         /**
+          * set session data for key, with a `maxAge` (in ms)
+          * `(key, sess, maxAge, { rolling, changed, ctx }) => void | Promise<void>`
+          */
+-        set: zod_1.default.function()
+-            .args(zod_1.default.string(), zod_1.default.any(), zod_1.default.number(), zod_1.default.object({ rolling: zod_1.default.boolean(), changed: zod_1.default.boolean(), ctx: zod_1.default.any() }))
+-            .returns(zod_1.default.promise(zod_1.default.void())),
++        set: zod_1.default.custom((value) => typeof value === 'function'),
+         /**
+          * destroy session data for key
+          * `(key, { ctx })=> void | Promise<void>`
+          */
+-        destroy: zod_1.default.function()
+-            .args(zod_1.default.string(), zod_1.default.object({ ctx: zod_1.default.any() }))
+-            .returns(zod_1.default.promise(zod_1.default.void())),
++        destroy: zod_1.default.custom((value) => typeof value === 'function'),
+     }).optional(),
+     /**
+      * If your session store requires data or utilities from context, `opts.ContextStore` is also supported.
+@@ -122,23 +112,17 @@ exports.SessionOptions = zod_1.default.object({
+      * `new ContextStore(ctx)` will be executed on every request.
+      */
+     ContextStore: zod_1.default.any().optional(),
+-    encode: zod_1.default.function()
+-        .args(zod_1.default.any())
+-        .returns(zod_1.default.string())
++    encode: zod_1.default.custom((value) => typeof value === 'function')
+         .optional()
+         .default(() => util_js_1.default.encode),
+-    decode: zod_1.default.function()
+-        .args(zod_1.default.string())
+-        .returns(zod_1.default.any())
++    decode: zod_1.default.custom((value) => typeof value === 'function')
+         .default(() => util_js_1.default.decode),
+     /**
+      * If you want to generate a new session id, you can use `genid` option to customize it.
+      * Default is a function that uses `randomUUID()`.
+      * `(ctx) => string`
+      */
+-    genid: zod_1.default.function()
+-        .args(zod_1.default.any())
+-        .returns(zod_1.default.string())
++    genid: zod_1.default.custom((value) => typeof value === 'function')
+         .optional(),
+     /**
+      * If you want to prefix the session id, you can use `prefix` option to customize it.
+@@ -149,17 +133,13 @@ exports.SessionOptions = zod_1.default.object({
+      * valid session value before use it
+      * `(ctx, sessionData) => boolean`
+      */
+-    valid: zod_1.default.function()
+-        .args(zod_1.default.any(), zod_1.default.any())
+-        .returns(zod_1.default.any())
++    valid: zod_1.default.custom((value) => typeof value === 'function')
+         .optional(),
+     /**
+      * hook before save session
+      * `(ctx, sessionModel) => void`
+      */
+-    beforeSave: zod_1.default.function()
+-        .args(zod_1.default.any(), zod_1.default.any())
+-        .returns(zod_1.default.void())
++    beforeSave: zod_1.default.custom((value) => typeof value === 'function')
+         .optional(),
+ });
+ const DEFAULT_SESSION_OPTIONS = exports.SessionOptions.parse({});
+diff --git a/dist/esm/index.js b/dist/esm/index.js
+index 0774b09e190fdfb1c1942304cf38317c9f6ec3a0..6395775c2393e6b7f946cec869c8f49d930b6ff7 100644
+--- a/dist/esm/index.js
++++ b/dist/esm/index.js	
+@@ -72,16 +72,12 @@ export const SessionOptions = z.object({
+          * get the external key
+          * `(ctx) => string`
+          */
+-        get: z.function()
+-            .args(z.any())
+-            .returns(z.string()),
++        get: z.custom((value) => typeof value === 'function'),
+         /**
+          * set the external key
+          * `(ctx, key) => void`
+          */
+-        set: z.function()
+-            .args(z.any(), z.string())
+-            .returns(z.void()),
++        set: z.custom((value) => typeof value === 'function'),
+     }).optional(),
+     /**
+      * session storage is dependent on your external store
+@@ -91,23 +87,17 @@ export const SessionOptions = z.object({
+          * get session data by key
+          * `(key, maxAge, { rolling, ctx }) => sessionData | Promise<sessionData>`
+          */
+-        get: z.function()
+-            .args(z.string(), z.number(), z.object({ rolling: z.boolean(), ctx: z.any() }))
+-            .returns(z.promise(z.any())),
++        get: z.custom((value) => typeof value === 'function'),
+         /**
+          * set session data for key, with a `maxAge` (in ms)
+          * `(key, sess, maxAge, { rolling, changed, ctx }) => void | Promise<void>`
+          */
+-        set: z.function()
+-            .args(z.string(), z.any(), z.number(), z.object({ rolling: z.boolean(), changed: z.boolean(), ctx: z.any() }))
+-            .returns(z.promise(z.void())),
++        set: z.custom((value) => typeof value === 'function'),
+         /**
+          * destroy session data for key
+          * `(key, { ctx })=> void | Promise<void>`
+          */
+-        destroy: z.function()
+-            .args(z.string(), z.object({ ctx: z.any() }))
+-            .returns(z.promise(z.void())),
++        destroy: z.custom((value) => typeof value === 'function'),
+     }).optional(),
+     /**
+      * If your session store requires data or utilities from context, `opts.ContextStore` is also supported.
+@@ -115,23 +105,17 @@ export const SessionOptions = z.object({
+      * `new ContextStore(ctx)` will be executed on every request.
+      */
+     ContextStore: z.any().optional(),
+-    encode: z.function()
+-        .args(z.any())
+-        .returns(z.string())
++    encode: z.custom((value) => typeof value === 'function')
+         .optional()
+         .default(() => util.encode),
+-    decode: z.function()
+-        .args(z.string())
+-        .returns(z.any())
++    decode: z.custom((value) => typeof value === 'function')
+         .default(() => util.decode),
+     /**
+      * If you want to generate a new session id, you can use `genid` option to customize it.
+      * Default is a function that uses `randomUUID()`.
+      * `(ctx) => string`
+      */
+-    genid: z.function()
+-        .args(z.any())
+-        .returns(z.string())
++    genid: z.custom((value) => typeof value === 'function')
+         .optional(),
+     /**
+      * If you want to prefix the session id, you can use `prefix` option to customize it.
+@@ -142,17 +126,13 @@ export const SessionOptions = z.object({
+      * valid session value before use it
+      * `(ctx, sessionData) => boolean`
+      */
+-    valid: z.function()
+-        .args(z.any(), z.any())
+-        .returns(z.any())
++    valid: z.custom((value) => typeof value === 'function')
+         .optional(),
+     /**
+      * hook before save session
+      * `(ctx, sessionModel) => void`
+      */
+-    beforeSave: z.function()
+-        .args(z.any(), z.any())
+-        .returns(z.void())
++    beforeSave: z.custom((value) => typeof value === 'function')
+         .optional(),
+ });
+ const DEFAULT_SESSION_OPTIONS = SessionOptions.parse({});

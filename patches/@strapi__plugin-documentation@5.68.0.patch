@@ -1,0 +1,58 @@
+diff --git a/dist/server/controllers/documentation.js b/dist/server/controllers/documentation.js
+index 272065017a34859cd95e5d6244998d31aee4b16f..3caa5fa6906d5e3dfe978ae3b9daf6cc786612c6 100644
+--- a/dist/server/controllers/documentation.js
++++ b/dist/server/controllers/documentation.js	
+@@ -85,21 +85,18 @@ var documentation = {
+         }
+     },
+     async loginView (ctx, next) {
+-        // lazy require cheerio
+-        // eslint-disable-next-line @typescript-eslint/no-var-requires
+-        const cheerio = require('cheerio');
+         const { error } = ctx.query;
+         try {
+             const layout = (await Promise.resolve().then(function () { return /*#__PURE__*/_interopNamespaceDefaultOnly(require('../public/login.html.js')); })).default;
+             const filledLayout = ___default.default.template(layout.toString())({
+                 actionUrl: `${strapi.config.get('server.url')}/documentation/login`
+             });
+-            const $ = cheerio.load(filledLayout);
+-            $('.error').text(___default.default.isEmpty(error) ? '' : 'Wrong password...');
++            const errorMessage = ___default.default.isEmpty(error) ? '' : 'Wrong password...';
++            const html = filledLayout.replace(/(<span class="error">)[^<]*/, `$1${errorMessage}`);
+             try {
+                 const layoutPath = path__default.default.resolve(strapi.dirs.app.extensions, 'documentation', 'public', 'login.html');
+                 await fs__default.default.ensureFile(layoutPath);
+-                await fs__default.default.writeFile(layoutPath, $.html());
++                await fs__default.default.writeFile(layoutPath, html);
+                 ctx.url = path__default.default.basename(`${ctx.url}/login.html`);
+                 try {
+                     const staticFolder = path__default.default.resolve(strapi.dirs.app.extensions, 'documentation', 'public');
+diff --git a/dist/server/controllers/documentation.mjs b/dist/server/controllers/documentation.mjs
+index bcdef56ff3ba631d567ab8aa2dc87a697486887f..f67939509d3dce6afc4b4c99c1603823c7aedb87 100644
+--- a/dist/server/controllers/documentation.mjs
++++ b/dist/server/controllers/documentation.mjs	
+@@ -73,21 +73,18 @@ var documentation = {
+         }
+     },
+     async loginView (ctx, next) {
+-        // lazy require cheerio
+-        // eslint-disable-next-line @typescript-eslint/no-var-requires
+-        const cheerio = require('cheerio');
+         const { error } = ctx.query;
+         try {
+             const layout = (await import('../public/login.html.mjs')).default;
+             const filledLayout = _.template(layout.toString())({
+                 actionUrl: `${strapi.config.get('server.url')}/documentation/login`
+             });
+-            const $ = cheerio.load(filledLayout);
+-            $('.error').text(_.isEmpty(error) ? '' : 'Wrong password...');
++            const errorMessage = _.isEmpty(error) ? '' : 'Wrong password...';
++            const html = filledLayout.replace(/(<span class="error">)[^<]*/, `$1${errorMessage}`);
+             try {
+                 const layoutPath = path.resolve(strapi.dirs.app.extensions, 'documentation', 'public', 'login.html');
+                 await fs.ensureFile(layoutPath);
+-                await fs.writeFile(layoutPath, $.html());
++                await fs.writeFile(layoutPath, html);
+                 ctx.url = path.basename(`${ctx.url}/login.html`);
+                 try {
+                     const staticFolder = path.resolve(strapi.dirs.app.extensions, 'documentation', 'public');

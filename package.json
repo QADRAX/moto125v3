@@ -44,10 +44,13 @@
     ],
     "overrides": {
       "postcss": "^8.5.18",
-      "@apollo/server@4>@graphql-tools/schema": "10.1.5",
+      "@apollo/server@4": "^5.5.5",
+      "@apollo/server@5>@graphql-tools/utils": "^12.1.0",
+      "@as-integrations/koa@1": "^2.0.0",
       "@azure/identity@4": "^4.14.1",
       "@hono/node-server": "^2.1.6",
       "@isaacs/nonrecursive-glob-match@1": "^1.1.11",
+      "@strapi/plugin-documentation>cheerio": "-",
       "axios@1": "^1.23.0",
       "baseline-browser-mapping@2": "^2.11.0",
       "body-parser@1": "^1.20.9",
@@ -68,17 +71,24 @@
       "glob@10": "^15.0.19",
       "glob@13": "^15.0.19",
       "hono@4": "^4.13.26",
+      "html-webpack-plugin>html-minifier-terser": "-",
+      "html-webpack-plugin>pretty-error": "-",
       "ip-address@10": "^10.7.4",
+      "koa-body@6>zod": "^4.6.7",
+      "koa-session@7>zod": "^4.6.7",
+      "koa@2": "^3.3.1",
       "lodash@4": "^4.18.0",
       "minimatch@10": "^11.0.25",
       "minimatch@11": "^11.0.25",
       "minimatch@9": "^11.0.25",
       "nanoid@3": "^3.3.18",
+      "parse5@7": "^8.1.1",
       "path-to-regexp@8": "^8.4.0",
       "postcss-selector-parser@6": "^6.1.6",
       "postcss-selector-parser@7": "^7.1.8",
       "proxy-addr@2": "^2.0.8",
       "qs@6": "^6.16.1",
+      "react-router-dom@6": "^7.18.8",
       "semver@5": "^5.7.3",
       "semver@6": "^6.3.2",
       "semver@7": "^7.8.6",
@@ -95,6 +105,11 @@
           "@types/react": "*"
         }
       }
+    },
+    "patchedDependencies": {
+      "react-router@7.18.8": "patches/react-router@7.18.8.patch",
+      "koa-session@7.0.2": "patches/koa-session@7.0.2.patch",
+      "@strapi/plugin-documentation@5.68.0": "patches/@strapi__plugin-documentation@5.68.0.patch"
     }
   }
 }
