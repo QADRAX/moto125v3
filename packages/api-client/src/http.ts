@@ -5,6 +5,13 @@ export interface ApiClientOptions {
   fetchImpl?: typeof fetch;
 }
 
+/** Linear, unlike `/\/+$/`, which backtracks on long runs of slashes. */
+function trimTrailingSlashes(url: string): string {
+  let end = url.length;
+  while (end > 0 && url[end - 1] === '/') end--;
+  return url.slice(0, end);
+}
+
 export class ApiClient {
   private baseUrl: string;
   private token?: string | null;
@@ -12,7 +19,7 @@ export class ApiClient {
   private fetchImpl: typeof fetch;
 
   constructor(opts: ApiClientOptions) {
-    this.baseUrl = opts.baseUrl.replace(/\/+$/, '');
+    this.baseUrl = trimTrailingSlashes(opts.baseUrl);
     this.token = opts.token ?? null;
     this.headers = { 'Content-Type': 'application/json', ...(opts.defaultHeaders ?? {}) };
     this.fetchImpl = opts.fetchImpl ?? fetch;

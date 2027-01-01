@@ -32,7 +32,7 @@
   "dependencies": {
     "@moto125/content-cache-core": "workspace:*",
     "@moto125/content-cache-worker": "workspace:*",
-    "cron-parser": "^5.4.0"
+    "cron-parser": "^5.12.1"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

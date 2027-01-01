@@ -31,7 +31,7 @@ import type { Id, UploadOptions } from "@moto125/admin-api-client";
 /** StrapiQueryParams tal cual en @moto125/api-client. */
 export const strapiQueryParamsSchema: z.ZodType<StrapiQueryParams> = z.object({
   filters: z
-    .record(z.any())
+    .record(z.string(), z.any())
     .optional()
     .describe(
       "Filtros Strapi. Ver resources moto125://docs/filtros-articulos y filtros-catalogo."
@@ -41,7 +41,7 @@ export const strapiQueryParamsSchema: z.ZodType<StrapiQueryParams> = z.object({
       z.literal("*"),
       z.string(),
       z.array(z.string()),
-      z.record(z.any()),
+      z.record(z.string(), z.any()),
     ])
     .optional()
     .describe("Populate Strapi. En list_* el MCP aplica populate ligero si se omite."),
@@ -123,7 +123,7 @@ export const articleContentBlockInputSchema: z.ZodType<ArticleContentBlockInput>
     z.object({
       __component: z.literal("article-content.prestaciones"),
       prestaciones: z
-        .record(z.unknown())
+        .record(z.string(), z.unknown())
         .describe(
           "acc50m, acc100m, acc400m, acc1000m, acc100kmh, maxSpeed, consumo, autonomia, pesoTotal, repartoTrasero, repartoFrontral"
         ),

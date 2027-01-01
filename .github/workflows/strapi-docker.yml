@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: write
-  packages: write
-  id-token: write
 
 jobs:
   build-and-push:
@@ -23,7 +21,7 @@ jobs:
 
       - name: Extract version from tag (strip 'backend-v')
         id: vars
-        run: echo "VERSION=${GITHUB_REF_NAME#backend-v}" >> $GITHUB_OUTPUT
+        run: echo "VERSION=${GITHUB_REF_NAME#backend-v}" >> "$GITHUB_OUTPUT"
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
@@ -66,10 +64,11 @@ jobs:
             WORKSPACE_PATH=apps/moto125-strapi
 
       - name: Save released image as tar.gz
+        env:
+          V: ${{ steps.vars.outputs.VERSION }}
         run: |
-          V="${{ steps.vars.outputs.VERSION }}"
-          docker pull "${{ env.IMAGE_NAME }}:${V}"
-          docker save "${{ env.IMAGE_NAME }}:${V}" | gzip > "moto125-strapi-${V}.tar.gz"
+          docker pull "${IMAGE_NAME}:${V}"
+          docker save "${IMAGE_NAME}:${V}" | gzip > "moto125-strapi-${V}.tar.gz"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
